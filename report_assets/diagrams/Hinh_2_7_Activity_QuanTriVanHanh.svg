@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" font-family="'Times New Roman', Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="660" fill="#FFFFFF"/>
+  
+<defs>
+  <marker id="arrOpen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#8B1E24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrOpenGray" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrOpenGreen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrInherit" viewBox="0 0 16 14" refX="14.5" refY="7" markerWidth="13" markerHeight="11" orient="auto">
+    <path d="M 1 1 L 14.5 7 L 1 13 Z" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.6"/>
+  </marker>
+  <marker id="diamondOpen" viewBox="0 0 18 12" refX="1.5" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.5"/>
+  </marker>
+  <marker id="diamondSolid" viewBox="0 0 18 12" refX="1.5" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#8B1E24" stroke="#8B1E24" stroke-width="1.3"/>
+  </marker>
+  <marker id="arrSolidBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#1E40AF"/>
+  </marker>
+  <marker id="arrSolidGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#0F766E"/>
+  </marker>
+  <marker id="arrSolidRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#8B1E24"/>
+  </marker>
+  <marker id="crowMany" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="13" markerHeight="12" orient="auto">
+    <path d="M 1 7 L 15 1.5 M 1 7 L 15 7 M 1 7 L 15 12.5" fill="none" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
+  </marker>
+  <marker id="crowOne" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="10" markerHeight="12" orient="auto">
+    <line x1="6" y1="1.5" x2="6" y2="12.5" stroke="#334155" stroke-width="1.8"/>
+  </marker>
+</defs>
+  
+  <circle cx="330" cy="34" r="11.5" fill="#111827"/>
+  <line x1="330" y1="46" x2="330" y2="76" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
+  <g>
+    <rect x="100" y="78" width="460" height="52" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="330" y="104" text-anchor="middle" dominant-baseline="middle" font-size="13.2" font-weight="600" fill="#111827">Cập nhật danh mục phòng, bảng giá dịch vụ &amp; phân công nhân sự</text>
+  </g>
+  <line x1="330" y1="130" x2="330" y2="162" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
+  <g>
+    <rect x="100" y="164" width="460" height="52" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="330" y="190" text-anchor="middle" dominant-baseline="middle" font-size="13.2" font-weight="600" fill="#111827">Chủ trọ lập danh sách &amp; giao việc vận hành định kỳ</text>
+  </g>
+  <line x1="330" y1="216" x2="330" y2="248" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
+  <g>
+    <rect x="100" y="249" width="460" height="54" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="330" y="276" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="600" fill="#111827">Nhân viên vận hành thực hiện &amp; cập nhật tiến độ kèm minh chứng</text>
+  </g>
+  <line x1="330" y1="303" x2="330" y2="342" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
+  <g>
+    <polygon points="330,344 366,366 330,388 294,366" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <g>
+    <rect x="282.008" y="319.996" width="95.984" height="20.008" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="330" y="330.732" text-anchor="middle" dominant-baseline="middle" font-size="12.2" font-weight="bold" fill="#8B1E24">Đạt yêu cầu?</text>
+  </g>
+  </g>
+
+  <!-- Nhánh A3: Chưa đạt -> yêu cầu làm lại -->
+  <line x1="366" y1="366" x2="600" y2="366" stroke="#8B1E24" stroke-width="1.7" marker-end="url(#arrOpen)"/>
+  <g>
+    <rect x="408.91999999999996" y="340.324" width="146.16000000000003" height="19.352" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="482" y="350.708" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-weight="bold" fill="#8B1E24">[Chưa đạt / trễ hạn]</text>
+  </g>
+  <g>
+    <rect x="602" y="338" width="316" height="56" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="760" y="366" text-anchor="middle" dominant-baseline="middle" font-size="12.8" font-weight="600" fill="#111827">Chủ trọ yêu cầu thực hiện lại &amp; báo cáo bổ sung</text>
+  </g>
+  <path d="M 760 338 L 760 276 L 562 276" fill="none" stroke="#8B1E24" stroke-width="1.7" marker-end="url(#arrOpen)"/>
+  <g>
+    <rect x="605.4399999999999" y="250.324" width="113.12000000000002" height="19.352" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="662" y="260.708" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-weight="bold" fill="#8B1E24">[Thực hiện lại]</text>
+  </g>
+
+  <line x1="330" y1="388" x2="330" y2="434" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
+  <g>
+    <rect x="211.32" y="402.16" width="101.36000000000001" height="19.68" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="262" y="412.72" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="bold" fill="#14532D">[Đạt yêu cầu]</text>
+  </g>
+  <g>
+    <rect x="90" y="435" width="480" height="54" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="330" y="462" text-anchor="middle" dominant-baseline="middle" font-size="13.2" font-weight="600" fill="#111827">Chủ trọ theo dõi tình trạng phòng chờ dọn, công nợ &amp; thu chi</text>
+  </g>
+  <line x1="330" y1="489" x2="330" y2="526" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
+  <g>
+    <rect x="110" y="530" width="440" height="48" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="330" y="554" text-anchor="middle" dominant-baseline="middle" font-size="13.2" font-weight="600" fill="#111827">Lưu trữ báo cáo định kỳ &amp; điều chỉnh kế hoạch vận hành</text>
+  </g>
+  <line x1="330" y1="578" x2="330" y2="612" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
+  <g><circle cx="330" cy="628" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/><circle cx="330" cy="628" r="8.2" fill="#111827"/></g>
+
+</svg>

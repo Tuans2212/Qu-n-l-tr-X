@@ -1,0 +1,38 @@
+@startuml
+class User { -id: int
+ -role: RoleEnum
+ +hasRole(roles): bool }
+class Room { -id: int
+ -status: RoomStatus
+ +isOverdue48h(): bool }
+class ServicePrice { -id: int
+ -serviceCode: string
+ -unitPrice: decimal }
+class Contract { -id: int
+ -room: Room
+ -tenant: User
+ -depositAmount: decimal
+ +terminate(fees): decimal }
+class Invoice { -id: int
+ -contract: Contract
+ -items: List<InvoiceItem>
+ -status: InvoiceStatus
+ +markPaid(): void }
+class InvoiceItem { -id: int
+ -invoice: Invoice
+ -quantity: decimal
+ -lineTotal: decimal }
+class MaintenanceTicket { -id: int
+ -room: Room
+ -costBearer: string
+ +approve(ok, bearer): void }
+class MinIOStorage { +<<static>> putUploadFile()
+ +<<static>> removeObject()
+ +<<static>> getPresignedUrl() }
+class AuditLogMongoDB { +<<static>> insertLog()
+ +<<static>> queryLogs() }
+Room "1" --> "0..*" Contract
+Contract "1" --> "0..*" Invoice
+Invoice "1" --> "1..*" InvoiceItem
+ServicePrice "1" --> "0..*" InvoiceItem
+@enduml

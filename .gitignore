@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+frontend_backup/
+report_assets/pdf_preview/
+report_assets/pdf_preview_v4/
+report_assets/pdf_preview_v5/
+report_assets/ui_before/
+report_assets/ui_after/
+scripts/extracted_pdf*.txt
+*.log
+.env

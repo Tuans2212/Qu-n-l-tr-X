@@ -1,0 +1,44 @@
+@startuml
+entity users { *id : SERIAL <<PK>>
+-- username : VARCHAR(60)
+ role : VARCHAR(20) }
+entity rooms { *id : SERIAL <<PK>>
+-- room_code : VARCHAR(20)
+ status : VARCHAR(20)
+ preparing_since : TIMESTAMPTZ }
+entity bookings { *id : SERIAL <<PK>>
+-- room_id : INT <<FK>> }
+entity contracts { *id : SERIAL <<PK>>
+-- room_id : INT <<FK>>
+ tenant_id : INT <<FK>>
+ checkin_evidence_key : TEXT }
+entity utility_readings { *id : SERIAL <<PK>>
+-- room_id : INT <<FK>>
+ meter_photo_key : TEXT }
+entity invoices { *id : SERIAL <<PK>>
+-- contract_id : INT <<FK>>
+ total_amount : NUMERIC }
+entity invoice_items { *id : SERIAL <<PK>>
+-- invoice_id : INT <<FK>>
+ service_price_id : INT <<FK>> }
+entity payments { *id : SERIAL <<PK>>
+-- invoice_id : INT <<FK>>
+ receipt_image_key : TEXT }
+entity maintenance_tickets { *id : SERIAL <<PK>>
+-- room_id : INT <<FK>>
+ cost_bearer : VARCHAR(20) }
+entity service_prices { *id : SERIAL <<PK>>
+-- service_code : VARCHAR(30) }
+entity staff_tasks { *id : SERIAL <<PK>>
+-- assigned_to : INT <<FK>> }
+rooms ||--o{ bookings
+rooms ||--o{ contracts
+users ||--o{ contracts
+contracts ||--o{ utility_readings
+utility_readings ||--|| invoices
+invoices ||--o{ invoice_items
+service_prices ||--o{ invoice_items
+invoices ||--o{ payments
+rooms ||--o{ maintenance_tickets
+users ||--o{ staff_tasks
+@enduml

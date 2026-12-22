@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="476" viewBox="0 0 1240 476" font-family="'Times New Roman', Arial, sans-serif">
+  <rect x="0" y="0" width="1240" height="476" fill="#FFFFFF"/>
+  
+<defs>
+  <marker id="arrOpen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#8B1E24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrOpenGray" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrOpenGreen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrInherit" viewBox="0 0 16 14" refX="14.5" refY="7" markerWidth="13" markerHeight="11" orient="auto">
+    <path d="M 1 1 L 14.5 7 L 1 13 Z" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.6"/>
+  </marker>
+  <marker id="diamondOpen" viewBox="0 0 18 12" refX="1.5" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.5"/>
+  </marker>
+  <marker id="diamondSolid" viewBox="0 0 18 12" refX="1.5" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#8B1E24" stroke="#8B1E24" stroke-width="1.3"/>
+  </marker>
+  <marker id="arrSolidBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#1E40AF"/>
+  </marker>
+  <marker id="arrSolidGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#0F766E"/>
+  </marker>
+  <marker id="arrSolidRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#8B1E24"/>
+  </marker>
+  <marker id="crowMany" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="13" markerHeight="12" orient="auto">
+    <path d="M 1 7 L 15 1.5 M 1 7 L 15 7 M 1 7 L 15 12.5" fill="none" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
+  </marker>
+  <marker id="crowOne" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="10" markerHeight="12" orient="auto">
+    <line x1="6" y1="1.5" x2="6" y2="12.5" stroke="#334155" stroke-width="1.8"/>
+  </marker>
+</defs>
+  
+  <rect x="28" y="28" width="250" height="420" rx="10" fill="#EDF2F7" stroke="#1E3A5F" stroke-width="2"/>
+  <text x="153" y="64" text-anchor="middle" font-size="16" font-weight="bold" fill="#1E3A5F">Tầng Trình diễn (Web)</text>
+  <text x="153" y="88" text-anchor="middle" font-size="12.6" fill="#475569">HTML5 / CSS3 / JavaScript</text>
+  <rect x="48" y="114" width="210" height="50" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/><text x="153" y="144" text-anchor="middle" font-size="13.4" font-weight="bold">15 Màn hình giao diện</text>
+  <rect x="48" y="182" width="210" height="50" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/><text x="153" y="212" text-anchor="middle" font-size="13.4" font-weight="bold">Phân quyền động 4 vai trò</text>
+  <rect x="48" y="250" width="210" height="50" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/><text x="153" y="280" text-anchor="middle" font-size="13.4" font-weight="bold">Tra cứu hồ sơ hợp nhất</text>
+  <rect x="48" y="318" width="210" height="50" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/><text x="153" y="348" text-anchor="middle" font-size="12.8" font-weight="bold">Cảnh báo phòng chờ quá 48h</text>
+  <text x="153" y="414" text-anchor="middle" font-size="12.6" fill="#1E3A5F" font-weight="bold">Giao thức HTTP (JWT Bearer)</text>
+
+  <rect x="348" y="28" width="420" height="420" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+  <text x="558" y="64" text-anchor="middle" font-size="16" font-weight="bold" fill="#0F172A">Backend API (Node.js 20 / Express)</text>
+  <rect x="372" y="88" width="372" height="82" rx="6" fill="#FDF6E3" stroke="#92400E" stroke-width="1.5"/>
+  <text x="558" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400E">Xác thực &amp; Kiểm soát quyền (Middleware)</text>
+  <text x="558" y="137" text-anchor="middle" font-size="12.4" fill="#78350F">Lớp 1: requireAuth (JWT + bcrypt) &amp; requireRole</text>
+  <text x="558" y="157" text-anchor="middle" font-size="12.4" fill="#78350F">Lớp 2: Kiểm tra quyền sở hữu (Phòng / Phiếu / Ảnh)</text>
+  <rect x="372" y="188" width="372" height="114" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.3"/>
+  <text x="558" y="216" text-anchor="middle" font-size="14" font-weight="bold">Tầng Nghiệp vụ (Services)</text>
+  <text x="558" y="241" text-anchor="middle" font-size="12.4">AuthService • BookingService • ContractService</text>
+  <text x="558" y="263" text-anchor="middle" font-size="12.2">BillingService • MaintenanceService • AdminService • DashboardService</text>
+  <text x="558" y="287" text-anchor="middle" font-size="12" fill="#8B1E24" font-weight="bold">Lỗi giao dịch PG → ROLLBACK + MinIO removeObject()</text>
+  <rect x="372" y="320" width="372" height="106" rx="6" fill="#EDF2F7" stroke="#1E3A5F" stroke-width="1.3"/>
+  <text x="558" y="346" text-anchor="middle" font-size="14" font-weight="bold" fill="#1E3A5F">Tầng Truy cập Dữ liệu (Repositories)</text>
+  <text x="558" y="370" text-anchor="middle" font-size="12">UserDB • RoomDB • BookingDB • ContractDB • InvoiceDB</text>
+  <text x="558" y="390" text-anchor="middle" font-size="12">AuditLogMongoDB • TicketTimelineMongoDB • MinIOStorage</text>
+  <text x="558" y="412" text-anchor="middle" font-size="11.6" fill="#334155">Kiểm tra MIME &amp; ≤5MB • Presigned URL 10 phút</text>
+
+  <rect x="840" y="28" width="372" height="126" rx="10" fill="#EDF2F7" stroke="#1E40AF" stroke-width="2"/>
+  <text x="1026" y="60" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1E3A8A">PostgreSQL 16 (Cổng 5433)</text>
+  <text x="1026" y="86" text-anchor="middle" font-size="12.6" fill="#0F172A">11 bảng ACID • CHECK • Partial Unique Index</text>
+  <text x="1026" y="109" text-anchor="middle" font-size="12.6" fill="#0F172A">Triggers chặn DELETE lịch sử tài chính</text>
+  <text x="1026" y="133" text-anchor="middle" font-size="12" fill="#1E40AF" font-weight="bold">Chỉ lưu object_key (không lưu URL cứng)</text>
+
+  <rect x="840" y="175" width="372" height="126" rx="10" fill="#EEF6F0" stroke="#0F766E" stroke-width="2"/>
+  <text x="1026" y="207" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#065F46">MongoDB 7 (Cổng 27018)</text>
+  <text x="1026" y="233" text-anchor="middle" font-size="12.6" fill="#0F172A">audit_logs (chỉ insertOne – bất biến)</text>
+  <text x="1026" y="256" text-anchor="middle" font-size="12.6" fill="#0F172A">ticket_timelines (Text Index vật tư động)</text>
+  <text x="1026" y="279" text-anchor="middle" font-size="12.6" fill="#0F172A">room_inspections • notifications</text>
+
+  <rect x="840" y="322" width="372" height="126" rx="10" fill="#FDF2F2" stroke="#8B1E24" stroke-width="2"/>
+  <text x="1026" y="354" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#8B1E24">MinIO S3 (Cổng 9000 / 9001)</text>
+  <text x="1026" y="380" text-anchor="middle" font-size="12.6" fill="#0F172A">Bucket public-rooms (công khai đọc)</text>
+  <text x="1026" y="403" text-anchor="middle" font-size="12.6" fill="#0F172A">Bucket private-evidence (riêng tư)</text>
+  <text x="1026" y="427" text-anchor="middle" font-size="12" fill="#8B1E24" font-weight="bold">Presigned GET URL ngắn hạn (600 giây)</text>
+
+  <line x1="278" y1="238" x2="348" y2="238" stroke="#1E40AF" stroke-width="2.2" marker-end="url(#arrSolidBlue)"/>
+  <line x1="768" y1="138" x2="840" y2="92" stroke="#1E40AF" stroke-width="2.2" marker-end="url(#arrSolidBlue)"/>
+  <line x1="768" y1="238" x2="840" y2="238" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrSolidGreen)"/>
+  <line x1="768" y1="340" x2="840" y2="385" stroke="#8B1E24" stroke-width="2.2" marker-end="url(#arrSolidRed)"/>
+
+</svg>

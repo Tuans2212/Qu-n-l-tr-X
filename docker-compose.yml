@@ -1,0 +1,92 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: phongtrox-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: phongtrox
+      POSTGRES_USER: phongtrox_admin
+      POSTGRES_PASSWORD: phongtrox_secret_2026
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U phongtrox_admin -d phongtrox"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  mongodb:
+    image: mongo:7
+    container_name: phongtrox-mongodb
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: phongtrox-minio
+    restart: unless-stopped
+    user: "0"
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin_secret_2026
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: phongtrox-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    environment:
+      PORT: "8080"
+      PG_HOST: postgres
+      PG_PORT: "5432"
+      PG_DATABASE: phongtrox
+      PG_USER: phongtrox_admin
+      PG_PASSWORD: phongtrox_secret_2026
+      MONGO_URI: mongodb://mongodb:27017/phongtrox_logs
+      MINIO_ENDPOINT: minio
+      MINIO_PORT: "9000"
+      MINIO_USE_SSL: "false"
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin_secret_2026
+      MINIO_PUBLIC_BASE_URL: http://localhost:9000
+      MINIO_PRESIGN_HOST: localhost
+      MINIO_PRESIGN_PORT: "9000"
+      JWT_SECRET: hcmue_pttkhdt_2026_phongtrox_jwt_secret_key
+      PRESIGN_EXPIRES_SECONDS: "600"
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/api/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  pg_data:
+  mongo_data:
+  minio_data:

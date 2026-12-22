@@ -1,0 +1,22 @@
+@startuml
+actor "nv: NhanVienVanHanh" as A
+boundary ":MHLapHopDong" as B1
+boundary ":MHThongBao" as B2
+control ":ContractService" as C1
+entity ":MinIOStorage" as E2
+entity ":ContractDB" as E1
+entity ":RoomDB" as E4
+entity ":InspectionMongoDB" as E5
+entity ":AuditLogMongoDB" as E3
+A -> B1 : 1: NhapThongTin & btnLapHopDong_Click()
+B1 -> C1 : 2: checkIn(staff, payload, file)
+C1 -> E2 : 3: putUploadFile("private-evidence", file)
+E2 --> C1 : 4: uploadedKey
+C1 -> E1 : 5: create(contractData, txClient)
+E1 --> C1 : 6: contract
+C1 -> E4 : 7: updateStatus(roomId, "DANG_THUE")
+C1 -> E5 : 8: insertInspection(CHECK_IN, mediaKeys)
+C1 -> E3 : 9: insertLog(CONTRACT_CHECKIN)
+C1 --> B1 : 10: ketQuaLapHopDong()
+B1 -> B2 : 11: CapNhatThongBao("Lap HD thanh cong")
+@enduml

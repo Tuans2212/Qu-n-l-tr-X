@@ -1,0 +1,25 @@
+const env = {
+  PORT: Number(process.env.PORT || 8080),
+  PG_HOST: process.env.PG_HOST || 'localhost',
+  PG_PORT: Number(process.env.PG_PORT || 5433),
+  PG_DATABASE: process.env.PG_DATABASE || 'phongtrox',
+  PG_USER: process.env.PG_USER || 'phongtrox_admin',
+  PG_PASSWORD: process.env.PG_PASSWORD || 'phongtrox_secret_2026',
+  MONGO_URI: process.env.MONGO_URI || 'mongodb://localhost:27018/phongtrox_logs',
+  MINIO_ENDPOINT: process.env.MINIO_ENDPOINT || 'localhost',
+  MINIO_PORT: Number(process.env.MINIO_PORT || 9000),
+  MINIO_USE_SSL: String(process.env.MINIO_USE_SSL || 'false') === 'true',
+  MINIO_ACCESS_KEY: process.env.MINIO_ACCESS_KEY || 'minioadmin',
+  MINIO_SECRET_KEY: process.env.MINIO_SECRET_KEY || 'minioadmin_secret_2026',
+  MINIO_PUBLIC_BASE_URL: process.env.MINIO_PUBLIC_BASE_URL || 'http://localhost:9000',
+  MINIO_PRESIGN_HOST: process.env.MINIO_PRESIGN_HOST || 'localhost',
+  MINIO_PRESIGN_PORT: Number(process.env.MINIO_PRESIGN_PORT || 9000),
+  JWT_SECRET: process.env.JWT_SECRET || 'hcmue_pttkhdt_2026_phongtrox_jwt_secret_key',
+  PRESIGN_EXPIRES_SECONDS: Number(process.env.PRESIGN_EXPIRES_SECONDS || 600),
+  PUBLIC_BUCKET: 'public-rooms',
+  PRIVATE_BUCKET: 'private-evidence',
+  MAX_FILE_SIZE_BYTES: 5 * 1024 * 1024,
+  ALLOWED_MIMES: ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'],
+};
+
+module.exports = env;

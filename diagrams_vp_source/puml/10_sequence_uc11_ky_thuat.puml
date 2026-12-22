@@ -1,0 +1,21 @@
+@startuml
+actor "ktv: KyThuatVien" as T
+boundary ":MHXuLyKyThuat" as B1
+control ":MaintenanceService" as C1
+entity ":MaintenanceTicketDB" as E1
+entity ":TicketTimelineMongoDB" as E2
+entity ":AuditLogMongoDB" as E4
+entity ":MinIOStorage" as E3
+T -> B1 : 1: Nhap vat tu & btnGuiBaoGia_Click()
+B1 -> C1 : 2: technicianQuote(user, ticketId, materials, bearer)
+C1 -> E1 : 3: submitQuote(estimatedCost, "CHO_DUYET_CHI_PHI")
+C1 -> E2 : 4: insertEvent(QUOTE_SUBMITTED, materials[])
+C1 -> E4 : 5: insertLog(TICKET_QUOTE_SUBMITTED)
+C1 --> B1 : 6: daGuiBaoGia()
+T -> B1 : 7: Chon anh & btnHoanThanhSuaChua_Click()
+B1 -> C1 : 8: technicianComplete(user, ticketId, file)
+C1 -> E3 : 9: putUploadFile("private-evidence", "done", file)
+E3 --> C1 : 10: completionPhotoKey
+C1 -> E1 : 11: complete(ticketId, completionPhotoKey)
+C1 --> B1 : 12: choKhachNghiemThu()
+@enduml

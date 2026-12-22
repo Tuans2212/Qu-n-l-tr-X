@@ -1,0 +1,168 @@
+{
+  "timestamp": "2026-12-22T19:35:05.897Z",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "id": "T01",
+      "category": "Ha tang 3 kho",
+      "name": "Healthcheck PostgreSQL + MongoDB + MinIO",
+      "expected": "ok",
+      "actual": "pg=true mongo=true minio=true",
+      "passed": true
+    },
+    {
+      "id": "T02",
+      "category": "Bao mat 401",
+      "name": "Chan truy cap Dashboard khi chua dang nhap",
+      "expected": "HTTP 401",
+      "actual": "HTTP 401",
+      "passed": true
+    },
+    {
+      "id": "T03",
+      "category": "RBAC 403",
+      "name": "Staff bi cam xem/sua bang gia goc (UC13)",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403",
+      "passed": true
+    },
+    {
+      "id": "T04",
+      "category": "RBAC 403",
+      "name": "Staff bi cam tu duyet chi phi bao tri (UC12)",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403",
+      "passed": true
+    },
+    {
+      "id": "T05",
+      "category": "Bat bien TC",
+      "name": "Cam xoa hoa don qua API DELETE",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403",
+      "passed": true
+    },
+    {
+      "id": "T06",
+      "category": "Ownership 403",
+      "name": "Nguoi thue P101 truy cap hoa don P102",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403",
+      "passed": true
+    },
+    {
+      "id": "T07",
+      "category": "Ownership 403",
+      "name": "Nguoi thue P101 xin Presigned URL anh P102",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403",
+      "passed": true
+    },
+    {
+      "id": "T08",
+      "category": "Ownership 403",
+      "name": "Nguoi thue P101 xem hop dong P102",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403",
+      "passed": true
+    },
+    {
+      "id": "T09",
+      "category": "Ownership 403",
+      "name": "Tech2 thao tac phieu duoc gan cho Tech1",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403",
+      "passed": true
+    },
+    {
+      "id": "T10",
+      "category": "MinIO Security",
+      "name": "Chan truy cap truc tiep bucket private-evidence",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403",
+      "passed": true
+    },
+    {
+      "id": "T11",
+      "category": "MinIO Security",
+      "name": "Tai anh rieng tu qua Presigned URL 10p (dung chu)",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true
+    },
+    {
+      "id": "T12",
+      "category": "Rollback MinIO",
+      "name": "Xoa anh MinIO khi PG vi pham CHECK (new < old)",
+      "expected": "HTTP 400 & 0 file rac",
+      "actual": "HTTP 400, orphan=false",
+      "passed": true
+    },
+    {
+      "id": "T13",
+      "category": "Trigger SQL",
+      "name": "PG Trigger chan DELETE truc tiep tren invoices",
+      "expected": "Blocked",
+      "actual": "KHONG_DUOC_XOA_LICH_SU_TAI_CHINH",
+      "passed": true
+    },
+    {
+      "id": "T14",
+      "category": "Canh bao 48h",
+      "name": "Canh bao P203 > 48h & an loi nhuan voi Staff",
+      "expected": "true/true",
+      "actual": "P203=true staff.restricted=true",
+      "passed": true
+    },
+    {
+      "id": "T15",
+      "category": "Polyglot 3 kho",
+      "name": "MongoDB Text Search \"R32\" & Unified Inspector",
+      "expected": "hits>0 & 3 kho",
+      "actual": "hits=1 audit=2 media=2",
+      "passed": true
+    },
+    {
+      "id": "T16",
+      "category": "Phan quyen CSDL",
+      "name": "Xac nhan CSDL chi gom dung 4 vai tro hop le",
+      "expected": "4 roles",
+      "actual": "unique=landlord,staff,technician,tenant",
+      "passed": true
+    },
+    {
+      "id": "T17",
+      "category": "Nghiep vu UC05",
+      "name": "UC05 API Check-out & Xac nhan phong san sang",
+      "expected": "HTTP 200 & P203,P204",
+      "actual": "HTTP 200 active=3 prep=2",
+      "passed": true
+    },
+    {
+      "id": "T18",
+      "category": "UC05 RBAC 403",
+      "name": "Nguoi thue P101 goi API thanh ly/xac nhan san sang",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403",
+      "passed": true
+    },
+    {
+      "id": "T19",
+      "category": "UC14 Keo-tha",
+      "name": "Chu tro giao lai cong viec cho nhan vien khac (PATCH assign)",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200 staffCount=3 taskCount=9",
+      "passed": true
+    },
+    {
+      "id": "T20",
+      "category": "UC14 RBAC 403",
+      "name": "Staff bi cam tu chuyen viec sang nhan vien khac",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi" data-font-scale="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Trọ X – Quản lý nhà trọ</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/landlord.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-sticky">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V21h14V9.5" />
+              <path d="M9 21v-6h6v6" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Phòng Trọ X</div>
+            <div class="brand-sub">Quản lý dễ dàng</div>
+          </div>
+        </div>
+
+        <div id="userCard" class="user-card"></div>
+
+        <nav id="sidebarNav" class="nav-menu" aria-label="Menu chính"></nav>
+
+        <div class="sidebar-footer">
+          <button id="btnLogout" class="btn btn-outline btn-block" style="display:none;">Đăng xuất</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle" class="page-title">Xem phòng trống</h1>
+          <div class="page-subtitle">
+            <span id="pageDesc" class="page-desc"></span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="a11y-tools" role="group" aria-label="Chỉnh cỡ chữ và tương phản">
+            <button type="button" class="a11y-btn" id="btnFontDown" title="Giảm cỡ chữ" aria-label="Giảm cỡ chữ">A−</button>
+            <button type="button" class="a11y-btn" id="btnFontReset" title="Cỡ chữ mặc định" aria-label="Cỡ chữ mặc định">A</button>
+            <button type="button" class="a11y-btn" id="btnFontUp" title="Tăng cỡ chữ" aria-label="Tăng cỡ chữ">A+</button>
+            <button type="button" class="a11y-btn" id="btnContrast" title="Bật/tắt độ tương phản cao" aria-label="Độ tương phản cao">Tương phản</button>
+          </div>
+          <button id="btnHelpFab" type="button" class="help-topbar-btn" aria-label="Hướng dẫn nhanh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Trợ giúp</span>
+          </button>
+          <button id="btnQuickGuest" class="btn btn-outline" style="display:none;">Xem phòng trống</button>
+          <button id="btnQuickLogin" class="btn btn-primary">Đăng nhập</button>
+        </div>
+      </header>
+
+      <div id="toastArea" class="toast-area"></div>
+      <div id="subnavArea" style="padding:18px 28px 0;display:none;"></div>
+      <section id="viewContainer" class="view-container"></section>
+    </main>
+  </div>
+
+  <!-- Cửa sổ Hồ sơ chi tiết -->
+  <div id="inspectorModal" class="modal-backdrop" style="display:none;">
+    <div class="modal-panel modal-xl" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Hồ sơ chi tiết</h2>
+          <div id="inspectorSubtitle" class="muted-sm"></div>
+        </div>
+        <button id="btnCloseInspector" type="button" class="btn btn-outline">Đóng</button>
+      </div>
+      <div id="inspectorBody" class="modal-body-scroll"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/views/public_auth.js"></script>
+  <script src="/js/views/contracts.js"></script>
+  <script src="/js/views/billing.js"></script>
+  <script src="/js/views/maintenance.js"></script>
+  <script src="/js/views/admin_dashboard.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

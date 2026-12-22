@@ -1,0 +1,52 @@
+@startuml
+title SƠ ĐỒ USE-CASE NGHIỆP VỤ – NHÀ TRỌ X
+left to right direction
+actor "Người thuê trọ" as NT <<Business Actor>>
+
+rectangle "Tổ chức: Nhà trọ X" {
+  ' 9 Business Use Cases (Left col: 1,2,3,4,6,8 | Right col: 5,7,9)
+  usecase "Đăng ký xem & Giữ chỗ phòng" as BUC1 <<Business Use Case>>
+  usecase "Thuê phòng & Ký hợp đồng" as BUC2 <<Business Use Case>>
+  usecase "Gia hạn hợp đồng" as BUC3 <<Business Use Case>>
+  usecase "Thanh toán tiền phòng & Nhận hóa đơn" as BUC4 <<Business Use Case>>
+  usecase "Chốt điện nước & Lập hóa đơn" as BUC5 <<Business Use Case>>
+  usecase "Yêu cầu bảo trì & Nghiệm thu sửa chữa" as BUC6 <<Business Use Case>>
+  usecase "Báo giá & Phê duyệt chi phí vật tư" as BUC7 <<Business Use Case>>
+  usecase "Trả phòng & Thanh lý hợp đồng" as BUC8 <<Business Use Case>>
+  usecase "Quản lý bảng giá, điều phối & báo cáo doanh thu" as BUC9 <<Business Use Case>>
+
+  ' 3 Business Workers (Inside organization boundary)
+  actor "Nhân viên vận hành" as NV <<Business Worker>>
+  actor "Kỹ thuật viên" as KTV <<Business Worker>>
+  actor "Chủ trọ" as CT <<Business Worker>>
+}
+
+' Business Actor (ONLY 1,2,3,4,6,8 — NOT 5,7,9!)
+NT -- BUC1
+NT -- BUC2
+NT -- BUC3
+NT -- BUC4
+NT -- BUC6
+NT -- BUC8
+
+' Business Workers
+BUC1 -- NV
+BUC2 -- NV
+BUC3 -- NV
+BUC4 -- NV
+BUC5 -- NV
+BUC6 -- NV
+BUC8 -- NV
+BUC9 -- NV
+
+BUC6 -- KTV
+BUC7 -- KTV
+
+BUC7 -- CT
+BUC9 -- CT
+
+' Include / Extend relationships
+BUC3 ..> BUC2 : <<extend>>
+BUC4 ..> BUC5 : <<include>>
+BUC7 ..> BUC6 : <<extend>>
+@enduml

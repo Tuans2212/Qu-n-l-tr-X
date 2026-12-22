@@ -1,0 +1,19 @@
+@startuml
+actor "nv: NhanVienVanHanh" as A
+boundary ":MHDoiSoatThuNgan" as B1
+control ":BillingService" as C1
+entity ":MinIOStorage" as E0
+entity ":PaymentDB" as E1
+entity ":InvoiceDB" as E2
+entity ":AuditLogMongoDB" as E3
+A -> B1 : 1: HienThi() & Xem anh bien lai
+B1 -> C1 : 2: getReceiptUrls()
+C1 -> E0 : 3: getPresignedUrl(receiptKey, 600)
+E0 --> C1 : 4: presignedUrl
+A -> B1 : 5: btnXacNhanThuTien_Click()
+B1 -> C1 : 6: reconcilePayment(staff, paymentId, true, note)
+C1 -> E1 : 7: reconcile(paymentId, "DA_XAC_NHAN")
+C1 -> E2 : 8: updateStatus(invoiceId, "DA_THANH_TOAN")
+C1 -> E3 : 9: insertLog(PAYMENT_RECONCILED_APPROVED)
+C1 --> B1 : 10: daDongBoDoanhThu()
+@enduml

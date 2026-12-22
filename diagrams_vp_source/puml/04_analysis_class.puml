@@ -1,0 +1,27 @@
+@startuml
+class NguoiDung { +maNguoiDung; +hoTen; +vaiTro }
+class PhongTro { +maPhong; +tenPhong; +giaThueCoBan; +trangThai }
+class BangGiaDichVu { +maDichVu; +tenDichVu; +donGia; +donViTinh }
+class PhieuGiuCho { +maPhieu; +ngayHenXem; +trangThai }
+class HopDong { +maHopDong; +ngayBatDau; +ngayKetThuc; +tienCoc; +trangThai }
+class ChiSoDienNuoc { +kyHoaDon; +dienCu; +dienMoi; +nuocCu; +nuocMoi; +anhDongHo }
+class HoaDon { +maHoaDon; +kyHoaDon; +tongTien; +trangThai }
+class ChiTietHoaDon { +moTaKhoanThu; +soLuong; +donGia; +thanhTien }
+class ThanhToan { +maGiaoDich; +soTien; +anhBienLai; +trangThai }
+class PhieuBaoTri { +maPhieu; +tieuDe; +chiPhiDuToan; +benChiuPhi; +trangThai }
+class CongViecVanHanh { +maCongViec; +tieuDe; +hanHoanThanh; +trangThai }
+class BienBanKiemKe { +loaiKiemKe; +danhSachNoiThat; +anhMinhChung }
+class TienTrinhBaoTri { +loaiSuKien; +danhSachVatTu; +anhMinhChung }
+class NhatKyKiemToan { +hanhDong; +nguoiThucHien; +thoiGian }
+PhongTro "1" -- "0..*" PhieuGiuCho
+PhongTro "1" -- "0..*" HopDong
+HopDong "1" -- "0..*" ChiSoDienNuoc
+ChiSoDienNuoc "1" -- "1" HoaDon
+HoaDon "1" *-- "1..*" ChiTietHoaDon
+BangGiaDichVu "1" -- "0..*" ChiTietHoaDon
+HoaDon "1" -- "0..*" ThanhToan
+PhongTro "1" -- "0..*" PhieuBaoTri
+NguoiDung "1" -- "0..*" CongViecVanHanh
+HopDong "1" -- "0..*" BienBanKiemKe
+PhieuBaoTri "1" -- "1..*" TienTrinhBaoTri
+@enduml

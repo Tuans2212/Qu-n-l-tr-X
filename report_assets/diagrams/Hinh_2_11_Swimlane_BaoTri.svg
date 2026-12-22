@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" font-family="'Times New Roman', Arial, sans-serif">
+  <rect x="0" y="0" width="1600" height="760" fill="#FFFFFF"/>
+  
+<defs>
+  <marker id="arrOpen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#8B1E24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrOpenGray" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrOpenGreen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrInherit" viewBox="0 0 16 14" refX="14.5" refY="7" markerWidth="13" markerHeight="11" orient="auto">
+    <path d="M 1 1 L 14.5 7 L 1 13 Z" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.6"/>
+  </marker>
+  <marker id="diamondOpen" viewBox="0 0 18 12" refX="1.5" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.5"/>
+  </marker>
+  <marker id="diamondSolid" viewBox="0 0 18 12" refX="1.5" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#8B1E24" stroke="#8B1E24" stroke-width="1.3"/>
+  </marker>
+  <marker id="arrSolidBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#1E40AF"/>
+  </marker>
+  <marker id="arrSolidGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#0F766E"/>
+  </marker>
+  <marker id="arrSolidRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#8B1E24"/>
+  </marker>
+  <marker id="crowMany" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="13" markerHeight="12" orient="auto">
+    <path d="M 1 7 L 15 1.5 M 1 7 L 15 7 M 1 7 L 15 12.5" fill="none" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
+  </marker>
+  <marker id="crowOne" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="10" markerHeight="12" orient="auto">
+    <line x1="6" y1="1.5" x2="6" y2="12.5" stroke="#334155" stroke-width="1.8"/>
+  </marker>
+</defs>
+  <rect x="24" y="22" width="305.2050209205021" height="716" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.7"/><rect x="24" y="22" width="305.2050209205021" height="48" fill="#EAD98B" stroke="#8B1E24" stroke-width="1.7"/><text x="176.60251046025104" y="39" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="bold" fill="#111827">Người thuê trọ</text><text x="176.60251046025104" y="58" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-style="italic" fill="#8B1E24">(Business Actor)</text><rect x="329.2050209205021" y="22" width="311.69874476987445" height="716" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.7"/><rect x="329.2050209205021" y="22" width="311.69874476987445" height="48" fill="#EAD98B" stroke="#8B1E24" stroke-width="1.7"/><text x="485.0543933054393" y="39" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="bold" fill="#111827">nv : Nhân viên vận hành</text><text x="485.0543933054393" y="58" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-style="italic" fill="#8B1E24">(Business Worker)</text><rect x="640.9037656903765" y="22" width="331.1799163179916" height="716" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.7"/><rect x="640.9037656903765" y="22" width="331.1799163179916" height="48" fill="#EAD98B" stroke="#8B1E24" stroke-width="1.7"/><text x="806.4937238493724" y="39" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="bold" fill="#111827">ktv : Kỹ thuật viên</text><text x="806.4937238493724" y="58" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-style="italic" fill="#8B1E24">(Business Worker)</text><rect x="972.0836820083682" y="22" width="305.2050209205021" height="716" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.7"/><rect x="972.0836820083682" y="22" width="305.2050209205021" height="48" fill="#EAD98B" stroke="#8B1E24" stroke-width="1.7"/><text x="1124.6861924686193" y="39" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="bold" fill="#111827">ct : Chủ trọ</text><text x="1124.6861924686193" y="58" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-style="italic" fill="#8B1E24">(Business Worker)</text><rect x="1277.2887029288704" y="22" width="298.7112970711297" height="716" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.7"/><rect x="1277.2887029288704" y="22" width="298.7112970711297" height="48" fill="#EFE5B8" stroke="#8B1E24" stroke-width="1.7"/><text x="1426.6443514644352" y="39" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="bold" fill="#111827">Thực thể nghiệp vụ</text><text x="1426.6443514644352" y="58" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-style="italic" fill="#8B1E24">(Business Entities)</text><path d="M 176.60251046025104 119.5 L 176.60251046025104 152" fill="none" stroke="#8B1E24" stroke-width="1.75"  marker-end="url(#arrOpen)"/><path d="M 312.2050209205021 180 L 346.2050209205021 180" fill="none" stroke="#8B1E24" stroke-width="1.75"  marker-end="url(#arrOpen)"/><path d="M 623.9037656903765 180 L 666.4937238493724 180" fill="none" stroke="#8B1E24" stroke-width="1.75"  marker-end="url(#arrOpen)"/><path d="M 806.4937238493724 208 L 806.4937238493724 253" fill="none" stroke="#8B1E24" stroke-width="1.75"  marker-end="url(#arrOpen)"/><path d="M 806.4937238493724 291 L 806.4937238493724 340" fill="none" stroke="#8B1E24" stroke-width="1.75"  marker-end="url(#arrOpen)"/><path d="M 776.4937238493724 272 L 636 272 L 636 488 L 806.4937238493724 488 L 806.4937238493724 516" fill="none" stroke="#8B1E24" stroke-width="1.75"  marker-end="url(#arrOpen)"/><path d="M 946.4937238493724 368 L 989.0836820083682 368" fill="none" stroke="#8B1E24" stroke-width="1.75"  marker-end="url(#arrOpen)"/><path d="M 1124.6861924686193 396 L 1124.6861924686193 441" fill="none" stroke="#8B1E24" stroke-width="1.75"  marker-end="url(#arrOpen)"/><path d="M 1094.6861924686193 460 L 806.4937238493724 460 L 806.4937238493724 396" fill="none" stroke="#8B1E24" stroke-width="1.75"  marker-end="url(#arrOpen)"/><path d="M 1124.6861924686193 479 L 1124.6861924686193 544 L 946.4937238493724 544" fill="none" stroke="#8B1E24" stroke-width="1.75"  marker-end="url(#arrOpen)"/><path d="M 666.4937238493724 544 L 312.2050209205021 544" fill="none" stroke="#8B1E24" stroke-width="1.75"  marker-end="url(#arrOpen)"/><path d="M 176.60251046025104 572 L 176.60251046025104 636 L 989.0836820083682 636" fill="none" stroke="#8B1E24" stroke-width="1.75"  marker-end="url(#arrOpen)"/><path d="M 1124.6861924686193 663 L 1124.6861924686193 696" fill="none" stroke="#8B1E24" stroke-width="1.75"  marker-end="url(#arrOpen)"/><path d="M 485.0543933054393 152 L 485.0543933054393 124 L 1268 124 L 1268 180 L 1306.6443514644352 180" fill="none" stroke="#2E7D32" stroke-width="1.55" stroke-dasharray="7,4" marker-end="url(#arrOpenGreen)"/><path d="M 1260.2887029288704 368 L 1306.6443514644352 368" fill="none" stroke="#2E7D32" stroke-width="1.55" stroke-dasharray="7,4" marker-end="url(#arrOpenGreen)"/><path d="M 1260.2887029288704 636 L 1306.6443514644352 636" fill="none" stroke="#2E7D32" stroke-width="1.55" stroke-dasharray="7,4" marker-end="url(#arrOpenGreen)"/><circle cx="176.60251046025104" cy="108" r="11.5" fill="#111827"/><g>
+    <rect x="41" y="152" width="271.2050209205021" height="56" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="176.60251046025104" y="180" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-weight="600" fill="#111827">Báo hỏng thiết bị kèm ảnh hiện trường</text>
+  </g><g>
+    <rect x="346.2050209205021" y="152" width="277.69874476987445" height="56" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="485.0543933054393" y="180" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-weight="600" fill="#111827">Tiếp nhận &amp; điều phối KTV xử lý</text>
+  </g><g>
+    <rect x="666.4937238493724" y="152" width="280" height="56" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="806.4937238493724" y="180" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-weight="600" fill="#111827">Khảo sát thực tế sự cố tại phòng</text>
+  </g><g>
+    <polygon points="806.4937238493724,253 836.4937238493724,272 806.4937238493724,291 776.4937238493724,272" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <g>
+    <rect x="762.5337238493723" y="229.16" width="87.92" height="19.68" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="806.4937238493724" y="239.72" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="bold" fill="#8B1E24">Cần vật tư?</text>
+  </g>
+  </g><g>
+    <rect x="666.4937238493724" y="340" width="280" height="56" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="806.4937238493724" y="368" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-weight="600" fill="#111827">Lập báo giá vật tư &amp; đề xuất bên chịu</text>
+  </g><g>
+    <rect x="989.0836820083682" y="340" width="271.2050209205021" height="56" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="1124.6861924686193" y="368" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-weight="600" fill="#111827">Xem xét báo giá &amp; chọn bên chịu phí</text>
+  </g><g>
+    <polygon points="1124.6861924686193,441 1154.6861924686193,460 1124.6861924686193,479 1094.6861924686193,460" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <g>
+    <rect x="1084.0861924686194" y="483.16" width="81.2" height="19.68" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="1124.6861924686193" y="493.72" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="bold" fill="#8B1E24">Duyệt giá?</text>
+  </g>
+  </g><g>
+    <rect x="666.4937238493724" y="516" width="280" height="56" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="806.4937238493724" y="544" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-weight="600" fill="#111827">Sửa chữa &amp; chụp ảnh hoàn thành</text>
+  </g><g>
+    <rect x="41" y="516" width="271.2050209205021" height="56" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="176.60251046025104" y="544" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-weight="600" fill="#111827">Kiểm tra thực tế &amp; xác nhận nghiệm thu</text>
+  </g><g>
+    <rect x="989.0836820083682" y="609" width="271.2050209205021" height="54" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
+    <text x="1124.6861924686193" y="636" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-weight="600" fill="#111827">Quyết toán chi phí / cộng hóa đơn</text>
+  </g><g><circle cx="1124.6861924686193" cy="710" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/><circle cx="1124.6861924686193" cy="710" r="8.2" fill="#111827"/></g><g>
+    <rect x="1306.6443514644352" y="156" width="240" height="48" rx="3" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.7"/>
+    <text x="1426.6443514644352" y="180" text-anchor="middle" dominant-baseline="middle" font-size="12" font-style="italic" font-weight="600" fill="#14532D">:Phiếu bảo trì</text>
+  </g><g>
+    <rect x="1306.6443514644352" y="344" width="240" height="48" rx="3" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.7"/>
+    <text x="1426.6443514644352" y="368" text-anchor="middle" dominant-baseline="middle" font-size="12" font-style="italic" font-weight="600" fill="#14532D">:Báo giá vật tư</text>
+  </g><g>
+    <rect x="1306.6443514644352" y="612" width="240" height="48" rx="3" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.7"/>
+    <text x="1426.6443514644352" y="636" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" font-weight="600" fill="#14532D">:Hóa đơn / Chi phí bảo trì</text>
+  </g><g>
+    <rect x="783" y="308.652" width="46" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="806" y="318.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-weight="bold" fill="#8B1E24">[Có]</text>
+  </g><g>
+    <rect x="638.656" y="372.652" width="58.68800000000001" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="668" y="382.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-weight="bold" fill="#8B1E24">[Không]</text>
+  </g><g>
+    <rect x="898.352" y="434.652" width="135.29600000000002" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="966" y="444.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-weight="bold" fill="#8B1E24">[Từ chối / báo lại]</text>
+  </g><g>
+    <rect x="1005.4639999999999" y="518.652" width="65.072" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="1038" y="528.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-weight="bold" fill="#8B1E24">[Đồng ý]</text>
+  </g>
+</svg>
