@@ -646,21 +646,28 @@ router.get('/admin/users', requireAuth, requireRole(['landlord']), asyncHandler(
 router.post('/admin/users', requireAuth, requireRole(['landlord']), asyncHandler(async (req, res) => {
   const { username, password, full_name, phone, email, cccd, role } = req.body;
   if (!username || !full_name || !role) throw httpError(400, 'Thiếu thông tin người dùng bắt buộc.');
-  if (!['tenant', 'staff', 'technician', 'landlord'].includes(role)) {
-    throw httpError(400, 'Vai trò không hợp lệ (chỉ hỗ trợ tenant, staff, technician, landlord).');
+  if (role === 'landlord') {
+    throw httpError(403, 'Không thể tạo thêm tài khoản Chủ trọ.');
+  }
+  if (!['tenant', 'staff', 'technician'].includes(role)) {
+    throw httpError(400, 'Vai trò không hợp lệ (chỉ hỗ trợ Nhân viên vận hành, Kỹ thuật viên, Người thuê trọ).');
   }
   const password_hash = await bcrypt.hash(password || '123456', 10);
-  const user = await UserDB.create({ username, password_hash, full_name, phone, email, cccd, role });
+  const user = await UserDB.create({ username: username.trim(), password_hash, full_name: full_name.trim(), phone, email, cccd, role });
   res.status(201).json({ message: 'Tạo tài khoản nhân sự thành công.', user });
 }));
 
 router.put('/admin/users/:id', requireAuth, requireRole(['landlord']), asyncHandler(async (req, res) => {
-  if (req.body.role && !['tenant', 'staff', 'technician', 'landlord'].includes(req.body.role)) {
-    throw httpError(400, 'Vai trò không hợp lệ.');
+  const existing = await UserDB.findById(Number(req.params.id));
+  if (!existing) throw httpError(404, 'Không tìm thấy tài khoản.');
+  if (req.body.role !== undefined) {
+    throw httpError(403, 'Vai trò tài khoản được khóa cứng ngay khi tạo, không thể thay đổi.');
   }
-  const user = await UserDB.update(Number(req.params.id), req.body);
-  if (!user) throw httpError(404, 'Không tìm thấy tài khoản.');
-  res.json({ message: 'Cập nhật phân quyền thành công.', user });
+  if (existing.role === 'landlord' && req.body.is_active === false) {
+    throw httpError(403, 'Không thể vô hiệu hóa tài khoản Chủ trọ.');
+  }
+  const user = await UserDB.update(existing.id, req.body);
+  res.json({ message: 'Cập nhật thông tin tài khoản thành công.', user });
 }));
 
 // ============================================================================

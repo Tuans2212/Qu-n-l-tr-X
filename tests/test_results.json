@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-22T19:35:05.897Z",
-  "total": 20,
-  "passed": 20,
+  "timestamp": "2026-12-22T19:43:46.591Z",
+  "total": 21,
+  "passed": 21,
   "failed": 0,
   "results": [
     {
@@ -137,7 +137,7 @@
       "category": "Nghiep vu UC05",
       "name": "UC05 API Check-out & Xac nhan phong san sang",
       "expected": "HTTP 200 & P203,P204",
-      "actual": "HTTP 200 active=3 prep=2",
+      "actual": "HTTP 200 active=4 prep=2",
       "passed": true
     },
     {
@@ -162,6 +162,14 @@
       "name": "Staff bi cam tu chuyen viec sang nhan vien khac",
       "expected": "HTTP 403",
       "actual": "HTTP 403",
+      "passed": true
+    },
+    {
+      "id": "T21",
+      "category": "Khoa cung role",
+      "name": "Chan doi vai tro tai khoan & chan tao them Chu tro",
+      "expected": "403/403/403",
+      "actual": "403/403/403",
       "passed": true
     }
   ]

@@ -1158,8 +1158,8 @@ Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (
          "Thẻ báo giá lớn và chọn bên chịu phí.",
          "Mỗi báo giá hiển thị thành một thẻ lớn gồm ảnh sự cố, bảng vật tư, tổng dự toán nổi bật, ghi chú tác động hóa đơn và 3 nút lớn: Đồng ý (Chủ trọ trả), Đồng ý (Khách chịu phí) và Từ chối."),
         ("UC13", "MHQuanTriHeThong", "Phòng \\& Bảng giá", ["MH13a_DanhMucPhong.png", "MH13b_BangGiaPhanQuyen.png"],
-         "Sơ đồ phòng theo tầng, giá dịch vụ, phân quyền.",
-         "Gồm sơ đồ phòng theo từng tầng hỗ trợ bấm mở ngăn kéo tác vụ và kéo ảnh thả trực tiếp vào ô phòng (Hình~\\ref{fig:ui13a}), cùng thẻ chỉnh giá dịch vụ có nút cộng/trừ và 4 ô kéo--thả đổi vai trò nhân sự (Hình~\\ref{fig:ui13b})."),
+         "Sơ đồ phòng theo tầng, giá dịch vụ, nhân sự.",
+         "Gồm sơ đồ phòng theo từng tầng hỗ trợ bấm mở ngăn kéo tác vụ và kéo ảnh thả trực tiếp vào ô phòng (Hình~\\ref{fig:ui13a}), cùng thẻ chỉnh giá dịch vụ có nút cộng/trừ và danh sách nhân sự khóa cứng vai trò ngay khi tạo tài khoản (Hình~\\ref{fig:ui13b})."),
         ("UC14", "MHCongViecVanHanh", "Nhân viên \\& Việc", ["MH14_MHCongViecVanHanh.png", "MH14b_TheoNhanVien.png"],
          "Bảng Kanban 4 cột và chế độ Theo nhân viên.",
          "Chủ trọ kéo mẫu việc hay làm hoặc bấm Giao việc mới (hạn mặc định ngày mai). Có 2 chế độ: kéo thẻ đổi trạng thái trên 4 cột (Hình~\\ref{fig:ui14a}) và kéo thẻ sang hàng nhân viên khác để giao lại việc kèm thanh mức tải (Hình~\\ref{fig:ui14b})."),
@@ -1211,7 +1211,7 @@ Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (
             )
         else:
             if uc == "UC13":
-                sub_labels = [("a", "Phần 1 -- Sơ đồ phòng theo tầng"), ("b", "Phần 2 -- Bảng giá dịch vụ và kéo--thả vai trò")]
+                sub_labels = [("a", "Phần 1 -- Sơ đồ phòng theo tầng"), ("b", "Phần 2 -- Bảng giá dịch vụ và nhân sự (vai trò khóa cứng)")]
             elif uc == "UC14":
                 sub_labels = [("a", "Chế độ 1 -- Bảng Kanban 4 cột kéo--thả"), ("b", "Chế độ 2 -- Xem theo nhân viên và thanh mức tải")]
             else:
@@ -1542,7 +1542,7 @@ return result;
 \end{itemize}
 
 \section{KẾT QUẢ THỰC NGHIỆM}
-Hình~\ref{fig:hinh42}--\ref{fig:hinh44} minh họa cửa sổ Hồ sơ chi tiết trực quan (hóa đơn và phiếu bảo trì) cùng kết quả tìm kiếm phi cấu trúc theo từ khóa “R32” trên MongoDB; Hình~\ref{fig:hinh45} ghi nhận kết quả chạy bộ kiểm thử tự động gồm 20 kịch bản (bổ sung T19--T20 kiểm tra API chuyển giao công việc kéo--thả và phân quyền). Bảng~\ref{tab:ux} tổng hợp 10 kịch bản kiểm chứng trải nghiệm người dùng không chuyên.
+Hình~\ref{fig:hinh42}--\ref{fig:hinh44} minh họa cửa sổ Hồ sơ chi tiết trực quan (hóa đơn và phiếu bảo trì) cùng kết quả tìm kiếm phi cấu trúc theo từ khóa “R32” trên MongoDB; Hình~\ref{fig:hinh45} ghi nhận kết quả chạy bộ kiểm thử tự động gồm 21 kịch bản (bổ sung T19--T20 kiểm tra API chuyển giao công việc kéo--thả và T21 khóa cứng vai trò tài khoản). Bảng~\ref{tab:ux} tổng hợp 10 kịch bản kiểm chứng trải nghiệm người dùng không chuyên.
 """)
 
     out.append(fig_portrait(
@@ -1565,7 +1565,7 @@ Hình~\ref{fig:hinh42}--\ref{fig:hinh44} minh họa cửa sổ Hồ sơ chi ti�
     ))
     out.append(fig_portrait(
         os.path.join(SHOT_DIR, "test_results.png"),
-        "Kết quả chạy bộ kiểm thử tự động hệ thống (20/20 kịch bản đạt)",
+        "Kết quả chạy bộ kiểm thử tự động hệ thống (21/21 kịch bản đạt)",
         label="fig:hinh45", width="0.98\\textwidth", max_h="0.58\\textheight", float_spec="H",
         source="Nguồn: Ảnh chụp kết quả chạy kiểm thử tự động."
     ))

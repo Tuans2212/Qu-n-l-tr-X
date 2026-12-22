@@ -39,18 +39,17 @@ class UserDB {
     return rows[0];
   }
 
-  static async update(id, { full_name, phone, email, cccd, role, is_active }) {
+  static async update(id, { full_name, phone, email, cccd, is_active }) {
     const { rows } = await pgPool.query(
       `UPDATE users
        SET full_name = COALESCE($2, full_name),
            phone = COALESCE($3, phone),
            email = COALESCE($4, email),
            cccd = COALESCE($5, cccd),
-           role = COALESCE($6, role),
-           is_active = COALESCE($7, is_active)
+           is_active = COALESCE($6, is_active)
        WHERE id = $1
        RETURNING id, username, full_name, phone, email, cccd, role, is_active, created_at`,
-      [id, full_name, phone, email, cccd, role, is_active]
+      [id, full_name, phone, email, cccd, is_active]
     );
     return rows[0] || null;
   }

@@ -160,6 +160,23 @@ async function main() {
   });
   record('T20', 'UC14 RBAC 403', 'Staff bi cam tu chuyen viec sang nhan vien khac', 'HTTP 403', `HTTP ${rReassignDeny.status}`, rReassignDeny.status === 403);
 
+  const rLockLandlord = await fetch(`${BASE}/api/admin/users/1`, {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${landlord.token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ role: 'staff' }),
+  });
+  const rLockStaff = await fetch(`${BASE}/api/admin/users/2`, {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${landlord.token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ role: 'landlord' }),
+  });
+  const rNoNewLandlord = await fetch(`${BASE}/api/admin/users`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${landlord.token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'fake_ll', full_name: 'Fake', role: 'landlord' }),
+  });
+  record('T21', 'Khoa cung role', 'Chan doi vai tro tai khoan & chan tao them Chu tro', '403/403/403', `${rLockLandlord.status}/${rLockStaff.status}/${rNoNewLandlord.status}`, rLockLandlord.status === 403 && rLockStaff.status === 403 && rNoNewLandlord.status === 403);
+
   const passedCount = results.filter((r) => r.passed).length;
   termLines.push('');
   termLines.push('---------------------------------------------------------------------------------------------');

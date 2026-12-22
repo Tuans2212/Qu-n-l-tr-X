@@ -140,19 +140,25 @@ Views.MHQuanTriHeThong = async function (container) {
       </div>
 
       <div class="card">
-        <div class="card-title">Nhân sự & Người thuê</div>
-        <div class="muted-sm" style="margin-bottom:14px;">Kéo thẻ người thả vào ô vai trò khác, hoặc bấm mũi tên để đổi vai trò.</div>
+        <div class="card-title">
+          <span>Nhân sự & Người thuê</span>
+          <button type="button" id="btnOpenAddUser" class="btn btn-primary">${UI.icon('plus')}<span>Tạo tài khoản mới</span></button>
+        </div>
+        <div class="muted-sm" style="margin-bottom:14px;">Vai trò được khóa cứng ngay từ lúc lập tài khoản và không thể thay đổi sau này.</div>
         <div class="role-buckets" id="dgvNhanSu">
           ${roleOrder.map(([roleKey, roleName]) => {
             const group = users.filter((u) => u.role === roleKey);
             return `
-              <div class="role-bucket" data-role-bucket="${roleKey}">
+              <div class="role-bucket">
                 <div class="role-bucket-title">
                   <span>${esc(roleName)}</span>
-                  <span class="kanban-count">${group.length}</span>
+                  <span class="flex-row" style="gap:6px;">
+                    ${roleKey === 'landlord' ? `<span class="chip chip-gray" style="padding:3px 10px;">${UI.icon('lock')}<span>Khóa cứng</span></span>` : ''}
+                    <span class="kanban-count">${group.length}</span>
+                  </span>
                 </div>
                 ${group.map((u) => `
-                  <div class="user-drag-card" draggable="true" data-drag-user="${u.id}" data-user-name="${esc(u.full_name)}" data-user-role="${roleKey}">
+                  <div class="user-drag-card">
                     <div class="user-drag-card-main">
                       ${UI.avatar(u.full_name, u.id)}
                       <div style="min-width:0;">
@@ -161,7 +167,7 @@ Views.MHQuanTriHeThong = async function (container) {
                       </div>
                     </div>
                   </div>
-                `).join('') || '<div class="muted-sm" style="padding:10px 4px;">Thả người vào đây</div>'}
+                `).join('') || '<div class="muted-sm" style="padding:10px 4px;">Chưa có tài khoản nào</div>'}
               </div>
             `;
           }).join('')}
@@ -332,76 +338,75 @@ Views.MHQuanTriHeThong = async function (container) {
     });
   });
 
-  // Kéo thả đổi vai trò nhân sự
-  let draggedUser = null;
-  container.querySelectorAll('[data-drag-user]').forEach((card) => {
-    card.addEventListener('dragstart', (e) => {
-      draggedUser = { id: card.dataset.dragUser, name: card.dataset.userName, role: card.dataset.userRole };
-      card.classList.add('dragging');
-      e.dataTransfer.setData('text/plain', `user:${draggedUser.id}`);
-    });
-    card.addEventListener('dragend', () => { card.classList.remove('dragging'); draggedUser = null; });
-    card.addEventListener('click', async () => {
-      const uid = card.dataset.dragUser;
-      const uname = card.dataset.userName;
-      const curRole = card.dataset.userRole;
-      const drawer = UI.openDrawer({
-        title: uname,
-        subtitle: `Vai trò hiện tại: ${ROLE_LABELS[curRole] || curRole}`,
-        bodyHtml: `
-          <div style="font-size:18px;font-weight:700;">Chọn vai trò mới cho ${esc(uname)}:</div>
-          <div style="display:flex;flex-direction:column;gap:12px;">
-            ${roleOrder.map(([rk, rn]) => `
-              <button type="button" class="btn ${rk === curRole ? 'btn-primary' : 'btn-outline'} btn-block" data-pick-role="${rk}">
-                ${esc(rn)}${rk === curRole ? ' (Hiện tại)' : ''}
-              </button>
-            `).join('')}
+  // Tạo tài khoản mới với vai trò khóa cứng ngay lúc lập (không có quyền tạo Chủ trọ)
+  container.querySelector('#btnOpenAddUser').addEventListener('click', () => {
+    let selectedRole = 'staff';
+    const bd = document.createElement('div');
+    bd.className = 'modal-backdrop';
+    bd.innerHTML = `
+      <div class="modal-panel modal-md" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h2 class="modal-title">Tạo tài khoản mới</h2>
+          <button type="button" class="btn btn-outline" data-close-u>Đóng</button>
+        </div>
+        <form id="frmAddUser" class="modal-body-scroll" novalidate>
+          <div class="form-row">
+            <label>Chọn vai trò cố định (không thể đổi sau khi tạo)</label>
+            <div class="quick-picks">
+              <button type="button" class="quick-pick-btn active" data-new-role="staff">Nhân viên vận hành</button>
+              <button type="button" class="quick-pick-btn" data-new-role="technician">Kỹ thuật viên</button>
+              <button type="button" class="quick-pick-btn" data-new-role="tenant">Người thuê trọ</button>
+            </div>
           </div>
-        `,
-      });
-      drawer.el.querySelectorAll('[data-pick-role]').forEach((rb) => {
-        rb.addEventListener('click', async () => {
-          const nextRole = rb.dataset.pickRole;
-          if (nextRole === curRole) return drawer.close();
-          const ok = await UI.confirm({
-            title: 'Xác nhận đổi vai trò',
-            message: `Chuyển "${uname}" sang vai trò ${ROLE_LABELS[nextRole]}?`,
-            okText: 'Đồng ý đổi',
-          });
-          if (!ok) return;
-          try {
-            await API.put(`/api/admin/users/${uid}`, { role: nextRole });
-            UI.toast(`Đã chuyển ${uname} sang ${ROLE_LABELS[nextRole]}.`, 'ok');
-            drawer.close();
-            Views.MHQuanTriHeThong(container);
-          } catch (err) { UI.toast(UI.errorText(err), 'err'); }
-        });
+          <div class="form-row">
+            <label for="txtNewFullName">Họ và tên</label>
+            <input id="txtNewFullName" type="text" placeholder="Ví dụ: Nguyễn Minh Tuấn" />
+          </div>
+          <div class="form-row">
+            <label for="txtNewUsername">Tên đăng nhập</label>
+            <input id="txtNewUsername" type="text" placeholder="Ví dụ: nhanvien4" />
+          </div>
+          <div class="form-row">
+            <label for="txtNewPhone">Số điện thoại</label>
+            <input id="txtNewPhone" type="text" placeholder="Ví dụ: 0901234567" />
+          </div>
+          <div class="form-row">
+            <label for="txtNewPassword">Mật khẩu ban đầu</label>
+            <input id="txtNewPassword" type="text" value="123456" />
+          </div>
+          <div class="flex-row" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-outline" data-close-u>Quay lại</button>
+            <button type="submit" class="btn btn-success">${UI.icon('check')}<span>Tạo tài khoản</span></button>
+          </div>
+        </form>
+      </div>
+    `;
+    const close = () => bd.remove();
+    bd.querySelectorAll('[data-close-u]').forEach((b) => b.addEventListener('click', close));
+    bd.addEventListener('click', (e) => { if (e.target === bd) close(); });
+    bd.querySelectorAll('[data-new-role]').forEach((b) => {
+      b.addEventListener('click', () => {
+        selectedRole = b.dataset.newRole;
+        bd.querySelectorAll('[data-new-role]').forEach((x) => x.classList.toggle('active', x === b));
       });
     });
-  });
-
-  container.querySelectorAll('[data-role-bucket]').forEach((bucket) => {
-    bucket.addEventListener('dragover', (e) => { if (draggedUser) { e.preventDefault(); bucket.classList.add('drag-over'); } });
-    bucket.addEventListener('dragleave', () => bucket.classList.remove('drag-over'));
-    bucket.addEventListener('drop', async (e) => {
-      bucket.classList.remove('drag-over');
-      if (!draggedUser) return;
+    bd.querySelector('#frmAddUser').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const targetRole = bucket.dataset.roleBucket;
-      if (targetRole === draggedUser.role) return;
-      const u = { ...draggedUser };
-      const ok = await UI.confirm({
-        title: 'Xác nhận đổi vai trò',
-        message: `Đổi ${u.name} thành ${ROLE_LABELS[targetRole]}?`,
-        okText: 'Đồng ý đổi',
-      });
-      if (!ok) return;
+      const full_name = bd.querySelector('#txtNewFullName').value.trim();
+      const username = bd.querySelector('#txtNewUsername').value.trim();
+      const phone = bd.querySelector('#txtNewPhone').value.trim();
+      const password = bd.querySelector('#txtNewPassword').value.trim() || '123456';
+      if (!full_name) return UI.toast('Vui lòng nhập họ và tên.', 'err');
+      if (!username) return UI.toast('Vui lòng nhập tên đăng nhập.', 'err');
       try {
-        await API.put(`/api/admin/users/${u.id}`, { role: targetRole });
-        UI.toast(`Đã chuyển ${u.name} sang ${ROLE_LABELS[targetRole]}.`, 'ok');
+        const res = await API.post('/api/admin/users', { full_name, username, phone, password, role: selectedRole });
+        UI.toast(res.message || 'Đã tạo tài khoản mới.', 'ok');
+        close();
         Views.MHQuanTriHeThong(container);
       } catch (err) { UI.toast(UI.errorText(err), 'err'); }
     });
+    document.body.appendChild(bd);
+    bd.querySelector('#txtNewFullName').focus();
   });
 };
 

@@ -13,7 +13,7 @@ const VIEW_META = {
   MHDieuPhoiBaoTri: { label: 'Điều phối thợ', icon: 'wrench', title: 'Điều phối thợ sửa chữa', desc: 'Kéo phiếu sự cố thả vào tên kỹ thuật viên', group: 'Sửa chữa', roles: ['landlord'] },
   MHXuLyKyThuat: { label: 'Việc sửa chữa', icon: 'wrench', title: 'Việc sửa chữa được giao', desc: 'Khảo sát, báo giá vật tư và tải ảnh hoàn thành', group: 'Sửa chữa', roles: ['technician'] },
   MHDuyetChiPhiBaoTri: { label: 'Duyệt chi phí', icon: 'money', title: 'Duyệt chi phí sửa chữa', desc: 'Xem báo giá vật tư và chọn bên chịu phí', group: 'Sửa chữa', roles: ['landlord'] },
-  MHQuanTriHeThong: { label: 'Phòng & Bảng giá', icon: 'rooms', title: 'Phòng trọ & Bảng giá', desc: 'Sơ đồ các tầng, đơn giá dịch vụ và phân công vai trò', group: 'Quản lý', roles: ['landlord'] },
+  MHQuanTriHeThong: { label: 'Phòng & Bảng giá', icon: 'rooms', title: 'Phòng trọ & Bảng giá', desc: 'Sơ đồ các tầng, đơn giá dịch vụ và danh sách nhân sự', group: 'Quản lý', roles: ['landlord'] },
   MHCongViecVanHanh: { label: 'Nhân viên & Việc', icon: 'users', title: 'Sắp xếp công việc nhân viên', desc: 'Kéo thả thẻ để đổi trạng thái hoặc giao lại việc', group: 'Quản lý', roles: ['landlord', 'staff'] },
   MHDashboardVaTraCuu: { label: 'Trang chủ', icon: 'home', title: 'Trang chủ quản lý', desc: 'Việc cần làm hôm nay, tình hình phòng và thu chi', group: 'Tổng quan', roles: ['landlord'] },
 };
