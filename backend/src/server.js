@@ -1,6 +1,7 @@
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
+const helmet = require('helmet');
 const env = require('./config/env');
 const { pgPool, connectMongo, ensureMinioBuckets } = require('./config/databases');
 const apiRouter = require('./routes/api');
@@ -10,7 +11,39 @@ const { BookingService } = require('./services/DomainServices');
 const { sanitizeStringForLog } = require('./utils/crypto');
 
 const app = express();
-app.use(cors());
+app.disable('x-powered-by');
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      imgSrc: ["'self'", 'data:', 'blob:', 'https://img.vietqr.io'],
+      connectSrc: ["'self'"],
+      fontSrc: ["'self'", 'data:'],
+      objectSrc: ["'none'"],
+      frameAncestors: ["'none'"],
+      upgradeInsecureRequests: null,
+    },
+  },
+  hsts: false,
+  crossOriginOpenerPolicy: false,
+  originAgentCluster: false,
+}));
+
+const ALLOWED_LOCAL_ORIGINS = new Set([
+  'http://localhost:8080',
+  'http://127.0.0.1:8080',
+]);
+app.use(cors({
+  origin(origin, cb) {
+    if (!origin) return cb(null, true);
+    if (ALLOWED_LOCAL_ORIGINS.has(origin) || /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/i.test(origin)) {
+      return cb(null, true);
+    }
+    return cb(null, false);
+  },
+}));
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
 

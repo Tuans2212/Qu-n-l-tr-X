@@ -12,16 +12,14 @@ function signToken(user) {
       full_name: user.full_name,
     },
     env.JWT_SECRET,
-    { expiresIn: '12h' }
+    { expiresIn: env.JWT_EXPIRES_IN || '8h' }
   );
 }
 
 async function requireAuth(req, res, next) {
   try {
     const authHeader = req.headers.authorization || '';
-    const token = authHeader.startsWith('Bearer ')
-      ? authHeader.slice(7)
-      : (req.query.token || null);
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
 
     if (!token) {
       return res.status(401).json({

@@ -102,7 +102,8 @@ router.post('/public/bookings', asyncHandler(async (req, res) => {
   if (authHeader.startsWith('Bearer ')) {
     try {
       const payload = jwt.verify(authHeader.slice(7), env.JWT_SECRET);
-      authUser = await UserDB.findById(payload.sub);
+      const found = await UserDB.findById(payload.sub);
+      authUser = found && found.is_active ? found : null;
     } catch {
       authUser = null;
     }

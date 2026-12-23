@@ -221,7 +221,7 @@ Views.MHHoaDonCuaToi = async function (container) {
               const qrUrl = `https://img.vietqr.io/image/970422-0901000001-compact2.png?amount=${encodeURIComponent(inv.total_amount)}&addInfo=${encodeURIComponent(syntax)}&accountName=${encodeURIComponent('PHONG TRO X')}`;
               return `
                 <div class="vietqr-box">
-                  <img class="vietqr-img" src="${qrUrl}" alt="Mã VietQR thanh toán ${esc(inv.invoice_code)}" onerror="this.style.display='none'" />
+                  <img class="vietqr-img" src="${esc(qrUrl)}" alt="Mã VietQR thanh toán ${esc(inv.invoice_code)}" data-hide-on-error="1" />
                   <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px;">
                     <div style="font-weight:800;">Thông tin chuyển khoản VietQR</div>
                     <div class="muted-sm">Ngân hàng: <b>MB Bank</b> · STK: <b>0901000001</b> · Chủ TK: <b>PHONG TRO X</b></div>
@@ -278,6 +278,9 @@ Views.MHHoaDonCuaToi = async function (container) {
   UI.dropzone(container.querySelector('#fileAnhBienLai'), { label: 'Kéo ảnh biên lai hoặc bấm để chọn ảnh' });
   container.querySelectorAll('[data-lb]').forEach((img) => {
     img.addEventListener('click', () => UI.openImageLightbox(img.dataset.lb, 'Ảnh đồng hồ điện nước'));
+  });
+  container.querySelectorAll('img[data-hide-on-error]').forEach((img) => {
+    img.addEventListener('error', () => { img.style.display = 'none'; });
   });
   container.querySelectorAll('[data-copy-syntax]').forEach((btn) => {
     btn.addEventListener('click', async () => {

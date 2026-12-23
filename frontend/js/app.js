@@ -369,7 +369,7 @@ window.App = {
         bannerAmount = rec.approved_cost > 0 ? fmtMoney(rec.approved_cost) : (rec.estimated_cost > 0 ? fmtMoney(rec.estimated_cost) : '');
         kvItems = [
           ['Phòng', rec.room_code || '—'],
-          ['Mức độ', UI.statusChip(rec.priority)],
+          ['Mức độ', { rawHtml: UI.statusChip(rec.priority) }],
           ['Người báo', rec.tenant_name || '—'],
           ['Kỹ thuật viên', rec.technician_name || 'Chưa giao thợ'],
           ['Bên chịu phí', rec.cost_bearer === 'tenant' ? 'Người thuê trọ' : rec.cost_bearer === 'landlord' ? 'Chủ trọ' : 'Chưa chốt'],
@@ -401,7 +401,7 @@ window.App = {
           ['Tên phòng', rec.room_name || '—'],
           ['Vị trí', `Tầng ${rec.floor || '—'} · ${rec.area_m2 || '—'} m²`],
           ['Giá thuê cơ bản', fmtMoney(rec.base_rent)],
-          ['Trạng thái hiện tại', UI.statusChip(rec.status)],
+          ['Trạng thái hiện tại', { rawHtml: UI.statusChip(rec.status) }],
           ['Ghi chú phòng', rec.description || '—'],
         ];
       }
@@ -469,7 +469,7 @@ window.App = {
           ${kvItems.map(([label, val]) => `
             <div class="profile-kv">
               <div class="profile-kv-label">${esc(label)}</div>
-              <div class="profile-kv-val">${String(val).startsWith('<span') ? val : esc(val)}</div>
+              <div class="profile-kv-val">${val && typeof val === 'object' && val.rawHtml ? val.rawHtml : esc(val)}</div>
             </div>
           `).join('')}
         </div>

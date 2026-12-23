@@ -84,7 +84,7 @@ Views.MHDatGiuCho = async function (container) {
   const renderRooms = () => {
     const cards = rooms.map((r) => `
       <div class="room-card">
-        <img src="${esc(r.public_image_url || '')}" alt="${esc(r.room_name)}" onerror="this.style.background='#cbd5e1'" />
+        <img src="${esc(r.public_image_url || '')}" alt="${esc(r.room_name)}" data-bg-on-error="1" />
         <div class="room-card-body">
           <div class="flex-row" style="justify-content:space-between;flex-wrap:nowrap;gap:8px;">
             <strong class="room-card-title" title="${esc(r.room_name)}">${esc(r.room_name)}</strong>
@@ -100,7 +100,12 @@ Views.MHDatGiuCho = async function (container) {
       </div>
     `).join('');
     const el = container.querySelector('#dgvPhongTrong');
-    if (el) el.innerHTML = cards || UI.empty('home', 'Chưa tìm thấy phòng phù hợp', 'Bạn thử chọn xem tất cả các phòng hoặc nâng mức giá tối đa nhé.');
+    if (el) {
+      el.innerHTML = cards || UI.empty('home', 'Chưa tìm thấy phòng phù hợp', 'Bạn thử chọn xem tất cả các phòng hoặc nâng mức giá tối đa nhé.');
+      el.querySelectorAll('img[data-bg-on-error]').forEach((img) => {
+        img.addEventListener('error', () => { img.style.background = '#cbd5e1'; });
+      });
+    }
 
     container.querySelectorAll('[data-pick]').forEach((btn) => {
       btn.addEventListener('click', () => {
