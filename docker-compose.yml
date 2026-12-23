@@ -4,16 +4,16 @@ services:
     container_name: phongtrox-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: phongtrox
-      POSTGRES_USER: phongtrox_admin
-      POSTGRES_PASSWORD: phongtrox_secret_2026
+      POSTGRES_DB: ${PG_DATABASE:-phongtrox}
+      POSTGRES_USER: ${PG_ADMIN_USER:?PG_ADMIN_USER is required in .env}
+      POSTGRES_PASSWORD: ${PG_ADMIN_PASSWORD:?PG_ADMIN_PASSWORD is required in .env}
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
       - ./db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U phongtrox_admin -d phongtrox"]
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
       timeout: 5s
       retries: 15
@@ -22,12 +22,16 @@ services:
     image: mongo:7
     container_name: phongtrox-mongodb
     restart: unless-stopped
+    command: ["mongod", "--auth"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?MONGO_ROOT_USER is required in .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?MONGO_ROOT_PASSWORD is required in .env}
     ports:
-      - "27018:27017"
+      - "127.0.0.1:27018:27017"
     volumes:
       - mongo_data:/data/db
     healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      test: ["CMD-SHELL", "mongosh --quiet -u \"$$MONGO_INITDB_ROOT_USERNAME\" -p \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval \"db.adminCommand('ping').ok\""]
       interval: 5s
       timeout: 5s
       retries: 15
@@ -39,11 +43,11 @@ services:
     user: "0"
     command: server /data --console-address ":9001"
     environment:
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: minioadmin_secret_2026
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER is required in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD is required in .env}
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
     volumes:
       - minio_data:/data
 
@@ -64,24 +68,27 @@ services:
       PORT: "8080"
       PG_HOST: postgres
       PG_PORT: "5432"
-      PG_DATABASE: phongtrox
-      PG_USER: phongtrox_admin
-      PG_PASSWORD: phongtrox_secret_2026
-      MONGO_URI: mongodb://mongodb:27017/phongtrox_logs
+      PG_DATABASE: ${PG_DATABASE:-phongtrox}
+      PG_USER: ${PG_APP_USER:?PG_APP_USER is required in .env}
+      PG_PASSWORD: ${PG_APP_PASSWORD:?PG_APP_PASSWORD is required in .env}
+      MONGO_DATABASE: ${MONGO_DATABASE:-phongtrox_logs}
+      MONGO_URI: mongodb://${MONGO_APP_USER:?MONGO_APP_USER is required in .env}:${MONGO_APP_PASSWORD:?MONGO_APP_PASSWORD is required in .env}@mongodb:27017/${MONGO_DATABASE:-phongtrox_logs}?authSource=${MONGO_DATABASE:-phongtrox_logs}
       MINIO_ENDPOINT: minio
       MINIO_PORT: "9000"
       MINIO_USE_SSL: "false"
-      MINIO_ACCESS_KEY: minioadmin
-      MINIO_SECRET_KEY: minioadmin_secret_2026
-      MINIO_PUBLIC_BASE_URL: http://localhost:9000
-      MINIO_PRESIGN_HOST: localhost
-      MINIO_PRESIGN_PORT: "9000"
-      JWT_SECRET: hcmue_pttkhdt_2026_phongtrox_jwt_secret_key
-      PRESIGN_EXPIRES_SECONDS: "600"
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:?MINIO_ROOT_USER is required in .env}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD is required in .env}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required in .env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
+      MEDIA_TOKEN_SECRET: ${MEDIA_TOKEN_SECRET:?MEDIA_TOKEN_SECRET is required in .env}
+      CCCD_ENCRYPTION_KEY: ${CCCD_ENCRYPTION_KEY:?CCCD_ENCRYPTION_KEY is required in .env}
+      PRESIGN_EXPIRES_SECONDS: ${PRESIGN_EXPIRES_SECONDS:-600}
+      TRUST_CLOUDFLARED_PROXY: ${TRUST_CLOUDFLARED_PROXY:-true}
+      DEMO_DEFAULT_PASSWORD: ${DEMO_DEFAULT_PASSWORD:-}
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/api/health || exit 1"]
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:8080/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
       interval: 5s
       timeout: 5s
       retries: 15

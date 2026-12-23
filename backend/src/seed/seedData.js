@@ -142,7 +142,6 @@ async function ensureSchemaUpgrades() {
 }
 
 async function seedIfNeeded() {
-  await ensureSchemaUpgrades();
   const { rows } = await pgPool.query('SELECT COUNT(*)::int AS cnt FROM rooms');
   if (rows[0].cnt > 0) {
     console.log('[Seed] Database already seeded (4-floor defense demo model).');
