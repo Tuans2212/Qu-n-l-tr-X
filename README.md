@@ -1,134 +1,167 @@
 # Hệ Thống Quản Lý Phòng Trọ X
 
-Đồ án môn **Phân tích và Thiết kế Hướng Đối Tượng (PTTKHDT)** — xây dựng ứng dụng Web quản lý cơ sở nhà trọ theo mô hình **4 tầng × 4 phòng (16 phòng)**, áp dụng kiến trúc đa kho dữ liệu (**Polyglot Persistence**: PostgreSQL + MongoDB + MinIO/S3) và phân quyền chặt chẽ theo vai trò & tầng phụ trách.
+> **Đồ án môn:** Phân tích và Thiết kế Hướng Đối Tượng (PTTKHDT 2026)  
+> **Đơn vị:** Khoa Công nghệ Thông tin – Trường Đại học Sư phạm TP.HCM (HCMUE)  
+> **Giảng viên hướng dẫn:** ThS. Nguyễn Văn Thịnh  
+> **Nhóm sinh viên thực hiện:**
+> - `50.01.104.175` – Nguyễn Văn Tuấn (Nhóm trưởng – TV1)
+> - `50.01.104.153` – Võ Tấn Thiện (Thành viên – TV2)
 
-📄 **Báo cáo đồ án:** [BaoCao_PTTKHDT_QuanLyPhongTroX.pdf](BaoCao_PTTKHDT_QuanLyPhongTroX.pdf) (mã nguồn LaTeX trong [`report_latex/`](report_latex/)).
+Ứng dụng Web quản lý cơ sở nhà trọ mô hình **4 tầng × 4 phòng (16 phòng)**, áp dụng kiến trúc đa kho dữ liệu (**Polyglot Persistence**: PostgreSQL 16 + MongoDB 7 + MinIO S3), phân quyền chặt theo vai trò và cô lập dữ liệu theo tầng phụ trách (`managed_floor`).
 
----
-
-## 1. Kiến trúc kỹ thuật (Polyglot Persistence)
-
-- **Backend (`backend/`)**: Node.js + Express REST API, phục vụ luôn giao diện tĩnh tại cổng `8080`. Áp dụng `Cache-Control: no-store` cho toàn bộ endpoint API để giao diện và huy hiệu (badge) việc cần làm luôn đồng bộ tức thời.
-- **Frontend (`frontend/`)**: HTML5 / CSS3 / JavaScript thuần. Tách riêng bố cục **Public Storefront** (khách xem phòng công khai, không hiện sidebar) và **Workspace** (thanh menu riêng theo đúng vai trò), hỗ trợ chỉnh cỡ chữ `A− / A / A+` (4 mức) và chế độ tương phản cao.
-- **3 kho dữ liệu chuyên biệt**:
-  | Kho dữ liệu | Cổng mặc định | Thành phần lưu trữ & Vai trò |
-  | :--- | :---: | :--- |
-  | **PostgreSQL 16** | `5433` | 12 bảng giao dịch (`users`, `rooms`, `service_prices`, `bookings`, `contracts`, `utility_readings`, `invoices`, `invoice_items`, `payments`, `maintenance_tickets`, `staff_tasks`, `staff_salaries`). Áp dụng Partial Unique Index (1 SĐT / 1 TK, 1 hợp đồng hiệu lực / 1 phòng) và Trigger khóa cứng `users.role`, chặn `DELETE` lịch sử tài chính. |
-  | **MongoDB 7** | `27018` | `audit_logs`, `ticket_timelines` (có Text Index tìm kiếm phi cấu trúc như `"R32"`), `room_inspections`, `notifications`. |
-  | **MinIO / S3-compatible** | `9000` / `9001` | Bucket công khai `public-rooms` và bucket riêng tư `private-evidence` (cấp Presigned URL hết hạn sau `600s` sau khi kiểm tra RBAC & quyền sở hữu). Có cơ chế hoàn tác xóa tệp rác khi giao dịch PostgreSQL thất bại. |
-
----
-
-## 2. Chức năng chính theo vai trò
-
-- **Khách công khai (Chưa đăng nhập)**:
-  - Xem danh sách 4 phòng trống (`P104`, `P204`, `P304`, `P404` — mỗi tầng 1 phòng), lọc theo giá/trạng thái, đặt lịch xem phòng.
-  - Tự đăng ký tài khoản (**khóa cứng vai trò `tenant`**, ràng buộc **1 SĐT / 1 tài khoản**).
-- **Người thuê trọ (`tenant`)**:
-  - Theo dõi hợp đồng, gửi yêu cầu gia hạn hoặc báo trả phòng.
-  - Xem hóa đơn, ảnh đồng hồ điện nước; thanh toán **Online (VietQR kèm biên lai)** hoặc báo nộp **Tiền mặt**.
-  - Gửi phiếu báo hỏng kèm ảnh hiện trường và theo dõi tiến độ/ảnh hoàn thành.
-  - Khách mới chưa có hợp đồng có mục **Tìm phòng & Giữ chỗ** để đặt phòng và điền hồ sơ CCCD/địa chỉ sau khi nhân viên chốt xem phòng.
-- **Nhân viên vận hành theo tầng (`staff`)**:
-  - Mục **Cần làm hôm nay** đặt đầu menu kèm badge tự giảm sau mỗi thao tác.
-  - Cô lập dữ liệu chặt chẽ theo tầng được phân công (`managed_floor` 1–4): dẫn xem & chốt phòng, dọn phòng sau trả, chốt chỉ số điện nước kèm ảnh công tơ.
-  - Thu tiền & nhắc nợ: xác nhận đã thu đủ (**Online / Tiền mặt**), gửi nhắc đóng tiền trực tiếp, hủy hóa đơn sai (`DA_HUY`, không xóa cứng).
-  - Điều phối kỹ thuật viên và duyệt kết quả sau khi thợ tải ảnh hoàn thành; xem lịch sử lương của bản thân.
-- **Kỹ thuật viên (`technician`)**:
-  - Mục **Cần làm hôm nay** và **Việc sửa chữa** được giao.
-  - Bắt đầu sửa ngay nếu không tốn vật tư, hoặc lập bảng báo giá vật tư trình Chủ trọ duyệt; tải ảnh hoàn thành chờ nhân viên tầng nghiệm thu.
-- **Chủ trọ (`landlord`)**:
-  - Mục **Hôm nay cần làm** đứng đầu menu: tổng quan 4 tầng, doanh thu, chi phí sửa chữa, chi phí lương, cảnh báo phòng chờ > 48h, biểu đồ SVG và **tra cứu / Hồ sơ chi tiết hợp nhất 3 kho** (thay JSON thô).
-  - **Hợp đồng & Đóng dấu**: đóng dấu kích hoạt hợp đồng (bước 4 quy trình đặt phòng), duyệt gia hạn & thanh lý trừ công nợ/hoàn cọc.
-  - **Duyệt chi phí sửa**: phê duyệt/từ chối báo giá vật tư và chỉ định bên chịu phí.
-  - **Phòng & Bảng giá**, **Lương nhân viên** (`staff_salaries`), **Tài khoản & Nhân sự** (phân tầng phụ trách, khóa/mở khóa, đặt lại mật khẩu, xóa tài khoản khách chưa ràng buộc — cấm đổi `role`), và **Giao việc nhân viên** (Kanban 4 cột + chế độ Theo nhân viên).
-
-> **Quy trình đặt phòng 4 bước:** Khách hẹn xem phòng trống → Nhân viên tầng dẫn xem & xác nhận khách chốt → Khách điền CCCD/địa chỉ/ngày thuê → Chủ trọ đóng dấu kích hoạt hợp đồng.
-
----
-
-## 3. Tài khoản thực nghiệm (Seed data)
-
-Dữ liệu mẫu được tự động nạp khi khởi chạy lần đầu trên CSDL trống (**mật khẩu chung: `123456`**):
-
-| Nhóm | Tài khoản | Vai trò / Phụ trách |
+### Danh mục gói nộp bài (4 thư mục đánh số)
+| Thư mục | Tệp bàn giao | Mô tả |
 | :--- | :--- | :--- |
-| **Chủ trọ** | `landlord` | Toàn quyền 4 tầng (16 phòng), hợp đồng, duyệt chi phí, lương & nhân sự |
-| **Nhân viên tầng** | `staff1`, `staff2`, `staff3`, `staff4` | Phụ trách cố định Tầng 1, Tầng 2, Tầng 3, Tầng 4 |
-| **Kỹ thuật viên** | `tech1`, `tech2` | Xử lý phiếu bảo trì được nhân viên tầng điều phối |
-| **Khách đang thuê** | `tenant101`, `tenant102`, `tenant201`, `tenant202`, `tenant301`, `tenant302`, `tenant401`, `tenant402` | Đang thuê phòng `P*01`, `P*02` (có sẵn case gia hạn `P301`, trả phòng nợ hóa đơn `P401`, quá hạn `P201`) |
-| **Khách quy trình 4 bước** | `khach_xem1`, `khach_chot3`, `khach_dongdau4` | Đang ở các bước: hẹn xem (`P103`), đã chốt chờ điền hồ sơ (`P303`), chờ Chủ trọ đóng dấu (`P403`) |
-| **Khách mới chưa thuê** | `khach_moi1`, `khach_moi2` | Dùng kiểm thử đặt phòng mới hoặc xóa tài khoản khách |
-
-- **4 phòng trống để kiểm thử trực tiếp:** `P104` (Tầng 1), `P204` (Tầng 2), `P304` (Tầng 3), `P404` (Tầng 4).
+| **[`1_BaoCao/`](1_BaoCao/)** | [`BaoCao_PTTKHDT_QuanLyPhongTroX.pdf`](1_BaoCao/BaoCao_PTTKHDT_QuanLyPhongTroX.pdf)<br>[`BaoCao_PTTKHDT_QuanLyPhongTroX.docx`](1_BaoCao/BaoCao_PTTKHDT_QuanLyPhongTroX.docx)<br>[`Slide_BaoVe_QuanLyPhongTroX_HCMUE.pptx`](1_BaoCao/Slide_BaoVe_QuanLyPhongTroX_HCMUE.pptx) | Báo cáo tiểu luận chuẩn HCMUE (**128 trang PDF + bản Word đồng bộ**, đầy đủ **FR-01–FR-15** & **NFR-01–NFR-08**, 75 hình ảnh/sơ đồ) và Slide thuyết trình 24 trang (`11:30` chính + `8:00` demo + 2 phụ lục). |
+| **[`2_PhanCong/`](2_PhanCong/)** | [`PhanCongNhiemVu_DanhGiaDongGop_QuanLyPhongTroX.pdf`](2_PhanCong/PhanCongNhiemVu_DanhGiaDongGop_QuanLyPhongTroX.pdf) | Bảng phân công nhiệm vụ 12 hạng mục & đánh giá mức độ đóng góp theo thang **A/B/C/D** (Nguyễn Văn Tuấn: **Mức A**, Võ Tấn Thiện: **Mức C** — không trùng mức). |
+| **[`3_SourceCode_CSDL_SoDo/`](3_SourceCode_CSDL_SoDo/)** | `backend/`, `frontend/`, `db/init.sql`, `deploy/`, `tests/`, `SoDo_PhanMem/` | Toàn bộ mã nguồn phần mềm, script CSDL PostgreSQL 12 bảng + 6 RBTV, Cloudflare Tunnel, kiểm thử tự động, file Visual Paradigm `.xmi`, 12 file `.puml` và toàn bộ sơ đồ PNG/SVG. |
+| **[`4_HuongDanChay/`](4_HuongDanChay/)** | [`HuongDan_Setup_Va_Chay_QuanLyPhongTroX.pdf`](4_HuongDanChay/HuongDan_Setup_Va_Chay_QuanLyPhongTroX.pdf)<br>[`HuongDan_Setup_Va_Chay_QuanLyPhongTroX.docx`](4_HuongDanChay/HuongDan_Setup_Va_Chay_QuanLyPhongTroX.docx) | Hướng dẫn cài đặt, cấu hình `.env`, Docker Compose, Cloudflare Tunnel & kiểm thử (**có 10 hình ảnh minh họa thực tế**, đủ cả PDF và Word). |
 
 ---
 
-## 4. Hướng dẫn cài đặt & khởi chạy
-
-### Cách 1: Chạy bằng Docker Compose (khuyến nghị)
-
-```bash
-docker compose up -d --build
-```
-
-Sau khi các dịch vụ khởi động xong, truy cập:
-- **Ứng dụng Web:** http://localhost:8080
-- **Healthcheck 3 kho:** http://localhost:8080/api/health
-- **MinIO Console:** http://localhost:9001 (`minioadmin` / `minioadmin_secret_2026`)
-
-### Cách 2: Chạy cục bộ (Local)
-
-Đảm bảo đã chạy sẵn **PostgreSQL** (`localhost:5433`, DB `phongtrox`), **MongoDB** (`localhost:27018`), và **MinIO / S3-compatible** (`localhost:9000`), sau đó:
-
-```bash
-cd backend
-npm install
-npm start
-```
-
-Các biến môi trường có thể tùy chỉnh xem tại [`backend/src/config/env.js`](backend/src/config/env.js).
-
----
-
-## 5. Kiểm thử tự động & Biên dịch báo cáo
-
-### Kiểm thử hệ thống (`tests/test_system.mjs`)
-
-Khi server đang chạy ở `http://localhost:8080`:
-
-```bash
-cd tests
-node test_system.mjs
-```
-
-Kết quả lần chạy gần nhất lưu tại [`tests/test_results.json`](tests/test_results.json): **11/11 kịch bản đạt (100%)**, bao phủ kiểm tra 3 kho + `no-store`, cấu trúc 4×4 tầng, phân quyền vai trò/tầng, Trigger DB (`DELETE` hóa đơn & `UPDATE users.role`), đăng ký trùng SĐT, quy trình đặt phòng 4 bước, thu tiền/nhắc nợ, điều phối & duyệt sửa chữa, trả lương nhân viên và phân tầng/xóa tài khoản khách.
-
-### Biên dịch & kiểm duyệt báo cáo PDF
-
-```bash
-python scripts/build_latex_report.py
-python scripts/audit_final_pdf.py
-```
-
-(Yêu cầu `tectonic` để biên dịch LaTeX và `pymupdf` cho bước kiểm duyệt tự động.)
-
----
-
-## 6. Cấu trúc thư mục
+## 1. Cấu trúc thư mục nộp bài
 
 ```text
 QuanLyPhongTroX_PTTKHDT_2026/
-├── backend/                     # Node.js + Express REST API, middleware, repositories, services, seed
-├── frontend/                    # Giao diện HTML5/CSS3/JS thuần (tách public storefront & workspace)
-├── db/init.sql                  # Schema 12 bảng PostgreSQL, Partial Unique Index, CHECK & Triggers
-├── tests/                       # Kiểm thử tự động (test_system.mjs) & chụp ảnh UI (capture_screenshots.mjs)
-├── scripts/                     # Script sinh báo cáo LaTeX/DOCX, kiểm duyệt PDF, sinh sơ đồ & ảnh seed
-├── report_latex/                # Mã nguồn LaTeX báo cáo đồ án
-├── report_assets/               # Logo HCMUE, sơ đồ UML/ERD, ảnh chụp màn hình giao diện
-├── diagrams_vp_source/          # Nguồn sơ đồ Visual Paradigm
-├── docker-compose.yml           # Cấu hình 4 container (PostgreSQL, MongoDB, MinIO, Backend)
-├── BaoCao_PTTKHDT_QuanLyPhongTroX.pdf
-├── BaoCao_PTTKHDT_QuanLyPhongTroX.docx
-└── README.md
+├── 1_BaoCao/                                        # [Mục 1] Báo cáo tiểu luận (Word + PDF) & Slide bảo vệ
+│   ├── BaoCao_PTTKHDT_QuanLyPhongTroX.pdf
+│   ├── BaoCao_PTTKHDT_QuanLyPhongTroX.docx
+│   └── Slide_BaoVe_QuanLyPhongTroX_HCMUE.pptx
+├── 2_PhanCong/                                      # [Mục 2] Phân công nhiệm vụ & đánh giá đóng góp (A/C)
+│   └── PhanCongNhiemVu_DanhGiaDongGop_QuanLyPhongTroX.pdf
+├── 3_SourceCode_CSDL_SoDo/                          # [Mục 3] Source code + CSDL + Sơ đồ phần mềm
+│   ├── backend/                                     # Node.js 24 + Express 4.19 (Dockerfile, src/, seed_assets/)
+│   ├── frontend/                                    # HTML5 / CSS3 / JS thuần (Public Storefront & Workspace)
+│   ├── db/init.sql                                  # Script CSDL PostgreSQL 16 (12 bảng, Partial Index, Triggers)
+│   ├── deploy/                                      # Cloudflare Tunnel (start_cloudflare_tunnel.sh, compose override)
+│   ├── tests/                                       # test_system.mjs (11/11), test_security.mjs (12/12)
+│   ├── scripts/                                     # Script sinh báo cáo PDF/DOCX, phân công, hướng dẫn, slide, sơ đồ
+│   ├── report_latex/                                # Mã nguồn LaTeX của báo cáo, bảng phân công & hướng dẫn
+│   ├── report_assets/                               # Logo HCMUE, 27 ảnh chụp màn hình & ảnh minh họa terminal
+│   ├── SoDo_PhanMem/                                # File sơ đồ phần mềm (tập trung 1 nơi)
+│   │   ├── QuanLyPhongTroX_VP_Model.xmi             # Import trực tiếp vào Visual Paradigm (UML 2.1 XMI)
+│   │   ├── puml/                                    # 12 file PlantUML chuẩn stereotype
+│   │   └── diagrams/                                # Toàn bộ sơ đồ UML/Activity/Swimlane/ERD (PNG + SVG)
+│   ├── docker-compose.yml                           # 4 container ràng buộc chặt 127.0.0.1
+│   └── .env.example                                 # Mẫu biến môi trường (KHÔNG commit file .env thật)
+├── 4_HuongDanChay/                                  # [Mục 4] Hướng dẫn setup & chạy có hình ảnh (Word + PDF)
+│   ├── HuongDan_Setup_Va_Chay_QuanLyPhongTroX.pdf
+│   └── HuongDan_Setup_Va_Chay_QuanLyPhongTroX.docx
+├── .gitignore
+└── README.md                                        # Tài liệu tổng quan & hạn chế bảo mật
 ```
+
+---
+
+## 2. Kiến trúc hệ thống (Polyglot Persistence)
+
+| Thành phần | Công nghệ / Cổng (`127.0.0.1`) | Vai trò & Cơ chế bảo vệ |
+| :--- | :---: | :--- |
+| **Backend + Web** | Node.js 24, Express 4.19 (`8080`) | Phục vụ REST API & giao diện tĩnh, `Cache-Control: no-store`, Helmet (CSP/nosniff), `express-rate-limit`, CORS giới hạn localhost + `*.trycloudflare.com`, proxy media riêng tư qua `/api/media/private`. |
+| **Frontend** | HTML5 / CSS3 / JS thuần | Tách Public Storefront (không sidebar) & Workspace theo vai trò; badge tự giảm; kéo–thả kèm nút dự phòng; chỉnh cỡ chữ `A− / A / A+` (4 mức). |
+| **PostgreSQL 16** | `127.0.0.1:5433` | 12 bảng giao dịch ACID (`users`, `rooms`, `service_prices`, `bookings`, `contracts`, `utility_readings`, `invoices`, `invoice_items`, `payments`, `maintenance_tickets`, `staff_tasks`, `staff_salaries`). Tài khoản ứng dụng ít đặc quyền `phongtrox_app`; Partial Unique Index (`1 SĐT/1 TK`, `1 HĐ hiệu lực/phòng`); Trigger khóa cứng `users.role` & chặn `DELETE` lịch sử tài chính; mã hóa CCCD bằng AES-256-GCM. |
+| **MongoDB 7** | `127.0.0.1:27018` | Bật xác thực `--auth` (`phongtrox_mongo_app`). 4 collections phi cấu trúc (`audit_logs`, `ticket_timelines` có Text Index tìm `"R32"`, `room_inspections`, `notifications`). |
+| **MinIO S3** | `127.0.0.1:9000` / `9001` | Bucket `public-rooms` (ảnh phòng sạch) và `private-evidence` (biên lai, đồng hồ, bàn giao). Ảnh riêng tư đi qua Backend proxy ký HMAC-SHA256 (`MEDIA_TOKEN_SECRET`, TTL `600s`) sau khi kiểm tra quyền sở hữu. Có **Compensating Rollback** xóa ảnh rác khi transaction PostgreSQL thất bại. |
+
+---
+
+## 3. Hướng dẫn cài đặt & khởi chạy nhanh
+
+Chi tiết kèm hình ảnh minh họa xem tại [`4_HuongDanChay/HuongDan_Setup_Va_Chay_QuanLyPhongTroX.pdf`](4_HuongDanChay/HuongDan_Setup_Va_Chay_QuanLyPhongTroX.pdf).
+
+### 3.1. Chuẩn bị file `.env`
+
+```bash
+cd 3_SourceCode_CSDL_SoDo
+cp .env.example .env
+node -e "const c=require('crypto'); ['JWT_SECRET','MEDIA_TOKEN_SECRET','CCCD_ENCRYPTION_KEY'].forEach(k=>console.log(k+'='+c.randomBytes(32).toString('hex')))"
+```
+
+Điền đầy đủ mật khẩu mạnh cho PostgreSQL, MongoDB, MinIO, 3 khóa 64-hex và `DEMO_DEFAULT_PASSWORD` (**không dùng `123456`**).
+
+### 3.2. Chạy bằng Docker Compose (khuyến nghị)
+
+```bash
+cd 3_SourceCode_CSDL_SoDo
+docker compose up -d --build
+```
+
+- **Ứng dụng Web:** http://127.0.0.1:8080
+- **Healthcheck 3 kho:** http://127.0.0.1:8080/api/health
+- **MinIO Console:** http://127.0.0.1:9001 *(đăng nhập theo `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD` trong `.env`)*
+
+### 3.3. Chạy công khai qua Cloudflare Tunnel (HTTPS)
+
+- **Cách A – Script có sẵn (đã cài `cloudflared` trên host):**
+  ```bash
+  cd 3_SourceCode_CSDL_SoDo
+  ./deploy/start_cloudflare_tunnel.sh
+  # Named Tunnel (domain riêng):
+  CLOUDFLARE_TUNNEL_TOKEN=<TOKEN> ./deploy/start_cloudflare_tunnel.sh
+  ```
+- **Cách B – Container `cloudflared` trong Docker (không cần cài trên host):**
+  ```bash
+  cd 3_SourceCode_CSDL_SoDo
+  docker compose -f docker-compose.yml -f deploy/docker-compose.tunnel.yml up -d
+  docker logs -f phongtrox-cloudflared
+  ```
+
+### 3.4. Chạy kiểm thử tự động & tái tạo báo cáo/tài liệu
+
+```bash
+cd 3_SourceCode_CSDL_SoDo
+
+# Kiểm thử nghiệp vụ (11/11) & bảo mật (12/12)
+node tests/test_system.mjs
+node tests/test_security.mjs
+
+# Biên dịch lại báo cáo PDF + DOCX (có FR-01..FR-15 & NFR-01..NFR-08)
+python3 scripts/build_latex_report.py && python3 scripts/audit_final_pdf.py
+python3 scripts/build_docx_report.py
+
+# Biên dịch lại bảng phân công (A/C), hướng dẫn có ảnh & slide HCMUE
+python3 scripts/build_assignment_pdf.py
+python3 scripts/build_setup_guide.py
+python3 scripts/generate_slides_pptx.py
+```
+
+---
+
+## 4. Tài khoản thực nghiệm (20 tài khoản)
+
+Dữ liệu mẫu tự nạp khi khởi chạy lần đầu trên CSDL trống. **Mật khẩu chung lấy từ `DEMO_DEFAULT_PASSWORD` trong `3_SourceCode_CSDL_SoDo/.env`** (đã băm bcrypt, `123456` bị từ chối).
+
+| Nhóm | Tài khoản | Vai trò / Phạm vi |
+| :--- | :--- | :--- |
+| **Chủ trọ (1)** | `landlord` | Toàn quyền 16 phòng, đóng dấu HĐ, gia hạn/thanh lý cọc, duyệt giá, trả lương, phân tầng, xóa TK khách |
+| **Nhân viên tầng (4)** | `staff1`, `staff2`, `staff3`, `staff4` | Cô lập cố định Tầng 1, 2, 3, 4 (`managed_floor`) |
+| **Kỹ thuật viên (2)** | `tech1`, `tech2` | Khảo sát, báo giá vật tư & tải ảnh hoàn thành phiếu được giao |
+| **Khách đang thuê (8)** | `tenant101`–`tenant402` | Phòng `P*01`, `P*02` (sẵn case gia hạn `P301`, trả phòng nợ `P401`, quá hạn `P201`) |
+| **Khách quy trình 4 bước (3)** | `khach_xem1`, `khach_chot3`, `khach_dongdau4` | Bước hẹn xem (`P103`), chờ điền hồ sơ (`P303`), chờ Chủ trọ đóng dấu (`P403`) |
+| **Khách mới (2)** | `khach_moi1`, `khach_moi2` | Đặt phòng trống (`P104`–`P404`) hoặc kiểm thử xóa tài khoản khách |
+
+---
+
+## 5. Bảo mật đã triển khai & Các hạn chế về bảo mật
+
+### 5.1. Biện pháp bảo mật đã triển khai (`tests/test_security.mjs`: 12/12 PASSED)
+1. **Ràng buộc cổng nội bộ:** Toàn bộ 5 cổng (`5433`, `27018`, `9000`, `9001`, `8080`) chỉ bind vào `127.0.0.1`.
+2. **Xác thực & phân quyền DB tối thiểu:** MongoDB bật `--auth`; PostgreSQL dùng tài khoản ứng dụng `phongtrox_app` (không superuser, 0 bảng sở hữu, bị chặn `DELETE`/`TRUNCATE`/DDL trên bảng tài chính).
+3. **Mã hóa & che dữ liệu nhạy cảm:** CCCD được mã hóa **AES-256-GCM** (IV ngẫu nhiên mỗi lần gọi, prefix `enc:v1:`) trong PostgreSQL; API chỉ trả 3 ký tự cuối và không lộ ciphertext.
+4. **JWT & kiểm soát phiên:** Token JWT thời hạn `8h`; khi khóa tài khoản (`is_active = false`), backend kiểm tra DB mỗi request nên token bị thu hồi tức thời.
+5. **Hardening HTTP & Rate limit:** `helmet` bật CSP (`default-src 'self'`) và `nosniff`, tắt `x-powered-by`; `express-rate-limit` giới hạn đăng nhập sai (`5/15 phút`), đăng ký (`10/15 phút`), đặt lịch (`5/15 phút`), xử lý an toàn `CF-Connecting-IP` sau Cloudflare Tunnel.
+6. **Upload & Media Proxy:** Kiểm tra chữ ký **magic bytes** thực tế (chặn giả mạo PNG/JPEG/WEBP/PDF, giới hạn `5MB`); ảnh riêng tư qua proxy `/api/media/private` ký HMAC-SHA256 (`MEDIA_TOKEN_SECRET`, TTL `600s`), không lộ cổng MinIO `9000` hay JWT trên URL.
+7. **Nền tảng & dependencies:** Image `node:24-alpine`, `npm audit` không còn lỗ hổng mức `high` hoặc `critical`.
+
+### 5.2. Các hạn chế về bảo mật cần lưu ý (chưa phù hợp triển khai production quy mô lớn)
+
+| STT | Hạn chế bảo mật | Mức độ | Giải thích & Hướng khắc phục khi lên Production |
+| :---: | :--- | :---: | :--- |
+| 1 | **JWT lưu ở `localStorage`** | Trung bình | Dễ bị đánh cắp nếu phát sinh XSS (dù đã bật CSP). *Khắc phục:* chuyển sang cookie `HttpOnly; Secure; SameSite=Lax` kèm CSRF token. |
+| 2 | **Chưa có danh sách thu hồi JWT khi đăng xuất chủ động** | Trung bình | Đăng xuất hiện mới xóa token ở client; token cũ vẫn còn hiệu lực đến hết `8h` (trừ khi tài khoản bị khóa). *Khắc phục:* bổ sung Redis blacklist hoặc `token_version`/refresh token ngắn hạn. |
+| 3 | **Rate limiter lưu trong bộ nhớ tiến trình (in-memory)** | Thấp–TB | Mất trạng thái đếm khi restart backend và không chia sẻ giữa nhiều replica. *Khắc phục:* dùng Redis store cho `express-rate-limit`. |
+| 4 | **Cloudflare Quick Tunnel & CORS `*.trycloudflare.com`** | Trung bình | Quick Tunnel không có SLA cố định và regex CORS chấp nhận mọi subdomain `trycloudflare.com`. *Khắc phục:* chuyển sang **Named Tunnel** với domain riêng và thay regex bằng allowlist domain chính xác. |
+| 5 | **Chưa bật TLS nội bộ giữa các container & backend dùng root key MinIO** | Trung bình | Kết nối PG/Mongo/MinIO trong mạng Docker dùng plaintext; backend dùng `MINIO_ROOT_USER`/`MINIO_ROOT_PASSWORD` thay vì IAM user riêng. *Khắc phục:* bật mTLS/TLS nội bộ và tạo IAM user giới hạn đúng 2 bucket. |
+| 6 | **Quản lý khóa tĩnh trong `.env`, chưa xoay vòng khóa CCCD** | Trung bình | Nếu lộ `.env` sẽ ảnh hưởng đồng thời JWT, HMAC và CCCD (`enc:v1:`). *Khắc phục:* dùng Vault / Cloud KMS và hỗ trợ key versioning (`enc:v2:`) để xoay vòng khóa định kỳ. |
+| 7 | **Chưa có 2FA, CAPTCHA & quét mã độc tệp tải lên (AV)** | Thấp–TB | Đăng ký/đặt xem mới chỉ bảo vệ bằng rate limit; upload mới kiểm magic bytes chứ chưa quét virus hoặc re-encode ảnh. *Khắc phục:* tích hợp Turnstile/CAPTCHA, TOTP 2FA cho Chủ trọ và ClamAV/Sharp re-encode ảnh. |
+| 8 | **Đối soát ảnh biên lai VietQR thủ công & thiếu sao lưu tự động có mã hóa** | Nghiệp vụ / TB | Rủi ro ảnh chuyển khoản chỉnh sửa giả mạo; dữ liệu chưa có lịch backup tự động offsite. *Khắc phục:* tích hợp webhook ngân hàng (SePay/Casso/Open Banking) và cron backup mã hóa hằng ngày. |

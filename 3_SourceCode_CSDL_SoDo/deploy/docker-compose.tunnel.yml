@@ -1,0 +1,12 @@
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: phongtrox-cloudflared
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    # Mac dinh chay Quick Tunnel tro vao service backend noi bo.
+    # Neu dung Named Tunnel, doi command thanh:
+    #   command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    command: tunnel --no-autoupdate --url http://backend:8080

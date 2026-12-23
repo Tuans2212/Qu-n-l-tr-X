@@ -14,7 +14,7 @@ import shutil
 import pymupdf
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-PDF_PATH = os.path.join(BASE, "BaoCao_PTTKHDT_QuanLyPhongTroX.pdf")
+PDF_PATH = os.path.abspath(os.path.join(BASE, "..", "1_BaoCao", "BaoCao_PTTKHDT_QuanLyPhongTroX.pdf"))
 OUT_TXT = os.path.join(BASE, "scripts/extracted_pdf_v5.txt")
 PREVIEW_DIR = os.path.join(BASE, "report_assets/pdf_preview_v5")
 

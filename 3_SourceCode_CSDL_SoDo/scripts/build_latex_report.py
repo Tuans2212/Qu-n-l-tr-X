@@ -12,12 +12,14 @@ import shutil
 import subprocess
 
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+OUT_DIR = os.path.abspath(os.path.join(BASE, "..", "1_BaoCao"))
 TEX_DIR = os.path.join(BASE, "report_latex")
 TEX_PATH = os.path.join(TEX_DIR, "BaoCao_PTTKHDT_QuanLyPhongTroX.tex")
-DIAG_DIR = os.path.join(BASE, "report_assets/diagrams")
+DIAG_DIR = os.path.join(BASE, "SoDo_PhanMem/diagrams")
 SHOT_DIR = os.path.join(BASE, "report_assets/screenshots")
 LOGO_PATH = os.path.join(BASE, "report_assets/hcmue_logo.png")
 os.makedirs(TEX_DIR, exist_ok=True)
+os.makedirs(OUT_DIR, exist_ok=True)
 
 
 def tex_esc(s: str) -> str:
@@ -594,7 +596,7 @@ Hiện nay, mô hình nhà trọ và căn hộ dịch vụ mini phát triển m�
 
 Tiểu luận áp dụng phương pháp Phân tích Thiết kế Hướng đối tượng (OOAD) với ngôn ngữ mô hình hóa thống nhất UML [1], [2], [6], [7] để phân tích, thiết kế và xây dựng \textbf{Hệ thống Quản lý Phòng trọ X}, phục vụ hoạt động quản lý của tổ chức khảo sát là \textbf{Nhà trọ X}. Trong toàn bộ báo cáo, tên gọi “Nhà trọ X” dùng để chỉ đơn vị vận hành thực tế, còn “Hệ thống Quản lý Phòng trọ X” dùng để chỉ phần mềm được xây dựng.
 
-Nội dung báo cáo gồm bốn chương: Chương 1 trình bày tổng quan, khảo sát hiện trạng, quy trình nghiệp vụ chi tiết, cơ cấu tổ chức và các biểu mẫu tại Nhà trọ X; Chương 2 phân tích hệ thống qua mô hình hóa nghiệp vụ, mô hình hóa chức năng và sơ đồ lớp mức phân tích; Chương 3 thiết kế cơ sở dữ liệu quan hệ, ràng buộc toàn vẹn, giao diện Web, sơ đồ lớp mức thiết kế và thiết kế chi tiết 3 tầng cho toàn bộ 15 ca sử dụng hệ thống; Chương 4 trình bày kiến trúc triển khai, cấu trúc mã nguồn, dữ liệu thực nghiệm và kết quả kiểm thử.
+Nội dung báo cáo gồm bốn chương: Chương 1 trình bày tổng quan, khảo sát hiện trạng, quy trình nghiệp vụ chi tiết, cơ cấu tổ chức, các biểu mẫu khảo sát và \textbf{đặc tả yêu cầu chức năng (FR-01--FR-15) cùng yêu cầu phi chức năng (NFR-01--NFR-08)} của Hệ thống Quản lý Phòng trọ X; Chương 2 phân tích hệ thống qua mô hình hóa nghiệp vụ, mô hình hóa chức năng và sơ đồ lớp mức phân tích; Chương 3 thiết kế cơ sở dữ liệu quan hệ, ràng buộc toàn vẹn, giao diện Web, sơ đồ lớp mức thiết kế và thiết kế chi tiết 3 tầng cho toàn bộ 15 ca sử dụng hệ thống; Chương 4 trình bày kiến trúc triển khai, cấu trúc mã nguồn, dữ liệu thực nghiệm và kết quả kiểm thử.
 """)
 
     # ================= CHƯƠNG 1 =================
@@ -702,8 +704,54 @@ Trên cơ sở khảo sát, bốn vai trò tham gia vào hoạt động Nhà tr�
             ("Chủ trọ", "Có mục Hôm nay cần làm đứng đầu menu; xem toàn bộ 16 phòng trên 4 tầng và là người duy nhất (ngoài khách thuê) quản lý hợp đồng (đóng dấu xác nhận hợp đồng mới, duyệt gia hạn, thanh lý trả phòng trừ nợ và hoàn cọc); phê duyệt chi phí vật tư bảo trì; thanh toán lương cho từng nhân viên; sắp xếp tầng quản lý cho nhân viên; xóa tài khoản khách thuê và theo dõi thu chi -- lợi nhuận ròng."),
         ], font_cmd="\\small", label="tab:roles"))
 
+    out.append(r"""\section{YÊU CẦU HỆ THỐNG}
+Trên cơ sở khảo sát hiện trạng, năm biểu mẫu giấy (Bảng~\ref{tab:bm01}--\ref{tab:bm05}) và phân trách nhiệm bốn vai trò (Bảng~\ref{tab:roles}), nhóm đặc tả đầy đủ các yêu cầu chức năng và yêu cầu phi chức năng của \textbf{Hệ thống Quản lý Phòng trọ X}. Các yêu cầu chức năng (\textit{FR-01} đến \textit{FR-15}) ánh xạ nhất quán \textbf{1--1} với 15 Use-Case hệ thống ({\small\texttt{UC01}}--{\small\texttt{UC15}}) trình bày tại Hình~\ref{fig:hinh214} và Bảng~\ref{tab:uccat}.
+
+\subsection{Yêu cầu chức năng}
+Các yêu cầu chức năng được tổ chức theo năm phân hệ chính: (1) Xác thực \& Quản trị, (2) Lưu trú \& Hợp đồng, (3) Điện nước \& Thu chi, (4) Bảo trì \& Quyết toán, và (5) Điều hành \& Tra cứu hợp nhất 3 kho dữ liệu (Bảng~\ref{tab:fr}).
+""")
+    fr_rows = [
+        ("FR-01", "UC01", "Người thuê trọ (chưa đăng nhập)", "Xem phòng trống công khai (chừa 1 phòng trống/tầng: P104--P404), lọc theo trạng thái/giá tối đa và gửi yêu cầu đặt lịch xem hoặc giữ chỗ phòng."),
+        ("FR-02", "UC02", "Cả 4 vai trò", "Tự đăng ký tài khoản công khai (khóa cứng vai trò tenant, ràng buộc duy nhất 1 SĐT/1 tài khoản), đăng nhập JWT 8 giờ và hiển thị menu động theo đúng vai trò."),
+        ("FR-03", "UC03", "NV tầng, Người thuê trọ, Chủ trọ", "Thực hiện quy trình đặt phòng 4 bước chống giữ trùng: khách đặt xem → NV đúng tầng dẫn xem & chốt phòng → khách điền CCCD/địa chỉ/ngày thuê → duy nhất Chủ trọ đóng dấu kích hoạt hợp đồng."),
+        ("FR-04", "UC04", "Người thuê trọ", "Xem chi tiết hợp đồng phòng thuộc sở hữu của mình (gồm ảnh biên bản bàn giao) và gửi yêu cầu gia hạn hoặc báo trả phòng trước hạn."),
+        ("FR-05", "UC05", "Chủ trọ, Nhân viên tầng", "Chủ trọ duyệt/từ chối gia hạn và thanh lý Check-out tự động khấu trừ công nợ hóa đơn vào tiền cọc (hoặc ghi nhận phần khách cần nộp thêm); NV đúng tầng dọn phòng kèm ảnh vệ sinh để mở lại phòng trống."),
+        ("FR-06", "UC06", "Nhân viên tầng", "Chốt chỉ số điện nước đúng tầng phụ trách kèm ảnh chụp công tơ bắt buộc; chặn chỉ số mới < chỉ số cũ hoặc trùng kỳ; tự động tính tiền phòng, điện nước, dịch vụ và cộng phụ phí bảo trì khách chịu."),
+        ("FR-07", "UC07", "Người thuê trọ", "Xem chi tiết hóa đơn, phóng to ảnh đồng hồ của phòng mình; thanh toán Online (VietQR kèm ảnh biên lai) hoặc báo nộp Tiền mặt."),
+        ("FR-08", "UC08", "Nhân viên tầng", "Xác nhận đã thu đủ/từ chối cho cả Online và Tiền mặt thuộc tầng phụ trách; gửi nhắc đóng tiền trực tiếp trong ứng dụng (tăng bộ đếm nhắc nợ); quét quá hạn và hủy hóa đơn lập sai theo trạng thái DA_HUY (không xóa cứng)."),
+        ("FR-09", "UC09", "Người thuê trọ", "Tạo phiếu báo hỏng thiết bị kèm ảnh hiện trường và theo dõi tiến độ xử lý, báo giá được duyệt cùng ảnh hoàn thành."),
+        ("FR-10", "UC10", "Nhân viên tầng", "Tiếp nhận phiếu bảo trì đúng tầng phụ trách, phân công Kỹ thuật viên xử lý (Chủ trọ không trực tiếp điều phối) và kiểm tra duyệt hoàn thành khi thợ tải ảnh sau sửa."),
+        ("FR-11", "UC11", "Kỹ thuật viên", "Chỉ xem và xử lý phiếu được phân công: khảo sát, sửa ngay nếu không tốn vật tư hoặc lập bảng báo giá vật tư động trình Chủ trọ duyệt; tải ảnh hoàn thành chờ NV tầng nghiệm thu."),
+        ("FR-12", "UC12", "Chủ trọ", "Xem thẻ báo giá vật tư lớn kèm ảnh sự cố; phê duyệt/từ chối (quay vòng báo lại) và chốt bên chịu chi phí (Chủ trọ trả hoặc Khách chịu phí tự cộng sang hóa đơn UC06)."),
+        ("FR-13", "UC13", "Chủ trọ", "Quản lý sơ đồ 16 phòng (4 tầng × 4 phòng), bảng giá gốc, phân tầng phụ trách nhân viên (managed_floor), khóa/mở khóa tài khoản (cấm đổi role), xóa tài khoản khách chưa ràng buộc và chi trả lương nhân viên (staff_salaries)."),
+        ("FR-14", "UC14", "Chủ trọ, Nhân viên tầng", "Giao công việc vận hành theo tầng trên bảng Kanban 4 cột kéo–thả và chế độ Theo nhân viên (kèm thanh mức tải và nút bấm dự phòng), cập nhật tiến độ và tự động giảm badge việc cần làm."),
+        ("FR-15", "UC15", "Chủ trọ, NV tầng, KTV", "Mục Hôm nay cần làm / Cần làm hôm nay đứng đầu menu kèm badge tự giảm; tổng quan doanh thu/chi phí/lương, cảnh báo phòng chờ dọn > 48h (P203), tra cứu hợp nhất 3 kho trực quan và tìm kiếm phi cấu trúc MongoDB (từ khóa “R32”)."),
+    ]
+    out.append(make_longtable("Danh mục yêu cầu chức năng của Hệ thống Quản lý Phòng trọ X (FR-01--FR-15)",
+        "|p{1.2cm}|p{1.2cm}|p{3.0cm}|p{8.4cm}|",
+        ["Mã FR", "Mã UC", "Tác nhân chính", "Mô tả yêu cầu chức năng"],
+        fr_rows, font_cmd="\\footnotesize", stretch="1.15", label="tab:fr"))
+
+    out.append(r"""\subsection{Yêu cầu phi chức năng}
+Các yêu cầu phi chức năng xác định chuẩn chất lượng vận hành, bảo mật, toàn vẹn dữ liệu và trải nghiệm người dùng của hệ thống (Bảng~\ref{tab:nfr}).
+""")
+    nfr_rows = [
+        ("NFR-01", "Bảo mật & Phân quyền", "Kiểm soát RBAC 4 vai trò và cô lập tầng (managed_floor) trên mọi API; khóa cứng users.role bằng Trigger; JWT 8h (thu hồi tức thì khi khóa tài khoản); mã hóa CCCD AES-256-GCM và che còn 3 ký tự cuối trên API; kiểm tra magic bytes tệp upload (≤ 5MB); proxy media riêng tư HMAC-SHA256 thời hạn 600s; Helmet CSP, express-rate-limit (xử lý an toàn CF-Connecting-IP); bind 5 cổng Docker vào 127.0.0.1; PostgreSQL dùng role ít đặc quyền phongtrox_app và MongoDB bật --auth."),
+        ("NFR-02", "Toàn vẹn & Bất biến dữ liệu", "Thực thi 6 ràng buộc toàn vẹn (RB1--RB6) trực tiếp tại DBMS PostgreSQL 16 (Partial Unique Index, CHECK, Trigger chặn DELETE trên invoices, payments, utility_readings). Mọi luồng tải tệp lên MinIO có cơ chế Compensating Rollback xóa ảnh mồ côi khi giao dịch PostgreSQL thất bại."),
+        ("NFR-03", "Hiệu năng & Đồng bộ", "Toàn bộ endpoint API trả header Cache-Control: no-store để dữ liệu và huy hiệu (badge) việc cần làm đồng bộ tức thời; sử dụng Text Index trên MongoDB (ticket_timelines) tìm kiếm văn bản nhanh (ví dụ “R32”); giới hạn kích thước JSON 2MB và tệp 5MB."),
+        ("NFR-04", "Khả năng sử dụng & Tiếp cận", "Giao diện 100% tiếng Việt đời thường, ẩn mã UC/mã màn hình/JSON thô; hỗ trợ chỉnh cỡ chữ A−/A/A+ (4 mức) và chế độ tương phản cao; thao tác kéo–thả luôn kèm nút bấm dự phòng và hộp thoại xác nhận cho nghiệp vụ tài chính."),
+        ("NFR-05", "Kiến trúc & Bảo trì", "Tuân thủ mô hình thiết kế 3 tầng (Boundary--Control--Entity/DAO) nhất quán cho toàn bộ 15/15 UC; áp dụng Polyglot Persistence tách bạch dữ liệu giao dịch (PostgreSQL), phi cấu trúc/log (MongoDB) và tệp đa phương tiện (MinIO S3)."),
+        ("NFR-06", "Triển khai & Sẵn sàng", "Đóng gói trọn bộ 4 container bằng Docker Compose kèm healthcheck và tự nạp seed data khi CSDL trống; hỗ trợ công bố demo HTTPS qua Cloudflare Tunnel (deploy/start_cloudflare_tunnel.sh)."),
+        ("NFR-07", "Kiểm toán & Truy vết", "Lưu vết bất biến mọi thao tác quan trọng vào MongoDB (audit_logs, ticket_timelines, room_inspections) có tham chiếu ngược pg_ref_type/pg_ref_id; che thông tin nhạy cảm (mật khẩu, token, chữ ký, CCCD) trong nhật ký lỗi (sanitizeForLog)."),
+        ("NFR-08", "Khả năng kiểm thử", "Cung cấp bộ kiểm thử tự động bao phủ nghiệp vụ/DBMS (tests/test_system.mjs -- 11/11 đạt) và bảo mật (tests/test_security.mjs -- 12/12 đạt), cùng 10 kịch bản kiểm chứng UX giao diện (K1--K10)."),
+    ]
+    out.append(make_longtable("Danh mục yêu cầu phi chức năng của Hệ thống Quản lý Phòng trọ X (NFR-01--NFR-08)",
+        "|p{1.5cm}|p{2.9cm}|p{9.4cm}|",
+        ["Mã NFR", "Nhóm chất lượng", "Tiêu chí yêu cầu và cơ chế đáp ứng"],
+        nfr_rows, font_cmd="\\footnotesize", stretch="1.15", label="tab:nfr"))
+
     out.append(r"""\section{KẾT CHƯƠNG}
-Chương 1 đã xác định mục tiêu, phạm vi, cơ cấu tổ chức (Hình~\ref{fig:hinh11}), sáu quy trình thủ công, các biểu mẫu khảo sát (Bảng~\ref{tab:bm01}--\ref{tab:bm05}) và trách nhiệm của từng vai trò (Bảng~\ref{tab:roles}). Đây là đầu vào trực tiếp để xây dựng các mô hình phân tích ở Chương 2.
+Chương 1 đã xác định mục tiêu, phạm vi, cơ cấu tổ chức (Hình~\ref{fig:hinh11}), sáu quy trình thủ công, các biểu mẫu khảo sát (Bảng~\ref{tab:bm01}--\ref{tab:bm05}), trách nhiệm của từng vai trò (Bảng~\ref{tab:roles}), cùng danh mục 15 yêu cầu chức năng (Bảng~\ref{tab:fr}) và 8 yêu cầu phi chức năng (Bảng~\ref{tab:nfr}). Đây là đầu vào trực tiếp để xây dựng các mô hình phân tích ở Chương 2.
 """)
 
     # ================= CHƯƠNG 2 =================
@@ -1167,7 +1215,7 @@ Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (
          "Thẻ báo giá lớn và chọn bên chịu phí.",
          "Mỗi báo giá hiển thị thành một thẻ lớn gồm ảnh sự cố, bảng vật tư, tổng dự toán nổi bật và 3 nút lớn: Đồng ý (Chủ trọ trả), Đồng ý (Khách chịu phí) và Từ chối."),
         ("UC13", "MHQuanTriHeThong", "Phòng, Giá, Lương \\& NS", ["MH13a_DanhMucPhong.png", "MH13b_BangGiaPhanQuyen.png", "MH13c_LuongNhanVien.png"],
-         "Sơ đồ 4 tầng $\\times$ 4 phòng, phân tầng, xóa TK, trả lương.",
+         "Sơ đồ 4 tầng × 4 phòng, phân tầng, xóa TK, trả lương.",
          "Gồm sơ đồ 16 phòng chia theo 4 tầng (Hình~\\ref{fig:ui13a}), màn hình Tài khoản \\& Nhân sự cho phép sắp xếp tầng quản lý và xóa tài khoản khách (Hình~\\ref{fig:ui13b}), cùng màn hình thanh toán lương nhân viên dạng thẻ gọn (Hình~\\ref{fig:ui13c})."),
         ("UC14", "MHCongViecVanHanh", "Giao việc nhân viên", ["MH14_MHCongViecVanHanh.png", "MH14b_TheoNhanVien.png"],
          "Bảng Kanban 4 cột và chế độ Theo nhân viên.",
@@ -1206,10 +1254,9 @@ Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (
         + "\n\\end{longtable}\n}\n"
     )
 
-    out.append("\\renewcommand{\\thesubsubsection}{3.3.\\arabic{subsubsection}}\n\\setcounter{subsubsection}{0}\n")
     for i, (uc, mh, disp_name, fnames, short_desc, detail_desc) in enumerate(ui_items):
         out.append("\\needspace{7.8cm}\n")
-        out.append(f"\\subsubsection{{{uc} -- Màn hình {tex_esc(mh)} ({disp_name})}}\n")
+        out.append(f"\\subsection{{{uc} -- Màn hình {tex_esc(mh)} ({disp_name})}}\n")
         detail_tex = detail_desc.replace("~\\\\ref", "~\\ref") if "\\\\ref" in detail_desc else detail_desc
         out.append(f"{detail_tex}\\par\\vspace{{3pt}}\n")
         if len(fnames) == 1:
@@ -1224,7 +1271,7 @@ Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (
         else:
             if uc == "UC13":
                 sub_labels = [
-                    ("a", "Phần 1 -- Sơ đồ 16 phòng (4 tầng $\\times$ 4 phòng)"),
+                    ("a", "Phần 1 -- Sơ đồ 16 phòng (4 tầng × 4 phòng)"),
                     ("b", "Phần 2 -- Phân tầng nhân viên và xóa tài khoản khách"),
                     ("c", "Phần 3 -- Thanh toán lương nhân viên (MHLuongNhanVien)"),
                 ]
@@ -1245,14 +1292,13 @@ Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (
                     f"  \\caption{{Giao diện màn hình {tex_esc(mh)} ({uc}) -- {tex_esc(sdesc)}}}\\label{{fig:ui{i+1:02d}{suffix}}}\n"
                     "\\end{figure}\n"
                 )
-    out.append("\\renewcommand{\\thesubsubsection}{\\thesubsection.\\arabic{subsubsection}}\n")
 
     # ================= 3.4 SƠ ĐỒ LỚP MỨC THIẾT KẾ =================
     out.append(r"""\section{SƠ ĐỒ LỚP Ở MỨC THIẾT KẾ}
 Từ Sơ đồ lớp mức phân tích (Hình~\ref{fig:hinh215}) và Mô hình dữ liệu quan hệ (Hình~\ref{fig:hinh31}--\ref{fig:hinh32}), nhóm tinh chỉnh thành Sơ đồ lớp ở mức thiết kế (Hình~\ref{fig:hinh318}) theo các nguyên tắc hướng đối tượng [6], [7]:
 \begin{enumerate}
   \item \textbf{Đóng gói dữ liệu:} Chuyển toàn bộ thuộc tính sang phạm vi riêng tư ({\small\texttt{private}} `$-$') và công khai hóa các phương thức giao tiếp ({\small\texttt{public}} `$+$').
-  \item \textbf{Gộp lớp kế thừa người dùng:} Bốn lớp con của \textit{NguoiDung} ở mức phân tích (\textit{NguoiThueTro}, \textit{NhanVienVanHanh}, \textit{KyThuatVien}, \textit{ChuTro}) được gộp thành một lớp {\small\texttt{User}} duy nhất với thuộc tính {\small\texttt{role : RoleEnum}}. Thiết kế này tương thích trực tiếp với bảng {\small\texttt{users}} trong cơ sở dữ liệu quan hệ và giúp đơn giản hóa việc xác thực, cấp quyền cũng như thay đổi vai trò tài khoản tại UC13.
+  \item \textbf{Gộp lớp kế thừa người dùng:} Bốn lớp con của \textit{NguoiDung} ở mức phân tích (\textit{NguoiThueTro}, \textit{NhanVienVanHanh}, \textit{KyThuatVien}, \textit{ChuTro}) được gộp thành một lớp {\small\texttt{User}} duy nhất với thuộc tính {\small\texttt{role : RoleEnum}}. Thiết kế này tương thích trực tiếp với bảng {\small\texttt{users}} trong cơ sở dữ liệu quan hệ và giúp đơn giản hóa việc xác thực, cấp quyền cũng như phân tầng phụ trách và quản trị tài khoản tại UC13 (vai trò được khóa cứng bằng Trigger).
   \item \textbf{Chuẩn hóa kiểu dữ liệu và tham chiếu:} Chuyển thuộc tính sang kiểu dữ liệu tường minh ({\small\texttt{int}}, {\small\texttt{String}}, {\small\texttt{Decimal}}, {\small\texttt{boolean}}, {\small\texttt{Date}}, {\small\texttt{DateTime}}, {\small\texttt{List<T>}}), hiện thực hóa liên kết bằng tham chiếu đối tượng và tách chi tiết khoản thu {\small\texttt{InvoiceItem}} bằng quan hệ hợp thành Composition ($\blacklozenge$) với {\small\texttt{Invoice}}.
   \item \textbf{Bổ sung các lớp truy cập dữ liệu mở rộng:} Đặt năm lớp truy cập kho dữ liệu phi cấu trúc và lưu trữ tệp ở hàng đáy kèm đường phụ thuộc đi trong hành lang giữa các hàng lớp nhằm tránh chồng cắt.
 \end{enumerate}
@@ -1316,7 +1362,7 @@ Toàn bộ 15 ca sử dụng hệ thống (UC01--UC15) đều được thiết k
              ("Bước 9--14 (nhánh lỗi):", "Khi gửi yêu cầu trên hợp đồng đã thanh lý hoặc không hợp lệ, ContractService.tenantRequestAction() trả cảnh báo về MHThongBao."),
              ("Bước 15--25 (nhánh hợp lệ):", "Cập nhật trạng thái yêu cầu qua ContractDB.updateRequest(), lưu mốc vào InspectionMongoDB, gửi thông báo cho Nhân viên vận hành qua NotificationMongoDB và ghi AuditLogMongoDB."),
          ]),
-        (5, "Xử lý gia hạn, thanh lý Check-out và xác nhận sẵn sàng (UC05 -- Nhân viên vận hành)",
+        (5, "Xử lý gia hạn, thanh lý Check-out và xác nhận sẵn sàng (UC05 -- Chủ trọ, Nhân viên tầng)",
          "Tầng giao diện gồm MHThanhLyTraPhong và MHThongBao. Tầng nghiệp vụ là ContractService gồm approveExtension(nv, id, newEndDate, ok, note), checkOut(nv, id, fees, file) và confirmRoomReady(nv, roomId, note, file). Tầng truy cập dữ liệu gồm MinIOStorage, ContractDB, RoomDB, InspectionMongoDB, NotificationMongoDB và AuditLogMongoDB.",
          "Hinh_3_27_UC05_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Gia hạn, thanh lý và sẵn sàng (UC05)",
          "Hinh_3_28_UC05_Sequence.png", "Sơ đồ tuần tự -- Gia hạn, thanh lý và sẵn sàng (UC05)",
@@ -1430,20 +1476,20 @@ Chương 3 đã trình bày thiết kế cơ sở dữ liệu quan hệ PostgreS
     out.append(make_longtable("Phân bổ trách nhiệm lưu trữ trên kiến trúc đa kho dữ liệu",
         "|p{2.9cm}|p{5.2cm}|p{5.6cm}|",
         ["Kho dữ liệu", "Thành phần lưu trữ", "Vai trò và cơ chế bảo vệ"], [
-            ("PostgreSQL 16 [9]", "12 bảng giao dịch (users, rooms, service_prices, bookings, contracts, utility_readings, invoices, invoice_items, payments, maintenance_tickets, staff_tasks, staff_salaries)", "Lưu trữ dữ liệu giao dịch lõi bảo đảm ACID, chỉ mục duy nhất theo SĐT, ràng buộc CHECK, khóa cứng vai trò và Trigger chặn xóa."),
-            ("MongoDB 7 [10]", "audit_logs, ticket_timelines, room_inspections, notifications", "Lưu dữ liệu phi cấu trúc, mảng vật tư linh hoạt, Text Index tìm kiếm và nhật ký kiểm toán bất biến tham chiếu ngược pg_ref_type/pg_ref_id."),
-            ("MinIO S3 [11]", "Bucket public-rooms và private-evidence", "Lưu trữ hình ảnh phòng và minh chứng nhạy cảm. Bucket riêng tư chỉ cấp Presigned URL thời hạn 600 giây sau khi kiểm tra quyền."),
+            ("PostgreSQL 16 [9]", "12 bảng giao dịch (users, rooms, service_prices, bookings, contracts, utility_readings, invoices, invoice_items, payments, maintenance_tickets, staff_tasks, staff_salaries)", "Lưu trữ dữ liệu giao dịch lõi bảo đảm ACID, tài khoản ứng dụng ít đặc quyền phongtrox_app, mã hóa AES-256-GCM cho CCCD, chỉ mục duy nhất theo SĐT, ràng buộc CHECK, khóa cứng vai trò và Trigger chặn xóa."),
+            ("MongoDB 7 [10]", "audit_logs, ticket_timelines, room_inspections, notifications", "Bật xác thực --auth (tài khoản phongtrox_mongo_app); lưu dữ liệu phi cấu trúc, mảng vật tư linh hoạt, Text Index tìm kiếm và nhật ký kiểm toán bất biến tham chiếu ngược pg_ref_type/pg_ref_id."),
+            ("MinIO S3 [11]", "Bucket public-rooms và private-evidence", "Lưu trữ hình ảnh phòng và minh chứng nhạy cảm. Toàn bộ tệp đi qua proxy Backend (/api/media/private) ký HMAC-SHA256 thời hạn 600 giây (MEDIA_TOKEN_SECRET) sau khi kiểm tra quyền sở hữu, không lộ cổng 9000 hay JWT trên URL."),
         ], font_cmd="\\footnotesize", label="tab:stores", use_fmt=True))
 
     out.append(make_longtable("Danh mục công nghệ và phiên bản triển khai",
         "|p{3.4cm}|p{3.2cm}|p{6.8cm}|",
         ["Thành phần", "Phiên bản / Nền tảng", "Mục đích sử dụng"], [
-            ("Backend API", "Node.js 20, Express", "Xử lý REST API, xác thực JWT, kiểm soát quyền RBAC, cô lập theo tầng và trả header no-store."),
+            ("Backend API", "Node.js 24, Express 4.19", "Xử lý REST API, xác thực JWT (8 giờ), RBAC, cô lập theo tầng, Helmet, express-rate-limit, proxy media HMAC, mã hóa CCCD AES-256-GCM và trả header no-store."),
             ("Frontend Web", "HTML5, CSS3, JavaScript", "Giao diện SPA phân quyền động theo vai trò, bố cục gọn sắc nét kèm số đếm việc cần làm tự động."),
-            ("CSDL quan hệ", "PostgreSQL 16", "Lưu trữ 12 bảng nghiệp vụ, chỉ mục duy nhất có điều kiện và Trigger SQL."),
-            ("CSDL tài liệu", "MongoDB 7", "Lưu nhật ký hoạt động bất biến, tiến trình bảo trì, thông báo và biên bản kiểm kê."),
+            ("CSDL quan hệ", "PostgreSQL 16", "Lưu trữ 12 bảng nghiệp vụ, tài khoản phongtrox_app ít đặc quyền, chỉ mục duy nhất có điều kiện và Trigger SQL."),
+            ("CSDL tài liệu", "MongoDB 7 (--auth)", "Lưu nhật ký hoạt động bất biến, tiến trình bảo trì, thông báo và biên bản kiểm kê có xác thực."),
             ("Kho lưu trữ tệp", "MinIO / RustFS S3", "Lưu trữ 16 ảnh phòng minh họa sạch và ảnh minh chứng riêng tư (biên lai, đồng hồ, bàn giao)."),
-            ("Đóng gói triển khai", "Docker Compose / cục bộ", "Hỗ trợ chạy đồng bộ 4 container Docker hoặc dịch vụ cục bộ tương đương."),
+            ("Đóng gói triển khai", "Docker Compose & Cloudflare Tunnel", "4 container ràng buộc nội bộ 127.0.0.1; hỗ trợ công bố HTTPS qua cloudflared (TRUST_CLOUDFLARED_PROXY)."),
         ], font_cmd="\\footnotesize", label="tab:tech"))
 
     out.append(fig_portrait(
@@ -1458,10 +1504,12 @@ Mã nguồn dự án được tổ chức thành các thư mục rõ ràng:
   \item {\small\texttt{db/init.sql}}: kịch bản khởi tạo 12 bảng (bổ sung {\small\texttt{staff\_salaries}}), ràng buộc duy nhất số điện thoại, ràng buộc {\small\texttt{CHECK}}, chỉ mục và Trigger bảo vệ dữ liệu tài chính và khóa cứng vai trò trên PostgreSQL.
   \item {\small\texttt{backend/src/}}: chia tách theo lớp {\small\texttt{config/}}, {\small\texttt{middleware/}}, {\small\texttt{repositories/}}, {\small\texttt{services/}}, {\small\texttt{routes/}} và {\small\texttt{seed/}}.
   \item {\small\texttt{frontend/}}: giao diện Web tĩnh gồm {\small\texttt{index.html}}, {\small\texttt{css/styles.css}}, {\small\texttt{css/landlord.css}} (thiết kế chữ lớn, kéo--thả, tương phản cao) và các mô-đun {\small\texttt{js/api.js}}, {\small\texttt{js/ui.js}} (thành phần dùng chung: hộp xác nhận, hoàn tác, tải ảnh kéo--thả, bảng dịch tiếng Việt), {\small\texttt{js/app.js}}, {\small\texttt{js/views/}}.
-  \item {\small\texttt{tests/}}: kịch bản kiểm thử tự động {\small\texttt{test\_system.mjs}} và kịch bản chụp ảnh giao diện {\small\texttt{capture\_screenshots.mjs}}.
-  \item {\small\texttt{docker-compose.yml}}: cấu hình khởi chạy 4 container gồm dịch vụ PostgreSQL (cổng 5433 ánh xạ ra ngoài), MongoDB (cổng 27018), MinIO (cổng 9000/9001) và máy chủ ứng dụng Web (cổng 8080).
+  \item {\small\texttt{.env.example}}: mẫu cấu hình biến môi trường (thông tin đăng nhập riêng cho PostgreSQL/MongoDB/MinIO, các khóa 64-hex {\small\texttt{JWT\_SECRET}}, {\small\texttt{MEDIA\_TOKEN\_SECRET}}, {\small\texttt{CCCD\_ENCRYPTION\_KEY}} và {\small\texttt{DEMO\_DEFAULT\_PASSWORD}}).
+  \item {\small\texttt{deploy/}}: kịch bản {\small\texttt{start\_cloudflare\_tunnel.sh}} và tệp {\small\texttt{docker-compose.tunnel.yml}} công bố ứng dụng qua Cloudflare Tunnel mà không cần mở cổng router.
+  \item {\small\texttt{tests/}}: kịch bản kiểm thử nghiệp vụ {\small\texttt{test\_system.mjs}} (11/11), kiểm thử bảo mật {\small\texttt{test\_security.mjs}} (12/12) và kịch bản chụp ảnh giao diện {\small\texttt{capture\_screenshots.mjs}}.
+  \item {\small\texttt{docker-compose.yml}}: cấu hình khởi chạy 4 container ràng buộc chặt trên {\small\texttt{127.0.0.1}} gồm PostgreSQL (5433), MongoDB bật {\small\texttt{--auth}} (27018), MinIO (9000/9001) và máy chủ Web Backend Node.js 24 (8080).
 \end{itemize}
-Để khởi chạy toàn bộ hệ thống trên máy cục bộ có cài đặt Docker, người vận hành mở cửa sổ dòng lệnh tại thư mục gốc dự án và thực hiện lệnh {\small\texttt{docker compose up -d --build}}. Khi máy chủ khởi động lần đầu, dữ liệu mẫu và ảnh minh họa sẽ tự động được nạp vào ba kho dữ liệu; để chạy lại bộ kiểm thử, chuyển vào thư mục {\small\texttt{tests}} và thực hiện lệnh {\small\texttt{node test\_system.mjs}}.
+Để khởi chạy toàn bộ hệ thống trên máy cục bộ có cài đặt Docker, người vận hành sao chép {\small\texttt{.env.example}} thành {\small\texttt{.env}}, điền các mật khẩu mạnh và khóa 64-hex, sau đó chạy {\small\texttt{docker compose up -d --build}}. Khi muốn chia sẻ demo ra Internet qua HTTPS, chạy thêm {\small\texttt{./deploy/start\_cloudflare\_tunnel.sh}} (hoặc {\small\texttt{docker compose -f docker-compose.yml -f deploy/docker-compose.tunnel.yml up -d}}). Khi máy chủ khởi động lần đầu, dữ liệu mẫu và ảnh minh họa sẽ tự động được nạp vào ba kho dữ liệu; để chạy lại bộ kiểm thử, chuyển vào thư mục {\small\texttt{tests}} và thực hiện {\small\texttt{node test\_system.mjs}} cùng {\small\texttt{node test\_security.mjs}}.
 
 \section{DỮ LIỆU THỰC NGHIỆM}
 Bộ dữ liệu mẫu dùng để thực nghiệm và minh họa trên các màn hình ở Chương 3 và Chương 4 được thống kê tại Bảng~\ref{tab:seed} (trạng thái và thời gian chờ phòng P203 được đồng bộ khớp với ảnh chụp màn hình UC05 và Dashboard).
@@ -1469,7 +1517,7 @@ Bộ dữ liệu mẫu dùng để thực nghiệm và minh họa trên các mà
     out.append(make_longtable("Tổng hợp dữ liệu thực nghiệm bảo vệ đồ án nạp sẵn trong hệ thống",
         "|p{3.4cm}|p{10.5cm}|",
         ["Nhóm dữ liệu", "Chi tiết dữ liệu mẫu"], [
-            ("Tài khoản (20)", "1 Chủ trọ (landlord), 4 Nhân viên phụ trách tầng 1--4 (staff1--staff4), 2 Kỹ thuật viên (tech1, tech2), 8 Khách đang thuê (tenant101--tenant402), 3 Khách trong quy trình đặt phòng 4 bước (khach_xem1, khach_chot3, khach_dongdau4) và 2 Khách mới chưa thuê (khach_moi1, khach_moi2). Mỗi tài khoản dùng 1 SĐT riêng biệt; mật khẩu mẫu: 123456 (băm bcrypt)."),
+            ("Tài khoản (20)", "1 Chủ trọ (landlord), 4 Nhân viên phụ trách tầng 1--4 (staff1--staff4), 2 Kỹ thuật viên (tech1, tech2), 8 Khách đang thuê (tenant101--tenant402), 3 Khách trong quy trình đặt phòng 4 bước (khach_xem1, khach_chot3, khach_dongdau4) và 2 Khách mới chưa thuê (khach_moi1, khach_moi2). Mỗi tài khoản dùng 1 SĐT riêng biệt; mật khẩu mẫu cấu hình qua biến DEMO_DEFAULT_PASSWORD trong .env (băm bcrypt, không dùng 123456)."),
             ("Phòng trọ (16)", "Mô hình 4 tầng × 4 phòng, chừa đúng 1 phòng trống mỗi tầng để kiểm thử trực tiếp (P104, P204, P304, P404). Các phòng còn lại phủ đủ trạng thái: 8 phòng Đang thuê (P*01, P*02), 3 phòng Đang giữ chỗ (P103 chờ dẫn xem, P303 chờ điền hồ sơ, P403 chờ Chủ trọ đóng dấu) và 1 phòng Đang chuẩn bị (P203)."),
             ("Hợp đồng (9)", "6 hợp đồng đang hiệu lực (P101, P102, P201, P202, P302, P402), 1 hợp đồng xin gia hạn (P301), 1 hợp đồng xin trả phòng có nợ hóa đơn để kiểm thử trừ cọc (P401) và 1 hợp đồng đã thanh lý (P203)."),
             ("Điện nước & Hóa đơn", "5 đơn giá dịch vụ; 7 bản ghi chỉ số điện nước (riêng P302 có kỳ 11/2026 để kiểm thử ghi mới kỳ 12/2026); 6 hóa đơn đại diện đủ tình huống: đã thu (P101 kỳ 11), chờ đối soát Online (P101 kỳ 12), chờ xác nhận Tiền mặt (P102), quá hạn nhắc nợ (P201), chờ đóng (P202, P401)."),
@@ -1528,7 +1576,7 @@ FOR EACH ROW EXECUTE FUNCTION prevent_delete_financial_records();
 \end{minipage}
 
 \section{CÀI ĐẶT ỨNG DỤNG}
-Tầng ứng dụng kiểm tra định dạng MIME (JPEG, PNG, WEBP, PDF) và dung lượng tối đa 5MB trước khi lưu tệp lên MinIO [11]. Bucket {\small\texttt{private-\allowbreak{}evidence}} đặt chế độ riêng tư; mọi yêu cầu xem ảnh đều qua lớp xác thực quyền sở hữu trước khi ký liên kết tạm thời hạn 600 giây. Đoạn mã 4.2 minh họa cơ chế tách riêng giao dịch PostgreSQL và việc ghi nhật ký MongoDB để hoàn tác xóa tệp trên MinIO khi bất kỳ bước nào trong giao dịch PostgreSQL (tạo chỉ số hoặc lập hóa đơn) thất bại, tránh tồn tại tệp mồ côi:
+Tầng ứng dụng kiểm tra cả định dạng khai báo MIME lẫn chữ ký nội dung thực tế (\textit{magic bytes}: JPEG, PNG, WEBP, PDF) và dung lượng tối đa 5MB trước khi lưu tệp lên MinIO [11]. Bucket {\small\texttt{private-\allowbreak{}evidence}} đặt chế độ riêng tư; toàn bộ ảnh nhạy cảm được truyền qua proxy Backend ({\small\texttt{/api/media/private}}) sử dụng chữ ký HMAC-SHA256 ({\small\texttt{MEDIA\_TOKEN\_SECRET}}) có thời hạn 600 giây sau khi kiểm tra quyền sở hữu, không lộ cổng 9000 hoặc JWT trên URL. Dữ liệu CCCD được mã hóa bằng AES-256-GCM (IV ngẫu nhiên mỗi lần mã hóa) khi lưu DB và chỉ trả về 3 chữ số cuối trên API; toàn bộ 5 cổng Docker ràng buộc chặt vào {\small\texttt{127.0.0.1}}. Đoạn mã 4.2 minh họa cơ chế tách riêng giao dịch PostgreSQL và việc ghi nhật ký MongoDB để hoàn tác xóa tệp trên MinIO khi bất kỳ bước nào trong giao dịch PostgreSQL (tạo chỉ số hoặc lập hóa đơn) thất bại, tránh tồn tại tệp mồ côi:
 
 \vspace{6pt}
 \noindent\begin{minipage}{\textwidth}
@@ -1577,7 +1625,7 @@ return result;
 \end{itemize}
 
 \section{KẾT QUẢ THỰC NGHIỆM}
-Hình~\ref{fig:hinh42}--\ref{fig:hinh44} minh họa cửa sổ Hồ sơ chi tiết trực quan (hóa đơn và phiếu bảo trì) cùng kết quả tìm kiếm phi cấu trúc theo từ khóa “R32” trên MongoDB; Hình~\ref{fig:hinh45} ghi nhận kết quả chạy bộ kiểm thử tự động mới nhất gồm 11/11 kịch bản đạt (cô lập 4 tầng, quy trình đặt phòng 4 bước, 1 SĐT/1 tài khoản, thu tiền Online/Tiền mặt, điều phối và duyệt sửa chữa, trả lương nhân viên, phân tầng, xóa tài khoản khách và khóa Trigger SQL). Bảng~\ref{tab:ux} tổng hợp 10 kịch bản kiểm chứng thực tế trên giao diện Web.
+Hình~\ref{fig:hinh42}--\ref{fig:hinh44} minh họa cửa sổ Hồ sơ chi tiết trực quan (hóa đơn và phiếu bảo trì) cùng kết quả tìm kiếm phi cấu trúc theo từ khóa “R32” trên MongoDB; Hình~\ref{fig:hinh45} ghi nhận kết quả chạy bộ kiểm thử nghiệp vụ tự động {\small\texttt{tests/test\_system.mjs}} gồm 11/11 kịch bản đạt (cô lập 4 tầng, quy trình đặt phòng 4 bước, 1 SĐT/1 tài khoản, thu tiền Online/Tiền mặt, điều phối và duyệt sửa chữa, trả lương nhân viên, phân tầng, xóa tài khoản khách và khóa Trigger SQL). Ngoài ra, bộ kiểm thử bảo mật {\small\texttt{tests/test\_security.mjs}} cũng đạt 12/12 hạng mục (ràng buộc cổng {\small\texttt{127.0.0.1}}, xác thực MongoDB, quyền tối thiểu PostgreSQL, mã hóa CCCD AES-256-GCM, xoay mật khẩu demo, che CCCD trên API, JWT 8 giờ và thu hồi khi khóa TK, Helmet, kiểm tra {\small\texttt{magic bytes}}, proxy media HMAC, giới hạn tốc độ {\small\texttt{CF-Connecting-IP}} và {\small\texttt{npm audit}} trên Node.js 24 không còn lỗ hổng mức cao/nghiêm trọng). Bảng~\ref{tab:ux} tổng hợp 10 kịch bản kiểm chứng thực tế trên giao diện Web.
 """)
 
     out.append(fig_portrait(
@@ -1708,7 +1756,7 @@ if __name__ == "__main__":
         "/opt/homebrew/bin/tectonic",
     ]
     tectonic_bin = next((p for p in tectonic_candidates if p and os.path.exists(p)), "tectonic")
-    cmd = [tectonic_bin, "--outdir", BASE, TEX_PATH]
+    cmd = [tectonic_bin, "--outdir", OUT_DIR, TEX_PATH]
     print("Running:", " ".join(cmd))
     res = subprocess.run(cmd, cwd=TEX_DIR, capture_output=True, text=True)
     print("STDOUT:\n", res.stdout[-2500:])
@@ -1720,5 +1768,5 @@ if __name__ == "__main__":
         print(f"WARNINGS ({len(warn_lines)}):")
         for wl in warn_lines[:40]:
             print("  ", wl)
-    pdf_path = os.path.join(BASE, "BaoCao_PTTKHDT_QuanLyPhongTroX.pdf")
+    pdf_path = os.path.join(OUT_DIR, "BaoCao_PTTKHDT_QuanLyPhongTroX.pdf")
     print(f"SUCCESS! Compiled {pdf_path} ({os.path.getsize(pdf_path):,} bytes)")
