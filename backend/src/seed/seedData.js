@@ -177,8 +177,12 @@ async function seedIfNeeded() {
     done_ac_p101: await uploadSeedFile(env.PRIVATE_BUCKET, 'maintenance/done/done_ac_p101.png', 'done_ac_p101.png'),
   };
 
-  // 2. Users (password: 123456 for all, every phone unique)
-  const pw = await bcrypt.hash('123456', 10);
+  // 2. Users (password read from DEMO_DEFAULT_PASSWORD in .env, never hardcoded)
+  const demoPassword = String(env.DEMO_DEFAULT_PASSWORD || '').trim();
+  if (demoPassword.length < 8) {
+    throw new Error('DEMO_DEFAULT_PASSWORD phải được cấu hình trong .env và có tối thiểu 8 ký tự trước khi seed.');
+  }
+  const pw = await bcrypt.hash(demoPassword, 10);
   const insertUser = async (u, full, phone, email, cccd, role, managedFloor = null, baseSalary = 7000000) => {
     const res = await pgPool.query(
       `INSERT INTO users (username, password_hash, full_name, phone, email, cccd, role, managed_floor, base_salary)

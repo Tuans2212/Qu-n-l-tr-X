@@ -555,17 +555,44 @@ Views.MHQuanLyTaiKhoan = async function (container) {
   });
 
   container.querySelectorAll('[data-reset-pw]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const ok = await UI.confirm({
-        title: `Đặt lại mật khẩu cho ${btn.dataset.uname}?`,
-        message: 'Mật khẩu sẽ được đặt lại về mặc định: 123456',
-        okText: 'Đặt lại mật khẩu',
+    btn.addEventListener('click', () => {
+      const bd = document.createElement('div');
+      bd.className = 'modal-backdrop';
+      bd.innerHTML = `
+        <div class="modal-panel modal-md" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <h2 class="modal-title">Đặt lại mật khẩu cho ${esc(btn.dataset.uname)}</h2>
+            <button type="button" class="btn btn-outline" data-close-rp>Đóng</button>
+          </div>
+          <form id="frmResetPw" class="modal-body-scroll" novalidate>
+            <div class="form-row">
+              <label for="txtResetNewPw">Mật khẩu mới (tối thiểu 8 ký tự)</label>
+              <input id="txtResetNewPw" type="password" placeholder="Nhập mật khẩu mới mạnh" autocomplete="new-password" />
+            </div>
+            <div class="flex-row" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-outline" data-close-rp>Hủy</button>
+              <button type="submit" class="btn btn-success">${UI.icon('check')}<span>Lưu mật khẩu mới</span></button>
+            </div>
+          </form>
+        </div>
+      `;
+      const close = () => bd.remove();
+      bd.querySelectorAll('[data-close-rp]').forEach((b) => b.addEventListener('click', close));
+      bd.addEventListener('click', (e) => { if (e.target === bd) close(); });
+      bd.querySelector('#frmResetPw').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const new_password = bd.querySelector('#txtResetNewPw').value.trim();
+        if (new_password.length < 8) {
+          return UI.toast('Mật khẩu mới phải có tối thiểu 8 ký tự.', 'err');
+        }
+        try {
+          const res = await API.post(`/api/admin/users/${btn.dataset.resetPw}/reset-password`, { new_password });
+          UI.toast(res.message, 'ok');
+          close();
+        } catch (err) { UI.toast(UI.errorText(err), 'err'); }
       });
-      if (!ok) return;
-      try {
-        const res = await API.post(`/api/admin/users/${btn.dataset.resetPw}/reset-password`, { new_password: '123456' });
-        UI.toast(res.message, 'ok');
-      } catch (err) { UI.toast(UI.errorText(err), 'err'); }
+      document.body.appendChild(bd);
+      bd.querySelector('#txtResetNewPw').focus();
     });
   });
 
@@ -610,8 +637,8 @@ Views.MHQuanLyTaiKhoan = async function (container) {
             </select>
           </div>
           <div class="form-row">
-            <label for="txtNewPassword">Mật khẩu ban đầu</label>
-            <input id="txtNewPassword" type="text" value="123456" />
+            <label for="txtNewPassword">Mật khẩu ban đầu (tối thiểu 8 ký tự)</label>
+            <input id="txtNewPassword" type="password" placeholder="Tối thiểu 8 ký tự" autocomplete="new-password" />
           </div>
           <div class="flex-row" style="justify-content:flex-end;">
             <button type="button" class="btn btn-outline" data-close-u>Quay lại</button>
@@ -636,9 +663,10 @@ Views.MHQuanLyTaiKhoan = async function (container) {
       const username = bd.querySelector('#txtNewUsername').value.trim();
       const phone = bd.querySelector('#txtNewPhone').value.trim();
       const managed_floor = selectedRole === 'staff' ? Number(bd.querySelector('#cbbNewFloor').value) : null;
-      const password = bd.querySelector('#txtNewPassword').value.trim() || '123456';
+      const password = bd.querySelector('#txtNewPassword').value.trim();
       if (!full_name) return UI.toast('Vui lòng nhập họ và tên.', 'err');
       if (!username) return UI.toast('Vui lòng nhập tên đăng nhập.', 'err');
+      if (password.length < 8) return UI.toast('Mật khẩu ban đầu phải có tối thiểu 8 ký tự.', 'err');
       try {
         const res = await API.post('/api/admin/users', { full_name, username, phone, password, role: selectedRole, managed_floor });
         UI.toast(res.message || 'Đã tạo tài khoản mới.', 'ok');

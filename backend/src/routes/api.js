@@ -983,7 +983,11 @@ router.post('/admin/users', requireAuth, requireRole(['landlord']), asyncHandler
       throw httpError(409, 'Số điện thoại này đã được dùng cho một tài khoản khác.', 'DUPLICATE_PHONE');
     }
   }
-  const password_hash = await bcrypt.hash(password || '123456', 10);
+  const rawPassword = String(password || '').trim();
+  if (rawPassword.length < 8) {
+    throw httpError(400, 'Vui lòng nhập mật khẩu ban đầu tối thiểu 8 ký tự.');
+  }
+  const password_hash = await bcrypt.hash(rawPassword, 10);
   const user = await UserDB.create({
     username: username.trim(),
     password_hash,
@@ -1155,9 +1159,9 @@ router.patch('/admin/users/:id/toggle-active', requireAuth, requireRole(['landlo
 router.post('/admin/users/:id/reset-password', requireAuth, requireRole(['landlord']), asyncHandler(async (req, res) => {
   const existing = await UserDB.findById(parseId(req.params.id, 'Mã tài khoản'));
   if (!existing) throw httpError(404, 'Không tìm thấy tài khoản.');
-  const newPassword = String(req.body?.new_password || '123456').trim();
-  if (newPassword.length < 6) {
-    throw httpError(400, 'Mật khẩu mới phải có tối thiểu 6 ký tự.');
+  const newPassword = String(req.body?.new_password || '').trim();
+  if (newPassword.length < 8) {
+    throw httpError(400, 'Mật khẩu mới phải có tối thiểu 8 ký tự.');
   }
   const hash = await bcrypt.hash(newPassword, 10);
   const user = await UserDB.updatePassword(existing.id, hash);

@@ -10,22 +10,44 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-const BASE = 'http://localhost:8080';
+const BASE = 'http://127.0.0.1:8080';
 const OUT_TERM = path.join(ROOT, 'report_assets', 'screenshots', 'test_results.png');
 const OUT_JSON = path.join(__dirname, 'test_results.json');
 const SEED_METER = path.join(ROOT, 'backend', 'seed_assets', 'meter_p101_2026_11.png');
 
+// Load .env silently without printing any secrets
+const ENV_FILE = path.join(ROOT, '.env');
+if (fs.existsSync(ENV_FILE)) {
+  for (const raw of fs.readFileSync(ENV_FILE, 'utf8').split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eq = line.indexOf('=');
+    if (eq > 0 && process.env[line.slice(0, eq)] === undefined) {
+      process.env[line.slice(0, eq)] = line.slice(eq + 1);
+    }
+  }
+}
+
+const DEMO_PW = process.env.DEMO_DEFAULT_PASSWORD || '';
+const PG_ADMIN_USER = process.env.PG_ADMIN_USER || 'phongtrox_admin';
+const PG_ADMIN_PASSWORD = process.env.PG_ADMIN_PASSWORD || '';
+const PG_DATABASE = process.env.PG_DATABASE || 'phongtrox';
+
 const PSQL_PATH = fs.existsSync('C:\\Users\\PC\\techcore_local\\pgsql\\pgsql\\bin\\psql.exe')
   ? 'C:\\Users\\PC\\techcore_local\\pgsql\\pgsql\\bin\\psql.exe'
-  : 'psql';
+  : null;
 const CHROME_CANDIDATES = [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
 ];
 const CHROME_PATH = CHROME_CANDIDATES.find((p) => fs.existsSync(p));
 
-const { MinIOStorage } = require(path.join(ROOT, 'backend', 'src', 'repositories', 'MinIOStorage.js'));
-const envCfg = require(path.join(ROOT, 'backend', 'src', 'config', 'env.js'));
+let MinIOStorage = null;
+try {
+  ({ MinIOStorage } = require(path.join(ROOT, 'backend', 'src', 'repositories', 'MinIOStorage.js')));
+} catch {
+  MinIOStorage = null;
+}
 
 const results = [];
 const termLines = [
@@ -42,14 +64,21 @@ function record(id, category, name, expected, actual, passed) {
 }
 
 function runPsql(sql) {
+  if (PSQL_PATH) {
+    return execFileSync(
+      PSQL_PATH,
+      ['-h', '127.0.0.1', '-p', String(process.env.PG_PORT || 5433), '-U', PG_ADMIN_USER, '-d', PG_DATABASE, '-v', 'ON_ERROR_STOP=1', '-t', '-A', '-c', sql],
+      { encoding: 'utf8', env: { ...process.env, PGPASSWORD: PG_ADMIN_PASSWORD }, stdio: 'pipe' }
+    ).trim();
+  }
   return execFileSync(
-    PSQL_PATH,
-    ['-h', '127.0.0.1', '-p', String(envCfg.PG_PORT), '-U', envCfg.PG_USER, '-d', envCfg.PG_DATABASE, '-v', 'ON_ERROR_STOP=1', '-t', '-A', '-c', sql],
-    { encoding: 'utf8', env: { ...process.env, PGPASSWORD: envCfg.PG_PASSWORD }, stdio: 'pipe' }
+    'docker',
+    ['exec', '-e', `PGPASSWORD=${PG_ADMIN_PASSWORD}`, 'phongtrox-postgres', 'psql', '-h', '127.0.0.1', '-U', PG_ADMIN_USER, '-d', PG_DATABASE, '-v', 'ON_ERROR_STOP=1', '-t', '-A', '-c', sql],
+    { encoding: 'utf8', stdio: 'pipe' }
   ).trim();
 }
 
-async function login(username, password = '123456') {
+async function login(username, password = DEMO_PW) {
   const res = await fetch(`${BASE}/api/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -195,8 +224,8 @@ async function main() {
   record('T11', 'Phan tang & Xoa', 'Chu phan tang nhan vien & xoa tai khoan khach', '200/403/200', `fl=${rFloorPatch.status} delStaff=${rDelStaffDeny.status} delTenant=${rDelOk.status}`, rFloorPatch.status === 200 && rDelStaffDeny.status === 403 && rDelOk.status === 200);
 
   // 13. Restore demo dataset cleanly (keep P104, P204, P304, P404 as TRONG & 2026-12 salaries unpaid)
-  if (rRead.data.uploaded_key) await MinIOStorage.removeObject(rRead.data.uploaded_key);
-  if (rTechDone.data.ticket?.completion_photo_key) await MinIOStorage.removeObject(rTechDone.data.ticket.completion_photo_key);
+  if (MinIOStorage && rRead.data.uploaded_key) await MinIOStorage.removeObject(rRead.data.uploaded_key);
+  if (MinIOStorage && rTechDone.data.ticket?.completion_photo_key) await MinIOStorage.removeObject(rTechDone.data.ticket.completion_photo_key);
   runPsql(`
     DROP TRIGGER IF EXISTS trg_no_delete_payments ON payments;
     DROP TRIGGER IF EXISTS trg_no_delete_invoices ON invoices;

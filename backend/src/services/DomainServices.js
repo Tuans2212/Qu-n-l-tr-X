@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const env = require('../config/env');
 const { withPgTransaction, pgPool } = require('../config/databases');
@@ -419,7 +420,8 @@ class BookingService {
           let username = `khach_${suffix}`;
           const clash = await UserDB.findByUsername(username, client);
           if (clash) username = `khach_${suffix}_${Math.floor(1000 + Math.random() * 9000)}`;
-          const password_hash = await bcrypt.hash('123456', 10);
+          const randomPwd = crypto.randomBytes(9).toString('base64url');
+          const password_hash = await bcrypt.hash(randomPwd, 10);
           tenant = await UserDB.create(
             {
               username,
@@ -601,7 +603,8 @@ class ContractService {
           if (clash) {
             username = `khach_${suffix}_${Math.floor(1000 + Math.random() * 9000)}`;
           }
-          const password_hash = await bcrypt.hash('123456', 10);
+          const randomPwd = crypto.randomBytes(9).toString('base64url');
+          const password_hash = await bcrypt.hash(randomPwd, 10);
           tenant = await UserDB.create(
             {
               username,
