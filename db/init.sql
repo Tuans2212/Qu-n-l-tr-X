@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS users (
     full_name       VARCHAR(120) NOT NULL,
     phone           VARCHAR(20),
     email           VARCHAR(120),
-    cccd            VARCHAR(20),
+    cccd            TEXT,
     role            VARCHAR(20) NOT NULL CHECK (role IN ('tenant', 'staff', 'technician', 'landlord')),
     managed_floor   INTEGER CHECK (managed_floor IS NULL OR managed_floor BETWEEN 1 AND 4),
     base_salary     NUMERIC(12,0) NOT NULL DEFAULT 7000000 CHECK (base_salary >= 0),

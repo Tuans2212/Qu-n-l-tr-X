@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const env = require('../config/env');
 const { pgPool } = require('../config/databases');
+const { presentUser } = require('../utils/crypto');
 
 function signToken(user) {
   return jwt.sign(
@@ -40,7 +41,7 @@ async function requireAuth(req, res, next) {
         message: 'Phiên đăng nhập không hợp lệ hoặc tài khoản đã bị khóa.',
       });
     }
-    req.user = rows[0];
+    req.user = presentUser(rows[0]);
     return next();
   } catch (err) {
     return res.status(401).json({

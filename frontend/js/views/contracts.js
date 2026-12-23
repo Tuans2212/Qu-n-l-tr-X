@@ -185,7 +185,7 @@ Views.MHLapHopDong = async function (container) {
                   <span class="chip chip-gray">Phòng ${esc(b.room_code)} (Tầng ${b.floor})</span>
                   ${badge(b.status)}
                 </div>
-                <div class="search-card-title">${esc(info.full_name || b.guest_name)} – CCCD: ${esc(info.cccd || '—')} – SĐT: ${esc(info.phone || b.guest_phone)}</div>
+                <div class="search-card-title">${esc(info.full_name || b.guest_name)} – CCCD: <span data-cccd-text="${b.id}">${esc(info.cccd || '—')}</span> ${info.cccd ? `<button type="button" class="btn btn-outline" style="min-height:26px;padding:2px 8px;font-size:12px;vertical-align:middle;" data-reveal-cccd="${b.id}">Xem đủ</button>` : ''} – SĐT: ${esc(info.phone || b.guest_phone)}</div>
                 <div class="search-card-sub">
                   Địa chỉ: ${esc(info.permanent_address || '—')} · Thời hạn: <b>${fmtDate(info.start_date)} → ${fmtDate(info.end_date)}</b> · Giá thuê: <b>${fmtMoney(b.base_rent)}/tháng</b>
                 </div>
@@ -247,7 +247,7 @@ Views.MHLapHopDong = async function (container) {
               <label for="cbbTaiKhoanKhach">Liên kết tài khoản khách đã đăng ký (tùy chọn)</label>
               <select id="cbbTaiKhoanKhach">
                 <option value="">Tự tạo tài khoản mới theo SĐT</option>
-                ${(data.tenants || []).map((t) => `<option value="${t.id}" data-name="${esc(t.full_name)}" data-phone="${esc(t.phone || '')}" data-cccd="${esc(t.cccd || '')}">${esc(t.full_name)} (${esc(t.username)}${t.phone ? ' – ' + esc(t.phone) : ''})</option>`).join('')}
+                ${(data.tenants || []).map((t) => `<option value="${t.id}" data-name="${esc(t.full_name)}" data-phone="${esc(t.phone || '')}" data-cccd-masked="${esc(t.cccd || '')}" data-has-cccd="${t.has_cccd ? '1' : '0'}">${esc(t.full_name)} (${esc(t.username)}${t.phone ? ' – ' + esc(t.phone) : ''})</option>`).join('')}
               </select>
             </div>
             <div class="form-row">
@@ -361,7 +361,10 @@ Views.MHLapHopDong = async function (container) {
       const phoneInp = container.querySelector('#txtSoDienThoai');
       if (!roomSel.value) return focusEl(roomSel, 'Vui lòng chọn phòng cần bàn giao.');
       if (!nameInp.value.trim()) return focusEl(nameInp, 'Vui lòng nhập họ và tên người thuê.');
-      if (!cccdInp.value.trim()) return focusEl(cccdInp, 'Vui lòng nhập số căn cước công dân của người thuê.');
+      const selAcc = container.querySelector('#cbbTaiKhoanKhach');
+      const selectedAccOpt = selAcc ? selAcc.selectedOptions[0] : null;
+      const hasSavedCccd = selectedAccOpt && selectedAccOpt.value && selectedAccOpt.dataset.hasCccd === '1';
+      if (!cccdInp.value.trim() && !hasSavedCccd) return focusEl(cccdInp, 'Vui lòng nhập số căn cước công dân của người thuê.');
       if (!phoneInp.value.trim()) return focusEl(phoneInp, 'Vui lòng nhập số điện thoại liên hệ.');
       return true;
     }
@@ -436,10 +439,19 @@ Views.MHLapHopDong = async function (container) {
   if (selTenantAcc) {
     selTenantAcc.addEventListener('change', () => {
       const opt = selTenantAcc.selectedOptions[0];
-      if (!opt || !opt.value) return;
+      const cccdInp = container.querySelector('#txtCCCD');
+      if (!opt || !opt.value) {
+        if (cccdInp) cccdInp.placeholder = 'Ví dụ: 079200012345';
+        return;
+      }
       if (opt.dataset.name) container.querySelector('#txtHoTenKhach').value = opt.dataset.name;
       if (opt.dataset.phone) container.querySelector('#txtSoDienThoai').value = opt.dataset.phone;
-      if (opt.dataset.cccd) container.querySelector('#txtCCCD').value = opt.dataset.cccd;
+      if (cccdInp) {
+        cccdInp.value = '';
+        cccdInp.placeholder = opt.dataset.hasCccd === '1'
+          ? `Đã lưu (${opt.dataset.cccdMasked || '***'}) – để trống nếu giữ nguyên`
+          : 'Ví dụ: 079200012345';
+      }
     });
   }
 
@@ -502,6 +514,23 @@ Views.MHLapHopDong = async function (container) {
         UI.toast(res.message, 'ok');
         Views.MHLapHopDong(container);
       } catch (err) { UI.toast(UI.errorText(err), 'err'); }
+    });
+  });
+
+  container.querySelectorAll('[data-reveal-cccd]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.revealCccd;
+      const span = container.querySelector(`[data-cccd-text="${id}"]`);
+      if (!span) return;
+      try {
+        btn.disabled = true;
+        const res = await API.get(`/api/contracts/bookings/${id}/cccd`);
+        span.textContent = res.cccd || '—';
+        btn.textContent = 'Đã hiện';
+      } catch (err) {
+        btn.disabled = false;
+        UI.toast(UI.errorText(err), 'err');
+      }
     });
   });
 

@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Pool } = require('pg');
+const crypto = require('crypto');
 
 // Load .env from repo root without printing any values
 function loadDotEnvIfPresent() {
@@ -177,7 +178,37 @@ async function ensureSchemaUpgrades(pool) {
     `);
   }
 
+  // 10. Change users.cccd to TEXT for AES-256-GCM ciphertext storage
+  await pool.query(`ALTER TABLE users ALTER COLUMN cccd TYPE TEXT`);
+
   console.log('[Migrate] Applied idempotent schema upgrades & triggers.');
+}
+
+async function migratePlaintextCccd(pool) {
+  const { encryptCccd, isEncryptedCccd } = require('../utils/crypto');
+
+  // Migrate users.cccd
+  const userRows = await pool.query(`SELECT id, cccd FROM users WHERE cccd IS NOT NULL AND cccd <> ''`);
+  let usersMigrated = 0;
+  for (const row of userRows.rows) {
+    if (!isEncryptedCccd(row.cccd)) {
+      await pool.query(`UPDATE users SET cccd = $2 WHERE id = $1`, [row.id, encryptCccd(row.cccd)]);
+      usersMigrated++;
+    }
+  }
+
+  // Migrate bookings.tenant_info_json.cccd
+  const bkRows = await pool.query(`SELECT id, tenant_info_json FROM bookings WHERE tenant_info_json IS NOT NULL AND tenant_info_json ? 'cccd'`);
+  let bookingsMigrated = 0;
+  for (const row of bkRows.rows) {
+    const info = row.tenant_info_json || {};
+    if (info.cccd && !isEncryptedCccd(String(info.cccd))) {
+      const updated = { ...info, cccd: encryptCccd(String(info.cccd)) };
+      await pool.query(`UPDATE bookings SET tenant_info_json = $2::jsonb WHERE id = $1`, [row.id, JSON.stringify(updated)]);
+      bookingsMigrated++;
+    }
+  }
+  console.log(`[Migrate] Encrypted legacy CCCD records: users=${usersMigrated}, bookings=${bookingsMigrated}.`);
 }
 
 async function ensureLeastPrivilegeAppRole(pool, { dbName, adminUser, appUser, appPassword }) {
@@ -239,6 +270,7 @@ async function main() {
   try {
     await pool.query('SELECT 1');
     await ensureSchemaUpgrades(pool);
+    await migratePlaintextCccd(pool);
     await ensureLeastPrivilegeAppRole(pool, { dbName: database, adminUser, appUser, appPassword });
     console.log('[Migrate] Done.');
   } finally {

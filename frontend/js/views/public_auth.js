@@ -31,7 +31,7 @@ Views.MHDatGiuCho = async function (container) {
                 <form class="form-grid mt-12" data-fill-info-form="${b.id}" style="background:#f0f9fb;border:1px solid #bae6fd;border-radius:10px;padding:12px;">
                   <div class="form-row full"><strong style="color:var(--primary-dark);">Bạn đã chốt phòng! Vui lòng điền đủ thông tin để Chủ trọ đóng dấu hợp đồng:</strong></div>
                   <div class="form-row"><label>Họ và tên</label><input name="full_name" value="${esc(App.user.full_name || '')}" required /></div>
-                  <div class="form-row"><label>Số CCCD (9–12 số)</label><input name="cccd" value="${esc(App.user.cccd || '')}" placeholder="Ví dụ: 079201001234" required /></div>
+                  <div class="form-row"><label>Số CCCD (9–12 số)</label><input name="cccd" value="" placeholder="${App.user.has_cccd ? `Đã lưu (${esc(App.user.cccd)}) – nhập lại để xác nhận` : 'Ví dụ: 079201001234'}" required /></div>
                   <div class="form-row"><label>Số điện thoại</label><input name="phone" value="${esc(App.user.phone || b.guest_phone || '')}" required /></div>
                   <div class="form-row"><label>Địa chỉ thường trú</label><input name="permanent_address" placeholder="Số nhà, đường, phường/xã, tỉnh/TP" required /></div>
                   <div class="form-row"><label>Ngày bắt đầu thuê</label><input type="date" name="start_date" value="${todayISO}" required /></div>

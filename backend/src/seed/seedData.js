@@ -10,6 +10,7 @@ const {
   NotificationMongoDB,
 } = require('../repositories/MongoRepositories');
 const { MinIOStorage } = require('../repositories/MinIOStorage');
+const { encryptCccd } = require('../utils/crypto');
 
 const ASSETS_DIR = path.join(__dirname, '../../seed_assets');
 
@@ -182,7 +183,7 @@ async function seedIfNeeded() {
     const res = await pgPool.query(
       `INSERT INTO users (username, password_hash, full_name, phone, email, cccd, role, managed_floor, base_salary)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,
-      [u, pw, full, phone, email, cccd, role, managedFloor, baseSalary]
+      [u, pw, full, phone, email, cccd ? encryptCccd(cccd) : null, role, managedFloor, baseSalary]
     );
     return res.rows[0];
   };
@@ -285,7 +286,7 @@ async function seedIfNeeded() {
       'Đề nghị dọn vào đầu tháng tới.',
       JSON.stringify({
         full_name: khachDongDau4.full_name,
-        cccd: '079204222403',
+        cccd: encryptCccd('079204222403'),
         phone: khachDongDau4.phone,
         permanent_address: '45 Nguyễn Văn Cừ, P.4, Q.5, TP.HCM',
         start_date: '2027-01-01',

@@ -1,4 +1,5 @@
 const { pgPool } = require('../config/databases');
+const { encryptCccd } = require('../utils/crypto');
 
 class UserDB {
   static async findByUsername(username, client = pgPool) {
@@ -79,16 +80,20 @@ class UserDB {
   }
 
   static async create({ username, password_hash, full_name, phone, email, cccd, role, managed_floor = null, base_salary = 7000000 }, client = pgPool) {
+    const encCccd = cccd ? encryptCccd(cccd) : null;
     const { rows } = await client.query(
       `INSERT INTO users (username, password_hash, full_name, phone, email, cccd, role, managed_floor, base_salary)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
        RETURNING id, username, full_name, phone, email, cccd, role, managed_floor, base_salary, is_active, created_at`,
-      [username, password_hash, full_name, phone || null, email || null, cccd || null, role, managed_floor, Number(base_salary || 0)]
+      [username, password_hash, full_name, phone || null, email || null, encCccd, role, managed_floor, Number(base_salary || 0)]
     );
     return rows[0];
   }
 
   static async update(id, { full_name, phone, email, cccd, is_active, managed_floor, base_salary }) {
+    const cleanCccd = (cccd === undefined || cccd === null || String(cccd).trim() === '' || String(cccd).includes('*'))
+      ? null
+      : encryptCccd(cccd);
     const { rows } = await pgPool.query(
       `UPDATE users
        SET full_name = COALESCE($2, full_name),
@@ -100,7 +105,7 @@ class UserDB {
            base_salary = COALESCE($8, base_salary)
        WHERE id = $1 AND is_deleted = FALSE
        RETURNING id, username, full_name, phone, email, cccd, role, managed_floor, base_salary, is_active, created_at`,
-      [id, full_name, phone, email, cccd, is_active, managed_floor ?? null, base_salary != null ? Number(base_salary) : null]
+      [id, full_name, phone, email, cleanCccd, is_active, managed_floor ?? null, base_salary != null ? Number(base_salary) : null]
     );
     return rows[0] || null;
   }
@@ -372,6 +377,8 @@ class BookingDB {
   }
 
   static async submitTenantInfo(id, { tenantId, tenant_info_json }, client = pgPool) {
+    const safeInfo = { ...(tenant_info_json || {}) };
+    if (safeInfo.cccd) safeInfo.cccd = encryptCccd(safeInfo.cccd);
     const { rows } = await client.query(
       `UPDATE bookings
        SET status = 'CHO_CHU_DONG_DAU',
@@ -380,7 +387,7 @@ class BookingDB {
            submitted_info_at = NOW()
        WHERE id = $1
        RETURNING *`,
-      [id, tenantId, JSON.stringify(tenant_info_json || {})]
+      [id, tenantId, JSON.stringify(safeInfo)]
     );
     return rows[0] || null;
   }

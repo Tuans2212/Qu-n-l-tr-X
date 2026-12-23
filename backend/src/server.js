@@ -7,6 +7,7 @@ const apiRouter = require('./routes/api');
 const { seedIfNeeded } = require('./seed/seedData');
 const { InvoiceDB } = require('./repositories/PgRepositories');
 const { BookingService } = require('./services/DomainServices');
+const { sanitizeStringForLog } = require('./utils/crypto');
 
 const app = express();
 app.use(cors());
@@ -27,7 +28,7 @@ app.get('*', (req, res) => {
 
 // Central error handler
 app.use((err, req, res, next) => {
-  console.error('[Error]', req.method, req.url, err.message);
+  console.error('[Error]', req.method, req.path, sanitizeStringForLog(err.message));
   const status = err.status || 500;
   res.status(status).json({
     error: err.code || 'INTERNAL_ERROR',

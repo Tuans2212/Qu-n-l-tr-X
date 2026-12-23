@@ -1,4 +1,5 @@
 const { getMongoDb } = require('../config/databases');
+const { sanitizeForLog } = require('../utils/crypto');
 
 /**
  * AuditLogMongoDB: BẤT BIẾN (Immutable) - Chỉ cung cấp insertLog & queryLogs.
@@ -28,10 +29,10 @@ class AuditLogMongoDB {
       actor_name: actor_name || 'Người thuê trọ (chưa đăng nhập)',
       pg_ref_type,
       pg_ref_id: pg_ref_id != null ? String(pg_ref_id) : null,
-      before_state,
-      after_state,
+      before_state: sanitizeForLog(before_state),
+      after_state: sanitizeForLog(after_state),
       media_keys: Array.isArray(media_keys) ? media_keys.filter(Boolean) : [],
-      note,
+      note: sanitizeForLog(note),
       created_at: new Date(),
     };
     const res = await AuditLogMongoDB.collection().insertOne(doc);

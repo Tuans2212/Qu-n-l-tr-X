@@ -10,6 +10,7 @@ const {
 } = require('../repositories/MongoRepositories');
 const { MinIOStorage } = require('../repositories/MinIOStorage');
 const { signToken } = require('../middleware/auth');
+const { encryptCccd, decryptCccd, maskCccd, presentContract } = require('../utils/crypto');
 
 const STAFF_DEDUCTION_THRESHOLD = 500000;
 const VN_PHONE_REGEX = /^(0|\+84)[35789][0-9]{8}$/;
@@ -68,7 +69,8 @@ class AuthService {
       full_name: user.full_name,
       phone: user.phone,
       email: user.email,
-      cccd: user.cccd,
+      cccd: maskCccd(user.cccd),
+      has_cccd: Boolean(user.cccd && String(user.cccd).trim()),
       role: user.role,
       managed_floor: user.managed_floor,
       base_salary: Number(user.base_salary || 0),
@@ -358,7 +360,7 @@ class BookingService {
       }
       const info = { full_name, cccd, phone, permanent_address, start_date, end_date, note: String(payload.note || '').trim() };
       const updated = await BookingDB.submitTenantInfo(booking.id, { tenantId: user.id, tenant_info_json: info }, client);
-      await client.query(`UPDATE users SET cccd = COALESCE(NULLIF(cccd, ''), $2), full_name = $3 WHERE id = $1`, [user.id, cccd, full_name]);
+      await client.query(`UPDATE users SET cccd = COALESCE(NULLIF(cccd, ''), $2), full_name = $3 WHERE id = $1`, [user.id, encryptCccd(cccd), full_name]);
       return { booking, updated, info };
     });
 
@@ -425,7 +427,7 @@ class BookingService {
               full_name: info.full_name || booking.guest_name,
               phone: cleanPhone || null,
               email: booking.guest_email || `${username}@phongtrox.local`,
-              cccd: info.cccd || '',
+              cccd: info.cccd ? decryptCccd(info.cccd) : null,
               role: 'tenant',
             },
             client
@@ -521,8 +523,13 @@ class ContractService {
       start_date, end_date, deposit_amount, checklist_json,
     } = payload;
 
-    if (!start_date || !end_date || !tenant_name || !tenant_cccd) {
+    if (!start_date || !end_date || !tenant_name) {
       throw httpError(400, 'Vui lòng nhập đầy đủ thông tin khách thuê và thời hạn hợp đồng.');
+    }
+    const rawCccdInput = String(tenant_cccd || '').trim();
+    const isMaskedCccdInput = rawCccdInput.includes('*');
+    if (!rawCccdInput && !payload.tenant_id && !booking_id) {
+      throw httpError(400, 'Vui lòng nhập đầy đủ thông tin khách thuê và số CCCD.');
     }
     if (!file) {
       throw httpError(400, 'Bắt buộc đính kèm ảnh biên bản bàn giao Check-in.');
@@ -560,11 +567,15 @@ class ContractService {
             throw httpError(400, 'Tài khoản người thuê được chọn không hợp lệ hoặc đã bị khóa.');
           }
           tenant = picked;
-          if (!tenant.cccd || (!tenant.phone && cleanPhone)) {
+          const plainNewCccd = rawCccdInput && !isMaskedCccdInput ? rawCccdInput : null;
+          if ((!tenant.cccd && plainNewCccd) || (!tenant.phone && cleanPhone)) {
             await client.query(
               `UPDATE users SET cccd = COALESCE(NULLIF(cccd, ''), $2), phone = COALESCE(NULLIF(phone, ''), $3), email = COALESCE(NULLIF(email, ''), $4) WHERE id = $1`,
-              [tenant.id, tenant_cccd.trim(), cleanPhone || null, tenant_email || null]
+              [tenant.id, plainNewCccd ? encryptCccd(plainNewCccd) : null, cleanPhone || null, tenant_email || null]
             );
+          }
+          if (!tenant.cccd && !plainNewCccd) {
+            throw httpError(400, 'Tài khoản này chưa có CCCD, vui lòng nhập số CCCD.');
           }
         } else if (cleanPhone) {
           const byPhone = await UserDB.findByPhone(cleanPhone, client);
@@ -572,7 +583,8 @@ class ContractService {
             if (byPhone.role !== 'tenant') {
               throw httpError(409, 'Số điện thoại này thuộc tài khoản nhân sự, không thể dùng lập hợp đồng thuê phòng.');
             }
-            if (byPhone.cccd && byPhone.cccd.trim() && byPhone.cccd.trim() !== tenant_cccd.trim()) {
+            const existingPlainCccd = byPhone.cccd ? decryptCccd(byPhone.cccd) : '';
+            if (existingPlainCccd && rawCccdInput && !isMaskedCccdInput && existingPlainCccd.trim() !== rawCccdInput) {
               throw httpError(409, 'Số điện thoại đã gắn với tài khoản có số CCCD khác. Vui lòng chọn đúng tài khoản người thuê.');
             }
             tenant = byPhone;
@@ -580,6 +592,9 @@ class ContractService {
         }
 
         if (!tenant) {
+          if (!rawCccdInput || isMaskedCccdInput) {
+            throw httpError(400, 'Vui lòng nhập số CCCD hợp lệ cho khách thuê mới.');
+          }
           const suffix = cleanPhone || `${Date.now().toString().slice(-6)}`;
           let username = `khach_${suffix}`;
           const clash = await UserDB.findByUsername(username, client);
@@ -594,7 +609,7 @@ class ContractService {
               full_name: tenant_name.trim(),
               phone: cleanPhone || tenant_phone || null,
               email: tenant_email || `${username}@phongtrox.local`,
-              cccd: tenant_cccd.trim(),
+              cccd: rawCccdInput,
               role: 'tenant',
             },
             client
@@ -2162,7 +2177,7 @@ class DashboardService {
     return {
       entity_type: entityType,
       entity_id: String(entityId),
-      postgresql: pgRecord,
+      postgresql: entityType === 'contract' ? presentContract(pgRecord) : pgRecord,
       mongodb: mongoDocs,
       minio: minioMedia,
     };
