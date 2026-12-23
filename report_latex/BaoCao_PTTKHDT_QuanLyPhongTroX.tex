@@ -328,8 +328,8 @@ Trong hoạt động vận hành nhà trọ cho thuê theo tháng tại Nhà tr�
 
 \subsection{Phạm vi giới hạn đề tài}
 \begin{itemize}
-  \item Quản lý một cơ sở nhà trọ đơn lẻ với hình thức thuê theo tháng (dữ liệu minh họa gồm 8 phòng với 4 trạng thái phòng và 4 vai trò người dùng).
-  \item Thanh toán thực hiện bằng chuyển khoản ngân hàng kèm ảnh biên lai để Nhân viên vận hành đối soát; chưa kết nối cổng thanh toán trực tuyến tự động.
+  \item Quản lý một cơ sở nhà trọ đơn lẻ gồm \textbf{4 tầng $\times$ 4 phòng (16 phòng)} với hình thức thuê theo tháng; bố trí 4 nhân viên vận hành (mỗi nhân viên phụ trách cố định 1 tầng riêng biệt), 2 kỹ thuật viên bảo trì và 1 Chủ trọ; dữ liệu thực nghiệm bảo vệ chừa sẵn 1 phòng trống mỗi tầng ({\small\texttt{P104}}, {\small\texttt{P204}}, {\small\texttt{P304}}, {\small\texttt{P404}}).
+  \item Thanh toán hỗ trợ hai phương thức: chuyển khoản \textbf{Online (VietQR)} kèm ảnh biên lai và thanh toán \textbf{Tiền mặt} do nhân viên phụ trách tầng xác nhận đã thu đủ; chưa kết nối webhook cổng thanh toán ngân hàng tự động.
   \item Không bao gồm quản lý chuỗi đa chi nhánh, hóa đơn điện tử thuế hay nhận dạng OCR tự động chỉ số đồng hồ.
 \end{itemize}
 
@@ -348,12 +348,12 @@ Cơ cấu tổ chức vận hành tại Nhà trọ X gồm ba vị trí nội b�
 \subsection{Quy trình nghiệp vụ chi tiết tại Nhà trọ X}
 Qua khảo sát thực tế, hoạt động quản lý thủ công tại Nhà trọ X vận hành theo sáu quy trình chính:
 \begin{enumerate}
-  \item \textbf{Đăng ký xem và thuê phòng:} Khi có người muốn thuê phòng, Nhân viên vận hành tra cứu sổ phòng trống, dẫn đi xem phòng và ghi phiếu hẹn giữ chỗ. Sau khi thống nhất giá thuê và thu tiền đặt cọc, hai bên ký hợp đồng thuê phòng giấy và lập biên bản bàn giao nội thất.
+  \item \textbf{Đăng ký xem và thuê phòng:} Khi có người muốn thuê phòng, khách tự đăng ký tài khoản (ràng buộc mỗi số điện thoại chỉ dùng cho 1 tài khoản duy nhất) và đặt lịch hẹn xem phòng trống. Nhân viên phụ trách tầng dẫn khách đi xem rồi cập nhật trạng thái khách đồng ý chốt phòng; tiếp đó khách điền đầy đủ thông tin cá nhân (CCCD, địa chỉ thường trú, thời hạn thuê) để trình Chủ trọ đóng dấu xác nhận hợp đồng và bàn giao phòng.
   \item \textbf{Chốt điện nước và lập hóa đơn:} Cuối mỗi tháng, Nhân viên vận hành đến từng phòng ghi chỉ số điện nước vào sổ tay, tự đối chiếu với số cũ của tháng trước, nhân đơn giá để tính tổng tiền phải thu rồi gửi thông báo tiền phòng cho từng người thuê trọ.
-  \item \textbf{Thanh toán và đối soát công nợ:} Người thuê trọ chuyển khoản tiền phòng qua ngân hàng và gửi ảnh biên lai qua tin nhắn. Nhân viên vận hành kiểm tra sao kê ngân hàng, ghi nhận đã thu vào sổ phiếu thu giấy và nhắn tin xác nhận hoàn tất cho người thuê trọ.
-  \item \textbf{Yêu cầu bảo trì, báo giá và nghiệm thu:} Khi thiết bị hư hỏng, người thuê trọ nhắn báo Nhân viên vận hành để cử Kỹ thuật viên tới khảo sát. Nếu cần thay vật tư, Kỹ thuật viên ghi báo giá trình Chủ trọ xem xét đồng ý hoặc yêu cầu báo giá lại và chốt bên chịu phí. Sau khi sửa xong, người thuê trọ kiểm tra thực tế và xác nhận nghiệm thu.
-  \item \textbf{Trả phòng, gia hạn và thanh lý hợp đồng:} Trước khi hết hạn hợp đồng, người thuê trọ thông báo nhu cầu gia hạn hoặc trả phòng. Nếu gia hạn, hai bên thỏa thuận thời hạn mới và lập phụ lục gia hạn. Nếu trả phòng, Nhân viên vận hành kiểm kê tài sản, chốt điện nước cuối, tính khấu trừ hư hại (nếu có), quyết toán tiền cọc, hai bên ký thanh lý, thu hồi chìa khóa và dọn vệ sinh trước khi đón người thuê mới.
-  \item \textbf{Quản trị vận hành và giám sát:} Chủ trọ định kỳ cập nhật bảng giá dịch vụ, giao công việc kiểm tra bảo dưỡng hoặc dọn phòng cho Nhân viên vận hành, kiểm tra tiến độ (yêu cầu làm lại nếu chưa đạt) và tổng hợp doanh thu -- chi phí từ các sổ sách rời rạc.
+  \item \textbf{Thanh toán và đối soát công nợ:} Người thuê trọ chọn thanh toán chuyển khoản ngân hàng (kèm ảnh biên lai) hoặc tiền mặt. Nhân viên phụ trách tầng kiểm tra thực tế và xác nhận đã thu đủ (hoặc chưa nhận được) ngay trên hệ thống, đồng thời có thể gửi nhắc đóng tiền trực tiếp cho từng hóa đơn chờ đóng hoặc quá hạn.
+  \item \textbf{Yêu cầu bảo trì, báo giá và nghiệm thu:} Khi thiết bị hư hỏng, người thuê trọ gửi báo cáo kèm ảnh hiện trường. Nhân viên phụ trách tầng tiếp nhận và phân công Kỹ thuật viên tới khảo sát (Chủ trọ không cần trực tiếp điều phối). Nếu cần thay vật tư, Kỹ thuật viên lập báo giá trình Chủ trọ phê duyệt chi phí và chốt bên chịu phí. Sau khi Kỹ thuật viên sửa xong và tải ảnh hoàn thành, Nhân viên phụ trách tầng kiểm tra duyệt kết quả trước khi hoàn tất.
+  \item \textbf{Trả phòng, gia hạn và thanh lý hợp đồng:} Trước khi hết hạn hợp đồng, người thuê trọ gửi yêu cầu gia hạn hoặc trả phòng. Chủ trọ là người duy nhất (ngoài khách thuê) quản lý và quyết định hợp đồng: duyệt gia hạn, kiểm kê tài sản, khấu trừ công nợ hóa đơn còn tồn đọng và phí hư hại để hoàn cọc (hoặc thu thêm phần thiếu). Sau thanh lý, Nhân viên phụ trách tầng dọn vệ sinh và cập nhật trạng thái phòng sẵn sàng mở lại trống.
+  \item \textbf{Quản trị vận hành, nhân sự và trả lương:} Chủ trọ cập nhật bảng giá dịch vụ, sắp xếp nhân viên quản lý từng tầng, thanh toán lương hàng tháng cho từng nhân viên, có quyền xóa tài khoản khách thuê không còn giao dịch, giao công việc định kỳ theo tầng và theo dõi tình hình vận hành qua mục \textit{Hôm nay cần làm}.
 \end{enumerate}
 
 \subsection{Hạn chế của quy trình thủ công hiện hành}
@@ -501,10 +501,10 @@ Trên cơ sở khảo sát, bốn vai trò tham gia vào hoạt động Nhà tr�
   \endfoot
   \hline
   \endlastfoot
-Người thuê trọ & Khi chưa ký hợp đồng: tìm hiểu phòng trống và đặt lịch xem phòng hoặc giữ chỗ. Khi đang thuê: xem hợp đồng, gửi yêu cầu gia hạn hoặc trả phòng, xem hóa đơn và ảnh đồng hồ phòng mình, gửi biên lai chuyển khoản, báo hỏng thiết bị và xác nhận nghiệm thu sau sửa chữa. \\ \hline
-Nhân viên vận hành & Tư vấn xem phòng, duyệt hoặc hủy phiếu giữ chỗ, lập hợp đồng và bàn giao phòng, xử lý gia hạn hợp đồng, thanh lý trả phòng và kiểm tra vệ sinh để mở lại phòng trống, chốt chỉ số điện nước, lập hóa đơn, đối soát biên lai thu tiền, tiếp nhận điều phối bảo trì và thực hiện công việc định kỳ được giao. Không xóa lịch sử thu chi, không sửa bảng giá gốc và không tự phê duyệt chi phí bảo trì. \\ \hline
-Kỹ thuật viên & Chỉ xử lý các phiếu bảo trì được phân công: khảo sát sự cố thực tế tại phòng, lập báo giá vật tư (nếu cần thay thế) kèm đề xuất bên chịu phí, sửa chữa và chụp ảnh hoàn thành. \\ \hline
-Chủ trọ & Quản lý danh mục phòng, bảng giá dịch vụ gốc và phân quyền tài khoản; điều phối hoặc phê duyệt chi phí bảo trì và chốt bên chịu phí; giao công việc vận hành cho Nhân viên vận hành; theo dõi tình trạng phòng chờ dọn, công nợ và tổng hợp doanh thu -- chi phí. \\ \hline
+Người thuê trọ & Khi chưa ký hợp đồng: tự đăng ký tài khoản (khóa vai trò người thuê, mỗi số điện thoại 1 tài khoản), tìm hiểu phòng trống và đặt lịch xem phòng; sau khi nhân viên chốt xem phòng thì điền đầy đủ CCCD, địa chỉ, thời hạn thuê chờ Chủ trọ đóng dấu. Khi đang thuê: xem hợp đồng, gửi yêu cầu gia hạn hoặc trả phòng, thanh toán hóa đơn Online (VietQR) hoặc Tiền mặt, báo hỏng thiết bị. \\ \hline
+Nhân viên vận hành (theo tầng) & Chỉ xem dữ liệu và xử lý yêu cầu thuộc đúng tầng được Chủ trọ phân công (tầng 1 đến tầng 4): có mục Cần làm hôm nay riêng; dẫn khách xem và đánh dấu khách chốt phòng; cập nhật trạng thái sau khi dọn dẹp xong phòng trả; ghi chỉ số điện nước; xác nhận thu tiền Online hoặc Tiền mặt và gửi nhắc đóng tiền trực tiếp; phân công Kỹ thuật viên và duyệt kết quả sau khi sửa chữa xong. Không quản lý hợp đồng, không sửa bảng giá gốc, không xem lợi nhuận ròng hay tự duyệt chi phí bảo trì. \\ \hline
+Kỹ thuật viên & Có mục Cần làm hôm nay riêng; chỉ xem và xử lý các phiếu bảo trì được Nhân viên phân công: khảo sát sự cố thực tế tại phòng, lập báo giá vật tư (nếu cần thay thế) trình Chủ trọ duyệt, thực hiện sửa chữa và tải ảnh hoàn thành chờ Nhân viên duyệt. \\ \hline
+Chủ trọ & Có mục Hôm nay cần làm đứng đầu menu; xem toàn bộ 16 phòng trên 4 tầng và là người duy nhất (ngoài khách thuê) quản lý hợp đồng (đóng dấu xác nhận hợp đồng mới, duyệt gia hạn, thanh lý trả phòng trừ nợ và hoàn cọc); phê duyệt chi phí vật tư bảo trì; thanh toán lương cho từng nhân viên; sắp xếp tầng quản lý cho nhân viên; xóa tài khoản khách thuê và theo dõi thu chi -- lợi nhuận ròng. \\ \hline
 \end{longtable}
 }
 \section{KẾT CHƯƠNG}
@@ -915,21 +915,21 @@ Các sơ đồ Swimlane thống nhất đặt làn \textbf{Người thuê trọ}
   \endfoot
   \hline
   \endlastfoot
-1 & UC01 & TimPhongVaDatGiuCho & Người thuê trọ & Tra cứu phòng trống công khai và gửi yêu cầu đặt lịch xem hoặc giữ chỗ. \\ \hline
-2 & UC02 & DangNhapVaXacThuc & Cả 4 vai trò & Xác thực tài khoản người dùng và phân quyền chức năng theo vai trò. \\ \hline
-3 & UC03 & DuyetGiuChoVaLapHopDong & Nhân viên vận hành & Duyệt hoặc hủy phiếu giữ chỗ, lập hợp đồng thuê, kiểm kê nội thất và lưu biên bản bàn giao. \\ \hline
+1 & UC01 & TimPhongVaDatGiuCho & Người thuê trọ & Tra cứu phòng trống công khai (chừa 1 phòng/tầng) và gửi yêu cầu đặt lịch xem phòng. \\ \hline
+2 & UC02 & DangNhapVaXacThuc & Cả 4 vai trò & Đăng ký công khai (khóa vai trò thuê, 1 SĐT/1 TK), đăng nhập và phân quyền menu động. \\ \hline
+3 & UC03 & DuyetGiuChoVaLapHopDong & Nhân viên tầng, Chủ trọ & Quy trình 4 bước: NV tầng dẫn xem \& chốt phòng; khách điền hồ sơ; Chủ trọ đóng dấu hợp đồng. \\ \hline
 4 & UC04 & XemHopDongVaYeuCau & Người thuê trọ & Xem hợp đồng của phòng mình và gửi yêu cầu gia hạn hoặc trả phòng. \\ \hline
-5 & UC05 & GiaHanThanhLyVaSanSang & Nhân viên vận hành & Xử lý yêu cầu gia hạn hợp đồng, kiểm kê thanh lý trả phòng và xác nhận vệ sinh mở lại phòng trống. \\ \hline
-6 & UC06 & ChotDienNuocVaPhatHanhHD & Nhân viên vận hành & Ghi chỉ số công tơ kèm ảnh đồng hồ, tính tiền và phát hành hóa đơn. \\ \hline
-7 & UC07 & XemHoaDonVaNopMinhChung & Người thuê trọ & Xem chi tiết hóa đơn, ảnh đồng hồ phòng mình và gửi biên lai chuyển khoản. \\ \hline
-8 & UC08 & DoiSoatVaQuanLyCongNo & Nhân viên vận hành & Đối chiếu biên lai thanh toán, xác nhận hoặc từ chối chứng từ, gửi thông báo hoàn tất và đánh dấu quá hạn. \\ \hline
-9 & UC09 & TaoPhieuBaoTriVaNghiemThu & Người thuê trọ & Báo hỏng thiết bị kèm ảnh hiện trường và xác nhận nghiệm thu sau sửa chữa. \\ \hline
-10 & UC10 & TiepNhanVaDieuPhoiBaoTri & Nhân viên vận hành, Chủ trọ & Tiếp nhận phiếu sự cố mới và phân công cho Kỹ thuật viên phụ trách. \\ \hline
-11 & UC11 & KhaoSatBaoGiaVaSuaChua & Kỹ thuật viên & Khảo sát thực tế, sửa ngay nếu không tốn vật tư hoặc lập báo giá và tải ảnh hoàn thành. \\ \hline
+5 & UC05 & GiaHanThanhLyVaSanSang & Chủ trọ, Nhân viên tầng & Chủ trọ duyệt gia hạn \& thanh lý trừ nợ/hoàn cọc; NV tầng dọn dẹp và mở lại phòng trống. \\ \hline
+6 & UC06 & ChotDienNuocVaPhatHanhHD & Nhân viên tầng & Ghi chỉ số công tơ kèm ảnh đồng hồ đúng tầng phụ trách, tính tiền và phát hành hóa đơn. \\ \hline
+7 & UC07 & XemHoaDonVaNopMinhChung & Người thuê trọ & Xem hóa đơn, ảnh đồng hồ phòng mình; chọn thanh toán Online (VietQR) hoặc Tiền mặt. \\ \hline
+8 & UC08 & DoiSoatVaQuanLyCongNo & Nhân viên tầng & Xác nhận đã thu đủ Online/Tiền mặt, gửi nhắc đóng tiền trực tiếp, hủy hóa đơn sai và quét quá hạn. \\ \hline
+9 & UC09 & TaoPhieuBaoTriVaNghiemThu & Người thuê trọ & Báo hỏng thiết bị kèm ảnh hiện trường và theo dõi tiến độ sửa chữa. \\ \hline
+10 & UC10 & TiepNhanVaDieuPhoiBaoTri & Nhân viên tầng & Tiếp nhận phiếu sự cố tầng mình, phân công KTV và duyệt kết quả sau khi KTV sửa xong. \\ \hline
+11 & UC11 & KhaoSatBaoGiaVaSuaChua & Kỹ thuật viên & Khảo sát thực tế, sửa ngay nếu không tốn vật tư hoặc lập báo giá và tải ảnh chờ NV duyệt. \\ \hline
 12 & UC12 & PheDuyetChiPhiBaoTri & Chủ trọ & Xem xét báo giá vật tư, phê duyệt hoặc từ chối yêu cầu báo giá lại và chốt bên chịu phí. \\ \hline
-13 & UC13 & QuanTriPhongGiaVaQuyen & Chủ trọ & Quản lý danh mục phòng, bảng giá dịch vụ gốc và phân quyền tài khoản. \\ \hline
-14 & UC14 & GiaoViecVaCapNhatTienDo & Chủ trọ, Nhân viên vận hành & Giao công việc vận hành định kỳ, cập nhật tiến độ và yêu cầu làm lại nếu chưa đạt. \\ \hline
-15 & UC15 & DashboardVaTraCuuHopNhat & Chủ trọ, Nhân viên vận hành (giới hạn lợi nhuận) & Tổng hợp tài chính, cảnh báo phòng chờ quá 48 giờ và tra cứu hồ sơ hợp nhất. \\ \hline
+13 & UC13 & QuanTriPhongGiaVaQuyen & Chủ trọ & Quản lý 16 phòng (4 tầng), bảng giá gốc, phân tầng nhân viên, trả lương và xóa TK khách. \\ \hline
+14 & UC14 & GiaoViecVaCapNhatTienDo & Chủ trọ, Nhân viên tầng & Giao công việc vận hành theo tầng, cập nhật tiến độ và tự động giảm badge việc cần làm. \\ \hline
+15 & UC15 & DashboardVaTraCuuHopNhat & Chủ trọ, NV, KTV & Mục Hôm nay cần làm/Cần làm hôm nay đầu menu, chi phí lương, cảnh báo 48h và tra cứu hợp nhất. \\ \hline
 \end{longtable}
 }
 \subsection{Đặc tả Use-Case hệ thống}
@@ -965,21 +965,21 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
 \begin{longtable}{|p{3.3cm}|p{11.0cm}|}
   \caption{Đặc tả Use-Case hệ thống DangNhapVaXacThuc}\label{tab:uc02} \\
   \hline
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DangNhapVaXacThuc (UC02 -- Đăng nhập \& Xác thực phân quyền)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DangNhapVaXacThuc (UC02 -- Đăng ký, Đăng nhập \& Xác thực phân quyền)} \\ \hline
   \endfirsthead
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DangNhapVaXacThuc (UC02 -- Đăng nhập \& Xác thực phân quyền) (tiếp theo)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DangNhapVaXacThuc (UC02 -- Đăng ký, Đăng nhập \& Xác thực phân quyền) (tiếp theo)} \\ \hline
   \endhead
   \hline
   \endfoot
   \hline
   \endlastfoot
-\cellcolor{specbg}\textbf{Tóm tắt} & Xác thực tài khoản người dùng và hiển thị đúng danh mục chức năng theo vai trò được cấp. \\ \hline
+\cellcolor{specbg}\textbf{Tóm tắt} & Hỗ trợ người thuê tự đăng ký tài khoản (khóa cứng vai trò tenant, mỗi số điện thoại 1 tài khoản) và xác thực đăng nhập phân quyền cho cả 4 vai trò. \\ \hline
 \cellcolor{specbg}\textbf{Tác nhân} & Cả 4 vai trò \\ \hline
 \cellcolor{specbg}\textbf{Use case liên quan} & UC03--UC15 \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Người dùng nhập tên đăng nhập và mật khẩu. \newline 2. Hệ thống kiểm tra thông tin xác thực và trạng thái hoạt động của tài khoản. \newline 3. Hệ thống ghi nhận lượt đăng nhập và điều hướng tới màn hình đúng vai trò. \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A2.1 (Bước 2): Sai mật khẩu hoặc tài khoản bị khóa $\rightarrow$ từ chối đăng nhập và yêu cầu nhập lại. \\ \hline
-\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Tài khoản đã được cấp và đang hoạt động. \\ \hline
-\cellcolor{specbg}\textbf{Hậu điều kiện} & Người dùng được xác thực và chỉ thấy các chức năng thuộc quyền hạn. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Khách mới nhập họ tên, SĐT duy nhất, tên đăng nhập và mật khẩu để đăng ký (mặc định vai trò Người thuê trọ). \newline 2. Người dùng nhập tên đăng nhập và mật khẩu để đăng nhập. \newline 3. Hệ thống kiểm tra xác thực, khóa vai trò theo tài khoản, tải số lượng việc cần làm theo thời gian thực và điều hướng tới màn hình mặc định. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A1.1 (Bước 1): SĐT đã tồn tại trên tài khoản đang hoạt động $\rightarrow$ từ chối đăng ký trùng. \newline - A2.1 (Bước 2): Sai mật khẩu hoặc tài khoản đã bị xóa/khóa $\rightarrow$ từ chối đăng nhập. \\ \hline
+\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Tài khoản đã được cấp và đang hoạt động (hoặc khách mới đăng ký công khai). \\ \hline
+\cellcolor{specbg}\textbf{Hậu điều kiện} & Người dùng được xác thực và chỉ thấy các chức năng thuộc đúng vai trò và tầng phụ trách. \\ \hline
 \end{longtable}
 }
 {
@@ -989,21 +989,21 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
 \begin{longtable}{|p{3.3cm}|p{11.0cm}|}
   \caption{Đặc tả Use-Case hệ thống DuyetGiuChoVaLapHopDong}\label{tab:uc03} \\
   \hline
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DuyetGiuChoVaLapHopDong (UC03 -- Duyệt/Hủy giữ chỗ, Lập hợp đồng \& Check-in)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DuyetGiuChoVaLapHopDong (UC03 -- Quy trình 4 bước: Dẫn xem, Chốt phòng \& Đóng dấu HĐ)} \\ \hline
   \endfirsthead
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DuyetGiuChoVaLapHopDong (UC03 -- Duyệt/Hủy giữ chỗ, Lập hợp đồng \& Check-in) (tiếp theo)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DuyetGiuChoVaLapHopDong (UC03 -- Quy trình 4 bước: Dẫn xem, Chốt phòng \& Đóng dấu HĐ) (tiếp theo)} \\ \hline
   \endhead
   \hline
   \endfoot
   \hline
   \endlastfoot
-\cellcolor{specbg}\textbf{Tóm tắt} & Nhân viên vận hành duyệt hoặc hủy phiếu giữ chỗ, lập hợp đồng thuê phòng, ghi nhận tiền đặt cọc, biên bản kiểm kê nội thất và ảnh bàn giao. \\ \hline
-\cellcolor{specbg}\textbf{Tác nhân} & Nhân viên vận hành \\ \hline
+\cellcolor{specbg}\textbf{Tóm tắt} & Khách hẹn xem phòng trống; Nhân viên phụ trách tầng dẫn xem và đánh dấu khách đồng ý chốt; khách điền đầy đủ hồ sơ (CCCD, địa chỉ, ngày thuê); Chủ trọ đóng dấu xác nhận hợp đồng. \\ \hline
+\cellcolor{specbg}\textbf{Tác nhân} & Nhân viên tầng, Người thuê trọ, Chủ trọ \\ \hline
 \cellcolor{specbg}\textbf{Use case liên quan} & UC01, UC02 \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Nhân viên vận hành xem danh sách phiếu giữ chỗ đang chờ duyệt. \newline 2. Với phiếu hợp lệ: nhập thông tin căn cước, thời hạn hợp đồng, xác nhận số tiền đặt cọc, danh mục nội thất bàn giao và đính kèm ảnh biên bản. \newline 3. Hệ thống tạo hợp đồng mới, chuyển phiếu giữ chỗ sang đã duyệt, đổi phòng sang đang thuê và lưu biên bản kiểm kê. \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A1.1 (Bước 1): Người thuê trọ không đến xem phòng hoặc không đóng đủ cọc đúng hạn $\rightarrow$ Nhân viên vận hành chọn hủy phiếu giữ chỗ; hệ thống cập nhật phiếu sang đã từ chối và mở lại phòng về trạng thái trống. \newline - A2.1 (Bước 2): Ngày kết thúc không sau ngày bắt đầu hoặc phòng đang có hợp đồng hiệu lực $\rightarrow$ hủy thao tác và hoàn tác chứng từ đính kèm. \\ \hline
-\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập với vai trò Nhân viên vận hành. \\ \hline
-\cellcolor{specbg}\textbf{Hậu điều kiện} & Hợp đồng có hiệu lực được thiết lập kèm biên bản bàn giao, hoặc phiếu giữ chỗ bị hủy và phòng mở lại trống. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Bước 1 (Khách): Chọn phòng trống và gửi phiếu hẹn xem. \newline 2. Bước 2 (NV tầng): Dẫn khách xem phòng đúng tầng mình và bấm xác nhận khách đồng ý chốt phòng. \newline 3. Bước 3 (Khách): Thấy phiếu đã chốt, điền CCCD, địa chỉ thường trú và thời hạn thuê rồi gửi hồ sơ. \newline 4. Bước 4 (Chủ trọ): Kiểm tra hồ sơ, nhập tiền cọc và bấm Đóng dấu xác nhận để kích hoạt hợp đồng và chuyển phòng sang đang thuê. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A2.1 (Bước 2): Nhân viên thao tác phòng không thuộc tầng phụ trách $\rightarrow$ hệ thống từ chối truy cập. \newline - A4.1 (Bước 4): Nhân viên cố tự đóng dấu hợp đồng $\rightarrow$ hệ thống chặn quyền (chỉ Chủ trọ có quyền quản lý hợp đồng). \\ \hline
+\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã có phiếu hẹn xem phòng hợp lệ ở trạng thái chờ duyệt. \\ \hline
+\cellcolor{specbg}\textbf{Hậu điều kiện} & Hợp đồng được Chủ trọ đóng dấu kích hoạt kèm biên bản bàn giao, hoặc phiếu bị từ chối và mở lại phòng trống. \\ \hline
 \end{longtable}
 }
 {
@@ -1024,10 +1024,10 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
 \cellcolor{specbg}\textbf{Tóm tắt} & Người thuê trọ xem hợp đồng phòng của chính mình và gửi yêu cầu gia hạn hoặc báo trả phòng trước hạn. \\ \hline
 \cellcolor{specbg}\textbf{Tác nhân} & Người thuê trọ \\ \hline
 \cellcolor{specbg}\textbf{Use case liên quan} & UC02, UC05 \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Người thuê trọ mở danh sách hợp đồng thuộc sở hữu của mình. \newline 2. Chọn hợp đồng còn hiệu lực, chọn loại yêu cầu (gia hạn hoặc báo trả phòng), ngày mong muốn, lý do và gửi. \newline 3. Hệ thống cập nhật trạng thái yêu cầu và gửi thông báo đến Nhân viên vận hành. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Người thuê trọ mở danh sách hợp đồng thuộc sở hữu của mình. \newline 2. Chọn hợp đồng còn hiệu lực, chọn loại yêu cầu (gia hạn hoặc báo trả phòng), ngày mong muốn, lý do và gửi. \newline 3. Hệ thống cập nhật trạng thái yêu cầu và gửi thông báo đến Chủ trọ. \\ \hline
 \cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A2.1 (Bước 2): Hợp đồng đã thanh lý hoặc ngày mong muốn chưa hợp lệ $\rightarrow$ hệ thống thông báo không thể gửi yêu cầu và giữ nguyên trạng thái hiện tại. \\ \hline
 \cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập với vai trò Người thuê trọ có hợp đồng hiệu lực. \\ \hline
-\cellcolor{specbg}\textbf{Hậu điều kiện} & Yêu cầu gia hạn hoặc trả phòng được ghi nhận để Nhân viên vận hành xử lý tại UC05. \\ \hline
+\cellcolor{specbg}\textbf{Hậu điều kiện} & Yêu cầu gia hạn hoặc trả phòng được ghi nhận để Chủ trọ xử lý tại UC05. \\ \hline
 \end{longtable}
 }
 {
@@ -1037,21 +1037,21 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
 \begin{longtable}{|p{3.3cm}|p{11.0cm}|}
   \caption{Đặc tả Use-Case hệ thống GiaHanThanhLyVaSanSang}\label{tab:uc05} \\
   \hline
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{GiaHanThanhLyVaSanSang (UC05 -- Xử lý gia hạn, Thanh lý Check-out \& Xác nhận phòng sẵn sàng)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{GiaHanThanhLyVaSanSang (UC05 -- Xử lý gia hạn, Thanh lý Check-out \& Dọn phòng sẵn sàng)} \\ \hline
   \endfirsthead
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{GiaHanThanhLyVaSanSang (UC05 -- Xử lý gia hạn, Thanh lý Check-out \& Xác nhận phòng sẵn sàng) (tiếp theo)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{GiaHanThanhLyVaSanSang (UC05 -- Xử lý gia hạn, Thanh lý Check-out \& Dọn phòng sẵn sàng) (tiếp theo)} \\ \hline
   \endhead
   \hline
   \endfoot
   \hline
   \endlastfoot
-\cellcolor{specbg}\textbf{Tóm tắt} & Nhân viên vận hành duyệt hoặc từ chối yêu cầu gia hạn hợp đồng; thực hiện kiểm kê trả phòng, quyết toán tiền cọc và xác nhận phòng vệ sinh đạt chuẩn để mở lại trạng thái trống. \\ \hline
-\cellcolor{specbg}\textbf{Tác nhân} & Nhân viên vận hành \\ \hline
+\cellcolor{specbg}\textbf{Tóm tắt} & Chủ trọ là người duy nhất xử lý gia hạn và thanh lý hợp đồng (tự động trừ công nợ hóa đơn và hoàn cọc); Nhân viên phụ trách tầng dọn dẹp phòng sau trả và cập nhật trạng thái sẵn sàng mở lại trống. \\ \hline
+\cellcolor{specbg}\textbf{Tác nhân} & Chủ trọ, Nhân viên tầng \\ \hline
 \cellcolor{specbg}\textbf{Use case liên quan} & UC04, UC15 \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Với yêu cầu gia hạn: Nhân viên vận hành xem ngày đề xuất và lý do, chọn ngày kết thúc mới và nhấn duyệt gia hạn (hoặc từ chối). \newline 2. Với trả phòng: chọn hợp đồng đang thuê, nhập chi phí khấu trừ hư hại/vệ sinh ngoài (nếu có) và đính kèm ảnh kiểm kê trả phòng; hệ thống tính tiền hoàn cọc (hoặc phần thu thêm nếu thiếu cọc), kết thúc hợp đồng và chuyển phòng sang đang chuẩn bị. \newline 3. Sau khi hoàn tất dọn dẹp, chọn phòng đang chuẩn bị và đính kèm ảnh xác nhận vệ sinh đạt chuẩn để mở lại phòng trống. \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A1.1 (Bước 1): Ngày gia hạn mới không sau ngày hết hạn cũ $\rightarrow$ yêu cầu chọn lại ngày hợp lệ. \newline - A1.2 (Bước 1): Không thể gia hạn $\rightarrow$ Nhân viên vận hành từ chối, hệ thống đưa hợp đồng về đang hiệu lực và thông báo Người thuê trọ. \newline - A2.1 (Bước 2): Thiếu ảnh kiểm kê hoặc chi phí khấu trừ âm $\rightarrow$ từ chối lưu và yêu cầu bổ sung. \newline - A3.1 (Bước 3): Thiếu ảnh xác nhận vệ sinh $\rightarrow$ không cho phép chuyển phòng về trạng thái trống. \\ \hline
-\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập với vai trò Nhân viên vận hành. \\ \hline
-\cellcolor{specbg}\textbf{Hậu điều kiện} & Yêu cầu gia hạn được cập nhật thời hạn mới (hoặc từ chối); hợp đồng thanh lý xong và phòng mở lại trống khi có ảnh đạt chuẩn. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Gia hạn (Chủ trọ): xem ngày đề xuất, lý do và nhấn duyệt gia hạn hoặc từ chối. \newline 2. Thanh lý Check-out (Chủ trọ): nhập phí hư hại/vệ sinh ngoài, hệ thống tự động trừ công nợ hóa đơn chưa đóng, tính tiền hoàn cọc (hoặc số tiền khách cần nộp thêm), kết thúc hợp đồng và chuyển phòng sang đang chuẩn bị. \newline 3. Dọn phòng (NV tầng): sau khi dọn sạch phòng thuộc tầng mình, tải ảnh vệ sinh đạt chuẩn để mở lại phòng trống. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A2.1 (Bước 2): Tổng khấu trừ lớn hơn tiền đặt cọc $\rightarrow$ ghi nhận số tiền khách cần đóng thêm (tenant\_owe\_more) và hoàn cọc bằng 0. \newline - A3.1 (Bước 3): Thiếu ảnh vệ sinh hoặc sai tầng phụ trách $\rightarrow$ từ chối cập nhật. \\ \hline
+\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Chủ trọ xử lý hợp đồng; Nhân viên xử lý dọn phòng đúng tầng phụ trách. \\ \hline
+\cellcolor{specbg}\textbf{Hậu điều kiện} & Hợp đồng gia hạn/thanh lý rõ ràng; phòng mở lại trống sau khi nhân viên cập nhật dọn xong. \\ \hline
 \end{longtable}
 }
 {
@@ -1085,21 +1085,21 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
 \begin{longtable}{|p{3.3cm}|p{11.0cm}|}
   \caption{Đặc tả Use-Case hệ thống XemHoaDonVaNopMinhChung}\label{tab:uc07} \\
   \hline
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{XemHoaDonVaNopMinhChung (UC07 -- Xem hóa đơn, Điện nước \& Nộp minh chứng thanh toán)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{XemHoaDonVaNopMinhChung (UC07 -- Xem hóa đơn, Điện nước \& Thanh toán Online/Tiền mặt)} \\ \hline
   \endfirsthead
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{XemHoaDonVaNopMinhChung (UC07 -- Xem hóa đơn, Điện nước \& Nộp minh chứng thanh toán) (tiếp theo)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{XemHoaDonVaNopMinhChung (UC07 -- Xem hóa đơn, Điện nước \& Thanh toán Online/Tiền mặt) (tiếp theo)} \\ \hline
   \endhead
   \hline
   \endfoot
   \hline
   \endlastfoot
-\cellcolor{specbg}\textbf{Tóm tắt} & Người thuê trọ xem chi tiết hóa đơn, ảnh đồng hồ của phòng mình và gửi ảnh biên lai chuyển khoản ngân hàng. \\ \hline
+\cellcolor{specbg}\textbf{Tóm tắt} & Người thuê trọ xem chi tiết hóa đơn, ảnh đồng hồ của phòng mình và chọn thanh toán Online (chuyển khoản VietQR kèm biên lai) hoặc báo thanh toán Tiền mặt. \\ \hline
 \cellcolor{specbg}\textbf{Tác nhân} & Người thuê trọ \\ \hline
 \cellcolor{specbg}\textbf{Use case liên quan} & UC06, UC08 \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Người thuê trọ mở danh sách hóa đơn của mình, xem chi tiết các khoản thu và ảnh đồng hồ. \newline 2. Thực hiện chuyển khoản ngân hàng bên ngoài hệ thống. \newline 3. Nhập mã giao dịch, số tiền, đính kèm ảnh biên lai và gửi yêu cầu đối soát. \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A3.1 (Bước 3): Hóa đơn đã thanh toán hoặc thiếu ảnh biên lai/mã giao dịch $\rightarrow$ hủy thao tác và yêu cầu kiểm tra lại thông tin. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Người thuê trọ mở danh sách hóa đơn của mình, xem chi tiết các khoản thu và ảnh đồng hồ. \newline 2. Chọn phương thức Online (VietQR) và tải ảnh biên lai, hoặc chọn Tiền mặt (không bắt buộc ảnh). \newline 3. Hệ thống ghi nhận giao dịch chờ nhân viên tầng xác nhận và chuyển hóa đơn sang chờ đối soát. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A3.1 (Bước 3): Hóa đơn đã thanh toán/đã hủy hoặc Online thiếu ảnh biên lai $\rightarrow$ yêu cầu kiểm tra lại. \\ \hline
 \cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập với vai trò Người thuê trọ. \\ \hline
-\cellcolor{specbg}\textbf{Hậu điều kiện} & Chứng từ thanh toán được gửi và hóa đơn chuyển sang chờ đối soát. \\ \hline
+\cellcolor{specbg}\textbf{Hậu điều kiện} & Yêu cầu thanh toán Online/Tiền mặt được gửi tới nhân viên phụ trách tầng. \\ \hline
 \end{longtable}
 }
 {
@@ -1109,21 +1109,21 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
 \begin{longtable}{|p{3.3cm}|p{11.0cm}|}
   \caption{Đặc tả Use-Case hệ thống DoiSoatVaQuanLyCongNo}\label{tab:uc08} \\
   \hline
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DoiSoatVaQuanLyCongNo (UC08 -- Đối soát thanh toán \& Quản lý công nợ)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DoiSoatVaQuanLyCongNo (UC08 -- Xác nhận thu tiền (Online/Tiền mặt), Nhắc nợ \& Hủy HĐ sai)} \\ \hline
   \endfirsthead
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DoiSoatVaQuanLyCongNo (UC08 -- Đối soát thanh toán \& Quản lý công nợ) (tiếp theo)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DoiSoatVaQuanLyCongNo (UC08 -- Xác nhận thu tiền (Online/Tiền mặt), Nhắc nợ \& Hủy HĐ sai) (tiếp theo)} \\ \hline
   \endhead
   \hline
   \endfoot
   \hline
   \endlastfoot
-\cellcolor{specbg}\textbf{Tóm tắt} & Nhân viên vận hành kiểm tra ảnh biên lai chuyển khoản, xác nhận thu tiền (gửi thông báo hoàn tất cho Người thuê trọ) hoặc từ chối chứng từ chưa khớp và cập nhật hóa đơn quá hạn. \\ \hline
-\cellcolor{specbg}\textbf{Tác nhân} & Nhân viên vận hành \\ \hline
+\cellcolor{specbg}\textbf{Tóm tắt} & Nhân viên phụ trách tầng xác nhận đã nhận đủ hoặc chưa nhận cho cả đơn Online và Tiền mặt, xác nhận thu trực tiếp, gửi nhắc đóng tiền ngay trong ứng dụng, hủy hóa đơn sai (DA\_HUY) và quét quá hạn. \\ \hline
+\cellcolor{specbg}\textbf{Tác nhân} & Nhân viên tầng \\ \hline
 \cellcolor{specbg}\textbf{Use case liên quan} & UC07, UC15 \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Nhân viên vận hành lọc danh sách hóa đơn chờ đối soát và mở xem ảnh biên lai. \newline 2. Đối chiếu với sao kê ngân hàng thực tế. \newline 3. Chọn xác nhận thu tiền (hóa đơn chuyển đã thanh toán và gửi thông báo hoàn tất cho Người thuê trọ) hoặc từ chối biên lai chưa hợp lệ (trả hóa đơn về chờ thanh toán để gửi lại). \newline 4. Sử dụng chức năng quét quá hạn để đánh dấu hóa đơn trễ hạn. \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A3.1 (Bước 3): Giao dịch đã được đối soát trước đó $\rightarrow$ không cho phép ghi nhận trùng lặp. \newline - A3.2 (Bước 3): Biên lai chưa khớp số tiền/mã giao dịch $\rightarrow$ từ chối kèm ghi chú hướng dẫn Người thuê trọ gửi lại. \\ \hline
-\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập với vai trò Nhân viên vận hành. \\ \hline
-\cellcolor{specbg}\textbf{Hậu điều kiện} & Doanh thu được cập nhật đồng bộ; Người thuê trọ nhận thông báo xác nhận; lịch sử đối soát được lưu giữ. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Nhân viên lọc hóa đơn thuộc đúng tầng mình quản lý. \newline 2. Với hóa đơn chờ đối soát (Online hoặc Tiền mặt): bấm Đã nhận đủ hoặc Chưa đủ / Từ chối. \newline 3. Với hóa đơn chờ đóng hoặc quá hạn: có thể bấm Nhắc đóng tiền (gửi thông báo trực tiếp cho khách và đếm số lần nhắc) hoặc xác nhận thu trực tiếp bằng Thu tiền mặt / Đã nhận CK. \newline 4. Sử dụng nút quét quá hạn để đánh dấu hóa đơn trễ hạn; nếu lập sai thì hủy hóa đơn kèm lý do. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A2.1 (Bước 2): Hóa đơn thuộc tầng khác $\rightarrow$ từ chối thao tác. \newline - A4.1 (Bước 4): Không cho phép xóa vật lý chứng từ tài chính; chỉ hủy trạng thái sang DA\_HUY. \\ \hline
+\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập với vai trò Nhân viên tầng. \\ \hline
+\cellcolor{specbg}\textbf{Hậu điều kiện} & Trạng thái thanh toán cập nhật tức thời kèm làm mới số đếm trên menu; lịch sử đối soát và nhắc nợ lưu vết đầy đủ. \\ \hline
 \end{longtable}
 }
 {
@@ -1133,21 +1133,21 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
 \begin{longtable}{|p{3.3cm}|p{11.0cm}|}
   \caption{Đặc tả Use-Case hệ thống TaoPhieuBaoTriVaNghiemThu}\label{tab:uc09} \\
   \hline
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{TaoPhieuBaoTriVaNghiemThu (UC09 -- Tạo phiếu bảo trì \& Nghiệm thu sửa chữa)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{TaoPhieuBaoTriVaNghiemThu (UC09 -- Tạo phiếu bảo trì \& Theo dõi sửa chữa)} \\ \hline
   \endfirsthead
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{TaoPhieuBaoTriVaNghiemThu (UC09 -- Tạo phiếu bảo trì \& Nghiệm thu sửa chữa) (tiếp theo)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{TaoPhieuBaoTriVaNghiemThu (UC09 -- Tạo phiếu bảo trì \& Theo dõi sửa chữa) (tiếp theo)} \\ \hline
   \endhead
   \hline
   \endfoot
   \hline
   \endlastfoot
-\cellcolor{specbg}\textbf{Tóm tắt} & Người thuê trọ gửi báo cáo sự cố hư hỏng kèm hình ảnh và xác nhận nghiệm thu sau khi Kỹ thuật viên hoàn thành sửa chữa. \\ \hline
+\cellcolor{specbg}\textbf{Tóm tắt} & Người thuê trọ gửi báo cáo sự cố hư hỏng kèm hình ảnh hiện trường và theo dõi tiến độ cùng ảnh hoàn thành sau khi Kỹ thuật viên sửa chữa (việc duyệt hoàn thành do Nhân viên phụ trách tầng thực hiện tại UC10). \\ \hline
 \cellcolor{specbg}\textbf{Tác nhân} & Người thuê trọ \\ \hline
 \cellcolor{specbg}\textbf{Use case liên quan} & UC10, UC11 \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Người thuê trọ nhập tiêu đề, mô tả sự cố, mức độ ưu tiên và đính kèm ảnh hiện trường. \newline 2. Hệ thống tạo phiếu bảo trì mới và gửi thông báo cho Nhân viên vận hành. \newline 3. Khi nhận được ảnh nghiệm thu từ Kỹ thuật viên, Người thuê trọ kiểm tra và nhấn xác nhận hoàn thành. \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A1.1 (Bước 1): Thiếu tiêu đề/mô tả sự cố hoặc chưa có hợp đồng hiệu lực $\rightarrow$ thông báo bổ sung và không tạo phiếu. \newline - A3.1 (Bước 3): Phiếu chưa ở trạng thái chờ khách xác nhận $\rightarrow$ chưa hiển thị thao tác nghiệm thu. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Người thuê trọ nhập tiêu đề, mô tả sự cố, mức độ ưu tiên và đính kèm ảnh hiện trường. \newline 2. Hệ thống tạo phiếu bảo trì mới và gửi thông báo cho Nhân viên phụ trách tầng. \newline 3. Người thuê trọ theo dõi trạng thái xử lý, báo giá được duyệt (nếu có) và ảnh hoàn thành trên giao diện. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A1.1 (Bước 1): Thiếu tiêu đề/mô tả sự cố hoặc chưa có hợp đồng hiệu lực $\rightarrow$ thông báo bổ sung và không tạo phiếu. \newline - A3.1 (Bước 3): Phiếu đang chờ Nhân viên phụ trách tầng duyệt hoàn thành $\rightarrow$ hiển thị trạng thái chờ duyệt để khách nắm tiến độ. \\ \hline
 \cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập Người thuê trọ có hợp đồng hiệu lực. \\ \hline
-\cellcolor{specbg}\textbf{Hậu điều kiện} & Phiếu bảo trì được khởi tạo hoặc đóng hoàn thành đồng bộ quyết toán. \\ \hline
+\cellcolor{specbg}\textbf{Hậu điều kiện} & Phiếu bảo trì được khởi tạo và cập nhật tiến độ xuyên suốt đến khi hoàn thành. \\ \hline
 \end{longtable}
 }
 {
@@ -1157,21 +1157,21 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
 \begin{longtable}{|p{3.3cm}|p{11.0cm}|}
   \caption{Đặc tả Use-Case hệ thống TiepNhanVaDieuPhoiBaoTri}\label{tab:uc10} \\
   \hline
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{TiepNhanVaDieuPhoiBaoTri (UC10 -- Tiếp nhận \& Điều phối phiếu bảo trì)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{TiepNhanVaDieuPhoiBaoTri (UC10 -- Tiếp nhận, Điều phối KTV \& Duyệt kết quả sửa chữa)} \\ \hline
   \endfirsthead
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{TiepNhanVaDieuPhoiBaoTri (UC10 -- Tiếp nhận \& Điều phối phiếu bảo trì) (tiếp theo)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{TiepNhanVaDieuPhoiBaoTri (UC10 -- Tiếp nhận, Điều phối KTV \& Duyệt kết quả sửa chữa) (tiếp theo)} \\ \hline
   \endhead
   \hline
   \endfoot
   \hline
   \endlastfoot
-\cellcolor{specbg}\textbf{Tóm tắt} & Nhân viên vận hành hoặc Chủ trọ tiếp nhận phiếu sự cố mới và phân công cho Kỹ thuật viên phụ trách. \\ \hline
-\cellcolor{specbg}\textbf{Tác nhân} & Nhân viên vận hành, Chủ trọ \\ \hline
+\cellcolor{specbg}\textbf{Tóm tắt} & Chỉ Nhân viên phụ trách tầng tiếp nhận phiếu sự cố mới của tầng mình, phân công Kỹ thuật viên và kiểm tra duyệt hoàn thành sau khi Kỹ thuật viên sửa xong (Chủ trọ không cần trực tiếp điều phối). \\ \hline
+\cellcolor{specbg}\textbf{Tác nhân} & Nhân viên tầng \\ \hline
 \cellcolor{specbg}\textbf{Use case liên quan} & UC09, UC11 \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Mở danh sách phiếu bảo trì mới tạo. \newline 2. Chọn Kỹ thuật viên phụ trách, ghi chú điều phối và xác nhận phân công. \newline 3. Hệ thống cập nhật người phụ trách và gửi thông báo tới Kỹ thuật viên. \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A2.1 (Bước 2): Tài khoản được chọn không mang vai trò Kỹ thuật viên $\rightarrow$ yêu cầu chọn lại người phụ trách hợp lệ. \\ \hline
-\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập Nhân viên vận hành hoặc Chủ trọ. \\ \hline
-\cellcolor{specbg}\textbf{Hậu điều kiện} & Phiếu chuyển sang đã phân công và xuất hiện trong danh sách công việc của Kỹ thuật viên. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Mở danh sách phiếu bảo trì thuộc đúng tầng phụ trách. \newline 2. Với phiếu mới tạo: chọn Kỹ thuật viên và phân công xử lý. \newline 3. Sau khi Kỹ thuật viên tải ảnh sửa xong (trạng thái chờ nhân viên duyệt), Nhân viên xem ảnh nghiệm thu và bấm Duyệt hoàn thành (hoặc yêu cầu làm lại). \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A2.1 (Bước 2): Chủ trọ hoặc nhân viên tầng khác cố điều phối phiếu $\rightarrow$ hệ thống từ chối. \newline - A3.1 (Bước 3): Kết quả chưa đạt $\rightarrow$ chuyển lại trạng thái đang xử lý để Kỹ thuật viên sửa bổ sung. \\ \hline
+\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập Nhân viên phụ trách tầng. \\ \hline
+\cellcolor{specbg}\textbf{Hậu điều kiện} & Phiếu được điều phối đúng KTV và được nhân viên duyệt đóng hoàn thành. \\ \hline
 \end{longtable}
 }
 {
@@ -1189,13 +1189,13 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
   \endfoot
   \hline
   \endlastfoot
-\cellcolor{specbg}\textbf{Tóm tắt} & Kỹ thuật viên xử lý các phiếu được phân công: khảo sát, bắt đầu sửa ngay nếu không tốn vật tư hoặc lập báo giá gửi duyệt, sau đó tải ảnh nghiệm thu hoàn thành. \\ \hline
+\cellcolor{specbg}\textbf{Tóm tắt} & Kỹ thuật viên xử lý các phiếu được phân công: khảo sát, bắt đầu sửa ngay nếu không tốn vật tư hoặc lập báo giá gửi Chủ trọ duyệt, sau đó tải ảnh hoàn thành chờ Nhân viên duyệt. \\ \hline
 \cellcolor{specbg}\textbf{Tác nhân} & Kỹ thuật viên \\ \hline
 \cellcolor{specbg}\textbf{Use case liên quan} & UC10, UC12 \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Kỹ thuật viên mở danh sách phiếu được gán cho mình. \newline 2. Nếu không tốn vật tư, nhấn bắt đầu sửa chữa ngay. \newline 3. Nếu cần thay vật tư, nhập từng dòng vật tư, đề xuất bên chịu phí và gửi Chủ trọ duyệt. \newline 4. Sau khi sửa xong, đính kèm ảnh nghiệm thu hoàn thành để chờ Người thuê trọ xác nhận. \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A3.1 (Bước 3): Danh sách vật tư để trống khi gửi báo giá $\rightarrow$ yêu cầu thêm ít nhất một hạng mục vật tư/nhân công. \newline - A4.1 (Bước 4): Chưa đính kèm ảnh hoàn thành $\rightarrow$ yêu cầu bổ sung ảnh nghiệm thu. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Kỹ thuật viên mở mục Cần làm hôm nay hoặc danh sách phiếu được gán cho mình. \newline 2. Nếu không tốn vật tư, nhấn bắt đầu sửa chữa ngay. \newline 3. Nếu cần thay vật tư, nhập từng dòng vật tư, đề xuất bên chịu phí và gửi Chủ trọ duyệt. \newline 4. Sau khi sửa xong, đính kèm ảnh hoàn thành để chuyển sang chờ Nhân viên duyệt. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A3.1 (Bước 3): Danh sách vật tư để trống khi gửi báo giá $\rightarrow$ yêu cầu thêm ít nhất một hạng mục vật tư/nhân công. \newline - A4.1 (Bước 4): Chưa đính kèm ảnh hoàn thành $\rightarrow$ yêu cầu bổ sung ảnh. \\ \hline
 \cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập Kỹ thuật viên và được phân công phiếu. \\ \hline
-\cellcolor{specbg}\textbf{Hậu điều kiện} & Báo giá vật tư hoặc ảnh nghiệm thu được ghi nhận. \\ \hline
+\cellcolor{specbg}\textbf{Hậu điều kiện} & Báo giá vật tư trình Chủ trọ hoặc ảnh sửa xong chuyển chờ Nhân viên duyệt. \\ \hline
 \end{longtable}
 }
 {
@@ -1229,21 +1229,21 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
 \begin{longtable}{|p{3.3cm}|p{11.0cm}|}
   \caption{Đặc tả Use-Case hệ thống QuanTriPhongGiaVaQuyen}\label{tab:uc13} \\
   \hline
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{QuanTriPhongGiaVaQuyen (UC13 -- Quản lý phòng, Bảng giá \& Phân quyền nhân sự)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{QuanTriPhongGiaVaQuyen (UC13 -- Quản lý 16 phòng, Bảng giá, Phân tầng, Lương \& TK khách)} \\ \hline
   \endfirsthead
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{QuanTriPhongGiaVaQuyen (UC13 -- Quản lý phòng, Bảng giá \& Phân quyền nhân sự) (tiếp theo)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{QuanTriPhongGiaVaQuyen (UC13 -- Quản lý 16 phòng, Bảng giá, Phân tầng, Lương \& TK khách) (tiếp theo)} \\ \hline
   \endhead
   \hline
   \endfoot
   \hline
   \endlastfoot
-\cellcolor{specbg}\textbf{Tóm tắt} & Chủ trọ quản trị danh mục phòng (kèm ảnh minh họa), điều chỉnh bảng giá dịch vụ gốc và phân quyền tài khoản. \\ \hline
+\cellcolor{specbg}\textbf{Tóm tắt} & Chủ trọ quản trị 16 phòng (4 tầng), bảng giá gốc, sắp xếp tầng phụ trách cho nhân viên, thanh toán lương hàng tháng cho từng nhân viên và xóa tài khoản khách thuê không còn giao dịch. \\ \hline
 \cellcolor{specbg}\textbf{Tác nhân} & Chủ trọ \\ \hline
 \cellcolor{specbg}\textbf{Use case liên quan} & UC01, UC06 \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Chủ trọ thêm hoặc cập nhật thông tin phòng và ảnh minh họa công khai. \newline 2. Điều chỉnh đơn giá điện, nước, rác, internet và gửi xe. \newline 3. Cập nhật vai trò tài khoản người dùng trong hệ thống. \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A1.1 (Bước 1): Mã phòng bị trùng lặp $\rightarrow$ hủy lưu, xóa tệp ảnh vừa tải lên và thông báo nhập mã khác. \newline - A2.1 (Bước 2): Đơn giá dịch vụ âm $\rightarrow$ từ chối cập nhật và yêu cầu nhập số không âm. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Quản lý danh mục phòng theo 4 tầng và điều chỉnh đơn giá điện, nước, rác, internet, gửi xe. \newline 2. Tạo tài khoản mới (vai trò khóa cứng sau khi tạo) và phân công tầng quản lý (1--4) cho từng nhân viên. \newline 3. Thanh toán lương tháng (lương cơ bản, thưởng, khấu trừ, thực lĩnh) cho từng nhân viên. \newline 4. Xóa tài khoản khách thuê (chặn xóa nhân sự nội bộ hoặc khách còn hợp đồng hiệu lực). \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A2.1 (Bước 2): Cố đổi vai trò tài khoản đã tạo $\rightarrow$ bị chặn bởi tầng API và Trigger SQL. \newline - A4.1 (Bước 4): Cố xóa tài khoản nhân viên hoặc khách còn hợp đồng đang thuê $\rightarrow$ hệ thống từ chối. \\ \hline
 \cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập với vai trò Chủ trọ. \\ \hline
-\cellcolor{specbg}\textbf{Hậu điều kiện} & Danh mục phòng, bảng giá và phân quyền được cập nhật nhất quán. \\ \hline
+\cellcolor{specbg}\textbf{Hậu điều kiện} & Dữ liệu phòng, giá, phân tầng, bảng lương và tài khoản khách được quản trị nhất quán. \\ \hline
 \end{longtable}
 }
 {
@@ -1261,13 +1261,13 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
   \endfoot
   \hline
   \endlastfoot
-\cellcolor{specbg}\textbf{Tóm tắt} & Chủ trọ giao công việc vận hành cho Nhân viên vận hành; Nhân viên vận hành thực hiện và cập nhật tiến độ (bao gồm trạng thái yêu cầu làm lại khi chưa đạt). \\ \hline
-\cellcolor{specbg}\textbf{Tác nhân} & Chủ trọ, Nhân viên vận hành \\ \hline
+\cellcolor{specbg}\textbf{Tóm tắt} & Chủ trọ giao công việc vận hành cho nhân viên đúng tầng; nhân viên thực hiện và cập nhật tiến độ. Mỗi khi hoàn tất một việc, mục tương ứng tự động tắt khỏi danh sách Cần làm hôm nay. \\ \hline
+\cellcolor{specbg}\textbf{Tác nhân} & Chủ trọ, Nhân viên tầng \\ \hline
 \cellcolor{specbg}\textbf{Use case liên quan} & UC02 \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Chủ trọ tạo đầu việc mới, chọn Nhân viên vận hành phụ trách và hạn hoàn thành. \newline 2. Nhân viên vận hành xem danh sách việc được giao và cập nhật trạng thái (chưa làm, đang làm, hoàn thành). \newline 3. Nếu công việc chưa đạt hoặc trễ hạn, Chủ trọ chuyển trạng thái sang yêu cầu làm lại để Nhân viên vận hành thực hiện bổ sung. \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A1.1 (Bước 1): Thiếu tiêu đề, người phụ trách hoặc hạn hoàn thành $\rightarrow$ yêu cầu bổ sung đủ thông tin trước khi giao. \newline - A3.1 (Bước 3): Kết quả chưa đạt yêu cầu $\rightarrow$ Chủ trọ đánh dấu yêu cầu làm lại và thông báo cho Nhân viên vận hành. \\ \hline
-\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập Chủ trọ hoặc Nhân viên vận hành. \\ \hline
-\cellcolor{specbg}\textbf{Hậu điều kiện} & Trạng thái tiến độ công việc được theo dõi minh bạch. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Chủ trọ tạo đầu việc mới, chọn Nhân viên phụ trách và hạn hoàn thành. \newline 2. Nhân viên xem danh sách việc được giao và cập nhật trạng thái (chưa làm, đang làm, hoàn thành). \newline 3. Nếu công việc chưa đạt hoặc trễ hạn, Chủ trọ chuyển trạng thái sang yêu cầu làm lại. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A1.1 (Bước 1): Thiếu tiêu đề, người phụ trách hoặc hạn hoàn thành $\rightarrow$ yêu cầu bổ sung đủ thông tin. \newline - A3.1 (Bước 3): Kết quả chưa đạt yêu cầu $\rightarrow$ đánh dấu yêu cầu làm lại và thông báo cho nhân viên. \\ \hline
+\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập Chủ trọ hoặc Nhân viên tầng. \\ \hline
+\cellcolor{specbg}\textbf{Hậu điều kiện} & Tiến độ công việc và số đếm trên menu cập nhật tức thời. \\ \hline
 \end{longtable}
 }
 {
@@ -1277,21 +1277,21 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
 \begin{longtable}{|p{3.3cm}|p{11.0cm}|}
   \caption{Đặc tả Use-Case hệ thống DashboardVaTraCuuHopNhat}\label{tab:uc15} \\
   \hline
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DashboardVaTraCuuHopNhat (UC15 -- Dashboard tài chính, Cảnh báo quá 48 giờ \& Tra cứu hợp nhất)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DashboardVaTraCuuHopNhat (UC15 -- Hôm nay cần làm, Báo cáo thu chi-lương \& Tra cứu hợp nhất)} \\ \hline
   \endfirsthead
-  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DashboardVaTraCuuHopNhat (UC15 -- Dashboard tài chính, Cảnh báo quá 48 giờ \& Tra cứu hợp nhất) (tiếp theo)} \\ \hline
+  \rowcolor{tblhdr} \textbf{Tên use case} & \textbf{DashboardVaTraCuuHopNhat (UC15 -- Hôm nay cần làm, Báo cáo thu chi-lương \& Tra cứu hợp nhất) (tiếp theo)} \\ \hline
   \endhead
   \hline
   \endfoot
   \hline
   \endlastfoot
-\cellcolor{specbg}\textbf{Tóm tắt} & Cung cấp bảng tổng hợp doanh thu -- chi phí -- lợi nhuận, cảnh báo phòng chờ quá 48 giờ, tìm kiếm lịch sử vật tư/sự cố và tra cứu hợp nhất hồ sơ. \\ \hline
-\cellcolor{specbg}\textbf{Tác nhân} & Chủ trọ, Nhân viên vận hành (giới hạn lợi nhuận) \\ \hline
+\cellcolor{specbg}\textbf{Tóm tắt} & Mục Hôm nay cần làm đứng đầu menu Chủ trọ và Cần làm hôm nay đứng đầu menu Nhân viên/KTV kèm badge số việc tự giảm khi hoàn tất; tổng hợp doanh thu, chi phí sửa chữa, chi phí lương, cảnh báo phòng chờ 48 giờ và tra cứu hợp nhất. \\ \hline
+\cellcolor{specbg}\textbf{Tác nhân} & Chủ trọ, Nhân viên tầng, Kỹ thuật viên \\ \hline
 \cellcolor{specbg}\textbf{Use case liên quan} & Tất cả UC \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Mở màn hình tổng quan để theo dõi tỷ lệ lấp đầy và danh sách phòng chờ quá 48 giờ. \newline 2. Nhập từ khóa sự cố hoặc vật tư để tìm kiếm nhanh. \newline 3. Mở cửa sổ tra cứu hợp nhất để xem đồng thời dữ liệu lõi, lịch sử thay đổi và hình ảnh minh chứng. \\ \hline
-\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A1.1 (Bước 1): Nhân viên vận hành chỉ xem được chỉ số vận hành và công nợ chờ thu, không xem được lợi nhuận ròng và tổng chi phí bảo trì của Chủ trọ. \newline - A2.1 (Bước 2): Từ khóa không có bản ghi phù hợp $\rightarrow$ hiển thị thông báo không tìm thấy kết quả. \\ \hline
-\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập Chủ trọ hoặc Nhân viên vận hành. \\ \hline
-\cellcolor{specbg}\textbf{Hậu điều kiện} & Người quản trị nắm bắt kịp thời tình hình tài chính, cảnh báo quá hạn và chứng từ đối chiếu. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện chính} & 1. Chủ trọ mở mục Hôm nay cần làm xem hồ sơ chờ đóng dấu, báo giá chờ duyệt, yêu cầu gia hạn/trả phòng, chi phí lương, lợi nhuận ròng và cảnh báo phòng chờ quá 48 giờ. \newline 2. Nhân viên/KTV mở mục Cần làm hôm nay xem đúng việc thuộc tầng/được phân công. \newline 3. Khi hoàn thành từng thao tác, hệ thống tải mới không dùng bộ nhớ đệm (no-store) và tự tắt mục đã xong. \\ \hline
+\cellcolor{specbg}\textbf{Dòng sự kiện phụ} & - A1.1 (Bước 1): Nhân viên và KTV không thấy doanh thu, lợi nhuận ròng hay chi phí lương tổng của Chủ trọ. \newline - A2.1 (Bước 2): Từ khóa không có kết quả $\rightarrow$ hiển thị thông báo rõ ràng. \\ \hline
+\cellcolor{specbg}\textbf{Điều kiện tiên quyết} & Đã đăng nhập tài khoản nội bộ. \\ \hline
+\cellcolor{specbg}\textbf{Hậu điều kiện} & Mọi vai trò nắm bắt tức thời đúng việc cần xử lý của mình mà không nhiễu dữ liệu tầng khác. \\ \hline
 \end{longtable}
 }
 \section{SƠ ĐỒ LỚP MỨC PHÂN TÍCH}
@@ -1335,17 +1335,18 @@ Dựa trên lý thuyết cơ sở dữ liệu quan hệ [3], [4], [5], nhóm chu
 
 \noindent\textbf{Lược đồ cơ sở dữ liệu quan hệ tổng quát (PK gạch chân in đậm, FK \textit{\#} in nghiêng):}\\[4pt]
 {\small
-\noindent\hangindent=0.8cm\hangafter=1\textbf{users} (\underline{\textbf{id}}, username, password\_hash, full\_name, phone, email, cccd, role, is\_active, created\_at)\par\vspace{2.5pt}
+\noindent\hangindent=0.8cm\hangafter=1\textbf{users} (\underline{\textbf{id}}, username, password\_hash, full\_name, phone, email, cccd, role, managed\_floor, base\_salary, is\_active, is\_deleted, deleted\_at, created\_at)\par\vspace{2.5pt}
 \noindent\hangindent=0.8cm\hangafter=1\textbf{rooms} (\underline{\textbf{id}}, room\_code, room\_name, floor, area\_m2, base\_rent, status, preparing\_since, public\_image\_key, cleaning\_evidence\_key, description, updated\_at)\par\vspace{2.5pt}
 \noindent\hangindent=0.8cm\hangafter=1\textbf{service\_prices} (\underline{\textbf{id}}, service\_code, service\_name, unit, unit\_price, is\_active, \textit{\#updated\_by}, updated\_at)\par\vspace{2.5pt}
-\noindent\hangindent=0.8cm\hangafter=1\textbf{bookings} (\underline{\textbf{id}}, \textit{\#room\_id}, guest\_name, guest\_phone, guest\_email, visit\_date, note, status, \textit{\#processed\_by}, created\_at)\par\vspace{2.5pt}
-\noindent\hangindent=0.8cm\hangafter=1\textbf{contracts} (\underline{\textbf{id}}, contract\_code, \textit{\#room\_id}, \textit{\#tenant\_id}, \textit{\#staff\_id}, \textit{\#booking\_id}, start\_date, end\_date, monthly\_rent, deposit\_amount, status, requested\_date, request\_reason, checkin\_evidence\_key, checkout\_evidence\_key, damage\_fee, external\_cleaning\_fee, deposit\_refund, terminated\_at, created\_at)\par\vspace{2.5pt}
+\noindent\hangindent=0.8cm\hangafter=1\textbf{bookings} (\underline{\textbf{id}}, \textit{\#room\_id}, \textit{\#tenant\_id}, \textit{\#assigned\_staff\_id}, guest\_name, guest\_phone, guest\_email, visit\_date, note, status, viewing\_note, viewed\_at, tenant\_info\_json, submitted\_info\_at, \textit{\#processed\_by}, expires\_at, cancel\_reason, created\_at)\par\vspace{2.5pt}
+\noindent\hangindent=0.8cm\hangafter=1\textbf{contracts} (\underline{\textbf{id}}, contract\_code, \textit{\#room\_id}, \textit{\#tenant\_id}, \textit{\#staff\_id}, \textit{\#booking\_id}, start\_date, end\_date, monthly\_rent, deposit\_amount, status, requested\_date, request\_reason, checkin\_evidence\_key, checkout\_evidence\_key, damage\_fee, external\_cleaning\_fee, unpaid\_debt, deposit\_refund, tenant\_owe\_more, \textit{\#checkout\_requested\_by}, checkout\_note, \textit{\#stamped\_by}, stamped\_at, terminated\_at, created\_at)\par\vspace{2.5pt}
 \noindent\hangindent=0.8cm\hangafter=1\textbf{utility\_readings} (\underline{\textbf{id}}, \textit{\#room\_id}, \textit{\#contract\_id}, billing\_month, old\_electric, new\_electric, old\_water, new\_water, meter\_photo\_key, \textit{\#recorded\_by}, recorded\_at)\par\vspace{2.5pt}
-\noindent\hangindent=0.8cm\hangafter=1\textbf{invoices} (\underline{\textbf{id}}, invoice\_code, \textit{\#contract\_id}, \textit{\#room\_id}, \textit{\#tenant\_id}, \textit{\#utility\_reading\_id}, billing\_month, due\_date, total\_amount, status, \textit{\#issued\_by}, created\_at, paid\_at)\par\vspace{2.5pt}
+\noindent\hangindent=0.8cm\hangafter=1\textbf{invoices} (\underline{\textbf{id}}, invoice\_code, \textit{\#contract\_id}, \textit{\#room\_id}, \textit{\#tenant\_id}, \textit{\#utility\_reading\_id}, billing\_month, due\_date, total\_amount, status, void\_reason, \textit{\#voided\_by}, voided\_at, remind\_count, last\_reminded\_at, payment\_method, \textit{\#issued\_by}, created\_at, paid\_at)\par\vspace{2.5pt}
 \noindent\hangindent=0.8cm\hangafter=1\textbf{invoice\_items} (\underline{\textbf{id}}, \textit{\#invoice\_id}, item\_type, description, quantity, unit\_price, amount)\par\vspace{2.5pt}
-\noindent\hangindent=0.8cm\hangafter=1\textbf{payments} (\underline{\textbf{id}}, \textit{\#invoice\_id}, \textit{\#tenant\_id}, amount, transaction\_ref, receipt\_image\_key, status, \textit{\#reconciled\_by}, reconcile\_note, submitted\_at, reconciled\_at)\par\vspace{2.5pt}
-\noindent\hangindent=0.8cm\hangafter=1\textbf{maintenance\_tickets} (\underline{\textbf{id}}, ticket\_code, \textit{\#room\_id}, \textit{\#contract\_id}, \textit{\#tenant\_id}, \textit{\#assigned\_staff\_id}, \textit{\#technician\_id}, title, description, priority, status, estimated\_cost, approved\_cost, cost\_bearer, \textit{\#billed\_invoice\_id}, issue\_photo\_key, completion\_photo\_key, completed\_at, confirmed\_at, created\_at, updated\_at)\par\vspace{2.5pt}
+\noindent\hangindent=0.8cm\hangafter=1\textbf{payments} (\underline{\textbf{id}}, \textit{\#invoice\_id}, \textit{\#tenant\_id}, amount, payment\_method, transaction\_ref, receipt\_image\_key, status, \textit{\#reconciled\_by}, reconcile\_note, submitted\_at, reconciled\_at)\par\vspace{2.5pt}
+\noindent\hangindent=0.8cm\hangafter=1\textbf{maintenance\_tickets} (\underline{\textbf{id}}, ticket\_code, \textit{\#room\_id}, \textit{\#contract\_id}, \textit{\#tenant\_id}, \textit{\#assigned\_staff\_id}, \textit{\#technician\_id}, title, description, priority, status, estimated\_cost, approved\_cost, cost\_bearer, \textit{\#billed\_invoice\_id}, issue\_photo\_key, completion\_photo\_key, \textit{\#approved\_completion\_by}, approved\_completion\_note, completed\_at, confirmed\_at, created\_at, updated\_at)\par\vspace{2.5pt}
 \noindent\hangindent=0.8cm\hangafter=1\textbf{staff\_tasks} (\underline{\textbf{id}}, task\_code, title, description, \textit{\#room\_id}, \textit{\#assigned\_to}, \textit{\#created\_by}, due\_date, status, evidence\_key, created\_at, updated\_at)\par\vspace{2.5pt}
+\noindent\hangindent=0.8cm\hangafter=1\textbf{staff\_salaries} (\underline{\textbf{id}}, \textit{\#staff\_id}, salary\_month, base\_salary, bonus, deduction, net\_salary, payment\_method, status, note, \textit{\#paid\_by}, paid\_at, created\_at)\par\vspace{2.5pt}
 }
 Để dễ đọc tên cột và từng đường khóa ngoại, mô hình dữ liệu quan hệ PostgreSQL 16 được tách thành hai sơ đồ: nhóm bảng Lưu trú, Phòng và Quản trị (Hình~\ref{fig:hinh31}) và nhóm bảng Điện nước, Thanh toán và Bảo trì (Hình~\ref{fig:hinh32}).
 \clearpage
@@ -1398,27 +1399,29 @@ Theo nguyên tắc đặc tả ràng buộc toàn vẹn [3], [4] (không lặp l
 \renewcommand{\arraystretch}{1.24}
 \setlength{\LTpre}{6pt}\setlength{\LTpost}{8pt}
 \begin{longtable}{|p{3.2cm}|p{1.5cm}|p{1.5cm}|>{\raggedright\arraybackslash}p{7.2cm}|}
-  \caption{Đặc tả RBTV RB1 (Miền giá trị, trạng thái và thứ tự hợp lệ nội bộ)}\label{tab:rb1} \\
+  \caption{Đặc tả RBTV RB1 (Miền giá trị, trạng thái, khóa cứng vai trò và duy nhất SĐT)}\label{tab:rb1} \\
   \hline
-  \rowcolor{tblhdr} \multicolumn{4}{|p{\dimexpr13.4cm+6\tabcolsep+3\arrayrulewidth\relax}|}{\textbf{RB1: Ràng buộc miền giá trị, tập trạng thái nghiệp vụ và thứ tự liên thuộc tính nội bộ}} \\ \hline
+  \rowcolor{tblhdr} \multicolumn{4}{|p{\dimexpr13.4cm+6\tabcolsep+3\arrayrulewidth\relax}|}{\textbf{RB1: Ràng buộc miền giá trị, tập trạng thái nghiệp vụ, duy nhất số điện thoại và thứ tự nội bộ}} \\ \hline
   \endfirsthead
-  \multicolumn{4}{l}{\textit{(Tiếp theo) Đặc tả RBTV RB1 (Miền giá trị, trạng thái và thứ tự hợp lệ nội bộ)}} \\
+  \multicolumn{4}{l}{\textit{(Tiếp theo) Đặc tả RBTV RB1 (Miền giá trị, trạng thái, khóa cứng vai trò và duy nhất SĐT)}} \\
   \hline
-  \rowcolor{tblhdr} \multicolumn{4}{|p{\dimexpr13.4cm+6\tabcolsep+3\arrayrulewidth\relax}|}{\textbf{RB1: Ràng buộc miền giá trị, tập trạng thái nghiệp vụ và thứ tự liên thuộc tính nội bộ}} \\ \hline
+  \rowcolor{tblhdr} \multicolumn{4}{|p{\dimexpr13.4cm+6\tabcolsep+3\arrayrulewidth\relax}|}{\textbf{RB1: Ràng buộc miền giá trị, tập trạng thái nghiệp vụ, duy nhất số điện thoại và thứ tự nội bộ}} \\ \hline
   \endhead
   \hline
   \endfoot
   \hline
   \endlastfoot
-  \cellcolor{specbg}\textbf{Phát biểu} & \multicolumn{3}{p{\dimexpr10.2cm+4\tabcolsep+2\arrayrulewidth\relax}|}{\raggedright\arraybackslash Các thuộc tính số lượng, diện tích, tiền thuê phải dương hoặc không âm; vai trò tài khoản và trạng thái thuộc đúng danh mục quy định (gộp miền giá trị đại diện trên rooms, users và {\small\texttt{staff\_\allowbreak{}tasks}}). Trên cùng một bộ dữ liệu, ngày kết thúc hợp đồng phải lớn hơn ngày bắt đầu và chỉ số đồng hồ mới không được nhỏ hơn chỉ số cũ.} \\ \hline
-  \cellcolor{specbg}\textbf{Bối cảnh} & \multicolumn{3}{p{\dimexpr10.2cm+4\tabcolsep+2\arrayrulewidth\relax}|}{\raggedright\arraybackslash users, rooms, contracts, {\small\texttt{utility\_\allowbreak{}readings}}, {\small\texttt{staff\_\allowbreak{}tasks}}} \\ \hline
-  \cellcolor{specbg}\textbf{Nội dung (Biểu thức tân từ)} & \multicolumn{3}{p{\dimexpr10.2cm+4\tabcolsep+2\arrayrulewidth\relax}|}{\raggedright\arraybackslash (1) $\forall u \in \mathrm{users}:\ u.\mathrm{role} \in \{\text{‘tenant’}, \text{‘staff’}, \text{‘technician’}, \text{‘landlord’}\}$ \newline (2) $\forall r \in \mathrm{rooms}:\ (r.\mathrm{floor} \ge 1) \wedge (r.\mathrm{area\_m2} > 0) \wedge (r.\mathrm{base\_rent} > 0)$ \newline $\quad \wedge\ (r.\mathrm{status} \in \{\text{‘TRONG’}, \text{‘DANG\_GIU\_CHO’},$ \newline $\qquad \text{‘DANG\_THUE’}, \text{‘DANG\_CHUAN\_BI’}\})$ \newline (3) $\forall c \in \mathrm{contracts}:\ (c.\mathrm{end\_date} > c.\mathrm{start\_date}) \wedge (c.\mathrm{monthly\_rent} > 0) \wedge (c.\mathrm{deposit\_amount} \ge 0)$ \newline (4) $\forall m \in \mathrm{utility\_readings}:\ (m.\mathrm{new\_electric} \ge m.\mathrm{old\_electric} \ge 0) \wedge (m.\mathrm{new\_water} \ge m.\mathrm{old\_water} \ge 0)$ \newline (5) $\forall t \in \mathrm{staff\_tasks}:\ t.\mathrm{status} \in \{\text{‘CHUA\_LAM’},$ \newline $\qquad \text{‘DANG\_LAM’}, \text{‘YEU\_CAU\_LAM\_LAI’}, \text{‘HOAN\_THANH’}\}$} \\ \hline
+  \cellcolor{specbg}\textbf{Phát biểu} & \multicolumn{3}{p{\dimexpr10.2cm+4\tabcolsep+2\arrayrulewidth\relax}|}{\raggedright\arraybackslash Các thuộc tính số lượng, diện tích, tiền thuê, lương phải dương hoặc không âm; vai trò tài khoản khóa cứng sau khi tạo; mỗi số điện thoại chuẩn hóa chỉ thuộc tối đa một tài khoản đang tồn tại; nhân viên chỉ được gán tầng từ 1 đến 4; trạng thái các bảng thuộc đúng tập giá trị quy định; ngày kết thúc hợp đồng lớn hơn ngày bắt đầu và chỉ số mới không nhỏ hơn chỉ số cũ.} \\ \hline
+  \cellcolor{specbg}\textbf{Bối cảnh} & \multicolumn{3}{p{\dimexpr10.2cm+4\tabcolsep+2\arrayrulewidth\relax}|}{\raggedright\arraybackslash users, rooms, bookings, contracts, invoices, payments, {\small\texttt{utility\_\allowbreak{}readings}}, {\small\texttt{staff\_\allowbreak{}tasks}}, {\small\texttt{staff\_\allowbreak{}salaries}}} \\ \hline
+  \cellcolor{specbg}\textbf{Nội dung (Biểu thức tân từ)} & \multicolumn{3}{p{\dimexpr10.2cm+4\tabcolsep+2\arrayrulewidth\relax}|}{\raggedright\arraybackslash (1) $\forall u \in \mathrm{users}:\ u.\mathrm{role} \in \{\text{‘tenant’}, \text{‘staff’}, \text{‘technician’}, \text{‘landlord’}\}$ (bất biến qua trigger) \newline $\quad \wedge\ (u.\mathrm{managed\_floor} = \mathrm{NULL} \vee u.\mathrm{managed\_floor} \in \{1, 2, 3, 4\})$ \newline (2) $\forall u_1, u_2 \in \mathrm{users}\ (\neg\mathrm{is\_deleted}):\ \mathrm{digits}(u_1.\mathrm{phone}) = \mathrm{digits}(u_2.\mathrm{phone}) \Rightarrow u_1.\mathrm{id} = u_2.\mathrm{id}$ \newline (3) $\forall r \in \mathrm{rooms}:\ (r.\mathrm{floor} \ge 1) \wedge (r.\mathrm{area\_m2} > 0) \wedge (r.\mathrm{base\_rent} > 0)$ \newline $\quad \wedge\ (r.\mathrm{status} \in \{\text{‘TRONG’}, \text{‘DANG\_GIU\_CHO’},$ \newline $\qquad \text{‘DANG\_THUE’}, \text{‘DANG\_CHUAN\_BI’}\})$ \newline (4) $\forall b \in \mathrm{bookings}:\ b.\mathrm{status} \in \{\text{‘CHO\_DUYET’}, \text{‘KHACH\_CHOT\_PHONG’},$ \newline $\qquad \text{‘CHO\_CHU\_DONG\_DAU’}, \text{‘DA\_DUYET’}, \text{‘TU\_CHOI’}, \text{‘HUY’}\}$ \newline (5) $\forall p \in \mathrm{payments}:\ p.\mathrm{payment\_method} \in \{\text{‘ONLINE’}, \text{‘CASH’}\}$ \newline (6) $\forall c \in \mathrm{contracts}:\ (c.\mathrm{end\_date} > c.\mathrm{start\_date}) \wedge (c.\mathrm{monthly\_rent} > 0) \wedge (c.\mathrm{deposit\_amount} \ge 0)$ \newline (7) $\forall m \in \mathrm{utility\_readings}:\ (m.\mathrm{new\_electric} \ge m.\mathrm{old\_electric} \ge 0) \wedge (m.\mathrm{new\_water} \ge m.\mathrm{old\_water} \ge 0)$ \newline (8) $\forall s \in \mathrm{staff\_salaries}:\ s.\mathrm{base\_salary} \ge 0 \wedge s.\mathrm{bonus} \ge 0 \wedge s.\mathrm{deduction} \ge 0 \wedge s.\mathrm{net\_salary} \ge 0$} \\ \hline
   \rowcolor{tblhdr} \textbf{Quan hệ} & \centering \textbf{Thêm} & \centering \textbf{Xóa} & \raggedright\arraybackslash \textbf{Sửa (Thuộc tính bị tác động)} \\ \hline
-users & \centering + & \centering $-$ & \raggedright\arraybackslash + (role) \\ \hline
+users & \centering + & \centering $-$ & \raggedright\arraybackslash + (phone, {\small\texttt{managed\_\allowbreak{}floor}}, {\small\texttt{is\_\allowbreak{}deleted}}; khóa role) \\ \hline
 rooms & \centering + & \centering $-$ & \raggedright\arraybackslash + (floor, {\small\texttt{area\_\allowbreak{}m2}}, {\small\texttt{base\_\allowbreak{}rent}}, status) \\ \hline
+bookings & \centering + & \centering $-$ & \raggedright\arraybackslash + (status) \\ \hline
 contracts & \centering + & \centering $-$ & \raggedright\arraybackslash + ({\small\texttt{start\_\allowbreak{}date}}, {\small\texttt{end\_\allowbreak{}date}}, {\small\texttt{monthly\_\allowbreak{}rent}}, {\small\texttt{deposit\_\allowbreak{}amount}}) \\ \hline
 {\small\texttt{utility\_\allowbreak{}readings}} & \centering + & \centering $-$ & \raggedright\arraybackslash + ({\small\texttt{old\_\allowbreak{}electric}}, {\small\texttt{new\_\allowbreak{}electric}}, {\small\texttt{old\_\allowbreak{}water}}, {\small\texttt{new\_\allowbreak{}water}}) \\ \hline
-{\small\texttt{staff\_\allowbreak{}tasks}} & \centering + & \centering $-$ & \raggedright\arraybackslash + (status) \\ \hline
+payments & \centering + & \centering $-$ & \raggedright\arraybackslash + ({\small\texttt{payment\_\allowbreak{}method}}, amount) \\ \hline
+{\small\texttt{staff\_\allowbreak{}salaries}} & \centering + & \centering $-$ & \raggedright\arraybackslash + ({\small\texttt{base\_\allowbreak{}salary}}, bonus, deduction, {\small\texttt{net\_\allowbreak{}salary}}) \\ \hline
 \end{longtable}
 }
 {\small
@@ -1437,9 +1440,9 @@ contracts & \centering + & \centering $-$ & \raggedright\arraybackslash + ({\sma
   \endfoot
   \hline
   \endlastfoot
-  \cellcolor{specbg}\textbf{Phát biểu} & \multicolumn{3}{p{\dimexpr10.2cm+4\tabcolsep+2\arrayrulewidth\relax}|}{\raggedright\arraybackslash Hai hợp đồng phân biệt bất kỳ của cùng một phòng không được đồng thời nằm trong tập trạng thái đang hiệu lực \{‘ACTIVE’, ‘{\small\texttt{EXTEND\_\allowbreak{}REQUESTED}}’, ‘{\small\texttt{CHECKOUT\_\allowbreak{}REQUESTED}}’\}.} \\ \hline
+  \cellcolor{specbg}\textbf{Phát biểu} & \multicolumn{3}{p{\dimexpr10.2cm+4\tabcolsep+2\arrayrulewidth\relax}|}{\raggedright\arraybackslash Hai hợp đồng phân biệt bất kỳ của cùng một phòng không được đồng thời nằm trong tập trạng thái đang hiệu lực \{‘ACTIVE’, ‘{\small\texttt{EXTEND\_\allowbreak{}REQUESTED}}’, ‘{\small\texttt{CHECKOUT\_\allowbreak{}REQUESTED}}’, ‘{\small\texttt{CHECKOUT\_\allowbreak{}PENDING\_\allowbreak{}APPROVAL}}’\}.} \\ \hline
   \cellcolor{specbg}\textbf{Bối cảnh} & \multicolumn{3}{p{\dimexpr10.2cm+4\tabcolsep+2\arrayrulewidth\relax}|}{\raggedright\arraybackslash contracts} \\ \hline
-  \cellcolor{specbg}\textbf{Nội dung (Biểu thức tân từ)} & \multicolumn{3}{p{\dimexpr10.2cm+4\tabcolsep+2\arrayrulewidth\relax}|}{\raggedright\arraybackslash $\forall c_1, c_2 \in \mathrm{contracts}:\ (c_1.\mathrm{id} \neq c_2.\mathrm{id} \wedge c_1.\mathrm{room\_id} = c_2.\mathrm{room\_id}$ \newline $\quad \wedge\ c_1.\mathrm{status} \in \{\text{‘ACTIVE’}, \text{‘EXTEND\_REQUESTED’}, \text{‘CHECKOUT\_REQUESTED’}\})$ \newline $\quad \Rightarrow c_2.\mathrm{status} = \text{‘TERMINATED’}$} \\ \hline
+  \cellcolor{specbg}\textbf{Nội dung (Biểu thức tân từ)} & \multicolumn{3}{p{\dimexpr10.2cm+4\tabcolsep+2\arrayrulewidth\relax}|}{\raggedright\arraybackslash $\forall c_1, c_2 \in \mathrm{contracts}:\ (c_1.\mathrm{id} \neq c_2.\mathrm{id} \wedge c_1.\mathrm{room\_id} = c_2.\mathrm{room\_id}$ \newline $\quad \wedge\ c_1.\mathrm{status} \in \{\text{‘ACTIVE’}, \text{‘EXTEND\_REQUESTED’},$ \newline $\qquad \text{‘CHECKOUT\_REQUESTED’}, \text{‘CHECKOUT\_PENDING\_APPROVAL’}\})$ \newline $\quad \Rightarrow c_2.\mathrm{status} = \text{‘TERMINATED’}$} \\ \hline
   \rowcolor{tblhdr} \textbf{Quan hệ} & \centering \textbf{Thêm} & \centering \textbf{Xóa} & \raggedright\arraybackslash \textbf{Sửa (Thuộc tính bị tác động)} \\ \hline
 contracts & \centering + & \centering $-$ & \raggedright\arraybackslash + ({\small\texttt{room\_\allowbreak{}id}}, status) \\ \hline
 \end{longtable}
@@ -1545,14 +1548,14 @@ payments & \centering + & \centering + & \raggedright\arraybackslash + (amount, 
 \section{THIẾT KẾ GIAO DIỆN HỆ THỐNG}
 Giao diện Web được thiết kế lại hướng tới Chủ trọ và người dùng không chuyên theo năm nguyên tắc chính:
 \begin{enumerate}
-  \item \textbf{Chữ to, rõ, dễ đọc:} Nội dung chính tối thiểu 18~px, nhãn phụ tối thiểu 16~px, nút bấm và ô nhập tối thiểu cao 52~px; tích hợp thanh chỉnh cỡ chữ {\small\texttt{A− / A / A+}} và chế độ tương phản cao trên thanh tiêu đề.
+  \item \textbf{Giao diện cân đối, dễ đọc:} Nội dung chính mặc định 15~px, nhãn phụ 13~px, nút bấm và ô nhập tối thiểu cao 40~px, thanh menu trái gọn 236~px; tích hợp thanh chỉnh cỡ chữ {\small\texttt{A− / A / A+}} (4 mức) và chế độ tương phản cao trên thanh tiêu đề.
   \item \textbf{Không lộ thuật ngữ kỹ thuật:} Toàn bộ mã ca sử dụng, mã màn hình, tên cơ sở dữ liệu và dữ liệu JSON thô đều được ẩn khỏi giao diện người dùng; mọi trạng thái, nhật ký và thông báo lỗi được diễn đạt bằng tiếng Việt đời thường kèm biểu tượng trực quan.
-  \item \textbf{Kéo--thả trực quan kèm phương án bấm chuột:} Hỗ trợ kéo--thả ở sắp xếp công việc nhân viên, điều phối thợ sửa chữa, xác nhận biên lai thu tiền, gán khách giữ chỗ, đổi vai trò nhân sự và tải ảnh. Mọi thao tác kéo--thả đều có nút bấm dự phòng trên ngăn kéo chi tiết.
+  \item \textbf{Kéo--thả trực quan kèm phương án bấm chuột:} Hỗ trợ kéo--thả ở sắp xếp công việc nhân viên, điều phối thợ sửa chữa, xác nhận biên lai thu tiền, gán khách giữ chỗ, sắp xếp tầng phụ trách nhân viên và tải ảnh. Mọi thao tác kéo--thả đều có nút bấm dự phòng trên ngăn kéo chi tiết.
   \item \textbf{An toàn khi thao tác:} Các thao tác ảnh hưởng tài chính hoặc quyền hạn đều có hộp thoại xác nhận rõ ràng (hiển thị giá cũ--mới, tiền hoàn cọc hoặc ảnh biên lai phóng to) và hỗ trợ hoàn tác khi kéo nhầm thẻ công việc.
-  \item \textbf{Điều hướng cố định theo vai trò:} Thanh menu trái hiển thị đúng các mục cần thiết cho từng vai trò: Chủ trọ gồm 6 mục (\textit{Trang chủ, Phòng \& Bảng giá, Hợp đồng \& Khách, Điện nước \& Thu tiền, Sửa chữa, Nhân viên \& Việc}), Nhân viên vận hành gồm 3 mục tối giản (\textit{Hợp đồng \& Khách, Điện nước \& Thu tiền, Công việc của tôi}), Kỹ thuật viên gồm 1 mục (\textit{Việc sửa chữa}), Người thuê trọ gồm 3 mục (\textit{Hóa đơn của tôi, Hợp đồng của tôi, Báo sửa chữa}) và khách chưa đăng nhập gồm 2 mục (\textit{Xem phòng trống, Đăng nhập}); kèm nút Trợ giúp hướng dẫn 3 bước cho từng màn hình.
+  \item \textbf{Điều hướng cố định theo vai trò kèm số đếm tự động:} Thanh menu trái chỉ hiển thị đúng chức năng từng vai trò, trong đó mục việc cần làm luôn đặt ở \textbf{vị trí đầu tiên} kèm huy hiệu (badge) tự giảm sau mỗi thao tác hoàn tất: Chủ trọ gồm 7 mục (\textit{Hôm nay cần làm, Phòng \& Bảng giá, Hợp đồng \& Đóng dấu, Duyệt chi phí sửa, Lương nhân viên, Tài khoản \& Nhân sự, Giao việc nhân viên}), Nhân viên vận hành gồm 5 mục (\textit{Cần làm hôm nay, Dẫn xem \& Dọn phòng, Điện nước \& Thu tiền, Điều phối \& Duyệt sửa, Việc được giao}), Kỹ thuật viên gồm 2 mục (\textit{Cần làm hôm nay, Việc sửa chữa}), Người thuê trọ gồm 4 mục (\textit{Hóa đơn của tôi, Hợp đồng của tôi, Báo sửa chữa, Tìm phòng \& Giữ chỗ}) và khách công khai dùng giao diện cửa hàng phòng trống không hiển thị thanh menu trái.
 \end{enumerate}
 
-Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (UC01--UC15) được tổng hợp tại Bảng~\ref{tab:ui} (giữ mã học thuật {\small\texttt{MH...}} để đối chiếu thiết kế và bổ sung tên hiển thị thân thiện trên ứng dụng). Các giao diện được trình bày từ Mục~3.3.1 đến Mục~3.3.15 (Hình~\ref{fig:ui01}--\ref{fig:ui15b}).
+Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (UC01--UC15) được tổng hợp tại Bảng~\ref{tab:ui} (giữ mã học thuật {\small\texttt{MH...}} để đối chiếu thiết kế và bổ sung tên hiển thị thân thiện trên ứng dụng). Các giao diện được trình bày từ Mục~3.3.1 đến Mục~3.3.15 (Hình~\ref{fig:ui01}--\ref{fig:ui15c}).
 {\footnotesize
 \renewcommand{\arraystretch}{1.15}
 \setlength{\LTpre}{5pt}\setlength{\LTpost}{7pt}
@@ -1569,48 +1572,48 @@ Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (
 \endfoot
 \hline
 \endlastfoot
-UC01 & MHDatGiuCho & Xem phòng trống & Hình~\ref{fig:ui01} & Xem phòng trống và đặt lịch giữ chỗ. \\ \hline
-UC02 & MHDangNhap & Đăng nhập & Hình~\ref{fig:ui02} & Đăng nhập và điều hướng theo vai trò. \\ \hline
-UC03 & MHLapHopDong & Lập hợp đồng mới & Hình~\ref{fig:ui03} & Duyệt giữ chỗ, lập hợp đồng 3 bước. \\ \hline
+UC01 & MHDatGiuCho & Xem phòng trống & Hình~\ref{fig:ui01} & Xem 4 phòng trống (mỗi tầng 1 phòng) và đặt lịch xem. \\ \hline
+UC02 & MHDangNhap & Đăng nhập / Đăng ký & Hình~\ref{fig:ui02} & Đăng nhập phân quyền và đăng ký 1 SĐT/1 tài khoản. \\ \hline
+UC03 & MHLapHopDong & Hợp đồng \& Đóng dấu & Hình~\ref{fig:ui03} & Chủ trọ đóng dấu hồ sơ khách đã chốt và điền đủ. \\ \hline
 UC04 & MHHopDongCuaToi & Hợp đồng của tôi & Hình~\ref{fig:ui04} & Xem hợp đồng và gửi yêu cầu gia hạn/trả phòng. \\ \hline
-UC05 & MHThanhLyTraPhong & Gia hạn \& Trả phòng & Hình~\ref{fig:ui05} & Duyệt gia hạn, hoàn cọc, xác nhận phòng sạch. \\ \hline
-UC06 & MHChotDienNuoc & Ghi điện nước & Hình~\ref{fig:ui06} & Chọn phòng, tự tính tiền, bắt buộc ảnh đồng hồ. \\ \hline
-UC07 & MHHoaDonCuaToi & Hóa đơn của tôi & Hình~\ref{fig:ui07} & Xem hóa đơn và gửi ảnh biên lai chuyển khoản. \\ \hline
-UC08 & MHDoiSoatThuNgan & Thu tiền \& Biên lai & Hình~\ref{fig:ui08} & Bảng 3 cột kéo--thả xác nhận thu tiền. \\ \hline
-UC09 & MHBaoTriKhachThue & Báo sửa chữa & Hình~\ref{fig:ui09} & Gửi báo sự cố và nghiệm thu sau sửa. \\ \hline
-UC10 & MHDieuPhoiBaoTri & Điều phối thợ & Hình~\ref{fig:ui10} & Bảng theo dõi và kéo phiếu thả vào tên thợ. \\ \hline
-UC11 & MHXuLyKyThuat & Việc sửa chữa & Hình~\ref{fig:ui11} & Khảo sát, lập báo giá vật tư và gửi ảnh xong. \\ \hline
-UC12 & MHDuyetChiPhiBaoTri & Duyệt chi phí & Hình~\ref{fig:ui12} & Thẻ báo giá lớn và chọn bên chịu phí. \\ \hline
-UC13 & MHQuanTriHeThong & Phòng \& Bảng giá & Hình~\ref{fig:ui13a}--\ref{fig:ui13b} & Sơ đồ phòng theo tầng, giá dịch vụ, nhân sự. \\ \hline
-UC14 & MHCongViecVanHanh & Nhân viên \& Việc & Hình~\ref{fig:ui14a}--\ref{fig:ui14b} & Bảng Kanban 4 cột và chế độ Theo nhân viên. \\ \hline
-UC15 & MHDashboardVaTraCuu & Trang chủ & Hình~\ref{fig:ui15a}--\ref{fig:ui15b} & Hôm nay cần làm, biểu đồ SVG, tìm kiếm hồ sơ. \\ \hline
+UC05 & MHThanhLyTraPhong & Gia hạn \& Trả phòng & Hình~\ref{fig:ui05} & Chủ trọ duyệt gia hạn và thanh lý trừ công nợ. \\ \hline
+UC06 & MHChotDienNuoc & Ghi điện nước & Hình~\ref{fig:ui06} & NV tầng chọn phòng, tự tính tiền và chụp ảnh đồng hồ. \\ \hline
+UC07 & MHHoaDonCuaToi & Hóa đơn của tôi & Hình~\ref{fig:ui07} & Thanh toán Online (VietQR) hoặc báo Tiền mặt. \\ \hline
+UC08 & MHDoiSoatThuNgan & Thu tiền \& Nhắc nợ & Hình~\ref{fig:ui08} & Xác nhận Online/Tiền mặt và nhắc đóng tiền trực tiếp. \\ \hline
+UC09 & MHBaoTriKhachThue & Báo sửa chữa & Hình~\ref{fig:ui09} & Gửi báo sự cố kèm ảnh và theo dõi tiến độ. \\ \hline
+UC10 & MHDieuPhoiBaoTri & Điều phối \& Duyệt sửa & Hình~\ref{fig:ui10} & NV tầng giao thợ và duyệt kết quả sau sửa. \\ \hline
+UC11 & MHXuLyKyThuat & Việc sửa chữa & Hình~\ref{fig:ui11} & Khảo sát, lập báo giá vật tư và tải ảnh xong. \\ \hline
+UC12 & MHDuyetChiPhiBaoTri & Duyệt chi phí sửa & Hình~\ref{fig:ui12} & Thẻ báo giá lớn và chọn bên chịu phí. \\ \hline
+UC13 & MHQuanTriHeThong & Phòng, Giá, Lương \& NS & Hình~\ref{fig:ui13a}--\ref{fig:ui13c} & Sơ đồ 4 tầng \$\textbackslash\{\}times\$ 4 phòng, phân tầng, xóa TK, trả lương. \\ \hline
+UC14 & MHCongViecVanHanh & Giao việc nhân viên & Hình~\ref{fig:ui14a}--\ref{fig:ui14b} & Bảng Kanban 4 cột và chế độ Theo nhân viên. \\ \hline
+UC15 & MHDashboardVaTraCuu & Hôm nay cần làm & Hình~\ref{fig:ui15a}--\ref{fig:ui15c} & Đầu menu Chủ trọ/NV/KTV kèm badge tự động. \\ \hline
 \end{longtable}
 }
 \renewcommand{\thesubsubsection}{3.3.\arabic{subsubsection}}
 \setcounter{subsubsection}{0}
 \needspace{7.8cm}
 \subsubsection{UC01 -- Màn hình MHDatGiuCho (Xem phòng trống)}
-Người thuê trọ lọc phòng theo trạng thái hoặc giá tối đa, xem thẻ phòng có ảnh lớn và đặt lịch hẹn xem phòng trực tiếp.\par\vspace{3pt}
+Giao diện công khai không có thanh menu trái; lọc phòng theo trạng thái hoặc giá tối đa, hiển thị 4 ảnh phòng minh họa sạch không chữ đè và đặt lịch hẹn xem phòng trực tiếp.\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.38\textheight,keepaspectratio]{../report_assets/screenshots/MH01_MHDatGiuCho.png}
   \caption{Giao diện màn hình MHDatGiuCho (UC01 -- Xem phòng trống)}\label{fig:ui01}
 \end{figure}
 \needspace{7.8cm}
-\subsubsection{UC02 -- Màn hình MHDangNhap (Đăng nhập)}
-Giao diện chữ lớn có nút hiện/ẩn mật khẩu. Sau khi đăng nhập, menu bên trái hiển thị gọn đúng các mục thuộc vai trò tương ứng.\par\vspace{3pt}
+\subsubsection{UC02 -- Màn hình MHDangNhap (Đăng nhập / Đăng ký)}
+Giao diện chữ lớn có nút hiện/ẩn mật khẩu, gỡ bỏ hoàn toàn nút chuyển nhanh tài khoản thử nghiệm; tích hợp trang đăng ký khóa cứng vai trò Người thuê trọ.\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.38\textheight,keepaspectratio]{../report_assets/screenshots/MH02_MHDangNhap.png}
-  \caption{Giao diện màn hình MHDangNhap (UC02 -- Đăng nhập)}\label{fig:ui02}
+  \caption{Giao diện màn hình MHDangNhap (UC02 -- Đăng nhập / Đăng ký)}\label{fig:ui02}
 \end{figure}
 \needspace{7.8cm}
-\subsubsection{UC03 -- Màn hình MHLapHopDong (Lập hợp đồng mới)}
-Thẻ khách giữ chỗ có thể bấm chọn hoặc kéo thả vào biểu mẫu 3 bước: (1) Phòng và khách thuê, (2) Thời hạn và tiền cọc, (3) Danh sách kiểm kê đồ đạc dạng tick kèm vùng kéo--thả ảnh bàn giao.\par\vspace{3pt}
+\subsubsection{UC03 -- Màn hình MHLapHopDong (Hợp đồng \& Đóng dấu)}
+Hiển thị danh sách hồ sơ khách đã được nhân viên tầng dẫn xem, khách đã điền đủ CCCD/địa chỉ/ngày thuê chờ Chủ trọ bấm Đóng dấu xác nhận kích hoạt hợp đồng.\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.38\textheight,keepaspectratio]{../report_assets/screenshots/MH03_MHLapHopDong.png}
-  \caption{Giao diện màn hình MHLapHopDong (UC03 -- Lập hợp đồng mới)}\label{fig:ui03}
+  \caption{Giao diện màn hình MHLapHopDong (UC03 -- Hợp đồng \& Đóng dấu)}\label{fig:ui03}
 \end{figure}
 \needspace{7.8cm}
 \subsubsection{UC04 -- Màn hình MHHopDongCuaToi (Hợp đồng của tôi)}
@@ -1622,7 +1625,7 @@ Người thuê trọ xem thẻ hợp đồng của riêng mình, phóng to ảnh
 \end{figure}
 \needspace{7.8cm}
 \subsubsection{UC05 -- Màn hình MHThanhLyTraPhong (Gia hạn \& Trả phòng)}
-Gồm thẻ duyệt yêu cầu gia hạn, biểu mẫu trả phòng tự động tính trước số tiền cọc hoàn lại kèm hộp xác nhận, và khu vực tải ảnh xác nhận vệ sinh (cảnh báo phòng chờ quá 48 giờ).\par\vspace{3pt}
+Chủ trọ duyệt gia hạn và thanh lý trả phòng tự động khấu trừ công nợ hóa đơn còn tồn đọng để tính hoàn cọc (hoặc phần khách cần nộp thêm).\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.38\textheight,keepaspectratio]{../report_assets/screenshots/MH05_MHThanhLyTraPhong.png}
@@ -1630,7 +1633,7 @@ Gồm thẻ duyệt yêu cầu gia hạn, biểu mẫu trả phòng tự động
 \end{figure}
 \needspace{7.8cm}
 \subsubsection{UC06 -- Màn hình MHChotDienNuoc (Ghi điện nước)}
-Hiển thị thẻ phòng để bấm chọn nhanh; khi nhập chỉ số mới, hệ thống tự động tính số tiêu thụ, thành tiền và cảnh báo nếu nhập nhỏ hơn số cũ hoặc tăng bất thường. Ảnh đồng hồ tải qua vùng kéo--thả.\par\vspace{3pt}
+Nhân viên chỉ thấy các phòng thuộc tầng phụ trách; nhập chỉ số mới tự động tính tiêu thụ, thành tiền và bắt buộc tải ảnh công tơ qua vùng kéo--thả.\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.38\textheight,keepaspectratio]{../report_assets/screenshots/MH06_MHChotDienNuoc.png}
@@ -1638,68 +1641,73 @@ Hiển thị thẻ phòng để bấm chọn nhanh; khi nhập chỉ số mới,
 \end{figure}
 \needspace{7.8cm}
 \subsubsection{UC07 -- Màn hình MHHoaDonCuaToi (Hóa đơn của tôi)}
-Người thuê xem chi tiết từng khoản thu dưới dạng thẻ lớn, phóng to ảnh đồng hồ và gửi ảnh biên lai qua vùng kéo--thả.\par\vspace{3pt}
+Người thuê xem chi tiết từng khoản thu, phóng to ảnh đồng hồ, chọn thanh toán chuyển khoản VietQR (tải ảnh biên lai) hoặc báo nộp Tiền mặt.\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.38\textheight,keepaspectratio]{../report_assets/screenshots/MH07_MHHoaDonCuaToi.png}
   \caption{Giao diện màn hình MHHoaDonCuaToi (UC07 -- Hóa đơn của tôi)}\label{fig:ui07}
 \end{figure}
 \needspace{7.8cm}
-\subsubsection{UC08 -- Màn hình MHDoiSoatThuNgan (Thu tiền \& Biên lai)}
-Sắp xếp hóa đơn theo 3 cột: Chờ đóng tiền/Quá hạn (có nút chép tin nhắn nhắc đóng tiền), Đã nộp biên lai và Đã thu tiền. Kéo thẻ biên lai sang cột Đã thu sẽ mở hộp thoại phóng to ảnh biên lai để đối chiếu.\par\vspace{3pt}
+\subsubsection{UC08 -- Màn hình MHDoiSoatThuNgan (Thu tiền \& Nhắc nợ)}
+Bảng 3 cột theo tầng phụ trách: Chờ đóng tiền/Quá hạn (có nút Nhắc đóng tiền trực tiếp, Thu tiền mặt và Đã nhận CK), Đã nộp biên lai (xác nhận Online và Tiền mặt) và Đã thu tiền.\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.38\textheight,keepaspectratio]{../report_assets/screenshots/MH08_MHDoiSoatThuNgan.png}
-  \caption{Giao diện màn hình MHDoiSoatThuNgan (UC08 -- Thu tiền \& Biên lai)}\label{fig:ui08}
+  \caption{Giao diện màn hình MHDoiSoatThuNgan (UC08 -- Thu tiền \& Nhắc nợ)}\label{fig:ui08}
 \end{figure}
 \needspace{7.8cm}
 \subsubsection{UC09 -- Màn hình MHBaoTriKhachThue (Báo sửa chữa)}
-Người thuê gửi ảnh sự cố qua vùng kéo--thả, theo dõi tiến độ dạng thẻ và bấm xác nhận khi thiết bị đã hoạt động tốt.\par\vspace{3pt}
+Người thuê gửi ảnh sự cố qua vùng kéo--thả và theo dõi trạng thái xử lý theo thời gian thực.\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.38\textheight,keepaspectratio]{../report_assets/screenshots/MH09_MHBaoTriKhachThue.png}
   \caption{Giao diện màn hình MHBaoTriKhachThue (UC09 -- Báo sửa chữa)}\label{fig:ui09}
 \end{figure}
 \needspace{7.8cm}
-\subsubsection{UC10 -- Màn hình MHDieuPhoiBaoTri (Điều phối thợ)}
-Phiếu sửa chữa hiển thị ảnh hiện trường, mức độ ưu tiên và trạng thái. Chủ trọ kéo phiếu từ cột Mới báo thả vào thẻ kỹ thuật viên bên phải (hoặc bấm nút Chọn thợ) để giao việc.\par\vspace{3pt}
+\subsubsection{UC10 -- Màn hình MHDieuPhoiBaoTri (Điều phối \& Duyệt sửa)}
+Thanh phân công Kỹ thuật viên bố trí gọn phía trên 4 cột Kanban không tràn ngang; nhân viên tầng điều phối thợ và bấm duyệt hoàn thành khi thợ tải ảnh xong.\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.38\textheight,keepaspectratio]{../report_assets/screenshots/MH10_MHDieuPhoiBaoTri.png}
-  \caption{Giao diện màn hình MHDieuPhoiBaoTri (UC10 -- Điều phối thợ)}\label{fig:ui10}
+  \caption{Giao diện màn hình MHDieuPhoiBaoTri (UC10 -- Điều phối \& Duyệt sửa)}\label{fig:ui10}
 \end{figure}
 \needspace{7.8cm}
 \subsubsection{UC11 -- Màn hình MHXuLyKyThuat (Việc sửa chữa)}
-Kỹ thuật viên chỉ thấy phiếu được giao cho mình, lập bảng vật tư động có tổng tiền rõ ràng và tải ảnh hoàn thành qua vùng kéo--thả.\par\vspace{3pt}
+Kỹ thuật viên chỉ thấy phiếu được giao cho mình, lập bảng vật tư động có tổng tiền rõ ràng và tải ảnh hoàn thành chờ nhân viên duyệt.\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.38\textheight,keepaspectratio]{../report_assets/screenshots/MH11_MHXuLyKyThuat.png}
   \caption{Giao diện màn hình MHXuLyKyThuat (UC11 -- Việc sửa chữa)}\label{fig:ui11}
 \end{figure}
 \needspace{7.8cm}
-\subsubsection{UC12 -- Màn hình MHDuyetChiPhiBaoTri (Duyệt chi phí)}
-Mỗi báo giá hiển thị thành một thẻ lớn gồm ảnh sự cố, bảng vật tư, tổng dự toán nổi bật, ghi chú tác động hóa đơn và 3 nút lớn: Đồng ý (Chủ trọ trả), Đồng ý (Khách chịu phí) và Từ chối.\par\vspace{3pt}
+\subsubsection{UC12 -- Màn hình MHDuyetChiPhiBaoTri (Duyệt chi phí sửa)}
+Mỗi báo giá hiển thị thành một thẻ lớn gồm ảnh sự cố, bảng vật tư, tổng dự toán nổi bật và 3 nút lớn: Đồng ý (Chủ trọ trả), Đồng ý (Khách chịu phí) và Từ chối.\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.38\textheight,keepaspectratio]{../report_assets/screenshots/MH12_MHDuyetChiPhiBaoTri.png}
-  \caption{Giao diện màn hình MHDuyetChiPhiBaoTri (UC12 -- Duyệt chi phí)}\label{fig:ui12}
+  \caption{Giao diện màn hình MHDuyetChiPhiBaoTri (UC12 -- Duyệt chi phí sửa)}\label{fig:ui12}
 \end{figure}
 \needspace{7.8cm}
-\subsubsection{UC13 -- Màn hình MHQuanTriHeThong (Phòng \& Bảng giá)}
-Gồm sơ đồ phòng theo từng tầng hỗ trợ bấm mở ngăn kéo tác vụ và kéo ảnh thả trực tiếp vào ô phòng (Hình~\ref{fig:ui13a}), cùng thẻ chỉnh giá dịch vụ có nút cộng/trừ và danh sách nhân sự khóa cứng vai trò ngay khi tạo tài khoản (Hình~\ref{fig:ui13b}).\par\vspace{3pt}
+\subsubsection{UC13 -- Màn hình MHQuanTriHeThong (Phòng, Giá, Lương \& NS)}
+Gồm sơ đồ 16 phòng chia theo 4 tầng (Hình~\ref{fig:ui13a}), màn hình Tài khoản \& Nhân sự cho phép sắp xếp tầng quản lý và xóa tài khoản khách (Hình~\ref{fig:ui13b}), cùng màn hình thanh toán lương nhân viên dạng thẻ gọn (Hình~\ref{fig:ui13c}).\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.39\textheight,keepaspectratio]{../report_assets/screenshots/MH13a_DanhMucPhong.png}
-  \caption{Giao diện màn hình MHQuanTriHeThong (UC13) -- Phần 1 -- Sơ đồ phòng theo tầng}\label{fig:ui13a}
+  \caption{Giao diện màn hình MHQuanTriHeThong (UC13) -- Phần 1 -- Sơ đồ 16 phòng (4 tầng \$\textbackslash\{\}times\$ 4 phòng)}\label{fig:ui13a}
 \end{figure}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.39\textheight,keepaspectratio]{../report_assets/screenshots/MH13b_BangGiaPhanQuyen.png}
-  \caption{Giao diện màn hình MHQuanTriHeThong (UC13) -- Phần 2 -- Bảng giá dịch vụ và nhân sự (vai trò khóa cứng)}\label{fig:ui13b}
+  \caption{Giao diện màn hình MHQuanTriHeThong (UC13) -- Phần 2 -- Phân tầng nhân viên và xóa tài khoản khách}\label{fig:ui13b}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.39\textheight,keepaspectratio]{../report_assets/screenshots/MH13c_LuongNhanVien.png}
+  \caption{Giao diện màn hình MHQuanTriHeThong (UC13) -- Phần 3 -- Thanh toán lương nhân viên (MHLuongNhanVien)}\label{fig:ui13c}
 \end{figure}
 \needspace{7.8cm}
-\subsubsection{UC14 -- Màn hình MHCongViecVanHanh (Nhân viên \& Việc)}
-Chủ trọ kéo mẫu việc hay làm hoặc bấm Giao việc mới (hạn mặc định ngày mai). Có 2 chế độ: kéo thẻ đổi trạng thái trên 4 cột (Hình~\ref{fig:ui14a}) và kéo thẻ sang hàng nhân viên khác để giao lại việc kèm thanh mức tải (Hình~\ref{fig:ui14b}).\par\vspace{3pt}
+\subsubsection{UC14 -- Màn hình MHCongViecVanHanh (Giao việc nhân viên)}
+Chủ trọ kéo mẫu việc hay làm hoặc bấm Giao việc mới theo tầng; có 2 chế độ: kéo thẻ đổi trạng thái trên 4 cột (Hình~\ref{fig:ui14a}) và xem theo nhân viên kèm thanh mức tải (Hình~\ref{fig:ui14b}).\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.39\textheight,keepaspectratio]{../report_assets/screenshots/MH14_MHCongViecVanHanh.png}
@@ -1711,17 +1719,22 @@ Chủ trọ kéo mẫu việc hay làm hoặc bấm Giao việc mới (hạn m�
   \caption{Giao diện màn hình MHCongViecVanHanh (UC14) -- Chế độ 2 -- Xem theo nhân viên và thanh mức tải}\label{fig:ui14b}
 \end{figure}
 \needspace{7.8cm}
-\subsubsection{UC15 -- Màn hình MHDashboardVaTraCuu (Trang chủ)}
-Phần trên gồm thẻ Hôm nay cần làm, 4 chỉ số lớn, cảnh báo phòng chờ dọn quá 48 giờ và 2 biểu đồ SVG thuần (Hình~\ref{fig:ui15a}); phần dưới là ô tìm kiếm hồ sơ trả về danh sách thẻ và dòng thời gian hoạt động tiếng Việt (Hình~\ref{fig:ui15b}).\par\vspace{3pt}
+\subsubsection{UC15 -- Màn hình MHDashboardVaTraCuu (Hôm nay cần làm)}
+Chủ trọ xem mục Hôm nay cần làm, doanh thu, chi phí lương, cảnh báo 48 giờ và biểu đồ SVG (Hình~\ref{fig:ui15a}); tìm kiếm hồ sơ hợp nhất (Hình~\ref{fig:ui15b}); Nhân viên và Kỹ thuật viên có màn hình Cần làm hôm nay riêng (Hình~\ref{fig:ui15c}).\par\vspace{3pt}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.39\textheight,keepaspectratio]{../report_assets/screenshots/MH15a_TongQuanCanhBao.png}
-  \caption{Giao diện màn hình MHDashboardVaTraCuu (UC15) -- Phần 1 -- Hôm nay cần làm, biểu đồ và cảnh báo quá 48 giờ}\label{fig:ui15a}
+  \caption{Giao diện màn hình MHDashboardVaTraCuu (UC15) -- Phần 1 -- Hôm nay cần làm (Chủ trọ), chi phí lương và cảnh báo}\label{fig:ui15a}
 \end{figure}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.39\textheight,keepaspectratio]{../report_assets/screenshots/MH15b_TraCuuNhatKy.png}
   \caption{Giao diện màn hình MHDashboardVaTraCuu (UC15) -- Phần 2 -- Tìm kiếm hồ sơ trực quan}\label{fig:ui15b}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth,height=0.39\textheight,keepaspectratio]{../report_assets/screenshots/MH_CanLamHomNay_Staff.png}
+  \caption{Giao diện màn hình MHDashboardVaTraCuu (UC15) -- Phần 3 -- Màn hình Cần làm hôm nay (Nhân viên tầng 1)}\label{fig:ui15c}
 \end{figure}
 \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
 \section{SƠ ĐỒ LỚP Ở MỨC THIẾT KẾ}
@@ -1795,8 +1808,8 @@ Toàn bộ 15 ca sử dụng hệ thống (UC01--UC15) đều được thiết k
   \item \textbf{Bước 13--14 (nhánh lỗi):} Nếu phòng không còn ở trạng thái TRONG, hệ thống báo lỗi và {\small\texttt{MHThongBao}} hiển thị cảnh báo phòng đã được giữ.
   \item \textbf{Bước 15--25 (nhánh thành công):} Tạo phiếu qua {\small\texttt{BookingDB.\allowbreak{}create(\allowbreak{})}}, đổi phòng sang {\small\texttt{DANG\_\allowbreak{}GIU\_\allowbreak{}CHO}} qua {\small\texttt{RoomDB.\allowbreak{}updateStatus(\allowbreak{})}}, ghi {\small\texttt{AuditLogMongoDB}}, gửi thông báo qua {\small\texttt{NotificationMongoDB}} và phản hồi trên {\small\texttt{MHThongBao}}.
 \end{enumerate}
-\subsection{Đăng nhập và xác thực phân quyền (UC02 -- Cả 4 vai trò)}
-\noindent\textbf{Phân rã 3 tầng:} Tầng giao diện gồm {\small\texttt{MHDangNhap}} và {\small\texttt{MHThongBao}}. Tầng nghiệp vụ là {\small\texttt{AuthService}} với phương thức {\small\texttt{login(\allowbreak{}username,\allowbreak{} password)}}. Tầng truy cập dữ liệu gồm {\small\texttt{UserDB}} và {\small\texttt{AuditLogMongoDB}}.
+\subsection{Đăng ký, đăng nhập và xác thực phân quyền (UC02 -- Cả 4 vai trò)}
+\noindent\textbf{Phân rã 3 tầng:} Tầng giao diện gồm {\small\texttt{MHDangNhap}}, {\small\texttt{MHDangKy}} và {\small\texttt{MHThongBao}}. Tầng nghiệp vụ là {\small\texttt{AuthService}} với phương thức {\small\texttt{registerTenant(\allowbreak{}payload)}} và {\small\texttt{login(\allowbreak{}username,\allowbreak{} password)}}. Tầng truy cập dữ liệu gồm {\small\texttt{UserDB}} và {\small\texttt{AuditLogMongoDB}}.
 
 \begin{figure}[H]
   \centering
@@ -1829,12 +1842,12 @@ Toàn bộ 15 ca sử dụng hệ thống (UC01--UC15) đều được thiết k
 \endgroup
 \noindent\textit{\textbf{Diễn giải luồng tương tác tuần tự:}}
 \begin{enumerate}
-  \item \textbf{Bước 1--5:} Người dùng gửi thông tin đăng nhập trên {\small\texttt{MHDangNhap}}; {\small\texttt{AuthService.\allowbreak{}login(\allowbreak{}username,\allowbreak{} password)}} gọi {\small\texttt{UserDB.\allowbreak{}findByUsername(\allowbreak{}username)}}, đối chiếu mật khẩu và kiểm tra trạng thái hoạt động của tài khoản.
-  \item \textbf{Bước 6--8 (nhánh lỗi):} Nếu sai mật khẩu hoặc tài khoản bị khóa, hệ thống trả thông báo lỗi lên {\small\texttt{MHThongBao}} và yêu cầu nhập lại.
-  \item \textbf{Bước 9--13 (nhánh hợp lệ):} Ghi lượt đăng nhập vào {\small\texttt{AuditLogMongoDB}}, cấp thông tin phiên và điều hướng người dùng tới màn hình đúng vai trò.
+  \item \textbf{Bước 1--5:} Khách mới có thể tự đăng ký qua {\small\texttt{AuthService.\allowbreak{}registerTenant(\allowbreak{})}} với vai trò khóa cứng là tenant và ràng buộc 1 số điện thoại duy nhất ({\small\texttt{uq\_\allowbreak{}users\_\allowbreak{}normalized\_\allowbreak{}phone}}). Người dùng đăng nhập qua {\small\texttt{AuthService.\allowbreak{}login(\allowbreak{})}} gọi {\small\texttt{UserDB.\allowbreak{}findByUsername(\allowbreak{})}}.
+  \item \textbf{Bước 6--8 (nhánh lỗi):} Nếu trùng SĐT, sai mật khẩu hoặc tài khoản bị khóa/đã xóa, hệ thống trả thông báo lỗi tiếng Việt lên {\small\texttt{MHThongBao}}.
+  \item \textbf{Bước 9--13 (nhánh hợp lệ):} Ghi lượt đăng nhập vào {\small\texttt{AuditLogMongoDB}}, cấp JWT, tải số đếm việc cần làm theo thời gian thực và điều hướng tới màn hình đúng vai trò.
 \end{enumerate}
-\subsection{Duyệt hoặc hủy giữ chỗ, lập hợp đồng và Check-in (UC03 -- Nhân viên vận hành)}
-\noindent\textbf{Phân rã 3 tầng:} Tầng giao diện gồm {\small\texttt{MHLapHopDong}} và {\small\texttt{MHThongBao}}. Tầng nghiệp vụ là {\small\texttt{ContractService}} gồm {\small\texttt{checkIn(\allowbreak{}nv,\allowbreak{} payload,\allowbreak{} file)}} và {\small\texttt{rejectBooking(\allowbreak{}nv,\allowbreak{} bookingId,\allowbreak{} note)}}. Tầng truy cập dữ liệu gồm {\small\texttt{BookingDB}}, {\small\texttt{ContractDB}}, {\small\texttt{RoomDB}}, {\small\texttt{MinIOStorage}}, {\small\texttt{InspectionMongoDB}} và {\small\texttt{AuditLogMongoDB}}.
+\subsection{Quy trình 4 bước: Dẫn xem, chốt phòng và đóng dấu hợp đồng (UC03)}
+\noindent\textbf{Phân rã 3 tầng:} Tầng giao diện gồm {\small\texttt{MHXuLyYeuCauKhach}} (NV tầng), {\small\texttt{MHDatGiuCho}} (Khách), {\small\texttt{MHLapHopDong}} (Chủ trọ) và {\small\texttt{MHThongBao}}. Tầng nghiệp vụ là {\small\texttt{ContractService}} gồm {\small\texttt{staffConfirmViewing(\allowbreak{})}}, {\small\texttt{tenantSubmitInfo(\allowbreak{})}}, {\small\texttt{landlordStampContract(\allowbreak{})}} và {\small\texttt{rejectBooking(\allowbreak{})}}. Tầng truy cập dữ liệu gồm {\small\texttt{BookingDB}}, {\small\texttt{ContractDB}}, {\small\texttt{RoomDB}}, {\small\texttt{MinIOStorage}}, {\small\texttt{InspectionMongoDB}} và {\small\texttt{AuditLogMongoDB}}.
 
 \begin{figure}[H]
   \centering
@@ -1867,8 +1880,8 @@ Toàn bộ 15 ca sử dụng hệ thống (UC01--UC15) đều được thiết k
 \endgroup
 \noindent\textit{\textbf{Diễn giải luồng tương tác tuần tự:}}
 \begin{enumerate}
-  \item \textbf{Bước 1--17 (nhánh duyệt \& lập hợp đồng):} {\small\texttt{ContractService.\allowbreak{}checkIn(\allowbreak{}nv,\allowbreak{} payload,\allowbreak{} file)}} tải ảnh bàn giao qua {\small\texttt{MinIOStorage.\allowbreak{}putUploadFile(\allowbreak{})}}, tạo hợp đồng bằng {\small\texttt{ContractDB.\allowbreak{}create(\allowbreak{})}}, cập nhật phiếu sang {\small\texttt{DA\_\allowbreak{}DUYET}} qua {\small\texttt{BookingDB.\allowbreak{}updateStatus(\allowbreak{})}}, đổi phòng sang {\small\texttt{DANG\_\allowbreak{}THUE}}, lưu {\small\texttt{InspectionMongoDB}}, ghi {\small\texttt{AuditLogMongoDB}} và phản hồi qua {\small\texttt{MHThongBao}}.
-  \item \textbf{Bước 18--30 (nhánh từ chối / hủy phiếu):} {\small\texttt{ContractService.\allowbreak{}rejectBooking(\allowbreak{}nv,\allowbreak{} bookingId,\allowbreak{} note)}} tách riêng hai bước gọi {\small\texttt{BookingDB.\allowbreak{}findById(\allowbreak{}bookingId)}} và {\small\texttt{BookingDB.\allowbreak{}updateStatus(\allowbreak{}bookingId,\allowbreak{} TU\_\allowbreak{}CHOI,\allowbreak{} nv.\allowbreak{}id)}}, mở lại phòng sang TRONG, ghi nhật ký {\small\texttt{BOOKING\_\allowbreak{}REJECTED}} và thông báo người dùng.
+  \item \textbf{Bước 1--17 (quy trình 4 bước):} Sau khi khách hẹn xem phòng trống, NV tầng phụ trách xác nhận khách đồng ý chốt ({\small\texttt{KHACH\_\allowbreak{}CHOT\_\allowbreak{}PHONG}}); khách điền đầy đủ CCCD, địa chỉ và ngày thuê ({\small\texttt{CHO\_\allowbreak{}CHU\_\allowbreak{}DONG\_\allowbreak{}DAU}}); Chủ trọ kiểm tra và đóng dấu xác nhận kích hoạt hợp đồng ({\small\texttt{DA\_\allowbreak{}DUYET}}), chuyển phòng sang {\small\texttt{DANG\_\allowbreak{}THUE}}, lưu {\small\texttt{InspectionMongoDB}} và ghi {\small\texttt{AuditLogMongoDB}}.
+  \item \textbf{Bước 18--30 (nhánh từ chối / hủy phiếu):} {\small\texttt{ContractService.\allowbreak{}rejectBooking(\allowbreak{})}} kiểm tra quyền và tầng phụ trách, cập nhật phiếu sang {\small\texttt{TU\_\allowbreak{}CHOI}}, mở lại phòng sang TRONG và ghi nhật ký {\small\texttt{BOOKING\_\allowbreak{}REJECTED}}.
 \end{enumerate}
 \subsection{Xem hợp đồng và gửi yêu cầu gia hạn/trả phòng (UC04 -- Người thuê trọ)}
 \noindent\textbf{Phân rã 3 tầng:} Tầng giao diện gồm {\small\texttt{MHHopDongCuaToi}} và {\small\texttt{MHThongBao}}. Tầng nghiệp vụ là {\small\texttt{ContractService}} gồm {\small\texttt{listMyContracts(\allowbreak{}user)}} và {\small\texttt{tenantRequestAction(\allowbreak{}user,\allowbreak{} id,\allowbreak{} type,\allowbreak{} date,\allowbreak{} reason)}}. Tầng truy cập dữ liệu gồm {\small\texttt{ContractDB}}, {\small\texttt{MinIOStorage}}, {\small\texttt{InspectionMongoDB}}, {\small\texttt{NotificationMongoDB}} và {\small\texttt{AuditLogMongoDB}}.
@@ -2099,8 +2112,8 @@ Toàn bộ 15 ca sử dụng hệ thống (UC01--UC15) đều được thiết k
   \item \textbf{Bước 1--15 (Phiên 1 -- Tạo phiếu sự cố):} Tải ảnh hiện trường lên {\small\texttt{MinIOStorage}}, tạo phiếu qua {\small\texttt{MaintenanceTicketDB.\allowbreak{}create(\allowbreak{})}}, thêm mốc CREATED vào {\small\texttt{TicketTimelineMongoDB}}, ghi {\small\texttt{AuditLogMongoDB}} và gửi thông báo điều phối.
   \item \textbf{Bước 16--28 (Phiên 2 -- Nghiệm thu hoàn thành):} Tách riêng hai bước gọi {\small\texttt{MaintenanceTicketDB.\allowbreak{}findById(\allowbreak{}ticketId)}} và {\small\texttt{MaintenanceTicketDB.\allowbreak{}confirm(\allowbreak{}ticketId)}} để chuyển phiếu sang {\small\texttt{HOAN\_\allowbreak{}THANH}}, ghi nhận mốc {\small\texttt{TENANT\_\allowbreak{}CONFIRMED}}, lưu nhật ký bất biến và phản hồi qua {\small\texttt{MHThongBao}}.
 \end{enumerate}
-\subsection{Tiếp nhận và điều phối phiếu bảo trì (UC10 -- Nhân viên vận hành, Chủ trọ)}
-\noindent\textbf{Phân rã 3 tầng:} Tầng giao diện gồm {\small\texttt{MHDieuPhoiBaoTri}} và {\small\texttt{MHThongBao}}. Tầng nghiệp vụ là {\small\texttt{MaintenanceService}} với {\small\texttt{assignTicket(\allowbreak{}actor,\allowbreak{} ticketId,\allowbreak{} techId,\allowbreak{} note)}}. Tầng truy cập dữ liệu gồm {\small\texttt{UserDB}}, {\small\texttt{MaintenanceTicketDB}}, {\small\texttt{TicketTimelineMongoDB}}, {\small\texttt{AuditLogMongoDB}} và {\small\texttt{NotificationMongoDB}}.
+\subsection{Tiếp nhận, điều phối KTV và duyệt sửa chữa (UC10 -- Nhân viên tầng)}
+\noindent\textbf{Phân rã 3 tầng:} Tầng giao diện gồm {\small\texttt{MHDieuPhoiBaoTri}} và {\small\texttt{MHThongBao}}. Tầng nghiệp vụ là {\small\texttt{MaintenanceService}} gồm {\small\texttt{assignTicket(\allowbreak{})}} và {\small\texttt{staffApproveCompletion(\allowbreak{})}}. Tầng truy cập dữ liệu gồm {\small\texttt{UserDB}}, {\small\texttt{MaintenanceTicketDB}}, {\small\texttt{TicketTimelineMongoDB}}, {\small\texttt{AuditLogMongoDB}} và {\small\texttt{NotificationMongoDB}}.
 
 \begin{figure}[H]
   \centering
@@ -2133,8 +2146,8 @@ Toàn bộ 15 ca sử dụng hệ thống (UC01--UC15) đều được thiết k
 \endgroup
 \noindent\textit{\textbf{Diễn giải luồng tương tác tuần tự:}}
 \begin{enumerate}
-  \item \textbf{Bước 1--6 (nhánh lỗi chọn sai vai trò):} Kiểm tra tài khoản qua {\small\texttt{UserDB.\allowbreak{}findById(\allowbreak{}techId)}}; nếu không phải vai trò kỹ thuật viên, hệ thống trả lỗi qua {\small\texttt{MHThongBao}} và yêu cầu chọn lại.
-  \item \textbf{Bước 7--19 (nhánh hợp lệ):} Gọi {\small\texttt{MaintenanceTicketDB.\allowbreak{}findById(\allowbreak{}ticketId)}} và {\small\texttt{MaintenanceTicketDB.\allowbreak{}assign(\allowbreak{})}} chuyển sang {\small\texttt{DA\_\allowbreak{}PHAN\_\allowbreak{}CONG}}, ghi mốc ASSIGNED vào {\small\texttt{TicketTimelineMongoDB}}, lưu {\small\texttt{AuditLogMongoDB}} và gửi thông báo cho Kỹ thuật viên.
+  \item \textbf{Bước 1--6 (kiểm tra quyền \& tầng phụ trách):} Kiểm tra vai trò nhân viên, đối chiếu tầng phòng qua {\small\texttt{assertStaffFloor(\allowbreak{})}} và kiểm tra người nhận là Kỹ thuật viên qua {\small\texttt{UserDB.\allowbreak{}findById(\allowbreak{}techId)}}.
+  \item \textbf{Bước 7--19 (điều phối \& duyệt sau sửa):} Gọi {\small\texttt{MaintenanceTicketDB.\allowbreak{}assign(\allowbreak{})}} chuyển sang {\small\texttt{DA\_\allowbreak{}PHAN\_\allowbreak{}CONG}}; khi Kỹ thuật viên sửa xong ({\small\texttt{CHO\_\allowbreak{}NHAN\_\allowbreak{}VIEN\_\allowbreak{}DUYET}}), nhân viên tầng gọi {\small\texttt{staffApproveCompletion(\allowbreak{})}} để duyệt {\small\texttt{HOAN\_\allowbreak{}THANH}} hoặc yêu cầu làm lại.
 \end{enumerate}
 \subsection{Khảo sát, báo giá vật tư và hoàn thành sửa chữa (UC11 -- Kỹ thuật viên)}
 \noindent\textbf{Phân rã 3 tầng:} Tầng giao diện gồm {\small\texttt{MHXuLyKyThuat}} và {\small\texttt{MHThongBao}}. Tầng nghiệp vụ là {\small\texttt{MaintenanceService}} gồm {\small\texttt{technicianStart(\allowbreak{}ktv,\allowbreak{} id,\allowbreak{} note)}}, {\small\texttt{technicianQuote(\allowbreak{}ktv,\allowbreak{} id,\allowbreak{} items,\allowbreak{} bearer)}} và {\small\texttt{technicianComplete(\allowbreak{}ktv,\allowbreak{} id,\allowbreak{} file)}}. Tầng truy cập dữ liệu gồm {\small\texttt{MaintenanceTicketDB}}, {\small\texttt{TicketTimelineMongoDB}}, {\small\texttt{AuditLogMongoDB}} và {\small\texttt{MinIOStorage}}.
@@ -2325,7 +2338,7 @@ Toàn bộ 15 ca sử dụng hệ thống (UC01--UC15) đều được thiết k
   \item \textbf{Bước 14--23 (Tra cứu hồ sơ hợp nhất):} {\small\texttt{DashboardService.\allowbreak{}inspectEntity(\allowbreak{}type,\allowbreak{} id)}} truy xuất đồng thời dữ liệu lõi từ {\small\texttt{InvoiceDB}}, lịch sử thay đổi từ {\small\texttt{AuditLogMongoDB}} và liên kết ảnh tạm từ {\small\texttt{MinIOStorage.\allowbreak{}getPresignedUrl(\allowbreak{})}}.
 \end{enumerate}
 \section{KẾT CHƯƠNG}
-Chương 3 đã trình bày thiết kế cơ sở dữ liệu quan hệ PostgreSQL 16 (Hình~\ref{fig:hinh31}--\ref{fig:hinh32}), các ràng buộc toàn vẹn (Bảng~\ref{tab:rb1}--\ref{tab:rb6}), giao diện Web (Bảng~\ref{tab:ui}, Hình~\ref{fig:ui01}--\ref{fig:ui15b}), sơ đồ lớp mức thiết kế (Hình~\ref{fig:hinh318}) và thiết kế chi tiết 3 tầng cho toàn bộ 15 ca sử dụng hệ thống (Hình~\ref{fig:uc01c}--\ref{fig:uc15s}). Phần cài đặt và thực nghiệm được trình bày ở Chương 4.
+Chương 3 đã trình bày thiết kế cơ sở dữ liệu quan hệ PostgreSQL 16 (Hình~\ref{fig:hinh31}--\ref{fig:hinh32}), các ràng buộc toàn vẹn (Bảng~\ref{tab:rb1}--\ref{tab:rb6}), giao diện Web (Bảng~\ref{tab:ui}, Hình~\ref{fig:ui01}--\ref{fig:ui15c}), sơ đồ lớp mức thiết kế (Hình~\ref{fig:hinh318}) và thiết kế chi tiết 3 tầng cho toàn bộ 15 ca sử dụng hệ thống (Hình~\ref{fig:uc01c}--\ref{fig:uc15s}). Phần cài đặt và thực nghiệm được trình bày ở Chương 4.
 \chapter{CÀI ĐẶT HỆ THỐNG}
 
 \section{KIẾN TRÚC HỆ THỐNG VÀ PHÂN BỔ KHO DỮ LIỆU}
@@ -2347,7 +2360,7 @@ Chương 3 đã trình bày thiết kế cơ sở dữ liệu quan hệ PostgreS
   \endfoot
   \hline
   \endlastfoot
-PostgreSQL 16 [9] & 11 bảng giao dịch (users, rooms, {\small\texttt{service\_\allowbreak{}prices}}, bookings, contracts, {\small\texttt{utility\_\allowbreak{}readings}}, invoices, {\small\texttt{invoice\_\allowbreak{}items}}, payments, {\small\texttt{maintenance\_\allowbreak{}tickets}}, {\small\texttt{staff\_\allowbreak{}tasks}}) & Lưu trữ dữ liệu giao dịch lõi bảo đảm ACID, ràng buộc CHECK, chỉ mục duy nhất có điều kiện và Trigger chặn xóa. \\ \hline
+PostgreSQL 16 [9] & 12 bảng giao dịch (users, rooms, {\small\texttt{service\_\allowbreak{}prices}}, bookings, contracts, {\small\texttt{utility\_\allowbreak{}readings}}, invoices, {\small\texttt{invoice\_\allowbreak{}items}}, payments, {\small\texttt{maintenance\_\allowbreak{}tickets}}, {\small\texttt{staff\_\allowbreak{}tasks}}, {\small\texttt{staff\_\allowbreak{}salaries}}) & Lưu trữ dữ liệu giao dịch lõi bảo đảm ACID, chỉ mục duy nhất theo SĐT, ràng buộc CHECK, khóa cứng vai trò và Trigger chặn xóa. \\ \hline
 {\small\texttt{MongoDB}} 7 [10] & {\small\texttt{audit\_\allowbreak{}logs}}, {\small\texttt{ticket\_\allowbreak{}timelines}}, {\small\texttt{room\_\allowbreak{}inspections}}, notifications & Lưu dữ liệu phi cấu trúc, mảng vật tư linh hoạt, Text Index tìm kiếm và nhật ký kiểm toán bất biến tham chiếu ngược {\small\texttt{pg\_\allowbreak{}ref\_\allowbreak{}type}}/{\small\texttt{pg\_\allowbreak{}ref\_\allowbreak{}id}}. \\ \hline
 MinIO S3 [11] & Bucket public-rooms và private-evidence & Lưu trữ hình ảnh phòng và minh chứng nhạy cảm. Bucket riêng tư chỉ cấp Presigned URL thời hạn 600 giây sau khi kiểm tra quyền. \\ \hline
 \end{longtable}
@@ -2369,12 +2382,12 @@ MinIO S3 [11] & Bucket public-rooms và private-evidence & Lưu trữ hình ản
   \endfoot
   \hline
   \endlastfoot
-Backend API & Node.js 20 Alpine, Express & Xử lý REST API, xác thực JWT, kiểm soát quyền RBAC và quyền sở hữu dữ liệu. \\ \hline
-Frontend Web & HTML5, CSS3, JavaScript & Giao diện SPA hiển thị menu động theo vai trò, 15 màn hình nghiệp vụ. \\ \hline
-CSDL quan hệ & PostgreSQL 16 Alpine & Lưu trữ 11 bảng nghiệp vụ, chỉ mục duy nhất có điều kiện và Trigger SQL. \\ \hline
-CSDL tài liệu & MongoDB 7 & Lưu nhật ký hoạt động bất biến, tiến trình bảo trì và biên bản kiểm kê. \\ \hline
-Kho lưu trữ tệp & MinIO S3 & Lưu trữ ảnh phòng công khai và ảnh minh chứng riêng tư (biên lai, đồng hồ, bàn giao). \\ \hline
-Đóng gói triển khai & Docker Compose & Khởi chạy đồng bộ 4 dịch vụ trên mạng nội bộ cô lập. \\ \hline
+Backend API & Node.js 20, Express & Xử lý REST API, xác thực JWT, kiểm soát quyền RBAC, cô lập theo tầng và trả header no-store. \\ \hline
+Frontend Web & HTML5, CSS3, JavaScript & Giao diện SPA phân quyền động theo vai trò, bố cục gọn sắc nét kèm số đếm việc cần làm tự động. \\ \hline
+CSDL quan hệ & PostgreSQL 16 & Lưu trữ 12 bảng nghiệp vụ, chỉ mục duy nhất có điều kiện và Trigger SQL. \\ \hline
+CSDL tài liệu & MongoDB 7 & Lưu nhật ký hoạt động bất biến, tiến trình bảo trì, thông báo và biên bản kiểm kê. \\ \hline
+Kho lưu trữ tệp & MinIO / RustFS S3 & Lưu trữ 16 ảnh phòng minh họa sạch và ảnh minh chứng riêng tư (biên lai, đồng hồ, bàn giao). \\ \hline
+Đóng gói triển khai & Docker Compose / cục bộ & Hỗ trợ chạy đồng bộ 4 container Docker hoặc dịch vụ cục bộ tương đương. \\ \hline
 \end{longtable}
 }
 \begin{figure}[H]
@@ -2387,7 +2400,7 @@ Kho lưu trữ tệp & MinIO S3 & Lưu trữ ảnh phòng công khai và ảnh m
 \section{CẤU TRÚC MÃ NGUỒN VÀ HƯỚNG DẪN CHẠY}
 Mã nguồn dự án được tổ chức thành các thư mục rõ ràng:
 \begin{itemize}
-  \item {\small\texttt{db/init.sql}}: kịch bản khởi tạo 11 bảng, các ràng buộc {\small\texttt{CHECK}}, chỉ mục và Trigger bảo vệ dữ liệu tài chính trên PostgreSQL.
+  \item {\small\texttt{db/init.sql}}: kịch bản khởi tạo 12 bảng (bổ sung {\small\texttt{staff\_salaries}}), ràng buộc duy nhất số điện thoại, ràng buộc {\small\texttt{CHECK}}, chỉ mục và Trigger bảo vệ dữ liệu tài chính và khóa cứng vai trò trên PostgreSQL.
   \item {\small\texttt{backend/src/}}: chia tách theo lớp {\small\texttt{config/}}, {\small\texttt{middleware/}}, {\small\texttt{repositories/}}, {\small\texttt{services/}}, {\small\texttt{routes/}} và {\small\texttt{seed/}}.
   \item {\small\texttt{frontend/}}: giao diện Web tĩnh gồm {\small\texttt{index.html}}, {\small\texttt{css/styles.css}}, {\small\texttt{css/landlord.css}} (thiết kế chữ lớn, kéo--thả, tương phản cao) và các mô-đun {\small\texttt{js/api.js}}, {\small\texttt{js/ui.js}} (thành phần dùng chung: hộp xác nhận, hoàn tác, tải ảnh kéo--thả, bảng dịch tiếng Việt), {\small\texttt{js/app.js}}, {\small\texttt{js/views/}}.
   \item {\small\texttt{tests/}}: kịch bản kiểm thử tự động {\small\texttt{test\_system.mjs}} và kịch bản chụp ảnh giao diện {\small\texttt{capture\_screenshots.mjs}}.
@@ -2396,17 +2409,17 @@ Mã nguồn dự án được tổ chức thành các thư mục rõ ràng:
 Để khởi chạy toàn bộ hệ thống trên máy cục bộ có cài đặt Docker, người vận hành mở cửa sổ dòng lệnh tại thư mục gốc dự án và thực hiện lệnh {\small\texttt{docker compose up -d --build}}. Khi máy chủ khởi động lần đầu, dữ liệu mẫu và ảnh minh họa sẽ tự động được nạp vào ba kho dữ liệu; để chạy lại bộ kiểm thử, chuyển vào thư mục {\small\texttt{tests}} và thực hiện lệnh {\small\texttt{node test\_system.mjs}}.
 
 \section{DỮ LIỆU THỰC NGHIỆM}
-Bộ dữ liệu mẫu dùng để thực nghiệm và minh họa trên các màn hình ở Chương 3 và Chương 4 được thống kê tại Bảng~\ref{tab:seed} (thời gian chờ phòng P203 và P204 được đồng bộ khớp với ảnh chụp màn hình UC05 và Dashboard).
+Bộ dữ liệu mẫu dùng để thực nghiệm và minh họa trên các màn hình ở Chương 3 và Chương 4 được thống kê tại Bảng~\ref{tab:seed} (trạng thái và thời gian chờ phòng P203 được đồng bộ khớp với ảnh chụp màn hình UC05 và Dashboard).
 {
 \small
 \renewcommand{\arraystretch}{1.18}
 \setlength{\LTpre}{5pt}\setlength{\LTpost}{7pt}
 \begin{longtable}{|p{3.4cm}|p{10.5cm}|}
-  \caption{Tổng hợp dữ liệu thực nghiệm nạp sẵn trong hệ thống}\label{tab:seed} \\
+  \caption{Tổng hợp dữ liệu thực nghiệm bảo vệ đồ án nạp sẵn trong hệ thống}\label{tab:seed} \\
   \hline
   \rowcolor{tblhdr} \textbf{Nhóm dữ liệu} & \textbf{Chi tiết dữ liệu mẫu} \\ \hline
   \endfirsthead
-  \multicolumn{2}{l}{\textit{(Tiếp theo) Tổng hợp dữ liệu thực nghiệm nạp sẵn trong hệ thống}} \\
+  \multicolumn{2}{l}{\textit{(Tiếp theo) Tổng hợp dữ liệu thực nghiệm bảo vệ đồ án nạp sẵn trong hệ thống}} \\
   \hline
   \rowcolor{tblhdr} \textbf{Nhóm dữ liệu} & \textbf{Chi tiết dữ liệu mẫu} \\ \hline
   \endhead
@@ -2414,11 +2427,11 @@ Bộ dữ liệu mẫu dùng để thực nghiệm và minh họa trên các mà
   \endfoot
   \hline
   \endlastfoot
-Tài khoản (9) & 1 Chủ trọ, 3 Nhân viên vận hành, 2 Kỹ thuật viên, 3 Người thuê trọ. Mật khẩu được băm bằng bcrypt trước khi lưu trữ. \\ \hline
-Phòng trọ (8) & P101, P102, P202 (Đang thuê); P201, P301 (Trống); P302 (Đang giữ chỗ); P203 (Đang chuẩn bị -- đã chờ quá 48 giờ, kích hoạt cảnh báo đỏ); P204 (Đang chuẩn bị -- trong hạn). \\ \hline
-Hợp đồng (4) & HD-P101-2026 và HD-P102-2026 (Đang hiệu lực); HD-P202-2026 (Yêu cầu gia hạn thêm 6 tháng đến 14/02/2028); HD-P203-2025 (Đã thanh lý). \\ \hline
-Điện nước \& Hóa đơn & 5 đơn giá dịch vụ; 2 kỳ chốt chỉ số (11/2026 và 12/2026) kèm ảnh đồng hồ trên MinIO; 4 hóa đơn đại diện đủ 4 trạng thái. \\ \hline
-Công việc \& Bảo trì & 8 công việc vận hành phân bổ cho 3 Nhân viên vận hành ở đủ 4 trạng thái (kèm việc quá hạn minh họa cảnh báo); 4 phiếu bảo trì; 3 biên bản kiểm kê; 5 sự kiện tiến trình bảo trì (tìm kiếm R32/lavabo/khóa); nhật ký bất biến và 21 ảnh PNG minh họa. \\ \hline
+Tài khoản (20) & 1 Chủ trọ (landlord), 4 Nhân viên phụ trách tầng 1--4 (staff1--staff4), 2 Kỹ thuật viên (tech1, tech2), 8 Khách đang thuê (tenant101--tenant402), 3 Khách trong quy trình đặt phòng 4 bước (khach\_xem1, khach\_chot3, khach\_dongdau4) và 2 Khách mới chưa thuê (khach\_moi1, khach\_moi2). Mỗi tài khoản dùng 1 SĐT riêng biệt; mật khẩu mẫu: 123456 (băm bcrypt). \\ \hline
+Phòng trọ (16) & Mô hình 4 tầng $\times$ 4 phòng, chừa đúng 1 phòng trống mỗi tầng để kiểm thử trực tiếp (P104, P204, P304, P404). Các phòng còn lại phủ đủ trạng thái: 8 phòng Đang thuê (P*01, P*02), 3 phòng Đang giữ chỗ (P103 chờ dẫn xem, P303 chờ điền hồ sơ, P403 chờ Chủ trọ đóng dấu) và 1 phòng Đang chuẩn bị (P203). \\ \hline
+Hợp đồng (9) & 6 hợp đồng đang hiệu lực (P101, P102, P201, P202, P302, P402), 1 hợp đồng xin gia hạn (P301), 1 hợp đồng xin trả phòng có nợ hóa đơn để kiểm thử trừ cọc (P401) và 1 hợp đồng đã thanh lý (P203). \\ \hline
+Điện nước \& Hóa đơn & 5 đơn giá dịch vụ; 7 bản ghi chỉ số điện nước (riêng P302 có kỳ 11/2026 để kiểm thử ghi mới kỳ 12/2026); 6 hóa đơn đại diện đủ tình huống: đã thu (P101 kỳ 11), chờ đối soát Online (P101 kỳ 12), chờ xác nhận Tiền mặt (P102), quá hạn nhắc nợ (P201), chờ đóng (P202, P401). \\ \hline
+Bảo trì, Việc \& Lương & 6 phiếu bảo trì đủ mọi trạng thái (mới tạo, đã phân công, đang xử lý, chờ duyệt chi phí 320.000 đ, chờ nhân viên duyệt); 4 đầu việc vận hành (1 việc mỗi tầng); 1 bản ghi lịch sử trả lương staff1 tháng 11/2026 (7.500.000 đ); 16 ảnh phòng minh họa sạch cùng đầy đủ biên bản, tiến trình R32 và nhật ký kiểm toán trên MongoDB. \\ \hline
 \end{longtable}
 }
 \section{CÀI ĐẶT CƠ SỞ DỮ LIỆU}
@@ -2428,17 +2441,36 @@ Các ràng buộc toàn vẹn được hiện thực hóa trực tiếp trên Po
 \noindent\begin{minipage}{\textwidth}
 \noindent\textbf{Đoạn mã 4.1: Ràng buộc Partial Unique Index, CHECK và Trigger trên PostgreSQL ({\small\texttt{db/init.sql}})}
 \begin{lstlisting}[language=SQL]
+CREATE UNIQUE INDEX IF NOT EXISTS uq_users_normalized_phone
+ON users (regexp_replace(phone, '\D', '', 'g'))
+WHERE phone IS NOT NULL AND phone <> '' AND is_deleted = FALSE;
+
 CREATE UNIQUE INDEX IF NOT EXISTS uq_one_active_contract_per_room
 ON contracts(room_id)
-WHERE status IN ('ACTIVE', 'EXTEND_REQUESTED', 'CHECKOUT_REQUESTED');
+WHERE status IN ('ACTIVE', 'EXTEND_REQUESTED', 'CHECKOUT_REQUESTED', 'CHECKOUT_PENDING_APPROVAL');
 
-ALTER TABLE utility_readings
-  ADD CONSTRAINT chk_meter_monotonic
-  CHECK (new_electric >= old_electric AND new_water >= old_water);
+CREATE TABLE IF NOT EXISTS staff_salaries (
+  id SERIAL PRIMARY KEY,
+  staff_id INTEGER NOT NULL REFERENCES users(id),
+  salary_month VARCHAR(7) NOT NULL,
+  net_salary NUMERIC(12,0) NOT NULL CHECK (net_salary >= 0),
+  payment_method VARCHAR(20) CHECK (payment_method IN ('ONLINE', 'CASH')),
+  CONSTRAINT uq_staff_salary_month UNIQUE (staff_id, salary_month)
+);
 
-ALTER TABLE staff_tasks
-  ADD CONSTRAINT staff_tasks_status_check
-  CHECK (status IN ('CHUA_LAM', 'DANG_LAM', 'YEU_CAU_LAM_LAI', 'HOAN_THANH'));
+CREATE OR REPLACE FUNCTION prevent_update_user_role()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.role IS DISTINCT FROM OLD.role THEN
+    RAISE EXCEPTION 'KHONG_DUOC_DOI_VAI_TRO_TAI_KHOAN: %', OLD.username;
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_no_update_user_role
+BEFORE UPDATE OF role ON users
+FOR EACH ROW EXECUTE FUNCTION prevent_update_user_role();
 
 CREATE OR REPLACE FUNCTION prevent_delete_financial_records()
 RETURNS TRIGGER AS $$
@@ -2449,14 +2481,6 @@ $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trg_no_delete_invoices
 BEFORE DELETE ON invoices
-FOR EACH ROW EXECUTE FUNCTION prevent_delete_financial_records();
-
-CREATE TRIGGER trg_no_delete_payments
-BEFORE DELETE ON payments
-FOR EACH ROW EXECUTE FUNCTION prevent_delete_financial_records();
-
-CREATE TRIGGER trg_no_delete_utility_readings
-BEFORE DELETE ON utility_readings
 FOR EACH ROW EXECUTE FUNCTION prevent_delete_financial_records();
 \end{lstlisting}
 \end{minipage}
@@ -2498,7 +2522,11 @@ return result;
 
 \section{MỘT SỐ CHỨC NĂNG XỬ LÝ CHÍNH}
 \begin{itemize}
-  \item \textbf{Xử lý gia hạn và vòng đời trả phòng (UC05):} Bổ sung điểm cuối {\small\texttt{POST /\allowbreak{}api/\allowbreak{}contracts/\allowbreak{}:id/\allowbreak{}extend}} cho phép Nhân viên vận hành duyệt gia hạn (cập nhật {\small\texttt{end\_\allowbreak{}date}}, đưa hợp đồng về {\small\texttt{ACTIVE}}) hoặc từ chối gia hạn kèm thông báo cho Người thuê trọ; song song đó, {\small\texttt{GET /\allowbreak{}api/\allowbreak{}contracts/\allowbreak{}active-\allowbreak{}and-\allowbreak{}preparing}} cung cấp dữ liệu cho màn hình kiểm kê trả phòng và xác nhận phòng sẵn sàng.
+  \item \textbf{Xử lý gia hạn và vòng đời trả phòng (UC05):} Bổ sung điểm cuối {\small\texttt{POST /\allowbreak{}api/\allowbreak{}contracts/\allowbreak{}:id/\allowbreak{}extend}} cho phép \textbf{Chủ trọ} duyệt gia hạn (cập nhật {\small\texttt{end\_\allowbreak{}date}}, đưa hợp đồng về {\small\texttt{ACTIVE}}) hoặc từ chối gia hạn kèm thông báo cho Người thuê trọ; thanh lý trả phòng tự động khấu trừ công nợ hóa đơn tồn đọng khi tính tiền hoàn cọc (hoặc ghi nhận số tiền khách cần nộp thêm nếu vượt cọc); song song đó, {\small\texttt{GET /\allowbreak{}api/\allowbreak{}contracts/\allowbreak{}active-\allowbreak{}and-\allowbreak{}preparing}} cung cấp dữ liệu kiểm kê trả phòng để Nhân viên phụ trách tầng dọn dẹp và xác nhận mở lại phòng trống.
+  \item \textbf{Quy trình đặt phòng 4 bước và cô lập dữ liệu theo tầng (UC01, UC03):} Tách rõ bốn bước xử lý giữa khách hẹn xem, Nhân viên phụ trách tầng ({\small\texttt{managed\_\allowbreak{}floor}}) dẫn xem chốt phòng, khách điền hồ sơ CCCD/địa chỉ/ngày thuê và Chủ trọ đóng dấu kích hoạt hợp đồng; mọi thao tác của nhân viên tầng khác đều được chặn qua hàm kiểm tra tầng phụ trách.
+  \item \textbf{Khóa cứng vai trò và duy nhất số điện thoại (UC02, UC13):} Trigger {\small\texttt{trg\_\allowbreak{}no\_\allowbreak{}update\_\allowbreak{}user\_\allowbreak{}role}} kết hợp tầng API cấm tuyệt đối việc thay đổi {\small\texttt{role}} sau khi tạo tài khoản; chỉ mục duy nhất có điều kiện {\small\texttt{uq\_\allowbreak{}users\_\allowbreak{}normalized\_\allowbreak{}phone}} bảo đảm mỗi số điện thoại chuẩn hóa chỉ thuộc một tài khoản người thuê đang tồn tại.
+  \item \textbf{Thanh toán Online/Tiền mặt, nhắc nợ và quản lý lương (UC07, UC08, UC13):} Hỗ trợ thanh toán chuyển khoản VietQR kèm biên lai và xác nhận thu Tiền mặt trực tiếp, tăng bộ đếm nhắc đóng tiền gửi thông báo tức thời cho khách, hủy hóa đơn lập sai theo trạng thái {\small\texttt{DA\_\allowbreak{}HUY}} giữ nguyên bản ghi gốc; đồng thời tích hợp bảng {\small\texttt{staff\_\allowbreak{}salaries}} để Chủ trọ tính thưởng, khấu trừ và chi trả lương hàng tháng cho từng nhân viên.
+  \item \textbf{Đồng bộ không dùng bộ đệm và huy hiệu việc cần làm (UC15):} Toàn bộ các API đặt tiêu đề {\small\texttt{Cache-\allowbreak{}Control: no-\allowbreak{}store}} để giao diện luôn phản ánh dữ liệu mới nhất, tự động giảm số đếm huy hiệu trên thanh menu trái và tắt các mục đã hoàn tất trong danh sách \textit{Hôm nay cần làm} / \textit{Cần làm hôm nay}.
   \item \textbf{Quy tắc cảnh báo phòng chờ quá 48 giờ (UC15):} Ở tầng truy vấn {\small\texttt{RoomDB.\allowbreak{}getOverduePreparing(48)}}, hệ thống tính hiệu thời gian giữa thời điểm hiện tại và {\small\texttt{preparing\_\allowbreak{}since}} cho các phòng ở trạng thái {\small\texttt{DANG\_\allowbreak{}CHUAN\_\allowbreak{}BI}}; các phòng vượt 48 giờ được đánh dấu cảnh báo trực tiếp trên màn hình UC05 và Dashboard.
   \item \textbf{Đồng bộ quyết toán bảo trì:} Khi phiếu bảo trì hoàn thành ({\small\texttt{HOAN\_\allowbreak{}THANH}}), chi phí Chủ trọ chịu được cộng vào tổng chi phí vận hành trên Dashboard; chi phí Người thuê trọ chịu tự động cộng vào hóa đơn kỳ kế tiếp khi chốt điện nước.
   \item \textbf{Nhất quán tệp đính kèm với kho MinIO:} Mọi luồng tải ảnh (bàn giao, kiểm kê trả phòng, vệ sinh, chỉ số đồng hồ, biên lai, thêm phòng mới) đều thực hiện xóa đối tượng vừa tải lên nếu giao dịch PostgreSQL thất bại.
@@ -2507,7 +2535,7 @@ return result;
 \end{itemize}
 
 \section{KẾT QUẢ THỰC NGHIỆM}
-Hình~\ref{fig:hinh42}--\ref{fig:hinh44} minh họa cửa sổ Hồ sơ chi tiết trực quan (hóa đơn và phiếu bảo trì) cùng kết quả tìm kiếm phi cấu trúc theo từ khóa “R32” trên MongoDB; Hình~\ref{fig:hinh45} ghi nhận kết quả chạy bộ kiểm thử tự động gồm 21 kịch bản (bổ sung T19--T20 kiểm tra API chuyển giao công việc kéo--thả và T21 khóa cứng vai trò tài khoản). Bảng~\ref{tab:ux} tổng hợp 10 kịch bản kiểm chứng trải nghiệm người dùng không chuyên.
+Hình~\ref{fig:hinh42}--\ref{fig:hinh44} minh họa cửa sổ Hồ sơ chi tiết trực quan (hóa đơn và phiếu bảo trì) cùng kết quả tìm kiếm phi cấu trúc theo từ khóa “R32” trên MongoDB; Hình~\ref{fig:hinh45} ghi nhận kết quả chạy bộ kiểm thử tự động mới nhất gồm 11/11 kịch bản đạt (cô lập 4 tầng, quy trình đặt phòng 4 bước, 1 SĐT/1 tài khoản, thu tiền Online/Tiền mặt, điều phối và duyệt sửa chữa, trả lương nhân viên, phân tầng, xóa tài khoản khách và khóa Trigger SQL). Bảng~\ref{tab:ux} tổng hợp 10 kịch bản kiểm chứng thực tế trên giao diện Web.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.50\textheight,keepaspectratio]{../report_assets/screenshots/MH15_Unified_Inspector_3Kho.png}
@@ -2525,14 +2553,14 @@ Hình~\ref{fig:hinh42}--\ref{fig:hinh44} minh họa cửa sổ Hồ sơ chi ti�
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth,height=0.50\textheight,keepaspectratio]{../report_assets/screenshots/MH15_Unified_Inspector_Ticket.png}
-  \caption{Cửa sổ Hồ sơ chi tiết trực quan -- Phiếu sửa chữa máy lạnh phòng P101}
+  \caption{Cửa sổ Hồ sơ chi tiết trực quan -- Phiếu bảo trì BT-P201-003 (rò rỉ ống xả phòng P201)}
   \label{fig:hinh44}
   \vspace{2pt}{\footnotesize\textit{Nguồn: Ảnh chụp kết quả chạy thực nghiệm hệ thống.}}
 \end{figure}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth,height=0.58\textheight,keepaspectratio]{../report_assets/screenshots/test_results.png}
-  \caption{Kết quả chạy bộ kiểm thử tự động hệ thống (21/21 kịch bản đạt)}
+  \caption{Kết quả chạy bộ kiểm thử tự động hệ thống (11/11 kịch bản đạt 100\%)}
   \label{fig:hinh45}
   \vspace{2pt}{\footnotesize\textit{Nguồn: Ảnh chụp kết quả chạy kiểm thử tự động.}}
 \end{figure}
@@ -2541,11 +2569,11 @@ Hình~\ref{fig:hinh42}--\ref{fig:hinh44} minh họa cửa sổ Hồ sơ chi ti�
 \renewcommand{\arraystretch}{1.18}
 \setlength{\LTpre}{5pt}\setlength{\LTpost}{7pt}
 \begin{longtable}{|p{1.0cm}|p{5.6cm}|p{5.3cm}|p{1.5cm}|}
-  \caption{Tổng hợp 10 kịch bản kiểm chứng trải nghiệm người dùng không chuyên (K1--K10)}\label{tab:ux} \\
+  \caption{Tổng hợp 10 kịch bản kiểm chứng thực tế theo vai trò và tầng quản lý (K1--K10)}\label{tab:ux} \\
   \hline
   \rowcolor{tblhdr} \textbf{Mã} & \textbf{Kịch bản thao tác} & \textbf{Kết quả ghi nhận} & \textbf{Trạng thái} \\ \hline
   \endfirsthead
-  \multicolumn{4}{l}{\textit{(Tiếp theo) Tổng hợp 10 kịch bản kiểm chứng trải nghiệm người dùng không chuyên (K1--K10)}} \\
+  \multicolumn{4}{l}{\textit{(Tiếp theo) Tổng hợp 10 kịch bản kiểm chứng thực tế theo vai trò và tầng quản lý (K1--K10)}} \\
   \hline
   \rowcolor{tblhdr} \textbf{Mã} & \textbf{Kịch bản thao tác} & \textbf{Kết quả ghi nhận} & \textbf{Trạng thái} \\ \hline
   \endhead
@@ -2553,16 +2581,16 @@ Hình~\ref{fig:hinh42}--\ref{fig:hinh44} minh họa cửa sổ Hồ sơ chi ti�
   \endfoot
   \hline
   \endlastfoot
-K1 & Đăng nhập Chủ trọ xem trang Hôm nay cần làm & Không lộ mã UC/MH, JSON hay tên cơ sở dữ liệu & Đạt \\ \hline
-K2 & Kéo mẫu việc thả vào hàng nhân viên & Mở hộp thoại điền sẵn tên việc, nhân viên và hạn ngày mai & Đạt \\ \hline
-K3 & Kéo thẻ công việc từ nhân viên A sang B & Cập nhật người phụ trách ngay, có thông báo Hoàn tác & Đạt \\ \hline
-K4 & Kéo thẻ từ Chưa làm sang Đang làm & Lưu trạng thái ngay khi thả, không cần bấm Lưu & Đạt \\ \hline
-K5 & Chỉnh giá điện bằng nút cộng (+) và lưu & Hiện hộp xác nhận Giá cũ -- Giá mới trước khi lưu & Đạt \\ \hline
-K6 & Kéo/chọn thẻ khách giữ chỗ vào biểu mẫu hợp đồng & Điền sẵn phòng, họ tên, số điện thoại và tiền cọc & Đạt \\ \hline
-K7 & Ghi điện nước phòng P101 kèm vùng thả ảnh & Tự tính số dùng, thành tiền và cảnh báo nếu nhập sai & Đạt \\ \hline
-K8 & Mở hồ sơ phòng từ cảnh báo quá 48 giờ & Hiện thẻ thông tin, dòng thời gian tiếng Việt và ảnh & Đạt \\ \hline
-K9 & Bấm nút A+ tăng cỡ chữ và Tương phản & Chữ phóng to đồng bộ, bố cục không tràn hay vỡ & Đạt \\ \hline
-K10 & Nhân viên thử chuyển việc sang người khác & Máy chủ từ chối, giao diện báo lỗi tiếng Việt dễ hiểu & Đạt \\ \hline
+K1 & Mở trang công khai chưa đăng nhập & Hiện đúng 4 phòng trống (P104--P404), không có thanh menu trái, ảnh sạch & Đạt \\ \hline
+K2 & Đăng ký tài khoản mới trùng số điện thoại & Máy chủ từ chối và báo lỗi trùng số điện thoại & Đạt \\ \hline
+K3 & Đặt xem phòng và quy trình 4 bước P103/P303/P403 & Nhân viên tầng chốt, khách điền CCCD, Chủ trọ đóng dấu thành công & Đạt \\ \hline
+K4 & Nhân viên tầng 1 thử thao tác phòng tầng 2 & Bị chặn quyền truy cập vì khác tầng phụ trách & Đạt \\ \hline
+K5 & Xác nhận thu tiền Online (P101) và Tiền mặt (P102) & Cập nhật ngay trạng thái đã thu và tự giảm số đếm menu & Đạt \\ \hline
+K6 & Gửi nhắc đóng tiền trực tiếp trên hóa đơn quá hạn P201 & Tăng bộ đếm nhắc nợ và gửi thông báo tới khách thuê & Đạt \\ \hline
+K7 & Điều phối KTV và duyệt sửa chữa xong BT-P201-003 & Chỉ nhân viên tầng duyệt hoàn thành sau khi thợ tải ảnh & Đạt \\ \hline
+K8 & Chủ trọ thanh toán lương tháng 12/2026 cho nhân viên & Tính thực lĩnh đúng, lưu lịch sử trả lương và cập nhật chi phí & Đạt \\ \hline
+K9 & Chủ trọ phân công tầng và xóa tài khoản khách mới & Đổi tầng ngay; chặn xóa nhân sự nội bộ, cho phép xóa khách chưa thuê & Đạt \\ \hline
+K10 & Hoàn thành công việc trong mục Cần làm hôm nay & Dữ liệu làm mới không dùng bộ đệm; mục đã xong tự tắt khỏi danh sách & Đạt \\ \hline
 \end{longtable}
 }
 \section{KẾT CHƯƠNG}
@@ -2573,7 +2601,7 @@ Chương 4 đã trình bày kiến trúc triển khai và phân bổ kho dữ li
 \addcontentsline{toc}{chapter}{KẾT LUẬN}
 
 \section*{1. Tóm tắt kết quả đạt được}
-Đề tài đã hoàn thành việc phân tích, thiết kế hướng đối tượng theo chuẩn UML và cài đặt ứng dụng Web Quản lý Phòng trọ X phục vụ bốn vai trò tại Nhà trọ X. Ứng dụng bao quát đầy đủ các quy trình từ đặt giữ chỗ, lập hợp đồng, gia hạn, trả phòng, chốt điện nước, đối soát biên lai thanh toán, bảo trì báo giá vật tư đến giao việc và giám sát tổng quan.
+Đề tài đã hoàn thành việc phân tích, thiết kế hướng đối tượng theo chuẩn UML và cài đặt ứng dụng Web Quản lý Phòng trọ X phục vụ bốn vai trò theo mô hình nhà trọ \textbf{4 tầng $\times$ 4 phòng (16 phòng)} với dữ liệu mẫu chừa sẵn 1 phòng trống mỗi tầng. Ứng dụng bao quát đầy đủ các quy trình mới: đăng ký công khai ràng buộc 1 số điện thoại/1 tài khoản, quy trình đặt phòng 4 bước (nhân viên tầng dẫn xem và chốt -- khách điền hồ sơ -- Chủ trọ đóng dấu), cô lập quyền truy cập từng tầng cho 4 nhân viên, thu tiền Online (VietQR)/Tiền mặt và nhắc đóng tiền trực tiếp, điều phối kỹ thuật viên và duyệt kết quả sau sửa chữa, thanh toán lương cho từng nhân viên, sắp xếp tầng quản lý, xóa tài khoản khách thuê và danh sách việc cần làm đặt đầu menu tự giảm số đếm khi hoàn tất.
 
 \section*{2. Ưu điểm và hạn chế}
 \begin{itemize}

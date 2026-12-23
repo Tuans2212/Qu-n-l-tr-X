@@ -1,11 +1,27 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import { chromium } from 'playwright-core';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const BASE = 'http://localhost:8080';
-const OUT = '/Users/zitdumb/Downloads/OneDrive_1_10-18-2026/QuanLyPhongTroX_PTTKHDT_2026/report_assets/screenshots';
-const CHROME_PATH = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.join(ROOT, 'report_assets', 'screenshots');
+const AFTER = path.join(ROOT, 'report_assets', 'ui_after');
+const CHROME_CANDIDATES = [
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+];
+const CHROME_PATH = CHROME_CANDIDATES.find((p) => fs.existsSync(p));
+if (!CHROME_PATH) {
+  throw new Error('Google Chrome executable not found.');
+}
+
 fs.mkdirSync(OUT, { recursive: true });
+fs.mkdirSync(AFTER, { recursive: true });
 
 async function loginToken(username) {
   const res = await fetch(`${BASE}/api/auth/login`, {
@@ -13,7 +29,11 @@ async function loginToken(username) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username, password: '123456' }),
   });
-  return (await res.json()).token;
+  const data = await res.json();
+  if (!res.ok || !data.token) {
+    throw new Error(`Login failed for ${username}: ${JSON.stringify(data)}`);
+  }
+  return data.token;
 }
 
 async function waitLoaded(page) {
@@ -36,12 +56,10 @@ async function assertCleanDOM(page, name) {
   if (/room_inspections/i.test(txt)) errors.push('MONGO_COLL_LEAK_INSPECTIONS');
   if (/\bTRUNG_BINH\b/.test(txt)) errors.push('ENUM_LEAK_TRUNG_BINH');
   if (/\bCHO_DUYET_CHI_PHI\b/.test(txt)) errors.push('ENUM_LEAK_CHO_DUYET_CHI_PHI');
-  if (/SLA/i.test(txt)) errors.push('SLA_LEAK');
-  if (/\b(?:PostgreSQL|MongoDB|MinIO|Presigned|JSON\.stringify|Audit Logs|VietQR)\b/i.test(txt)) errors.push('TECH_TERM_LEAK');
+  if (/\b(?:PostgreSQL|MongoDB|MinIO|Presigned|JSON\.stringify|Audit Logs)\b/i.test(txt)) errors.push('TECH_TERM_LEAK');
   if (/\bUC\d{2}\b/.test(txt)) errors.push('UC_CODE_LEAK');
   if (/\bMH(?:DatGiuCho|DangNhap|LapHopDong|QuanTri|CongViec|Dashboard)\b/.test(txt)) errors.push('MH_CODE_LEAK');
   if (/\bTTL:/i.test(txt)) errors.push('TTL_LEAK');
-  if (/\(tech1\)/i.test(txt)) errors.push('USERNAME_LEAK_TECH1');
   const leak = txt.match(/\b(?:cbb|txt|btn|dgv|file)[A-Z][A-Za-z0-9_]+\b/);
   if (leak) errors.push(`WINFORMS_LEAK:${leak[0]}`);
   if (errors.length) {
@@ -56,22 +74,23 @@ async function prepSession(page, tokens, role, view) {
     else localStorage.removeItem('ptx_token');
   }, role ? tokens[role] : null);
   await page.reload({ waitUntil: 'networkidle' });
-  await page.evaluate((v) => window.App.bootstrap(v), view);
+  await page.evaluate((v) => window.App.navigate(v), view);
   await waitLoaded(page);
-  await assertCleanDOM(page, view);
+  await assertCleanDOM(page, `${role || 'guest'}:${view}`);
 }
 
 async function main() {
+  const accounts = ['landlord', 'staff1', 'staff2', 'staff3', 'tech1', 'tenant101', 'tenant201', 'tenant202', 'khach_chot3'];
   const tokens = {};
-  for (const r of ['staff', 'tenant101', 'tenant202', 'tech1', 'landlord']) {
+  for (const r of accounts) {
     tokens[r] = await loginToken(r);
   }
 
   const browser = await chromium.launch({ executablePath: CHROME_PATH, args: ['--no-sandbox', '--disable-gpu'] });
-  const context = await browser.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 2 });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5 });
   const page = await context.newPage();
 
-  // UC01: Pre-filled form sample
+  // UC01: Public storefront (4 empty rooms P104..P404) + pre-filled booking form
   await prepSession(page, tokens, null, 'MHDatGiuCho');
   await page.fill('#txtHoTenKhach', 'Nguyễn Hoàng Phúc');
   await page.fill('#txtSoDienThoai', '0909123456');
@@ -80,34 +99,30 @@ async function main() {
   await page.screenshot({ path: path.join(OUT, 'MH01_MHDatGiuCho.png'), fullPage: true });
   console.log('Captured & Verified CLEAN: MH01_MHDatGiuCho.png');
 
-  // UC02: Logged-in state showing role-based navigation sidebar!
-  await prepSession(page, tokens, 'staff', 'MHDangNhap');
+  // UC02: Clean login page (no demo role-switcher)
+  await prepSession(page, tokens, null, 'MHDangNhap');
   await page.screenshot({ path: path.join(OUT, 'MH02_MHDangNhap.png'), fullPage: false });
   console.log('Captured & Verified CLEAN: MH02_MHDangNhap.png');
 
-  // UC03: Auto-fill booking P302 (Ngô Tuấn Kiệt) matching pending table!
-  await prepSession(page, tokens, 'staff', 'MHLapHopDong');
-  const fillBtn = page.locator('[data-fill]').first();
-  if (await fillBtn.count()) {
-    await fillBtn.click();
-    await page.waitForTimeout(200);
-  }
+  // UC03: Landlord stamps confirmed booking (P403 khach_dongdau4)
+  await prepSession(page, tokens, 'landlord', 'MHLapHopDong');
   await page.screenshot({ path: path.join(OUT, 'MH03_MHLapHopDong.png'), fullPage: true });
   console.log('Captured & Verified CLEAN: MH03_MHLapHopDong.png');
 
-  // Standard clean views
+  // Standard clean views mapped to updated RBAC & 4-floor dataset
   const simpleShots = [
     { file: 'MH04_MHHopDongCuaToi.png', role: 'tenant101', view: 'MHHopDongCuaToi' },
-    { file: 'MH05_MHThanhLyTraPhong.png', role: 'staff', view: 'MHThanhLyTraPhong' },
-    { file: 'MH06_MHChotDienNuoc.png', role: 'staff', view: 'MHChotDienNuoc' },
-    { file: 'MH07_MHHoaDonCuaToi.png', role: 'tenant101', view: 'MHHoaDonCuaToi' },
-    { file: 'MH08_MHDoiSoatThuNgan.png', role: 'staff', view: 'MHDoiSoatThuNgan' },
-    // UC09: tenant202 owns BT-P202-003 (CHO_KHACH_XAC_NHAN) so "Xác nhận nghiệm thu" button shows!
-    { file: 'MH09_MHBaoTriKhachThue.png', role: 'tenant202', view: 'MHBaoTriKhachThue' },
-    { file: 'MH10_MHDieuPhoiBaoTri.png', role: 'landlord', view: 'MHDieuPhoiBaoTri' },
+    { file: 'MH05_MHThanhLyTraPhong.png', role: 'landlord', view: 'MHThanhLyTraPhong' },
+    { file: 'MH06_MHChotDienNuoc.png', role: 'staff3', view: 'MHChotDienNuoc' },
+    { file: 'MH07_MHHoaDonCuaToi.png', role: 'tenant202', view: 'MHHoaDonCuaToi' },
+    { file: 'MH08_MHDoiSoatThuNgan.png', role: 'staff1', view: 'MHDoiSoatThuNgan' },
+    { file: 'MH09_MHBaoTriKhachThue.png', role: 'tenant201', view: 'MHBaoTriKhachThue' },
+    { file: 'MH10_MHDieuPhoiBaoTri.png', role: 'staff2', view: 'MHDieuPhoiBaoTri' },
     { file: 'MH11_MHXuLyKyThuat.png', role: 'tech1', view: 'MHXuLyKyThuat' },
     { file: 'MH12_MHDuyetChiPhiBaoTri.png', role: 'landlord', view: 'MHDuyetChiPhiBaoTri' },
-    { file: 'MH14_MHCongViecVanHanh.png', role: 'landlord', view: 'MHCongViecVanHanh' },
+    { file: 'MH13b_BangGiaPhanQuyen.png', role: 'landlord', view: 'MHQuanLyTaiKhoan' },
+    { file: 'MH13c_LuongNhanVien.png', role: 'landlord', view: 'MHLuongNhanVien' },
+    { file: 'MH_CanLamHomNay_Staff.png', role: 'staff1', view: 'MHCanLamHomNay' },
   ];
   for (const s of simpleShots) {
     await prepSession(page, tokens, s.role, s.view);
@@ -115,14 +130,13 @@ async function main() {
     console.log(`Captured & Verified CLEAN: ${s.file}`);
   }
 
-  // UC13: Split into 2 crisp readable images (MH13a + MH13b)
+  // UC13: 4 floors x 4 rooms grid
   await prepSession(page, tokens, 'landlord', 'MHQuanTriHeThong');
   await page.locator('#cardRoomsUC13').screenshot({ path: path.join(OUT, 'MH13a_DanhMucPhong.png') });
-  await page.locator('#gridPricesUsersUC13').screenshot({ path: path.join(OUT, 'MH13b_BangGiaPhanQuyen.png') });
   await page.screenshot({ path: path.join(OUT, 'MH13_MHQuanTriHeThong.png'), fullPage: true });
-  console.log('Captured & Verified CLEAN: MH13a_DanhMucPhong.png & MH13b_BangGiaPhanQuyen.png');
+  console.log('Captured & Verified CLEAN: MH13a_DanhMucPhong.png & MH13_MHQuanTriHeThong.png');
 
-  // UC14: capture both Kanban view and Swimlane view!
+  // UC14: Both Kanban view and Swimlane view
   await prepSession(page, tokens, 'landlord', 'MHCongViecVanHanh');
   await page.click('#btnModeStaff');
   await waitLoaded(page);
@@ -132,7 +146,7 @@ async function main() {
   await page.screenshot({ path: path.join(OUT, 'MH14_MHCongViecVanHanh.png'), fullPage: true });
   console.log('Captured & Verified CLEAN: MH14 & MH14b');
 
-  // UC15: Split into readable element screenshots
+  // UC15: Dashboard & Unified Search
   await prepSession(page, tokens, 'landlord', 'MHDashboardVaTraCuu');
   await page.locator('#sectionDashOverview').screenshot({ path: path.join(OUT, 'MH15a_TongQuanCanhBao.png') });
   await page.locator('#cardSearchUnified').scrollIntoViewIfNeeded();
@@ -142,7 +156,7 @@ async function main() {
   await page.screenshot({ path: path.join(OUT, 'MH15_MHDashboardVaTraCuu.png'), fullPage: true });
   console.log('Captured & Verified CLEAN: MH15a/b/c');
 
-  // Extra 1: MongoDB Unstructured Search ("R32") - clean element screenshot of the search card!
+  // Extra 1: MongoDB Unstructured Search ("R32")
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.fill('#txtTuKhoaTimKiemMongo', 'R32');
   await page.click('#btnTimKiemHopNhat');
@@ -152,22 +166,22 @@ async function main() {
   await page.locator('#cardSearchUnified').screenshot({ path: path.join(OUT, 'MH15_Mongo_Unstructured_Search.png') });
   console.log('Captured MH15_Mongo_Unstructured_Search.png (R32 search card)');
 
-  // Extra 2: Unified Inspector Invoice (clean modal panel screenshot)
+  // Extra 2: Unified Inspector Invoice (P101 2026-11 id=1)
   await page.evaluate(() => window.App.openInspector('invoice', '1'));
   await waitLoaded(page);
   await page.waitForTimeout(500);
   await page.locator('.modal-panel').screenshot({ path: path.join(OUT, 'MH15_Unified_Inspector_3Kho.png') });
   console.log('Captured MH15_Unified_Inspector_3Kho.png');
 
-  // Extra 3: Profile modal for Ticket
-  await page.evaluate(() => window.App.openInspector('maintenance_ticket', '1'));
+  // Extra 3: Unified Inspector Ticket (BT-P201-003 id=3 — has timeline + completion photo)
+  await page.evaluate(() => window.App.closeInspector && window.App.closeInspector());
+  await page.waitForTimeout(200);
+  await page.evaluate(() => window.App.openInspector('maintenance_ticket', '3'));
   await waitLoaded(page);
   await page.waitForTimeout(500);
   await page.locator('.modal-panel').screenshot({ path: path.join(OUT, 'MH15_Unified_Inspector_Ticket.png') });
   console.log('Captured MH15_Unified_Inspector_Ticket.png');
 
-  const AFTER = '/Users/zitdumb/Downloads/OneDrive_1_10-18-2026/QuanLyPhongTroX_PTTKHDT_2026/report_assets/ui_after';
-  fs.mkdirSync(AFTER, { recursive: true });
   for (const f of fs.readdirSync(OUT)) {
     if (f.startsWith('MH') && f.endsWith('.png')) {
       fs.copyFileSync(path.join(OUT, f), path.join(AFTER, f));

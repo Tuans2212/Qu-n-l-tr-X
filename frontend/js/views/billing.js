@@ -212,9 +212,28 @@ Views.MHHoaDonCuaToi = async function (container) {
             <div class="flex-row" style="align-items:flex-start;justify-content:space-between;">
               <div style="flex:1;min-width:240px;">
                 ${(inv.items || []).map((it) => `<div class="muted-sm" style="margin-bottom:4px;">• ${esc(it.description)}: <b>${fmtMoney(it.amount)}</b></div>`).join('')}
+                ${inv.status === 'DA_HUY' && inv.void_reason ? `<div class="muted-sm mt-8" style="color:var(--danger);">Lý do hủy: <b>${esc(inv.void_reason)}</b></div>` : ''}
               </div>
               ${inv.meter_photo_url ? `<img class="thumb" src="${esc(inv.meter_photo_url)}" alt="Ảnh đồng hồ" data-lb="${esc(inv.meter_photo_url)}" />` : ''}
             </div>
+            ${['CHO_THANH_TOAN', 'QUA_HAN'].includes(inv.status) ? (() => {
+              const syntax = `PTX ${inv.invoice_code}`;
+              const qrUrl = `https://img.vietqr.io/image/970422-0901000001-compact2.png?amount=${encodeURIComponent(inv.total_amount)}&addInfo=${encodeURIComponent(syntax)}&accountName=${encodeURIComponent('PHONG TRO X')}`;
+              return `
+                <div class="vietqr-box">
+                  <img class="vietqr-img" src="${qrUrl}" alt="Mã VietQR thanh toán ${esc(inv.invoice_code)}" onerror="this.style.display='none'" />
+                  <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px;">
+                    <div style="font-weight:800;">Thông tin chuyển khoản VietQR</div>
+                    <div class="muted-sm">Ngân hàng: <b>MB Bank</b> · STK: <b>0901000001</b> · Chủ TK: <b>PHONG TRO X</b></div>
+                    <div class="muted-sm">Số tiền: <b style="color:var(--primary-dark);">${fmtMoney(inv.total_amount)}</b></div>
+                    <div class="flex-row" style="gap:8px;margin-top:4px;">
+                      <span class="chip chip-blue">Cú pháp: <b>${esc(syntax)}</b></span>
+                      <button type="button" class="btn btn-outline" style="min-height:34px;padding:4px 10px;font-size:13px;" data-copy-syntax="${esc(syntax)}">${UI.icon('copy')}<span>Chép cú pháp</span></button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })() : ''}
           </div>
         `).join('') || UI.empty('money', 'Bạn chưa có hóa đơn nào', 'Hóa đơn hàng tháng sẽ xuất hiện tại đây.')}
       </div>
@@ -222,7 +241,7 @@ Views.MHHoaDonCuaToi = async function (container) {
 
     ${payable.length ? `
     <div class="card">
-      <div class="card-title">Gửi ảnh chuyển khoản</div>
+      <div class="card-title">Thanh toán hóa đơn (Online hoặc Tiền mặt)</div>
       <form id="frmPaymentProof" class="form-grid" novalidate>
         <div class="form-row">
           <label for="cbbHoaDonNop">Chọn hóa đơn cần đóng</label>
@@ -231,19 +250,26 @@ Views.MHHoaDonCuaToi = async function (container) {
           </select>
         </div>
         <div class="form-row">
-          <label for="txtMaGiaoDich">Mã chuyển khoản (trong biên lai ngân hàng)</label>
-          <input id="txtMaGiaoDich" type="text" placeholder="Ví dụ: FT2412201234" required />
+          <label for="cbbHinhThucTT">Hình thức thanh toán</label>
+          <select id="cbbHinhThucTT">
+            <option value="ONLINE">Chuyển khoản Online (VietQR)</option>
+            <option value="CASH">Đóng tiền mặt trực tiếp cho nhân viên</option>
+          </select>
         </div>
         <div class="form-row">
-          <label for="txtSoTienChuyen">Số tiền đã chuyển (đồng)</label>
+          <label for="txtSoTienChuyen">Số tiền thanh toán (đồng)</label>
           <input id="txtSoTienChuyen" type="number" required value="${payable[0].total_amount}" />
         </div>
-        <div class="form-row full">
-          <label for="fileAnhBienLai">Ảnh biên lai chuyển khoản (bắt buộc)</label>
-          <input id="fileAnhBienLai" type="file" accept="image/*,application/pdf" required />
+        <div class="form-row" id="wrapMaGD">
+          <label for="txtMaGiaoDich">Mã chuyển khoản (trong biên lai ngân hàng)</label>
+          <input id="txtMaGiaoDich" type="text" placeholder="Ví dụ: FT2412201234" />
+        </div>
+        <div class="form-row full" id="wrapAnhBL">
+          <label for="fileAnhBienLai">Ảnh biên lai chuyển khoản (bắt buộc khi trả Online)</label>
+          <input id="fileAnhBienLai" type="file" accept="image/*,application/pdf" />
         </div>
         <div class="form-row full">
-          <button id="btnNopMinhChung" type="submit" class="btn btn-success">${UI.icon('check')}<span>Gửi ảnh xác nhận thanh toán</span></button>
+          <button id="btnNopMinhChung" type="submit" class="btn btn-success">${UI.icon('check')}<span>Gửi xác nhận thanh toán</span></button>
         </div>
       </form>
     </div>` : ''}
@@ -253,31 +279,51 @@ Views.MHHoaDonCuaToi = async function (container) {
   container.querySelectorAll('[data-lb]').forEach((img) => {
     img.addEventListener('click', () => UI.openImageLightbox(img.dataset.lb, 'Ảnh đồng hồ điện nước'));
   });
+  container.querySelectorAll('[data-copy-syntax]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard?.writeText(btn.dataset.copySyntax).catch(() => {});
+      UI.toast(`Đã chép cú pháp: ${btn.dataset.copySyntax}`, 'ok');
+    });
+  });
 
   const sel = container.querySelector('#cbbHoaDonNop');
+  const selMethod = container.querySelector('#cbbHinhThucTT');
+  if (selMethod) {
+    const syncMethod = () => {
+      const isCash = selMethod.value === 'CASH';
+      container.querySelector('#wrapMaGD').style.display = isCash ? 'none' : '';
+      container.querySelector('#wrapAnhBL').style.display = isCash ? 'none' : '';
+    };
+    selMethod.addEventListener('change', syncMethod);
+    syncMethod();
+  }
   if (sel) {
     sel.addEventListener('change', () => {
       container.querySelector('#txtSoTienChuyen').value = sel.selectedOptions[0].dataset.amt;
     });
     container.querySelector('#frmPaymentProof').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const method = selMethod ? selMethod.value : 'ONLINE';
       const txRef = container.querySelector('#txtMaGiaoDich').value.trim();
       const amt = Number(container.querySelector('#txtSoTienChuyen').value || 0);
-      if (!txRef) return UI.toast('Vui lòng nhập mã chuyển khoản trong biên lai.', 'err');
-      if (amt <= 0) return UI.toast('Số tiền chuyển khoản phải lớn hơn 0.', 'err');
+      if (amt <= 0) return UI.toast('Số tiền phải lớn hơn 0.', 'err');
       const fileInp = container.querySelector('#fileAnhBienLai');
       const f = fileInp.files[0];
-      if (!f) {
-        fileInp.nextElementSibling?.classList.add('invalid');
-        return UI.toast('Bạn chưa chọn ảnh biên lai.', 'err');
+      if (method === 'ONLINE') {
+        if (!txRef) return UI.toast('Vui lòng nhập mã chuyển khoản trong biên lai.', 'err');
+        if (!f) {
+          fileInp.nextElementSibling?.classList.add('invalid');
+          return UI.toast('Bạn chưa chọn ảnh biên lai.', 'err');
+        }
       }
       const fd = new FormData();
-      fd.append('transaction_ref', container.querySelector('#txtMaGiaoDich').value.trim());
+      fd.append('payment_method', method);
+      fd.append('transaction_ref', txRef);
       fd.append('amount', container.querySelector('#txtSoTienChuyen').value);
-      fd.append('receipt', f);
+      if (f) fd.append('receipt', f);
       try {
         const res = await API.post(`/api/billing/invoices/${sel.value}/payment-proof`, fd);
-        UI.toast(res.message || 'Đã gửi ảnh biên lai.', 'ok');
+        UI.toast(res.message || 'Đã gửi xác nhận thanh toán.', 'ok');
         Views.MHHoaDonCuaToi(container);
       } catch (err) { UI.toast(UI.errorText(err), 'err'); }
     });
@@ -286,12 +332,13 @@ Views.MHHoaDonCuaToi = async function (container) {
 
 // Thu tiền & Kiểm tra biên lai: bảng 3 cột kéo–thả
 Views.MHDoiSoatThuNgan = async function (container) {
+  const isLandlord = App.user?.role === 'landlord';
   let statusFilter = 'ALL';
   const load = async () => {
     const invoices = await API.get(`/api/billing/invoices?status=${statusFilter}`);
     const colUnpaid = invoices.filter((i) => ['CHO_THANH_TOAN', 'QUA_HAN'].includes(i.status));
     const colReview = invoices.filter((i) => i.status === 'CHO_DOI_SOAT');
-    const colPaid = invoices.filter((i) => i.status === 'DA_THANH_TOAN');
+    const colPaid = invoices.filter((i) => ['DA_THANH_TOAN', 'DA_HUY'].includes(i.status));
 
     const confirmReconcile = async (inv, pay) => {
       const ok = await UI.confirm({
@@ -342,39 +389,49 @@ Views.MHDoiSoatThuNgan = async function (container) {
           </div>
           <div class="task-title">${fmtMoney(inv.total_amount)}</div>
           <div class="muted-sm">Khách: <b>${esc(inv.tenant_name)}</b> · Kỳ ${esc(inv.billing_month)}</div>
-          <div class="muted-sm ${isOverdue ? 'task-meta-due overdue' : ''}">Hạn đóng: ${fmtDate(inv.due_date)}</div>
+          <div class="muted-sm ${isOverdue ? 'task-meta-due overdue' : ''}">Hạn đóng: ${fmtDate(inv.due_date)}${inv.remind_count > 0 ? ` · Đã nhắc ${inv.remind_count} lần` : ''}</div>
+          ${latestPay ? `<span class="chip ${latestPay.payment_method === 'CASH' ? 'chip-orange' : 'chip-blue'}">${latestPay.payment_method === 'CASH' ? 'Tiền mặt' : 'Chuyển khoản Online'}</span>` : ''}
           ${latestPay && latestPay.receipt_url ? `
             <img src="${esc(latestPay.receipt_url)}" alt="Ảnh biên lai" style="width:100%;height:120px;object-fit:cover;border-radius:10px;cursor:pointer;" data-lb="${esc(latestPay.receipt_url)}" data-cap="Biên lai phòng ${esc(inv.room_code)}" />
           ` : ''}
-          ${isOverdue ? `
-            <button type="button" class="btn btn-outline btn-block" data-copy-remind="${esc(inv.tenant_name)}" data-room="${esc(inv.room_code)}" data-amt="${fmtMoney(inv.total_amount)}" data-month="${esc(inv.billing_month)}">
-              ${UI.icon('copy')}<span>Chép tin nhắc đóng tiền</span>
-            </button>
+          ${inv.status === 'DA_HUY' && inv.void_reason ? `<div class="muted-sm" style="color:var(--danger);">Lý do hủy: ${esc(inv.void_reason)}</div>` : ''}
+          ${['CHO_THANH_TOAN', 'QUA_HAN'].includes(inv.status) ? `
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <button type="button" class="btn btn-success" data-direct-pay="${inv.id}" data-method="CASH" data-enough="1">Thu tiền mặt</button>
+              <button type="button" class="btn btn-primary" data-direct-pay="${inv.id}" data-method="ONLINE" data-enough="1">Đã nhận CK</button>
+            </div>
+            <button type="button" class="btn btn-warn btn-block" data-remind-inv="${inv.id}">Nhắc đóng tiền</button>
           ` : ''}
           ${pendingPay ? `
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <button type="button" class="btn btn-success" data-ok-inv="${inv.id}">Đã nhận</button>
-              <button type="button" class="btn btn-danger" data-no-inv="${inv.id}">Từ chối</button>
+              <button type="button" class="btn btn-success" data-ok-inv="${inv.id}">Đã nhận đủ</button>
+              <button type="button" class="btn btn-danger" data-no-inv="${inv.id}">Chưa đủ / Từ chối</button>
             </div>
+          ` : ''}
+          ${isLandlord && !['DA_THANH_TOAN', 'DA_HUY'].includes(inv.status) ? `
+            <button type="button" class="btn btn-outline btn-block" style="color:var(--danger);border-color:#fca5a5;" data-void-inv="${inv.id}" data-void-code="${esc(inv.invoice_code)}">
+              ${UI.icon('x')}<span>Hủy hóa đơn</span>
+            </button>
           ` : ''}
         </div>
       `;
     };
 
     container.innerHTML = `
-      <div class="card" style="padding:18px 20px;">
-        <div class="flex-row" style="justify-content:space-between;gap:14px;">
-          <div class="flex-row" style="flex:1;">
-            <input id="txtGhiChuDoiSoat" type="text" placeholder="Ghi chú kiểm tra (ví dụ: Đã nhận qua tài khoản ngân hàng)" style="flex:1;min-width:260px;" />
-            <select id="cbbTrangThaiHoaDon" style="width:230px;">
+      <div class="card" style="padding:14px 16px;">
+        <div class="flex-row" style="justify-content:space-between;gap:12px;">
+          <div class="flex-row" style="flex:1;min-width:0;">
+            <input id="txtGhiChuDoiSoat" type="text" placeholder="Ghi chú kiểm tra biên lai..." style="flex:1;min-width:200px;" />
+            <select id="cbbTrangThaiHoaDon" style="width:210px;">
               <option value="ALL" ${statusFilter === 'ALL' ? 'selected' : ''}>Hiện tất cả hóa đơn</option>
               <option value="CHO_DOI_SOAT" ${statusFilter === 'CHO_DOI_SOAT' ? 'selected' : ''}>Chờ kiểm tra biên lai</option>
               <option value="CHO_THANH_TOAN" ${statusFilter === 'CHO_THANH_TOAN' ? 'selected' : ''}>Chờ đóng tiền</option>
               <option value="QUA_HAN" ${statusFilter === 'QUA_HAN' ? 'selected' : ''}>Quá hạn</option>
               <option value="DA_THANH_TOAN" ${statusFilter === 'DA_THANH_TOAN' ? 'selected' : ''}>Đã thu tiền</option>
+              <option value="DA_HUY" ${statusFilter === 'DA_HUY' ? 'selected' : ''}>Đã hủy (VOID)</option>
             </select>
           </div>
-          <button id="btnCapNhatQuaHan" type="button" class="btn btn-warn">${UI.icon('search')}<span>Kiểm tra hóa đơn quá hạn</span></button>
+          <button id="btnCapNhatQuaHan" type="button" class="btn btn-warn">${UI.icon('search')}<span>Cập nhật quá hạn</span></button>
         </div>
       </div>
 
@@ -414,11 +471,32 @@ Views.MHDoiSoatThuNgan = async function (container) {
     container.querySelectorAll('[data-lb]').forEach((img) => {
       img.addEventListener('click', () => UI.openImageLightbox(img.dataset.lb, img.dataset.cap));
     });
-    container.querySelectorAll('[data-copy-remind]').forEach((btn) => {
+    container.querySelectorAll('[data-direct-pay]').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const msg = `Chào ${btn.dataset.copyRemind}, tiền phòng ${btn.dataset.room} kỳ ${btn.dataset.month} là ${btn.dataset.amt} đã quá hạn đóng. Nhờ bạn sắp xếp chuyển khoản sớm giúp nhà trọ nhé. Cảm ơn bạn!`;
-        await navigator.clipboard?.writeText(msg).catch(() => {});
-        UI.toast('Đã chép lời nhắc đóng tiền. Bạn dán gửi cho khách là xong.', 'ok');
+        const invId = btn.dataset.directPay;
+        const method = btn.dataset.method;
+        const note = container.querySelector('#txtGhiChuDoiSoat')?.value || '';
+        const ok = await UI.confirm({
+          title: method === 'CASH' ? 'Xác nhận đã thu đủ tiền mặt?' : 'Xác nhận đã nhận đủ chuyển khoản?',
+          message: 'Hóa đơn sẽ chuyển ngay sang trạng thái Đã thu tiền.',
+          okText: 'Đã thu đủ',
+        });
+        if (!ok) return;
+        try {
+          const res = await API.post(`/api/billing/invoices/${invId}/confirm-direct`, { payment_method: method, paid_enough: true, note });
+          UI.toast(res.message, 'ok');
+          await load();
+        } catch (err) { UI.toast(UI.errorText(err), 'err'); }
+      });
+    });
+    container.querySelectorAll('[data-remind-inv]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const note = container.querySelector('#txtGhiChuDoiSoat')?.value || '';
+        try {
+          const res = await API.post(`/api/billing/invoices/${btn.dataset.remindInv}/remind`, { message: note });
+          UI.toast(res.message, 'ok');
+          await load();
+        } catch (err) { UI.toast(UI.errorText(err), 'err'); }
       });
     });
 
@@ -434,6 +512,49 @@ Views.MHDoiSoatThuNgan = async function (container) {
         const inv = invoices.find((i) => String(i.id) === btn.dataset.noInv);
         const pay = (inv?.payments || []).find((p) => p.status === 'CHO_DOI_SOAT');
         if (inv && pay) rejectReconcile(inv, pay);
+      });
+    });
+    container.querySelectorAll('[data-void-inv]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const invId = btn.dataset.voidInv;
+        const invCode = btn.dataset.voidCode;
+        const bd = document.createElement('div');
+        bd.className = 'modal-backdrop';
+        bd.innerHTML = `
+          <div class="modal-panel modal-md" role="dialog" aria-modal="true">
+            <div class="modal-header">
+              <h2 class="modal-title">Hủy hóa đơn ${esc(invCode)}</h2>
+              <button type="button" class="btn btn-outline" data-close-v>Đóng</button>
+            </div>
+            <form id="frmVoidInv" class="modal-body-scroll">
+              <div class="muted-sm">Hóa đơn sẽ chuyển sang trạng thái <b>Đã hủy</b> và giữ nguyên bản ghi kiểm toán (không xóa khỏi CSDL).</div>
+              <div class="form-row">
+                <label for="txtVoidReason">Lý do hủy hóa đơn (bắt buộc)</label>
+                <textarea id="txtVoidReason" minlength="5" placeholder="Ví dụ: Ghi nhầm chỉ số điện, lập hóa đơn thay thế..." required></textarea>
+              </div>
+              <div class="flex-row" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-outline" data-close-v>Quay lại</button>
+                <button type="submit" class="btn btn-danger">Xác nhận hủy hóa đơn</button>
+              </div>
+            </form>
+          </div>
+        `;
+        const close = () => bd.remove();
+        bd.querySelectorAll('[data-close-v]').forEach((x) => x.addEventListener('click', close));
+        bd.addEventListener('click', (e) => { if (e.target === bd) close(); });
+        bd.querySelector('#frmVoidInv').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const reason = bd.querySelector('#txtVoidReason').value.trim();
+          try {
+            const res = await API.post(`/api/billing/invoices/${invId}/void`, { reason });
+            UI.toast(res.message || 'Đã hủy hóa đơn.', 'ok');
+            close();
+            App.refreshNavBadges();
+            await load();
+          } catch (err) { UI.toast(UI.errorText(err), 'err'); }
+        });
+        document.body.appendChild(bd);
+        bd.querySelector('#txtVoidReason').focus();
       });
     });
 

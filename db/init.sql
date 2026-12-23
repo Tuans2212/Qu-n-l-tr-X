@@ -15,9 +15,18 @@ CREATE TABLE IF NOT EXISTS users (
     email           VARCHAR(120),
     cccd            VARCHAR(20),
     role            VARCHAR(20) NOT NULL CHECK (role IN ('tenant', 'staff', 'technician', 'landlord')),
+    managed_floor   INTEGER CHECK (managed_floor IS NULL OR managed_floor BETWEEN 1 AND 4),
+    base_salary     NUMERIC(12,0) NOT NULL DEFAULT 7000000 CHECK (base_salary >= 0),
     is_active       BOOLEAN NOT NULL DEFAULT TRUE,
+    is_deleted      BOOLEAN NOT NULL DEFAULT FALSE,
+    deleted_at      TIMESTAMPTZ,
     created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Mỗi số điện thoại chỉ dùng cho 1 tài khoản đang tồn tại
+CREATE UNIQUE INDEX IF NOT EXISTS uq_users_normalized_phone
+ON users (regexp_replace(phone, '\D', '', 'g'))
+WHERE phone IS NOT NULL AND phone <> '' AND is_deleted = FALSE;
 
 -- 2. Bảng phòng trọ
 CREATE TABLE IF NOT EXISTS rooms (
@@ -50,17 +59,25 @@ CREATE TABLE IF NOT EXISTS service_prices (
 
 -- 4. Bảng đặt lịch xem phòng / giữ chỗ
 CREATE TABLE IF NOT EXISTS bookings (
-    id              SERIAL PRIMARY KEY,
-    room_id         INTEGER NOT NULL REFERENCES rooms(id),
-    guest_name      VARCHAR(120) NOT NULL,
-    guest_phone     VARCHAR(20) NOT NULL,
-    guest_email     VARCHAR(120),
-    visit_date      DATE NOT NULL,
-    note            TEXT,
-    status          VARCHAR(20) NOT NULL DEFAULT 'CHO_DUYET'
-                    CHECK (status IN ('CHO_DUYET', 'DA_DUYET', 'TU_CHOI', 'HUY')),
-    processed_by    INTEGER REFERENCES users(id),
-    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    id                SERIAL PRIMARY KEY,
+    room_id           INTEGER NOT NULL REFERENCES rooms(id),
+    tenant_id         INTEGER REFERENCES users(id),
+    assigned_staff_id INTEGER REFERENCES users(id),
+    guest_name        VARCHAR(120) NOT NULL,
+    guest_phone       VARCHAR(20) NOT NULL,
+    guest_email       VARCHAR(120),
+    visit_date        DATE NOT NULL,
+    note              TEXT,
+    status            VARCHAR(25) NOT NULL DEFAULT 'CHO_DUYET'
+                      CHECK (status IN ('CHO_DUYET', 'KHACH_CHOT_PHONG', 'CHO_CHU_DONG_DAU', 'DA_DUYET', 'TU_CHOI', 'HUY')),
+    viewing_note      TEXT,
+    viewed_at         TIMESTAMPTZ,
+    tenant_info_json  JSONB,
+    submitted_info_at TIMESTAMPTZ,
+    processed_by      INTEGER REFERENCES users(id),
+    expires_at        TIMESTAMPTZ NOT NULL DEFAULT (NOW() + INTERVAL '48 hours'),
+    cancel_reason     TEXT,
+    created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 -- 5. Bảng hợp đồng thuê phòng
@@ -75,15 +92,21 @@ CREATE TABLE IF NOT EXISTS contracts (
     end_date                DATE NOT NULL,
     monthly_rent            NUMERIC(12,0) NOT NULL CHECK (monthly_rent > 0),
     deposit_amount          NUMERIC(12,0) NOT NULL CHECK (deposit_amount >= 0),
-    status                  VARCHAR(25) NOT NULL DEFAULT 'ACTIVE'
-                            CHECK (status IN ('ACTIVE', 'EXTEND_REQUESTED', 'CHECKOUT_REQUESTED', 'TERMINATED')),
+    status                  VARCHAR(30) NOT NULL DEFAULT 'ACTIVE'
+                            CHECK (status IN ('ACTIVE', 'EXTEND_REQUESTED', 'CHECKOUT_REQUESTED', 'CHECKOUT_PENDING_APPROVAL', 'TERMINATED')),
     requested_date          DATE,
     request_reason          TEXT,
     checkin_evidence_key    TEXT,
     checkout_evidence_key   TEXT,
     damage_fee              NUMERIC(12,0) NOT NULL DEFAULT 0 CHECK (damage_fee >= 0),
     external_cleaning_fee   NUMERIC(12,0) NOT NULL DEFAULT 0 CHECK (external_cleaning_fee >= 0),
-    deposit_refund          NUMERIC(12,0),
+    unpaid_debt             NUMERIC(12,0) NOT NULL DEFAULT 0 CHECK (unpaid_debt >= 0),
+    deposit_refund          NUMERIC(12,0) CHECK (deposit_refund IS NULL OR deposit_refund >= 0),
+    tenant_owe_more         NUMERIC(12,0) NOT NULL DEFAULT 0 CHECK (tenant_owe_more >= 0),
+    checkout_requested_by   INTEGER REFERENCES users(id),
+    checkout_note           TEXT,
+    stamped_by              INTEGER REFERENCES users(id),
+    stamped_at              TIMESTAMPTZ,
     terminated_at           TIMESTAMPTZ,
     created_at              TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_contract_dates CHECK (end_date > start_date)
@@ -92,7 +115,7 @@ CREATE TABLE IF NOT EXISTS contracts (
 -- Ràng buộc đặc trưng: mỗi phòng chỉ có tối đa 1 hợp đồng đang hiệu lực
 CREATE UNIQUE INDEX IF NOT EXISTS uq_one_active_contract_per_room
 ON contracts(room_id)
-WHERE status IN ('ACTIVE', 'EXTEND_REQUESTED', 'CHECKOUT_REQUESTED');
+WHERE status IN ('ACTIVE', 'EXTEND_REQUESTED', 'CHECKOUT_REQUESTED', 'CHECKOUT_PENDING_APPROVAL');
 
 -- 6. Bảng chỉ số điện nước (chỉ lưu object_key MinIO)
 CREATE TABLE IF NOT EXISTS utility_readings (
@@ -123,7 +146,13 @@ CREATE TABLE IF NOT EXISTS invoices (
     due_date            DATE NOT NULL,
     total_amount        NUMERIC(12,0) NOT NULL CHECK (total_amount >= 0),
     status              VARCHAR(20) NOT NULL DEFAULT 'CHO_THANH_TOAN'
-                        CHECK (status IN ('CHO_THANH_TOAN', 'CHO_DOI_SOAT', 'DA_THANH_TOAN', 'QUA_HAN')),
+                        CHECK (status IN ('CHO_THANH_TOAN', 'CHO_DOI_SOAT', 'DA_THANH_TOAN', 'QUA_HAN', 'DA_HUY')),
+    void_reason         TEXT,
+    voided_by           INTEGER REFERENCES users(id),
+    voided_at           TIMESTAMPTZ,
+    remind_count        INTEGER NOT NULL DEFAULT 0,
+    last_reminded_at    TIMESTAMPTZ,
+    payment_method      VARCHAR(20),
     issued_by           INTEGER NOT NULL REFERENCES users(id),
     created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     paid_at             TIMESTAMPTZ
@@ -146,8 +175,9 @@ CREATE TABLE IF NOT EXISTS payments (
     invoice_id          INTEGER NOT NULL REFERENCES invoices(id),
     tenant_id           INTEGER NOT NULL REFERENCES users(id),
     amount              NUMERIC(12,0) NOT NULL CHECK (amount > 0),
-    transaction_ref     VARCHAR(100) NOT NULL,
-    receipt_image_key   TEXT NOT NULL,
+    payment_method      VARCHAR(20) NOT NULL DEFAULT 'ONLINE' CHECK (payment_method IN ('ONLINE', 'CASH')),
+    transaction_ref     VARCHAR(100),
+    receipt_image_key   TEXT,
     status              VARCHAR(20) NOT NULL DEFAULT 'CHO_DOI_SOAT'
                         CHECK (status IN ('CHO_DOI_SOAT', 'DA_XAC_NHAN', 'TU_CHOI')),
     reconciled_by       INTEGER REFERENCES users(id),
@@ -170,13 +200,15 @@ CREATE TABLE IF NOT EXISTS maintenance_tickets (
     priority                VARCHAR(20) NOT NULL DEFAULT 'TRUNG_BINH'
                             CHECK (priority IN ('THAP', 'TRUNG_BINH', 'CAO', 'KHAN_CAP')),
     status                  VARCHAR(25) NOT NULL DEFAULT 'MOI_TAO'
-                            CHECK (status IN ('MOI_TAO', 'DA_PHAN_CONG', 'CHO_DUYET_CHI_PHI', 'DANG_XU_LY', 'CHO_KHACH_XAC_NHAN', 'HOAN_THANH', 'TU_CHOI')),
+                            CHECK (status IN ('MOI_TAO', 'DA_PHAN_CONG', 'CHO_DUYET_CHI_PHI', 'DANG_XU_LY', 'CHO_NHAN_VIEN_DUYET', 'CHO_KHACH_XAC_NHAN', 'HOAN_THANH', 'TU_CHOI')),
     estimated_cost          NUMERIC(12,0) NOT NULL DEFAULT 0 CHECK (estimated_cost >= 0),
     approved_cost           NUMERIC(12,0) NOT NULL DEFAULT 0 CHECK (approved_cost >= 0),
     cost_bearer             VARCHAR(20) CHECK (cost_bearer IN ('landlord', 'tenant')),
     billed_invoice_id       INTEGER REFERENCES invoices(id),
     issue_photo_key         TEXT,
     completion_photo_key    TEXT,
+    approved_completion_by  INTEGER REFERENCES users(id),
+    approved_completion_note TEXT,
     completed_at            TIMESTAMPTZ,
     confirmed_at            TIMESTAMPTZ,
     created_at              TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -198,6 +230,24 @@ CREATE TABLE IF NOT EXISTS staff_tasks (
     evidence_key    TEXT,
     created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- 12. Bảng thanh toán lương nhân viên (Chủ trọ -> Nhân viên)
+CREATE TABLE IF NOT EXISTS staff_salaries (
+    id              SERIAL PRIMARY KEY,
+    staff_id        INTEGER NOT NULL REFERENCES users(id),
+    salary_month    VARCHAR(7) NOT NULL CHECK (salary_month ~ '^[0-9]{4}-[0-9]{2}$'),
+    base_salary     NUMERIC(12,0) NOT NULL DEFAULT 7000000 CHECK (base_salary >= 0),
+    bonus           NUMERIC(12,0) NOT NULL DEFAULT 0 CHECK (bonus >= 0),
+    deduction       NUMERIC(12,0) NOT NULL DEFAULT 0 CHECK (deduction >= 0),
+    net_salary      NUMERIC(12,0) NOT NULL CHECK (net_salary >= 0),
+    payment_method  VARCHAR(20) NOT NULL DEFAULT 'ONLINE' CHECK (payment_method IN ('ONLINE', 'CASH')),
+    status          VARCHAR(20) NOT NULL DEFAULT 'DA_TRA' CHECK (status IN ('CHUA_TRA', 'DA_TRA')),
+    note            TEXT,
+    paid_by         INTEGER REFERENCES users(id),
+    paid_at         TIMESTAMPTZ DEFAULT NOW(),
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT uq_staff_salary_month UNIQUE (staff_id, salary_month)
 );
 
 -- Indexes tối ưu truy vấn
@@ -231,3 +281,19 @@ DROP TRIGGER IF EXISTS trg_no_delete_utility_readings ON utility_readings;
 CREATE TRIGGER trg_no_delete_utility_readings
 BEFORE DELETE ON utility_readings
 FOR EACH ROW EXECUTE FUNCTION prevent_delete_financial_records();
+
+-- Trigger khóa cứng cột role của bảng users (Defense-in-Depth)
+CREATE OR REPLACE FUNCTION prevent_update_user_role()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.role IS DISTINCT FROM OLD.role THEN
+        RAISE EXCEPTION 'KHONG_DUOC_DOI_VAI_TRO_TAI_KHOAN: Vai tro tai khoan % da khoa cung (%)', OLD.username, OLD.role;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_no_update_user_role ON users;
+CREATE TRIGGER trg_no_update_user_role
+BEFORE UPDATE OF role ON users
+FOR EACH ROW EXECUTE FUNCTION prevent_update_user_role();

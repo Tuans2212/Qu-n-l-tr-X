@@ -17,12 +17,11 @@ function getWeekendISO() {
   return addDaysISO(diff);
 }
 
-// Trang Phòng trọ, Bảng giá & Phân công vai trò
+// Trang Phòng trọ & Bảng giá (đã tách Quản lý tài khoản sang MHQuanLyTaiKhoan)
 Views.MHQuanTriHeThong = async function (container) {
-  const [rooms, prices, users] = await Promise.all([
+  const [rooms, prices] = await Promise.all([
     API.get('/api/admin/rooms'),
     API.get('/api/admin/service-prices'),
-    API.get('/api/admin/users'),
   ]);
 
   const floors = [...new Set(rooms.map((r) => Number(r.floor) || 1))].sort((a, b) => a - b);
@@ -112,66 +111,29 @@ Views.MHQuanTriHeThong = async function (container) {
       </div>
     </div>
 
-    <div class="grid-2" id="gridPricesUsersUC13">
-      <div class="card">
-        <div class="card-title">Bảng giá dịch vụ</div>
-        <div class="price-cards" id="dgvBangGiaDichVu">
-          ${prices.map((p) => {
-            const step = serviceStep(p.service_code);
-            return `
-              <div class="price-card" data-price-card="${p.id}">
-                <div class="price-card-top">
-                  <div class="price-card-name">${UI.icon(serviceIcon(p.service_code))}<span>${esc(p.service_name)}</span></div>
-                  <span class="chip chip-gray">/${esc(p.unit)}</span>
-                </div>
-                <div class="price-stepper">
-                  <button type="button" class="price-step-btn" data-step="${-step}" data-target="${p.id}" aria-label="Giảm giá">−</button>
-                  <input data-price-id="${p.id}" data-old="${Number(p.unit_price)}" data-name="${esc(p.service_name)}" type="number" min="0" step="${step}" value="${Number(p.unit_price)}" class="price-input-lg" />
-                  <button type="button" class="price-step-btn" data-step="${step}" data-target="${p.id}" aria-label="Tăng giá">+</button>
-                </div>
-                <div class="flex-row" style="justify-content:space-between;">
-                  <span class="muted-sm" data-price-fmt="${p.id}">Hiện tại: <b>${fmtMoney(p.unit_price)}</b></span>
-                  <button type="button" class="btn btn-success" data-save-price="${p.id}">${UI.icon('check')}<span>Lưu giá</span></button>
-                </div>
+    <div class="card" id="gridPricesUC13">
+      <div class="card-title">Bảng giá dịch vụ</div>
+      <div class="price-cards" id="dgvBangGiaDichVu" style="grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));">
+        ${prices.map((p) => {
+          const step = serviceStep(p.service_code);
+          return `
+            <div class="price-card" data-price-card="${p.id}">
+              <div class="price-card-top">
+                <div class="price-card-name">${UI.icon(serviceIcon(p.service_code))}<span>${esc(p.service_name)}</span></div>
+                <span class="chip chip-gray">/${esc(p.unit)}</span>
               </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>Nhân sự & Người thuê</span>
-          <button type="button" id="btnOpenAddUser" class="btn btn-primary">${UI.icon('plus')}<span>Tạo tài khoản mới</span></button>
-        </div>
-        <div class="muted-sm" style="margin-bottom:14px;">Vai trò được khóa cứng ngay từ lúc lập tài khoản và không thể thay đổi sau này.</div>
-        <div class="role-buckets" id="dgvNhanSu">
-          ${roleOrder.map(([roleKey, roleName]) => {
-            const group = users.filter((u) => u.role === roleKey);
-            return `
-              <div class="role-bucket">
-                <div class="role-bucket-title">
-                  <span>${esc(roleName)}</span>
-                  <span class="flex-row" style="gap:6px;">
-                    ${roleKey === 'landlord' ? `<span class="chip chip-gray" style="padding:3px 10px;">${UI.icon('lock')}<span>Khóa cứng</span></span>` : ''}
-                    <span class="kanban-count">${group.length}</span>
-                  </span>
-                </div>
-                ${group.map((u) => `
-                  <div class="user-drag-card">
-                    <div class="user-drag-card-main">
-                      ${UI.avatar(u.full_name, u.id)}
-                      <div style="min-width:0;">
-                        <div class="user-drag-name">${esc(u.full_name)}</div>
-                        <div class="muted-sm">${esc(u.phone || 'Chưa có SĐT')}</div>
-                      </div>
-                    </div>
-                  </div>
-                `).join('') || '<div class="muted-sm" style="padding:10px 4px;">Chưa có tài khoản nào</div>'}
+              <div class="price-stepper">
+                <button type="button" class="price-step-btn" data-step="${-step}" data-target="${p.id}" aria-label="Giảm giá">−</button>
+                <input data-price-id="${p.id}" data-old="${Number(p.unit_price)}" data-name="${esc(p.service_name)}" type="number" min="0" step="${step}" value="${Number(p.unit_price)}" class="price-input-lg" />
+                <button type="button" class="price-step-btn" data-step="${step}" data-target="${p.id}" aria-label="Tăng giá">+</button>
               </div>
-            `;
-          }).join('')}
-        </div>
+              <div class="flex-row" style="justify-content:space-between;">
+                <span class="muted-sm" data-price-fmt="${p.id}">Hiện tại: <b>${fmtMoney(p.unit_price)}</b></span>
+                <button type="button" class="btn btn-success" data-save-price="${p.id}">${UI.icon('check')}<span>Lưu giá</span></button>
+              </div>
+            </div>
+          `;
+        }).join('')}
       </div>
     </div>
   `;
@@ -338,7 +300,275 @@ Views.MHQuanTriHeThong = async function (container) {
     });
   });
 
-  // Tạo tài khoản mới với vai trò khóa cứng ngay lúc lập (không có quyền tạo Chủ trọ)
+};
+
+// Trang Cần làm hôm nay riêng cho Nhân viên & Kỹ thuật viên
+Views.MHCanLamHomNay = async function (container) {
+  const data = await API.get('/api/todo/today');
+  const floorNote = App.user?.role === 'staff' && App.user?.managed_floor
+    ? `Bạn đang phụ trách <b>Tầng ${App.user.managed_floor}</b>. Chỉ hiển thị các việc thuộc tầng mình.`
+    : 'Danh sách việc sửa chữa đang được giao cho bạn.';
+
+  container.innerHTML = `
+    <div class="card">
+      <div class="card-title">
+        <span>Cần làm hôm nay (${data.total_count})</span>
+        <span class="chip ${data.total_count > 0 ? 'chip-orange' : 'chip-green'}">${data.total_count > 0 ? `${data.total_count} việc chờ xử lý` : 'Đã hoàn thành tất cả'}</span>
+      </div>
+      <div class="muted-sm" style="margin-bottom:14px;">${floorNote} Khi hoàn thành từng mục, số đếm trên menu sẽ tự động tắt đi.</div>
+      ${data.items.length ? `
+        <div class="today-grid">
+          ${data.items.map((it) => `
+            <div class="today-card ${it.level}">
+              <div>
+                <div class="today-count">${esc(it.count)}</div>
+                <div class="today-title mt-8">${esc(it.title)}</div>
+                <div class="today-desc">${esc(it.desc)}</div>
+              </div>
+              <button type="button" class="btn ${it.level === 'urgent' ? 'btn-danger' : it.level === 'warn' ? 'btn-warn' : 'btn-primary'}" data-todo-jump="${it.view}">${esc(it.btn)}</button>
+            </div>
+          `).join('')}
+        </div>
+      ` : UI.empty('check', 'Không có công việc nào cần làm!', 'Mọi yêu cầu và sự cố hiện đã được xử lý sạch sẽ.')}
+    </div>
+  `;
+
+  container.querySelectorAll('[data-todo-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => App.navigate(btn.dataset.todoJump));
+  });
+};
+
+// Trang Thanh toán lương nhân viên (Chủ trọ)
+Views.MHLuongNhanVien = async function (container) {
+  let month = new Date().toISOString().slice(0, 7);
+  const load = async () => {
+    const data = await API.get(`/api/admin/salaries?month=${encodeURIComponent(month)}`);
+    const totalPaid = data.salaries.filter((s) => s.status === 'DA_TRA').reduce((sum, s) => sum + Number(s.net_salary || 0), 0);
+    container.innerHTML = `
+      <div class="card">
+        <div class="card-title">
+          <span>Bảng lương nhân viên tháng ${esc(data.month)}</span>
+          <div class="flex-row">
+            <input id="inpSalaryMonth" type="month" value="${esc(data.month)}" style="width:170px;" />
+            <span class="chip chip-green">Đã chi trả: ${fmtMoney(totalPaid)}</span>
+          </div>
+        </div>
+        <div class="salary-list" style="display:flex;flex-direction:column;gap:10px;">
+          ${data.salaries.map((s) => {
+            const base = Number(s.base_salary ?? s.default_base_salary ?? 7500000);
+            const bonus = Number(s.bonus || 0);
+            const ded = Number(s.deduction || 0);
+            const net = s.status === 'DA_TRA' ? Number(s.net_salary) : Math.max(0, base + bonus - ded);
+            return `
+              <div class="search-card" data-sal-row="${s.staff_id}" style="flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px;">
+                <div class="flex-row" style="justify-content:space-between;">
+                  <div class="flex-row" style="gap:10px;">
+                    ${UI.avatar(s.full_name, s.staff_id)}
+                    <div>
+                      <b>${esc(s.full_name)}</b> <span class="muted-sm">@${esc(s.username)}</span>
+                      <div><span class="chip chip-blue" style="padding:2px 8px;font-size:12px;">${s.managed_floor ? `Tầng ${s.managed_floor}` : 'Chưa gán'}</span></div>
+                    </div>
+                  </div>
+                  <div class="flex-row" style="gap:10px;">
+                    <span class="muted-sm">Thực lĩnh: <b style="font-size:16px;color:var(--primary-dark);" data-sal-net="${s.staff_id}">${fmtMoney(net)}</b></span>
+                    ${s.status === 'DA_TRA' ? `<span class="chip chip-green">Đã trả</span>` : `<span class="chip chip-yellow">Chưa trả</span>`}
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr 140px auto;gap:10px;align-items:end;border-top:1px solid var(--border);padding-top:10px;">
+                  <div class="form-row"><label style="font-size:12px;">Lương cơ bản</label><input type="number" data-sal-base="${s.staff_id}" value="${base}" min="0" style="min-height:36px;padding:4px 8px;" /></div>
+                  <div class="form-row"><label style="font-size:12px;">Thưởng</label><input type="number" data-sal-bonus="${s.staff_id}" value="${bonus}" min="0" style="min-height:36px;padding:4px 8px;" /></div>
+                  <div class="form-row"><label style="font-size:12px;">Khấu trừ</label><input type="number" data-sal-ded="${s.staff_id}" value="${ded}" min="0" style="min-height:36px;padding:4px 8px;" /></div>
+                  <div class="form-row"><label style="font-size:12px;">Hình thức</label>
+                    <select data-sal-method="${s.staff_id}" style="min-height:36px;padding:4px 8px;">
+                      <option value="ONLINE" ${s.payment_method !== 'CASH' ? 'selected' : ''}>Chuyển khoản</option>
+                      <option value="CASH" ${s.payment_method === 'CASH' ? 'selected' : ''}>Tiền mặt</option>
+                    </select>
+                  </div>
+                  <button type="button" class="btn ${s.status === 'DA_TRA' ? 'btn-outline' : 'btn-success'}" style="min-height:36px;" data-pay-sal="${s.staff_id}" data-name="${esc(s.full_name)}">
+                    ${s.status === 'DA_TRA' ? 'Cập nhật' : 'Thanh toán'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    container.querySelector('#inpSalaryMonth').addEventListener('change', (e) => {
+      month = e.target.value;
+      load();
+    });
+
+    data.salaries.forEach((s) => {
+      const recalc = () => {
+        const b = Number(container.querySelector(`[data-sal-base="${s.staff_id}"]`).value || 0);
+        const bo = Number(container.querySelector(`[data-sal-bonus="${s.staff_id}"]`).value || 0);
+        const d = Number(container.querySelector(`[data-sal-ded="${s.staff_id}"]`).value || 0);
+        container.querySelector(`[data-sal-net="${s.staff_id}"]`).textContent = fmtMoney(Math.max(0, b + bo - d));
+      };
+      ['base', 'bonus', 'ded'].forEach((k) => {
+        container.querySelector(`[data-sal-${k}="${s.staff_id}"]`).addEventListener('input', recalc);
+      });
+    });
+
+    container.querySelectorAll('[data-pay-sal]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = Number(btn.dataset.paySal);
+        const base_salary = Number(container.querySelector(`[data-sal-base="${id}"]`).value || 0);
+        const bonus = Number(container.querySelector(`[data-sal-bonus="${id}"]`).value || 0);
+        const deduction = Number(container.querySelector(`[data-sal-ded="${id}"]`).value || 0);
+        const payment_method = container.querySelector(`[data-sal-method="${id}"]`).value;
+        const ok = await UI.confirm({
+          title: `Thanh toán lương cho ${btn.dataset.name}?`,
+          message: `Tháng ${month} · Thực lĩnh: ${fmtMoney(Math.max(0, base_salary + bonus - deduction))} (${payment_method === 'CASH' ? 'Tiền mặt' : 'Chuyển khoản'}).`,
+          okText: 'Xác nhận trả lương',
+        });
+        if (!ok) return;
+        try {
+          const res = await API.post('/api/admin/salaries/pay', { staff_id: id, salary_month: month, base_salary, bonus, deduction, payment_method });
+          UI.toast(res.message, 'ok');
+          await load();
+        } catch (err) { UI.toast(UI.errorText(err), 'err'); }
+      });
+    });
+  };
+  await load();
+};
+
+// Trang Tài khoản & Nhân sự riêng (Phân tầng nhân viên + Xóa tài khoản khách + Khóa/Mở khóa + Đặt lại MK)
+Views.MHQuanLyTaiKhoan = async function (container) {
+  const users = await API.get('/api/admin/users');
+  const roleOrder = [
+    ['landlord', 'Chủ trọ'],
+    ['staff', 'Nhân viên vận hành'],
+    ['technician', 'Kỹ thuật viên'],
+    ['tenant', 'Người thuê trọ'],
+  ];
+
+  container.innerHTML = `
+    <div class="card">
+      <div class="card-title">
+        <span>Quản lý tài khoản &amp; Nhân sự (${users.length})</span>
+        <button type="button" id="btnOpenAddUser" class="btn btn-primary">${UI.icon('plus')}<span>Tạo tài khoản mới</span></button>
+      </div>
+      <div class="muted-sm" style="margin-bottom:14px;">
+        Vai trò được <b>khóa cứng</b> ngay từ lúc lập tài khoản. Nếu đổi vị trí công việc, hãy khóa tài khoản cũ và tạo tài khoản mới để giữ sạch nhật ký hoạt động.
+      </div>
+      <div class="role-buckets" id="dgvNhanSu">
+        ${roleOrder.map(([roleKey, roleName]) => {
+          const group = users.filter((u) => u.role === roleKey);
+          return `
+            <div class="role-bucket">
+              <div class="role-bucket-title">
+                <span>${esc(roleName)}</span>
+                <span class="flex-row" style="gap:6px;">
+                  <span class="chip chip-gray" style="padding:2px 8px;font-size:11px;">${UI.icon('lock')}<span>Khóa cứng</span></span>
+                  <span class="kanban-count">${group.length}</span>
+                </span>
+              </div>
+              ${group.map((u) => `
+                <div class="user-drag-card" style="flex-direction:column;align-items:stretch;gap:8px;${u.is_active ? '' : 'opacity:0.68;background:#f8fafc;'}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <div class="user-drag-card-main">
+                      ${UI.avatar(u.full_name, u.id)}
+                      <div style="min-width:0;">
+                        <div class="user-drag-name">${esc(u.full_name)}</div>
+                        <div class="muted-sm">@${esc(u.username)} · ${esc(u.phone || 'Chưa có SĐT')}</div>
+                      </div>
+                    </div>
+                    <span class="chip ${u.is_active ? 'chip-green' : 'chip-red'}">${u.is_active ? 'Hoạt động' : 'Đã khóa'}</span>
+                  </div>
+                  ${u.role === 'staff' ? `
+                    <div class="flex-row" style="justify-content:space-between;gap:6px;border-top:1px solid var(--border);padding-top:8px;">
+                      <span class="muted-sm">Quản lý tầng:</span>
+                      <div class="flex-row" style="gap:6px;">
+                        <select data-floor-sel="${u.id}" style="width:110px;min-height:32px;padding:2px 8px;font-size:13px;">
+                          <option value="">Chưa gán</option>
+                          ${[1,2,3,4].map((fl) => `<option value="${fl}" ${Number(u.managed_floor) === fl ? 'selected' : ''}>Tầng ${fl}</option>`).join('')}
+                        </select>
+                        <button type="button" class="btn btn-primary" style="min-height:32px;padding:4px 10px;font-size:12px;" data-save-floor="${u.id}">Lưu tầng</button>
+                      </div>
+                    </div>
+                  ` : ''}
+                  ${u.role !== 'landlord' ? `
+                    <div class="flex-row" style="justify-content:flex-end;gap:6px;border-top:1px solid var(--border);padding-top:8px;">
+                      <button type="button" class="btn btn-outline" style="min-height:32px;padding:4px 10px;font-size:12px;" data-reset-pw="${u.id}" data-uname="${esc(u.username)}">Đặt lại MK</button>
+                      <button type="button" class="btn ${u.is_active ? 'btn-warn' : 'btn-success'}" style="min-height:32px;padding:4px 10px;font-size:12px;" data-toggle-u="${u.id}" data-next="${u.is_active ? '0' : '1'}" data-uname="${esc(u.username)}">${u.is_active ? 'Khóa' : 'Mở khóa'}</button>
+                      ${u.role === 'tenant' ? `<button type="button" class="btn btn-danger" style="min-height:32px;padding:4px 10px;font-size:12px;" data-del-tenant="${u.id}" data-uname="${esc(u.full_name)}">Xóa khách</button>` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('') || '<div class="muted-sm" style="padding:10px 4px;">Chưa có tài khoản nào</div>'}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll('[data-save-floor]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.saveFloor;
+      const floorVal = container.querySelector(`[data-floor-sel="${id}"]`).value;
+      try {
+        const res = await API.patch(`/api/admin/users/${id}/floor`, { managed_floor: floorVal ? Number(floorVal) : null });
+        UI.toast(res.message, 'ok');
+        Views.MHQuanLyTaiKhoan(container);
+      } catch (err) { UI.toast(UI.errorText(err), 'err'); }
+    });
+  });
+
+  container.querySelectorAll('[data-del-tenant]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const ok = await UI.confirm({
+        title: `Xóa tài khoản khách "${btn.dataset.uname}"?`,
+        message: 'Khách không có hợp đồng đang thuê sẽ bị xóa khỏi hệ thống (lịch sử tài chính cũ vẫn bảo toàn nếu có).',
+        okText: 'Xóa tài khoản',
+        danger: true,
+      });
+      if (!ok) return;
+      try {
+        const res = await API.delete(`/api/admin/users/${btn.dataset.delTenant}`);
+        UI.toast(res.message, 'ok');
+        Views.MHQuanLyTaiKhoan(container);
+      } catch (err) { UI.toast(UI.errorText(err), 'err'); }
+    });
+  });
+
+  container.querySelectorAll('[data-toggle-u]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const nextActive = btn.dataset.next === '1';
+      const ok = await UI.confirm({
+        title: nextActive ? `Mở khóa tài khoản ${btn.dataset.uname}?` : `Khóa tài khoản ${btn.dataset.uname}?`,
+        message: nextActive ? 'Tài khoản này sẽ đăng nhập lại được bình thường.' : 'Tài khoản sẽ bị chặn đăng nhập nhưng lịch sử thao tác vẫn giữ nguyên.',
+        okText: nextActive ? 'Mở khóa' : 'Khóa tài khoản',
+        danger: !nextActive,
+      });
+      if (!ok) return;
+      try {
+        const res = await API.patch(`/api/admin/users/${btn.dataset.toggleU}/toggle-active`, { is_active: nextActive });
+        UI.toast(res.message, 'ok');
+        Views.MHQuanLyTaiKhoan(container);
+      } catch (err) { UI.toast(UI.errorText(err), 'err'); }
+    });
+  });
+
+  container.querySelectorAll('[data-reset-pw]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const ok = await UI.confirm({
+        title: `Đặt lại mật khẩu cho ${btn.dataset.uname}?`,
+        message: 'Mật khẩu sẽ được đặt lại về mặc định: 123456',
+        okText: 'Đặt lại mật khẩu',
+      });
+      if (!ok) return;
+      try {
+        const res = await API.post(`/api/admin/users/${btn.dataset.resetPw}/reset-password`, { new_password: '123456' });
+        UI.toast(res.message, 'ok');
+      } catch (err) { UI.toast(UI.errorText(err), 'err'); }
+    });
+  });
+
   container.querySelector('#btnOpenAddUser').addEventListener('click', () => {
     let selectedRole = 'staff';
     const bd = document.createElement('div');
@@ -367,8 +597,17 @@ Views.MHQuanTriHeThong = async function (container) {
             <input id="txtNewUsername" type="text" placeholder="Ví dụ: nhanvien4" />
           </div>
           <div class="form-row">
-            <label for="txtNewPhone">Số điện thoại</label>
+            <label for="txtNewPhone">Số điện thoại (duy nhất)</label>
             <input id="txtNewPhone" type="text" placeholder="Ví dụ: 0901234567" />
+          </div>
+          <div class="form-row" id="wrapNewFloor">
+            <label for="cbbNewFloor">Phân công quản lý tầng (nhân viên)</label>
+            <select id="cbbNewFloor">
+              <option value="1">Tầng 1</option>
+              <option value="2">Tầng 2</option>
+              <option value="3">Tầng 3</option>
+              <option value="4">Tầng 4</option>
+            </select>
           </div>
           <div class="form-row">
             <label for="txtNewPassword">Mật khẩu ban đầu</label>
@@ -388,6 +627,7 @@ Views.MHQuanTriHeThong = async function (container) {
       b.addEventListener('click', () => {
         selectedRole = b.dataset.newRole;
         bd.querySelectorAll('[data-new-role]').forEach((x) => x.classList.toggle('active', x === b));
+        bd.querySelector('#wrapNewFloor').style.display = selectedRole === 'staff' ? '' : 'none';
       });
     });
     bd.querySelector('#frmAddUser').addEventListener('submit', async (e) => {
@@ -395,14 +635,15 @@ Views.MHQuanTriHeThong = async function (container) {
       const full_name = bd.querySelector('#txtNewFullName').value.trim();
       const username = bd.querySelector('#txtNewUsername').value.trim();
       const phone = bd.querySelector('#txtNewPhone').value.trim();
+      const managed_floor = selectedRole === 'staff' ? Number(bd.querySelector('#cbbNewFloor').value) : null;
       const password = bd.querySelector('#txtNewPassword').value.trim() || '123456';
       if (!full_name) return UI.toast('Vui lòng nhập họ và tên.', 'err');
       if (!username) return UI.toast('Vui lòng nhập tên đăng nhập.', 'err');
       try {
-        const res = await API.post('/api/admin/users', { full_name, username, phone, password, role: selectedRole });
+        const res = await API.post('/api/admin/users', { full_name, username, phone, password, role: selectedRole, managed_floor });
         UI.toast(res.message || 'Đã tạo tài khoản mới.', 'ok');
         close();
-        Views.MHQuanTriHeThong(container);
+        Views.MHQuanLyTaiKhoan(container);
       } catch (err) { UI.toast(UI.errorText(err), 'err'); }
     });
     document.body.appendChild(bd);
@@ -601,14 +842,15 @@ Views.MHCongViecVanHanh = async function (container) {
     const defaultStaff = state.modalStaffId || (data.staff_list[0]?.id ?? '');
 
     container.innerHTML = `
-      <div class="card" style="padding:18px 20px;">
-        <div class="flex-row" style="justify-content:space-between;gap:14px;">
+      <div class="card" style="padding:14px 16px;">
+        <div class="flex-row" style="justify-content:space-between;gap:12px;">
+          ${isLandlord ? `
           <div class="flex-row">
             <button type="button" id="btnModeStatus" class="btn ${state.viewMode === 'status' ? 'btn-primary' : 'btn-outline'}">${UI.icon('grid')}<span>Theo trạng thái</span></button>
             <button type="button" id="btnModeStaff" class="btn ${state.viewMode === 'staff' ? 'btn-primary' : 'btn-outline'}">${UI.icon('users')}<span>Theo nhân viên</span></button>
-          </div>
+          </div>` : `<div class="muted-sm">Kéo thẻ công việc sang cột khác hoặc bấm <b>Chi tiết / Đổi</b> để cập nhật tiến độ.</div>`}
           <div class="flex-row">
-            <input id="txtTimViec" type="text" placeholder="Tìm tên việc hoặc phòng..." value="${esc(state.search)}" style="width:280px;" />
+            <input id="txtTimViec" type="text" placeholder="Tìm tên việc hoặc phòng..." value="${esc(state.search)}" style="width:240px;" />
             ${isLandlord ? `<button type="button" id="btnOpenNewTask" class="btn btn-success">${UI.icon('plus')}<span>Giao việc mới</span></button>` : ''}
           </div>
         </div>
@@ -748,8 +990,10 @@ Views.MHCongViecVanHanh = async function (container) {
     `;
 
     // Bind navigation controls
-    container.querySelector('#btnModeStatus').addEventListener('click', () => { state.viewMode = 'status'; render(); });
-    container.querySelector('#btnModeStaff').addEventListener('click', () => { state.viewMode = 'staff'; render(); });
+    const btnMS = container.querySelector('#btnModeStatus');
+    const btnMSt = container.querySelector('#btnModeStaff');
+    if (btnMS) btnMS.addEventListener('click', () => { state.viewMode = 'status'; render(); });
+    if (btnMSt) btnMSt.addEventListener('click', () => { state.viewMode = 'staff'; render(); });
     const searchInp = container.querySelector('#txtTimViec');
     searchInp.addEventListener('input', () => {
       state.search = searchInp.value;
@@ -902,64 +1146,18 @@ Views.MHCongViecVanHanh = async function (container) {
   render();
 };
 
-// Trang chủ quản lý: Hôm nay cần làm, Biểu đồ SVG, Cảnh báo 48 giờ, Tìm kiếm hồ sơ & Nhật ký
+// Hôm nay cần làm (Chủ trọ): tổng quan 4 tầng, thu chi + lương, tìm kiếm & nhật ký
 Views.MHDashboardVaTraCuu = async function (container) {
   const isLandlord = App.user?.role === 'landlord';
-  const [summary, initialSearch, bookingsData, pendingApprovals] = await Promise.all([
+  const [summary, initialSearch, todoData] = await Promise.all([
     API.get('/api/dashboard/summary'),
     API.get('/api/dashboard/search?q=&entityType=ALL'),
-    API.get('/api/contracts/bookings').catch(() => ({ bookings: [] })),
-    isLandlord ? API.get('/api/maintenance/pending-approval').catch(() => []) : Promise.resolve([]),
+    API.get('/api/todo/today').catch(() => ({ total_count: 0, items: [] })),
   ]);
 
   const rm = summary.room_metrics;
   const fin = summary.financials;
-  const pendingBookingsCount = (bookingsData.bookings || []).filter((b) => b.status === 'CHO_DUYET').length;
-  const waitingApprovalCount = (pendingApprovals || []).filter((t) => t.status === 'CHO_DUYET_CHI_PHI').length;
-
-  // Xây dựng danh sách "Hôm nay cần làm"
-  const todayTasks = [];
-  if (summary.overdue_preparing_rooms.length) {
-    const r = summary.overdue_preparing_rooms[0];
-    todayTasks.push({
-      level: 'urgent',
-      count: `${summary.overdue_preparing_rooms.length} phòng`,
-      title: 'Phòng chờ dọn quá 48 giờ',
-      desc: `Ví dụ: ${r.room_code} đã chờ ${r.preparing_hours} giờ.`,
-      btn: 'Kiểm tra ngay',
-      view: 'MHThanhLyTraPhong',
-    });
-  }
-  if (fin.overdue_count > 0) {
-    todayTasks.push({
-      level: 'urgent',
-      count: `${fin.overdue_count} hóa đơn`,
-      title: 'Hóa đơn quá hạn đóng tiền',
-      desc: 'Cần gửi lời nhắc cho khách thuê sớm.',
-      btn: 'Xem hóa đơn',
-      view: 'MHDoiSoatThuNgan',
-    });
-  }
-  if (isLandlord && waitingApprovalCount > 0) {
-    todayTasks.push({
-      level: 'warn',
-      count: `${waitingApprovalCount} báo giá`,
-      title: 'Báo giá sửa chữa chờ duyệt',
-      desc: 'Thợ đang chờ bạn đồng ý chi phí vật tư.',
-      btn: 'Duyệt chi phí',
-      view: 'MHDuyetChiPhiBaoTri',
-    });
-  }
-  if (pendingBookingsCount > 0) {
-    todayTasks.push({
-      level: 'info',
-      count: `${pendingBookingsCount} khách`,
-      title: 'Khách hẹn xem & giữ chỗ',
-      desc: 'Xác nhận lịch xem phòng hoặc lập hợp đồng.',
-      btn: 'Xem lịch hẹn',
-      view: 'MHLapHopDong',
-    });
-  }
+  const todayTasks = todoData.items || [];
 
   // Biểu đồ vòng tròn tỷ lệ phòng (SVG thuần)
   const totalR = Math.max(1, rm.total);
@@ -1021,9 +1219,9 @@ Views.MHDashboardVaTraCuu = async function (container) {
 
   container.innerHTML = `
     <div id="sectionDashOverview" style="display:flex;flex-direction:column;gap:20px;">
-      ${todayTasks.length ? `
       <div class="card">
-        <div class="card-title">Hôm nay cần làm</div>
+        <div class="card-title">Hôm nay cần làm (${todayTasks.length})</div>
+        ${todayTasks.length ? `
         <div class="today-grid">
           ${todayTasks.map((it) => `
             <div class="today-card ${it.level}">
@@ -1035,8 +1233,8 @@ Views.MHDashboardVaTraCuu = async function (container) {
               <button type="button" class="btn ${it.level === 'urgent' ? 'btn-danger' : it.level === 'warn' ? 'btn-warn' : 'btn-primary'}" data-jump="${it.view}">${esc(it.btn)}</button>
             </div>
           `).join('')}
-        </div>
-      </div>` : ''}
+        </div>` : UI.empty('check', 'Không có việc cần xử lý lúc này!', 'Tất cả hồ sơ, hợp đồng và báo giá đều đã hoàn tất.')}
+      </div>
 
       <div class="grid-4">
         <div class="stat-box primary clickable" data-jump="${isLandlord ? 'MHQuanTriHeThong' : 'MHLapHopDong'}">
@@ -1061,9 +1259,9 @@ Views.MHDashboardVaTraCuu = async function (container) {
             <div class="stat-value">${fmtMoney(fin.revenue)}</div>
             <div class="stat-sub">Còn chờ thu: ${fmtMoney(fin.pending_revenue)}</div>
           </div>
-          <div class="stat-box danger clickable" data-jump="MHDuyetChiPhiBaoTri">
-            <div class="stat-label">Chi phí sửa chữa</div>
-            <div class="stat-value">${fmtMoney(fin.expense)}</div>
+          <div class="stat-box danger clickable" data-jump="MHLuongNhanVien">
+            <div class="stat-label">Chi phí (Sửa + Lương)</div>
+            <div class="stat-value">${fmtMoney(fin.expense + (fin.salary_expense || 0))}</div>
             <div class="stat-sub">Lãi ròng: <b>${fmtMoney(fin.net_profit)}</b></div>
           </div>
         `}

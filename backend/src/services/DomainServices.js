@@ -3,7 +3,7 @@ const env = require('../config/env');
 const { withPgTransaction, pgPool } = require('../config/databases');
 const {
   UserDB, RoomDB, ServicePriceDB, BookingDB, ContractDB,
-  UtilityReadingDB, InvoiceDB, PaymentDB, MaintenanceTicketDB, StaffTaskDB,
+  UtilityReadingDB, InvoiceDB, PaymentDB, MaintenanceTicketDB, StaffTaskDB, StaffSalaryDB,
 } = require('../repositories/PgRepositories');
 const {
   AuditLogMongoDB, InspectionMongoDB, TicketTimelineMongoDB, NotificationMongoDB,
@@ -11,11 +11,42 @@ const {
 const { MinIOStorage } = require('../repositories/MinIOStorage');
 const { signToken } = require('../middleware/auth');
 
+const STAFF_DEDUCTION_THRESHOLD = 500000;
+const VN_PHONE_REGEX = /^(0|\+84)[35789][0-9]{8}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const USERNAME_REGEX = /^[a-zA-Z0-9_]{4,30}$/;
+
+function normalizePhone(raw) {
+  const s = String(raw || '').trim().replace(/[\s.-]/g, '');
+  if (s.startsWith('+84')) return '0' + s.slice(3);
+  return s;
+}
+
+const INVOICE_STATUS_VI = {
+  CHO_THANH_TOAN: 'Chờ đóng tiền',
+  CHO_DOI_SOAT: 'Chờ kiểm tra biên lai',
+  DA_THANH_TOAN: 'Đã thu tiền',
+  QUA_HAN: 'Quá hạn',
+  DA_HUY: 'Đã hủy',
+};
+
 function httpError(status, message, code = 'BUSINESS_ERROR') {
   const err = new Error(message);
   err.status = status;
   err.code = code;
   return err;
+}
+
+function assertStaffFloor(user, floor) {
+  if (user && user.role === 'staff') {
+    if (!user.managed_floor || Number(user.managed_floor) !== Number(floor)) {
+      throw httpError(
+        403,
+        `Bạn chỉ được quản lý các phòng và yêu cầu thuộc Tầng ${user.managed_floor || '?'}.`,
+        'FORBIDDEN_FLOOR'
+      );
+    }
+  }
 }
 
 class AuthService {
@@ -39,6 +70,8 @@ class AuthService {
       email: user.email,
       cccd: user.cccd,
       role: user.role,
+      managed_floor: user.managed_floor,
+      base_salary: Number(user.base_salary || 0),
     };
     const token = signToken(safeUser);
     await AuditLogMongoDB.insertLog({
@@ -53,10 +86,124 @@ class AuthService {
     });
     return { token, user: safeUser };
   }
+
+  static async register(payload = {}) {
+    if (payload.role !== undefined && payload.role !== 'tenant') {
+      throw httpError(403, 'Cổng đăng ký công khai chỉ tạo tài khoản Người thuê trọ.', 'FORBIDDEN_ROLE_ASSIGNMENT');
+    }
+    const username = String(payload.username || '').trim();
+    const password = String(payload.password || '');
+    const confirmPassword = payload.confirm_password;
+    const full_name = String(payload.full_name || '').trim();
+    const phone = normalizePhone(payload.phone);
+    const email = payload.email ? String(payload.email).trim() : null;
+
+    if (!USERNAME_REGEX.test(username)) {
+      throw httpError(400, 'Tên đăng nhập gồm 4–30 ký tự (chữ không dấu, số hoặc dấu gạch dưới).');
+    }
+    if (password.length < 6) {
+      throw httpError(400, 'Mật khẩu phải có tối thiểu 6 ký tự.');
+    }
+    if (confirmPassword !== undefined && password !== String(confirmPassword)) {
+      throw httpError(400, 'Mật khẩu xác nhận không khớp.');
+    }
+    if (full_name.length < 2) {
+      throw httpError(400, 'Vui lòng nhập họ và tên đầy đủ.');
+    }
+    if (!VN_PHONE_REGEX.test(phone)) {
+      throw httpError(400, 'Số điện thoại không đúng định dạng Việt Nam (ví dụ: 0909123456).');
+    }
+    if (email && !EMAIL_REGEX.test(email)) {
+      throw httpError(400, 'Địa chỉ email không hợp lệ.');
+    }
+
+    const existingUser = await UserDB.findByUsername(username);
+    if (existingUser) {
+      throw httpError(409, 'Tên đăng nhập này đã có người sử dụng.', 'DUPLICATE_USERNAME');
+    }
+    const existingPhone = await UserDB.findByPhone(phone);
+    if (existingPhone) {
+      throw httpError(409, 'Số điện thoại này đã được đăng ký tài khoản khác.', 'DUPLICATE_PHONE');
+    }
+
+    const password_hash = await bcrypt.hash(password, 10);
+    const created = await UserDB.create({
+      username,
+      password_hash,
+      full_name,
+      phone,
+      email,
+      cccd: null,
+      role: 'tenant',
+    });
+
+    const safeUser = {
+      id: created.id,
+      username: created.username,
+      full_name: created.full_name,
+      phone: created.phone,
+      email: created.email,
+      cccd: created.cccd,
+      role: created.role,
+    };
+    const token = signToken(safeUser);
+    try {
+      await AuditLogMongoDB.insertLog({
+        action: 'USER_REGISTERED',
+        actor_id: safeUser.id,
+        actor_role: 'tenant',
+        actor_name: safeUser.full_name,
+        pg_ref_type: 'user',
+        pg_ref_id: safeUser.id,
+        after_state: { username: safeUser.username, phone: safeUser.phone, role: 'tenant' },
+        note: 'Người thuê tự đăng ký tài khoản qua cổng công khai',
+      });
+    } catch (e) {
+      console.error('Non-fatal MongoDB log error:', e.message);
+    }
+    return { token, user: safeUser };
+  }
 }
 
 class BookingService {
+  static async expireStaleBookings() {
+    let expired = [];
+    try {
+      expired = await withPgTransaction(async (client) => {
+        const rows = await BookingDB.expireStale(client);
+        for (const bk of rows) {
+          const room = await RoomDB.findById(bk.room_id, client);
+          if (room && room.status === 'DANG_GIU_CHO') {
+            const pendingCount = await BookingDB.countPendingByRoom(room.id, client);
+            if (pendingCount === 0) {
+              await RoomDB.updateStatus(room.id, 'TRONG', {}, client);
+            }
+          }
+        }
+        return rows;
+      });
+    } catch (err) {
+      console.error('[BookingService.expireStaleBookings]', err.message);
+      return [];
+    }
+    for (const bk of expired) {
+      AuditLogMongoDB.insertLog({
+        action: 'BOOKING_AUTO_EXPIRED',
+        actor_id: null,
+        actor_role: 'system',
+        actor_name: 'Hệ thống tự động',
+        pg_ref_type: 'booking',
+        pg_ref_id: bk.id,
+        before_state: { status: 'CHO_DUYET' },
+        after_state: { status: 'HUY' },
+        note: 'Tự động hủy phiếu giữ chỗ quá 48 giờ và mở lại phòng trống',
+      }).catch(() => {});
+    }
+    return expired;
+  }
+
   static async listPublicRooms({ status, maxPrice }) {
+    await BookingService.expireStaleBookings();
     const rooms = await RoomDB.listAll({ status: status || 'TRONG', maxPrice });
     return rooms.map((r) => ({
       ...r,
@@ -64,41 +211,305 @@ class BookingService {
     }));
   }
 
-  static async createBooking(payload) {
+  static async createBooking(payload, authUser = null) {
+    await BookingService.expireStaleBookings();
     const { room_id, guest_name, guest_phone, guest_email, visit_date, note } = payload;
     if (!room_id || !guest_name || !guest_phone || !visit_date) {
       throw httpError(400, 'Vui lòng điền đầy đủ phòng, họ tên, số điện thoại và ngày xem phòng.');
     }
+    const cleanPhone = normalizePhone(guest_phone);
+    if (!VN_PHONE_REGEX.test(cleanPhone)) {
+      throw httpError(400, 'Số điện thoại không đúng định dạng Việt Nam (ví dụ: 0909123456).');
+    }
+    const cleanEmail = guest_email ? String(guest_email).trim() : null;
+    if (cleanEmail && !EMAIL_REGEX.test(cleanEmail)) {
+      throw httpError(400, 'Địa chỉ email không hợp lệ.');
+    }
+    const todayISO = new Date().toISOString().slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(visit_date)) || String(visit_date) < todayISO) {
+      throw httpError(400, 'Ngày hẹn xem phòng phải từ hôm nay trở đi.');
+    }
+    const tenantId = authUser && authUser.role === 'tenant' ? authUser.id : null;
+
     return withPgTransaction(async (client) => {
-      const room = await RoomDB.findById(room_id, client);
+      const pendingCnt = await BookingDB.countPendingByPhoneOrTenant({ phone: cleanPhone, tenantId }, client);
+      if (pendingCnt >= 1) {
+        throw httpError(
+          409,
+          'Bạn đang có 1 yêu cầu giữ chỗ chờ xác nhận. Vui lòng chờ xử lý hoặc hủy yêu cầu cũ trước khi đặt thêm.',
+          'BOOKING_LIMIT_REACHED'
+        );
+      }
+      const room = await RoomDB.findById(Number(room_id), client);
       if (!room) throw httpError(404, 'Không tìm thấy phòng yêu cầu.');
       if (room.status !== 'TRONG') {
         throw httpError(409, `Phòng ${room.room_code} hiện không ở trạng thái Trống.`);
       }
+      const floorStaff = await UserDB.findStaffByFloor(room.floor, client);
       const booking = await BookingDB.create(
-        { room_id, guest_name: guest_name.trim(), guest_phone: guest_phone.trim(), guest_email, visit_date, note },
+        {
+          room_id: room.id,
+          tenant_id: tenantId,
+          assigned_staff_id: floorStaff ? floorStaff.id : null,
+          guest_name: guest_name.trim(),
+          guest_phone: cleanPhone,
+          guest_email: cleanEmail,
+          visit_date,
+          note,
+        },
         client
       );
       await RoomDB.updateStatus(room.id, 'DANG_GIU_CHO', {}, client);
       await AuditLogMongoDB.insertLog({
         action: 'BOOKING_CREATED',
-        actor_id: null,
-        actor_role: 'tenant_public',
+        actor_id: tenantId,
+        actor_role: tenantId ? 'tenant' : 'tenant_public',
         actor_name: guest_name.trim(),
         pg_ref_type: 'booking',
         pg_ref_id: booking.id,
         before_state: { room_code: room.room_code, room_status: 'TRONG' },
-        after_state: { room_code: room.room_code, room_status: 'DANG_GIU_CHO', visit_date },
-        note: `Người thuê trọ đặt giữ chỗ phòng ${room.room_code}`,
+        after_state: { room_code: room.room_code, floor: room.floor, room_status: 'DANG_GIU_CHO', assigned_staff_id: floorStaff?.id || null, visit_date },
+        note: `Khách đặt lịch xem phòng ${room.room_code} (Tầng ${room.floor})`,
       });
       await NotificationMongoDB.create({
-        target_role: 'staff',
-        title: `Yêu cầu giữ chỗ phòng ${room.room_code}`,
-        message: `${guest_name.trim()} (${guest_phone.trim()}) hẹn xem phòng ngày ${visit_date}.`,
+        user_id: floorStaff ? floorStaff.id : null,
+        target_role: floorStaff ? null : 'landlord',
+        title: `Lịch dẫn khách xem phòng ${room.room_code}`,
+        message: `${guest_name.trim()} (${cleanPhone}) hẹn xem phòng ngày ${visit_date}.`,
         pg_ref_type: 'booking',
         pg_ref_id: booking.id,
       });
-      return booking;
+      return { ...booking, assigned_staff_name: floorStaff?.full_name || null };
+    });
+  }
+
+  static async recordViewingResult({ actor, bookingId, agreed, note }) {
+    const result = await withPgTransaction(async (client) => {
+      const booking = await BookingDB.findById(bookingId, client);
+      if (!booking) throw httpError(404, 'Không tìm thấy lịch hẹn xem phòng.');
+      assertStaffFloor(actor, booking.floor);
+      if (booking.status !== 'CHO_DUYET') {
+        throw httpError(409, 'Lịch hẹn xem phòng này đã được cập nhật trước đó.');
+      }
+      if (agreed) {
+        const updated = await BookingDB.markViewingConfirmed(booking.id, { viewing_note: note, staffId: actor.id }, client);
+        return { booking, updated, agreed: true };
+      }
+      const updated = await BookingDB.updateStatus(booking.id, 'TU_CHOI', actor.id, client);
+      await RoomDB.updateStatus(booking.room_id, 'TRONG', {}, client);
+      return { booking, updated, agreed: false };
+    });
+
+    try {
+      await AuditLogMongoDB.insertLog({
+        action: result.agreed ? 'BOOKING_VIEWING_CONFIRMED' : 'BOOKING_REJECTED',
+        actor_id: actor.id,
+        actor_role: actor.role,
+        actor_name: actor.full_name,
+        pg_ref_type: 'booking',
+        pg_ref_id: result.booking.id,
+        before_state: { status: 'CHO_DUYET' },
+        after_state: { status: result.updated.status },
+        note: note || (result.agreed ? 'Khách đã xem phòng và đồng ý chốt phòng' : 'Khách không chốt phòng, mở lại Trống'),
+      });
+      if (result.booking.tenant_id) {
+        await NotificationMongoDB.create({
+          user_id: result.booking.tenant_id,
+          title: result.agreed
+            ? `Phòng ${result.booking.room_code} đã chốt — Mời điền thông tin hợp đồng`
+            : `Đã đóng lịch xem phòng ${result.booking.room_code}`,
+          message: result.agreed
+            ? 'Vui lòng vào mục Tìm phòng & Giữ chỗ để điền đầy đủ CCCD, địa chỉ và thời hạn thuê để Chủ trọ đóng dấu.'
+            : (note || 'Cảm ơn bạn đã đến xem phòng.'),
+          pg_ref_type: 'booking',
+          pg_ref_id: result.booking.id,
+        });
+      }
+    } catch (e) { console.error('Non-fatal MongoDB log error:', e.message); }
+    return result.updated;
+  }
+
+  static async submitTenantInfo({ user, bookingId, payload }) {
+    const full_name = String(payload.full_name || user.full_name || '').trim();
+    const cccd = String(payload.cccd || '').trim();
+    const phone = normalizePhone(payload.phone || user.phone);
+    const permanent_address = String(payload.permanent_address || '').trim();
+    const start_date = String(payload.start_date || '').trim();
+    const end_date = String(payload.end_date || '').trim();
+
+    if (!full_name || cccd.length < 9 || !VN_PHONE_REGEX.test(phone) || !permanent_address || !start_date || !end_date) {
+      throw httpError(400, 'Vui lòng điền đầy đủ họ tên, CCCD (từ 9 số), SĐT, địa chỉ thường trú và ngày thuê.');
+    }
+    if (end_date <= start_date) {
+      throw httpError(400, 'Ngày kết thúc hợp đồng phải sau ngày bắt đầu.');
+    }
+
+    const result = await withPgTransaction(async (client) => {
+      const booking = await BookingDB.findById(bookingId, client);
+      if (!booking) throw httpError(404, 'Không tìm thấy phiếu giữ chỗ.');
+      const userPhone = normalizePhone(user.phone);
+      const bkPhone = normalizePhone(booking.guest_phone);
+      const owns = booking.tenant_id === user.id || (userPhone && userPhone === bkPhone);
+      if (!owns) {
+        throw httpError(403, 'Bạn chỉ được gửi thông tin cho phiếu giữ chỗ của chính mình.', 'FORBIDDEN_OWNERSHIP');
+      }
+      if (booking.status !== 'KHACH_CHOT_PHONG') {
+        throw httpError(409, 'Phiếu này chưa ở bước chờ khách điền thông tin (nhân viên cần xác nhận khách đã xem và chốt phòng trước).');
+      }
+      const info = { full_name, cccd, phone, permanent_address, start_date, end_date, note: String(payload.note || '').trim() };
+      const updated = await BookingDB.submitTenantInfo(booking.id, { tenantId: user.id, tenant_info_json: info }, client);
+      await client.query(`UPDATE users SET cccd = COALESCE(NULLIF(cccd, ''), $2), full_name = $3 WHERE id = $1`, [user.id, cccd, full_name]);
+      return { booking, updated, info };
+    });
+
+    try {
+      await AuditLogMongoDB.insertLog({
+        action: 'BOOKING_TENANT_INFO_SUBMITTED',
+        actor_id: user.id,
+        actor_role: user.role,
+        actor_name: user.full_name,
+        pg_ref_type: 'booking',
+        pg_ref_id: result.booking.id,
+        before_state: { status: 'KHACH_CHOT_PHONG' },
+        after_state: { status: 'CHO_CHU_DONG_DAU', room_code: result.booking.room_code },
+        note: `Khách điền đầy đủ thông tin thuê phòng ${result.booking.room_code}, chờ Chủ trọ đóng dấu`,
+      });
+      await NotificationMongoDB.create({
+        target_role: 'landlord',
+        title: `Chờ đóng dấu hợp đồng phòng ${result.booking.room_code}`,
+        message: `${full_name} đã điền đầy đủ CCCD và thời hạn thuê (${start_date} → ${end_date}).`,
+        pg_ref_type: 'booking',
+        pg_ref_id: result.booking.id,
+      });
+    } catch (e) { console.error('Non-fatal MongoDB log error:', e.message); }
+    return result.updated;
+  }
+
+  static async landlordStamp({ landlord, bookingId, approved, deposit_amount, note, file }) {
+    let uploadedKey = null;
+    if (approved && file) {
+      uploadedKey = await MinIOStorage.putUploadFile(env.PRIVATE_BUCKET, 'checkin', file);
+    }
+    let result;
+    try {
+      result = await withPgTransaction(async (client) => {
+        const booking = await BookingDB.findById(bookingId, client);
+        if (!booking) throw httpError(404, 'Không tìm thấy phiếu giữ chỗ.');
+        if (booking.status !== 'CHO_CHU_DONG_DAU') {
+          throw httpError(409, 'Hồ sơ này không ở trạng thái chờ Chủ trọ đóng dấu xác nhận.');
+        }
+
+        if (!approved) {
+          const updated = await BookingDB.updateStatus(booking.id, 'TU_CHOI', landlord.id, client);
+          await RoomDB.updateStatus(booking.room_id, 'TRONG', {}, client);
+          return { booking, updated, approved: false };
+        }
+
+        const room = await RoomDB.findById(booking.room_id, client);
+        const info = booking.tenant_info_json || {};
+        const cleanPhone = normalizePhone(info.phone || booking.guest_phone);
+        let tenant = booking.tenant_id ? await UserDB.findById(booking.tenant_id, client) : null;
+        if (!tenant && cleanPhone) {
+          tenant = await UserDB.findByPhone(cleanPhone, client);
+        }
+        if (!tenant) {
+          const suffix = cleanPhone || `${Date.now().toString().slice(-6)}`;
+          let username = `khach_${suffix}`;
+          const clash = await UserDB.findByUsername(username, client);
+          if (clash) username = `khach_${suffix}_${Math.floor(1000 + Math.random() * 9000)}`;
+          const password_hash = await bcrypt.hash('123456', 10);
+          tenant = await UserDB.create(
+            {
+              username,
+              password_hash,
+              full_name: info.full_name || booking.guest_name,
+              phone: cleanPhone || null,
+              email: booking.guest_email || `${username}@phongtrox.local`,
+              cccd: info.cccd || '',
+              role: 'tenant',
+            },
+            client
+          );
+        }
+
+        const startDate = info.start_date || new Date().toISOString().slice(0, 10);
+        const endDate = info.end_date || new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10);
+        const contract_code = `HD-${room.room_code}-${Date.now().toString().slice(-4)}`;
+        const contract = await ContractDB.create(
+          {
+            contract_code,
+            room_id: room.id,
+            tenant_id: tenant.id,
+            staff_id: booking.assigned_staff_id || landlord.id,
+            stamped_by: landlord.id,
+            stamped_at: new Date(),
+            booking_id: booking.id,
+            start_date: startDate,
+            end_date: endDate,
+            monthly_rent: room.base_rent,
+            deposit_amount: Number(deposit_amount ?? room.base_rent),
+            checkin_evidence_key: uploadedKey,
+          },
+          client
+        );
+
+        await BookingDB.updateStatus(booking.id, 'DA_DUYET', landlord.id, client);
+        await RoomDB.updateStatus(room.id, 'DANG_THUE', {}, client);
+        return { booking, room, tenant, contract, approved: true };
+      });
+    } catch (err) {
+      if (uploadedKey) await MinIOStorage.removeObject(uploadedKey);
+      throw err;
+    }
+
+    try {
+      await AuditLogMongoDB.insertLog({
+        action: result.approved ? 'CONTRACT_STAMPED' : 'BOOKING_REJECTED',
+        actor_id: landlord.id,
+        actor_role: 'landlord',
+        actor_name: landlord.full_name,
+        pg_ref_type: result.approved ? 'contract' : 'booking',
+        pg_ref_id: result.approved ? result.contract.id : result.booking.id,
+        before_state: { status: 'CHO_CHU_DONG_DAU' },
+        after_state: result.approved ? { status: 'ACTIVE', contract_code: result.contract.contract_code } : { status: 'TU_CHOI' },
+        media_keys: uploadedKey ? [uploadedKey] : [],
+        note: note || (result.approved ? `Chủ trọ đã đóng dấu xác nhận hợp đồng ${result.contract.contract_code}` : 'Chủ trọ từ chối hồ sơ thuê phòng'),
+      });
+      if (result.approved && result.tenant) {
+        await NotificationMongoDB.create({
+          user_id: result.tenant.id,
+          title: `Hợp đồng ${result.contract.contract_code} đã được đóng dấu`,
+          message: `Chúc mừng bạn đã nhận phòng ${result.room.room_code}!`,
+          pg_ref_type: 'contract',
+          pg_ref_id: result.contract.id,
+        });
+      }
+    } catch (e) { console.error('Non-fatal MongoDB log error:', e.message); }
+    return result.approved ? result.contract : result.updated;
+  }
+
+  static async cancelMyBooking({ user, bookingId, reason }) {
+    return withPgTransaction(async (client) => {
+      const booking = await BookingDB.findById(bookingId, client);
+      if (!booking) throw httpError(404, 'Không tìm thấy yêu cầu giữ chỗ.');
+      const userPhone = normalizePhone(user.phone);
+      const bkPhone = normalizePhone(booking.guest_phone);
+      const owns = booking.tenant_id === user.id || (userPhone && userPhone === bkPhone);
+      if (!owns) {
+        throw httpError(403, 'Bạn chỉ được hủy yêu cầu giữ chỗ của chính mình.', 'FORBIDDEN_OWNERSHIP');
+      }
+      if (booking.status !== 'CHO_DUYET') {
+        throw httpError(409, 'Chỉ có thể hủy yêu cầu giữ chỗ đang chờ xác nhận.');
+      }
+      const updated = await BookingDB.cancelByTenant(booking.id, reason || 'Khách thuê tự hủy yêu cầu giữ chỗ', client);
+      const room = await RoomDB.findById(booking.room_id, client);
+      if (room && room.status === 'DANG_GIU_CHO') {
+        const remaining = await BookingDB.countPendingByRoom(room.id, client);
+        if (remaining === 0) {
+          await RoomDB.updateStatus(room.id, 'TRONG', {}, client);
+        }
+      }
+      return updated;
     });
   }
 }
@@ -138,18 +549,50 @@ class ContractService {
           throw httpError(409, `Phòng ${room.room_code} đang ở trạng thái ${room.status}, không thể lập hợp đồng.`);
         }
 
-        // Tạo hoặc lấy tài khoản tenant theo SĐT/username
-        const cleanPhone = String(tenant_phone || '0900000000').replace(/\D/g, '');
-        const username = `tenant_${room.room_code.toLowerCase()}`;
-        let tenant = await UserDB.findByUsername(username);
+        // Định danh khách thuê theo tenant_id hoặc SĐT duy nhất (KHÔNG dùng tenant_${room_code})
+        const cleanPhone = normalizePhone(tenant_phone || (booking ? booking.guest_phone : ''));
+        const requestedTenantId = payload.tenant_id ? Number(payload.tenant_id) : (booking?.tenant_id ? Number(booking.tenant_id) : null);
+        let tenant = null;
+
+        if (requestedTenantId) {
+          const picked = await UserDB.findById(requestedTenantId, client);
+          if (!picked || picked.role !== 'tenant' || !picked.is_active) {
+            throw httpError(400, 'Tài khoản người thuê được chọn không hợp lệ hoặc đã bị khóa.');
+          }
+          tenant = picked;
+          if (!tenant.cccd || (!tenant.phone && cleanPhone)) {
+            await client.query(
+              `UPDATE users SET cccd = COALESCE(NULLIF(cccd, ''), $2), phone = COALESCE(NULLIF(phone, ''), $3), email = COALESCE(NULLIF(email, ''), $4) WHERE id = $1`,
+              [tenant.id, tenant_cccd.trim(), cleanPhone || null, tenant_email || null]
+            );
+          }
+        } else if (cleanPhone) {
+          const byPhone = await UserDB.findByPhone(cleanPhone, client);
+          if (byPhone) {
+            if (byPhone.role !== 'tenant') {
+              throw httpError(409, 'Số điện thoại này thuộc tài khoản nhân sự, không thể dùng lập hợp đồng thuê phòng.');
+            }
+            if (byPhone.cccd && byPhone.cccd.trim() && byPhone.cccd.trim() !== tenant_cccd.trim()) {
+              throw httpError(409, 'Số điện thoại đã gắn với tài khoản có số CCCD khác. Vui lòng chọn đúng tài khoản người thuê.');
+            }
+            tenant = byPhone;
+          }
+        }
+
         if (!tenant) {
+          const suffix = cleanPhone || `${Date.now().toString().slice(-6)}`;
+          let username = `khach_${suffix}`;
+          const clash = await UserDB.findByUsername(username, client);
+          if (clash) {
+            username = `khach_${suffix}_${Math.floor(1000 + Math.random() * 9000)}`;
+          }
           const password_hash = await bcrypt.hash('123456', 10);
           tenant = await UserDB.create(
             {
               username,
               password_hash,
               full_name: tenant_name.trim(),
-              phone: tenant_phone || cleanPhone,
+              phone: cleanPhone || tenant_phone || null,
               email: tenant_email || `${username}@phongtrox.local`,
               cccd: tenant_cccd.trim(),
               role: 'tenant',
@@ -234,7 +677,7 @@ class ContractService {
       console.error('Non-fatal MongoDB log error after PG commit:', mongoErr.message);
     }
 
-    return { ...result.contract, uploaded_key: uploadedKey };
+    return { ...result.contract, tenant_username: result.tenant.username, uploaded_key: uploadedKey };
   }
 
   static async tenantRequestAction({ user, contractId, actionType, requestedDate, reason }) {
@@ -341,9 +784,10 @@ class ContractService {
     if (!file) throw httpError(400, 'Bắt buộc đính kèm ảnh kiểm kê Check-out.');
     const damage_fee = Number(payload.damage_fee || 0);
     const external_cleaning_fee = Number(payload.external_cleaning_fee || 0);
-    if (damage_fee < 0 || external_cleaning_fee < 0) {
-      throw httpError(400, 'Chi phí khấu trừ không được âm.');
+    if (damage_fee < 0 || external_cleaning_fee < 0 || Number.isNaN(damage_fee) || Number.isNaN(external_cleaning_fee)) {
+      throw httpError(400, 'Chi phí khấu trừ không được âm hoặc không hợp lệ.');
     }
+    const checkoutNote = String(payload.note || '').trim();
     const uploadedKey = await MinIOStorage.putUploadFile(env.PRIVATE_BUCKET, 'checkout', file);
     let result;
     try {
@@ -353,14 +797,59 @@ class ContractService {
         if (contract.status === 'TERMINATED') {
           throw httpError(409, 'Hợp đồng này đã được thanh lý trước đó.');
         }
-        const deposit_refund = Number(contract.deposit_amount) - damage_fee - external_cleaning_fee;
+
+        const unsettled = await InvoiceDB.findUnsettledByContract(contract.id, client);
+        const pendingReconcile = unsettled.filter((i) => i.status === 'CHO_DOI_SOAT');
+        if (pendingReconcile.length > 0) {
+          throw httpError(
+            409,
+            `Còn ${pendingReconcile.length} hóa đơn đang chờ đối soát biên lai. Vui lòng xác nhận hoặc từ chối biên lai trước khi trả phòng.`,
+            'PENDING_RECONCILE_INVOICE'
+          );
+        }
+        const unpaid_debt = unsettled
+          .filter((i) => ['CHO_THANH_TOAN', 'QUA_HAN'].includes(i.status))
+          .reduce((sum, i) => sum + Number(i.total_amount || 0), 0);
+
+        const deposit = Number(contract.deposit_amount || 0);
+        const total_deduction = unpaid_debt + damage_fee + external_cleaning_fee;
+        const deposit_refund = Math.max(0, deposit - total_deduction);
+        const tenant_owe_more = Math.max(0, total_deduction - deposit);
+
+        const staffFeeTotal = damage_fee + external_cleaning_fee;
+        if (staff.role === 'staff' && staffFeeTotal > STAFF_DEDUCTION_THRESHOLD) {
+          const pending = await ContractDB.markCheckoutPendingApproval(
+            contract.id,
+            {
+              checkout_evidence_key: uploadedKey,
+              damage_fee,
+              external_cleaning_fee,
+              unpaid_debt,
+              deposit_refund,
+              tenant_owe_more,
+              checkout_requested_by: staff.id,
+              checkout_note: checkoutNote,
+            },
+            client
+          );
+          return { contract, terminated: pending, deposit_refund, unpaid_debt, tenant_owe_more, pending_approval: true };
+        }
+
         const terminated = await ContractDB.terminate(
           contract.id,
-          { checkout_evidence_key: uploadedKey, damage_fee, external_cleaning_fee, deposit_refund },
+          {
+            checkout_evidence_key: uploadedKey,
+            damage_fee,
+            external_cleaning_fee,
+            unpaid_debt,
+            deposit_refund,
+            tenant_owe_more,
+            checkout_note: checkoutNote,
+          },
           client
         );
         await RoomDB.updateStatus(contract.room_id, 'DANG_CHUAN_BI', { preparing_since: 'NOW' }, client);
-        return { contract, terminated, deposit_refund };
+        return { contract, terminated, deposit_refund, unpaid_debt, tenant_owe_more, pending_approval: false };
       });
     } catch (err) {
       await MinIOStorage.removeObject(uploadedKey);
@@ -368,6 +857,29 @@ class ContractService {
     }
 
     try {
+      if (result.pending_approval) {
+        await AuditLogMongoDB.insertLog({
+          action: 'CONTRACT_CHECKOUT_PENDING_APPROVAL',
+          actor_id: staff.id,
+          actor_role: staff.role,
+          actor_name: staff.full_name,
+          pg_ref_type: 'contract',
+          pg_ref_id: result.contract.id,
+          before_state: { status: result.contract.status },
+          after_state: { status: 'CHECKOUT_PENDING_APPROVAL', damage_fee, external_cleaning_fee, unpaid_debt: result.unpaid_debt, deposit_refund: result.deposit_refund, tenant_owe_more: result.tenant_owe_more },
+          media_keys: [uploadedKey],
+          note: `Phí khấu trừ vượt ngưỡng 500.000 đ, chuyển chờ Chủ trọ duyệt`,
+        });
+        await NotificationMongoDB.create({
+          target_role: 'landlord',
+          title: `Chờ duyệt khấu trừ trả phòng ${result.contract.room_code}`,
+          message: `${staff.full_name} đề xuất khấu trừ ${(damage_fee + external_cleaning_fee).toLocaleString('vi-VN')} đ cho hợp đồng ${result.contract.contract_code}.`,
+          pg_ref_type: 'contract',
+          pg_ref_id: result.contract.id,
+        });
+        return { ...result.terminated, pending_approval: true };
+      }
+
       await InspectionMongoDB.insertInspection({
         pg_ref_type: 'contract',
         pg_ref_id: result.contract.id,
@@ -376,10 +888,11 @@ class ContractService {
         contract_id: result.contract.id,
         inspection_type: 'CHECK_OUT',
         checklist: [
+          { item: 'Công nợ hóa đơn cấn trừ', status: result.unpaid_debt > 0 ? 'CAN_TRU' : 'KHONG_NO', note: `${result.unpaid_debt} đ` },
           { item: 'Khấu trừ hư hại nội thất', status: damage_fee > 0 ? 'CO_KHAU_TRU' : 'DAT', note: `${damage_fee} đ` },
           { item: 'Phí vệ sinh ngoài', status: external_cleaning_fee > 0 ? 'CO_PHI' : 'KHONG', note: `${external_cleaning_fee} đ` },
         ],
-        note: payload.note || `Thanh lý trả phòng ${result.contract.room_code}. Hoàn cọc: ${result.deposit_refund} đ`,
+        note: checkoutNote || `Thanh lý trả phòng ${result.contract.room_code}. Hoàn cọc: ${result.deposit_refund} đ${result.tenant_owe_more > 0 ? ` (Khách bù thêm: ${result.tenant_owe_more} đ)` : ''}`,
         media_keys: [uploadedKey],
         inspector_id: staff.id,
         inspector_name: staff.full_name,
@@ -393,18 +906,101 @@ class ContractService {
         pg_ref_type: 'contract',
         pg_ref_id: result.contract.id,
         before_state: { room_code: result.contract.room_code, room_status: 'DANG_THUE', contract_status: result.contract.status },
-        after_state: { room_code: result.contract.room_code, room_status: 'DANG_CHUAN_BI', contract_status: 'TERMINATED', deposit_refund: result.deposit_refund },
+        after_state: { room_code: result.contract.room_code, room_status: 'DANG_CHUAN_BI', contract_status: 'TERMINATED', unpaid_debt: result.unpaid_debt, deposit_refund: result.deposit_refund, tenant_owe_more: result.tenant_owe_more },
         media_keys: [uploadedKey],
         note: `Thanh lý hợp đồng ${result.contract.contract_code}, chuyển phòng sang Đang chuẩn bị`,
       });
     } catch (mongoErr) {
       console.error('Non-fatal MongoDB log error after PG commit:', mongoErr.message);
     }
-    return result.terminated;
+    return { ...result.terminated, pending_approval: false };
+  }
+
+  static async approveCheckout({ landlord, contractId, approved, damage_fee, external_cleaning_fee, note }) {
+    const result = await withPgTransaction(async (client) => {
+      const contract = await ContractDB.findById(contractId, client);
+      if (!contract) throw httpError(404, 'Không tìm thấy hợp đồng.');
+      if (contract.status !== 'CHECKOUT_PENDING_APPROVAL') {
+        throw httpError(409, 'Hợp đồng này không ở trạng thái chờ duyệt trả phòng.');
+      }
+
+      if (!approved) {
+        const reverted = await ContractDB.rejectCheckoutPending(contract.id, client);
+        return { contract, updated: reverted, approved: false };
+      }
+
+      const unsettled = await InvoiceDB.findUnsettledByContract(contract.id, client);
+      const pendingReconcile = unsettled.filter((i) => i.status === 'CHO_DOI_SOAT');
+      if (pendingReconcile.length > 0) {
+        throw httpError(409, 'Còn hóa đơn đang chờ đối soát biên lai. Vui lòng xử lý trước khi duyệt trả phòng.', 'PENDING_RECONCILE_INVOICE');
+      }
+      const unpaid_debt = unsettled
+        .filter((i) => ['CHO_THANH_TOAN', 'QUA_HAN'].includes(i.status))
+        .reduce((sum, i) => sum + Number(i.total_amount || 0), 0);
+
+      const finalDmg = damage_fee !== undefined ? Number(damage_fee) : Number(contract.damage_fee || 0);
+      const finalCln = external_cleaning_fee !== undefined ? Number(external_cleaning_fee) : Number(contract.external_cleaning_fee || 0);
+      if (finalDmg < 0 || finalCln < 0) {
+        throw httpError(400, 'Chi phí khấu trừ không được âm.');
+      }
+      const deposit = Number(contract.deposit_amount || 0);
+      const total_deduction = unpaid_debt + finalDmg + finalCln;
+      const deposit_refund = Math.max(0, deposit - total_deduction);
+      const tenant_owe_more = Math.max(0, total_deduction - deposit);
+
+      const terminated = await ContractDB.terminate(
+        contract.id,
+        {
+          checkout_evidence_key: contract.checkout_evidence_key,
+          damage_fee: finalDmg,
+          external_cleaning_fee: finalCln,
+          unpaid_debt,
+          deposit_refund,
+          tenant_owe_more,
+          checkout_note: note || contract.checkout_note || '',
+        },
+        client
+      );
+      await RoomDB.updateStatus(contract.room_id, 'DANG_CHUAN_BI', { preparing_since: 'NOW' }, client);
+      return { contract, updated: terminated, approved: true, finalDmg, finalCln, unpaid_debt, deposit_refund, tenant_owe_more };
+    });
+
+    try {
+      await AuditLogMongoDB.insertLog({
+        action: result.approved ? 'CONTRACT_CHECKOUT_APPROVED' : 'CONTRACT_CHECKOUT_REJECTED',
+        actor_id: landlord.id,
+        actor_role: landlord.role,
+        actor_name: landlord.full_name,
+        pg_ref_type: 'contract',
+        pg_ref_id: result.contract.id,
+        before_state: { status: 'CHECKOUT_PENDING_APPROVAL' },
+        after_state: result.approved
+          ? { status: 'TERMINATED', damage_fee: result.finalDmg, external_cleaning_fee: result.finalCln, unpaid_debt: result.unpaid_debt, deposit_refund: result.deposit_refund, tenant_owe_more: result.tenant_owe_more }
+          : { status: 'ACTIVE' },
+        note: note || (result.approved ? 'Chủ trọ duyệt khấu trừ và thanh lý trả phòng' : 'Chủ trọ từ chối mức khấu trừ trả phòng'),
+      });
+      if (result.contract.checkout_requested_by) {
+        await NotificationMongoDB.create({
+          user_id: result.contract.checkout_requested_by,
+          title: result.approved
+            ? `Đã duyệt thanh lý phòng ${result.contract.room_code}`
+            : `Từ chối khấu trừ phòng ${result.contract.room_code}`,
+          message: note || (result.approved ? 'Hợp đồng đã kết thúc, phòng chuyển sang Đang dọn.' : 'Vui lòng kiểm tra và lập lại đề xuất khấu trừ.'),
+          pg_ref_type: 'contract',
+          pg_ref_id: result.contract.id,
+        });
+      }
+    } catch (e) {
+      console.error('Non-fatal MongoDB log error:', e.message);
+    }
+    return result.updated;
   }
 
   static async confirmRoomReady({ staff, roomId, note, file }) {
     if (!file) throw httpError(400, 'Nhân viên vận hành bắt buộc tải ảnh xác nhận phòng đã vệ sinh đạt chuẩn.');
+    const roomCheck = await RoomDB.findById(roomId);
+    if (!roomCheck) throw httpError(404, 'Không tìm thấy phòng.');
+    assertStaffFloor(staff, roomCheck.floor);
     const uploadedKey = await MinIOStorage.putUploadFile(env.PRIVATE_BUCKET, 'cleaning', file);
     let result;
     try {
@@ -646,48 +1242,66 @@ class BillingService {
   }
 
   static async submitPaymentProof({ user, invoiceId, payload, file }) {
-    if (!file) throw httpError(400, 'Vui lòng đính kèm ảnh biên lai chuyển khoản.');
+    const paymentMethod = String(payload.payment_method || 'ONLINE').toUpperCase() === 'CASH' ? 'CASH' : 'ONLINE';
     const amount = Number(payload.amount || 0);
-    const transaction_ref = String(payload.transaction_ref || '').trim();
-    if (amount <= 0 || !transaction_ref) {
-      throw httpError(400, 'Vui lòng nhập mã giao dịch và số tiền hợp lệ.');
+    if (amount <= 0) {
+      throw httpError(400, 'Số tiền thanh toán phải lớn hơn 0.');
+    }
+    let transaction_ref = String(payload.transaction_ref || '').trim();
+    if (paymentMethod === 'ONLINE') {
+      if (!file) throw httpError(400, 'Vui lòng đính kèm ảnh biên lai chuyển khoản Online.');
+      if (!transaction_ref) throw httpError(400, 'Vui lòng nhập mã giao dịch chuyển khoản.');
+    } else {
+      transaction_ref = transaction_ref || `TIEN_MAT-${Date.now().toString().slice(-6)}`;
     }
 
-    const uploadedKey = await MinIOStorage.putUploadFile(env.PRIVATE_BUCKET, 'receipts', file);
+    let uploadedKey = null;
+    if (file) {
+      uploadedKey = await MinIOStorage.putUploadFile(env.PRIVATE_BUCKET, 'receipts', file);
+    }
     let result;
     try {
       result = await withPgTransaction(async (client) => {
         const invoice = await InvoiceDB.findById(invoiceId, client);
         if (!invoice) throw httpError(404, 'Không tìm thấy hóa đơn.');
         if (invoice.tenant_id !== user.id) {
-          throw httpError(403, 'Bạn chỉ được nộp minh chứng thanh toán cho hóa đơn của chính mình.', 'FORBIDDEN_OWNERSHIP');
+          throw httpError(403, 'Bạn chỉ được nộp xác nhận thanh toán cho hóa đơn của chính mình.', 'FORBIDDEN_OWNERSHIP');
         }
         if (invoice.status === 'DA_THANH_TOAN') {
           throw httpError(409, 'Hóa đơn này đã được thanh toán.');
+        }
+        if (invoice.status === 'DA_HUY') {
+          throw httpError(409, 'Hóa đơn này đã bị hủy.');
         }
         const payment = await PaymentDB.create(
           {
             invoice_id: invoice.id,
             tenant_id: user.id,
             amount,
+            payment_method: paymentMethod,
             transaction_ref,
             receipt_image_key: uploadedKey,
+            status: 'CHO_DOI_SOAT',
           },
           client
         );
-        await InvoiceDB.updateStatus(invoice.id, 'CHO_DOI_SOAT', {}, client);
-        return { invoice, payment };
+        await InvoiceDB.updateStatus(invoice.id, 'CHO_DOI_SOAT', { payment_method: paymentMethod }, client);
+        const floorStaff = await UserDB.findStaffByFloor(invoice.floor, client);
+        return { invoice, payment, floorStaff };
       });
     } catch (err) {
-      await MinIOStorage.removeObject(uploadedKey);
+      if (uploadedKey) await MinIOStorage.removeObject(uploadedKey);
       throw err;
     }
 
     try {
       await NotificationMongoDB.create({
-        target_role: 'staff',
-        title: `Khách nộp biên lai ${result.invoice.invoice_code}`,
-        message: `${user.full_name} gửi biên lai ${transaction_ref} (${amount.toLocaleString('vi-VN')} đ).`,
+        user_id: result.floorStaff ? result.floorStaff.id : null,
+        target_role: result.floorStaff ? null : 'landlord',
+        title: paymentMethod === 'CASH'
+          ? `Khách báo đóng tiền mặt ${result.invoice.invoice_code}`
+          : `Khách nộp biên lai CK ${result.invoice.invoice_code}`,
+        message: `${user.full_name} (${amount.toLocaleString('vi-VN')} đ) — Vui lòng xác nhận đã nhận đủ hay chưa.`,
         pg_ref_type: 'invoice',
         pg_ref_id: result.invoice.id,
       });
@@ -702,6 +1316,7 @@ class BillingService {
     const result = await withPgTransaction(async (client) => {
       const payment = await PaymentDB.findById(paymentId, client);
       if (!payment) throw httpError(404, 'Không tìm thấy giao dịch thanh toán.');
+      assertStaffFloor(staff, payment.floor);
       if (payment.status !== 'CHO_DOI_SOAT') {
         throw httpError(409, 'Giao dịch này đã được đối soát trước đó.');
       }
@@ -715,7 +1330,7 @@ class BillingService {
       const updatedInv = await InvoiceDB.updateStatus(
         payment.invoice_id,
         nextInvStatus,
-        { paid_at: approved },
+        { paid_at: approved, payment_method: payment.payment_method },
         client
       );
       return { payment, updatedPay, updatedInv };
@@ -729,20 +1344,171 @@ class BillingService {
       pg_ref_type: 'invoice',
       pg_ref_id: result.payment.invoice_id,
       before_state: { invoice_status: 'CHO_DOI_SOAT', payment_status: 'CHO_DOI_SOAT' },
-      after_state: { invoice_status: result.updatedInv.status, payment_status: result.updatedPay.status, amount: result.payment.amount },
-      media_keys: [result.payment.receipt_image_key],
-      note: note || (approved ? 'Đối soát hợp lệ, ghi nhận doanh thu' : 'Từ chối biên lai thanh toán'),
+      after_state: { invoice_status: result.updatedInv.status, payment_status: result.updatedPay.status, amount: result.payment.amount, payment_method: result.payment.payment_method },
+      media_keys: result.payment.receipt_image_key ? [result.payment.receipt_image_key] : [],
+      note: note || (approved ? 'Xác nhận đã nhận đủ tiền' : 'Chưa nhận được / từ chối thanh toán'),
     });
 
     await NotificationMongoDB.create({
       user_id: result.payment.tenant_id,
-      title: approved ? `Đã xác nhận thanh toán ${result.payment.invoice_code}` : `Biên lai ${result.payment.invoice_code} bị từ chối`,
-      message: note || (approved ? 'Cảm ơn bạn đã thanh toán đúng hạn.' : 'Vui lòng kiểm tra và nộp lại minh chứng hợp lệ.'),
+      title: approved ? `Đã xác nhận thu đủ ${result.payment.invoice_code}` : `Thanh toán ${result.payment.invoice_code} chưa hợp lệ`,
+      message: note || (approved ? 'Cảm ơn bạn đã thanh toán.' : 'Nhân viên chưa nhận đủ tiền, vui lòng kiểm tra lại.'),
       pg_ref_type: 'invoice',
       pg_ref_id: result.payment.invoice_id,
     });
 
     return result;
+  }
+
+  static async confirmDirectPayment({ staff, invoiceId, payment_method = 'CASH', paid_enough = true, note = '' }) {
+    const method = String(payment_method).toUpperCase() === 'ONLINE' ? 'ONLINE' : 'CASH';
+    const result = await withPgTransaction(async (client) => {
+      const invoice = await InvoiceDB.findById(invoiceId, client);
+      if (!invoice) throw httpError(404, 'Không tìm thấy hóa đơn.');
+      assertStaffFloor(staff, invoice.floor);
+      if (invoice.status === 'DA_THANH_TOAN') {
+        throw httpError(409, 'Hóa đơn này đã được thanh toán.');
+      }
+      if (invoice.status === 'DA_HUY') {
+        throw httpError(409, 'Hóa đơn này đã bị hủy.');
+      }
+
+      if (!paid_enough) {
+        // Đánh dấu chưa thu đủ và nhắc khách
+        await InvoiceDB.markReminded(invoice.id, client);
+        for (const p of (invoice.payments || []).filter((x) => x.status === 'CHO_DOI_SOAT')) {
+          await PaymentDB.reconcile(p.id, { status: 'TU_CHOI', reconciled_by: staff.id, reconcile_note: note || 'Chưa thu đủ tiền' }, client);
+        }
+        if (invoice.status === 'CHO_DOI_SOAT') {
+          await InvoiceDB.updateStatus(invoice.id, 'CHO_THANH_TOAN', {}, client);
+        }
+        return { invoice, paid_enough: false };
+      }
+
+      const pendingPays = (invoice.payments || []).filter((x) => x.status === 'CHO_DOI_SOAT');
+      if (pendingPays.length) {
+        for (const p of pendingPays) {
+          await PaymentDB.reconcile(p.id, { status: 'DA_XAC_NHAN', reconciled_by: staff.id, reconcile_note: note || `Xác nhận thu đủ (${method === 'CASH' ? 'Tiền mặt' : 'Chuyển khoản'})` }, client);
+        }
+      } else {
+        const pay = await PaymentDB.create(
+          {
+            invoice_id: invoice.id,
+            tenant_id: invoice.tenant_id,
+            amount: Number(invoice.total_amount),
+            payment_method: method,
+            transaction_ref: method === 'CASH' ? `TIEN_MAT-${Date.now().toString().slice(-6)}` : `CK_XAC_NHAN-${Date.now().toString().slice(-6)}`,
+            receipt_image_key: null,
+            status: 'CHO_DOI_SOAT',
+          },
+          client
+        );
+        await PaymentDB.reconcile(pay.id, { status: 'DA_XAC_NHAN', reconciled_by: staff.id, reconcile_note: note || `Nhân viên xác nhận đã thu đủ (${method === 'CASH' ? 'Tiền mặt' : 'Chuyển khoản'})` }, client);
+      }
+
+      const updatedInv = await InvoiceDB.updateStatus(invoice.id, 'DA_THANH_TOAN', { paid_at: true, payment_method: method }, client);
+      return { invoice, updatedInv, paid_enough: true, method };
+    });
+
+    try {
+      await AuditLogMongoDB.insertLog({
+        action: result.paid_enough ? 'PAYMENT_RECONCILED_APPROVED' : 'INVOICE_REMINDED',
+        actor_id: staff.id,
+        actor_role: staff.role,
+        actor_name: staff.full_name,
+        pg_ref_type: 'invoice',
+        pg_ref_id: result.invoice.id,
+        before_state: { status: result.invoice.status },
+        after_state: result.paid_enough ? { status: 'DA_THANH_TOAN', payment_method: method } : { status: 'CHO_THANH_TOAN' },
+        note: note || (result.paid_enough ? `Xác nhận đã thu đủ (${method === 'CASH' ? 'Tiền mặt' : 'Online'})` : 'Báo khách chưa thu đủ tiền'),
+      });
+      await NotificationMongoDB.create({
+        user_id: result.invoice.tenant_id,
+        title: result.paid_enough
+          ? `Đã thu đủ hóa đơn ${result.invoice.invoice_code}`
+          : `Chưa nhận đủ tiền hóa đơn ${result.invoice.invoice_code}`,
+        message: note || (result.paid_enough ? 'Cảm ơn bạn đã thanh toán.' : 'Vui lòng liên hệ nhân viên tầng để kiểm tra lại.'),
+        pg_ref_type: 'invoice',
+        pg_ref_id: result.invoice.id,
+      });
+    } catch (e) { console.error('Non-fatal MongoDB log error:', e.message); }
+    return result;
+  }
+
+  static async remindInvoice({ staff, invoiceId, message }) {
+    const invoice = await InvoiceDB.findById(invoiceId);
+    if (!invoice) throw httpError(404, 'Không tìm thấy hóa đơn.');
+    assertStaffFloor(staff, invoice.floor);
+    if (['DA_THANH_TOAN', 'DA_HUY'].includes(invoice.status)) {
+      throw httpError(409, 'Hóa đơn này đã hoàn tất hoặc đã hủy.');
+    }
+    const updated = await InvoiceDB.markReminded(invoice.id);
+    const noteText = String(message || '').trim()
+      || `Nhắc nhở đóng hóa đơn ${invoice.invoice_code} phòng ${invoice.room_code} (${Number(invoice.total_amount).toLocaleString('vi-VN')} đ).`;
+    await NotificationMongoDB.create({
+      user_id: invoice.tenant_id,
+      title: `Nhắc đóng tiền phòng ${invoice.room_code} kỳ ${invoice.billing_month}`,
+      message: noteText,
+      pg_ref_type: 'invoice',
+      pg_ref_id: invoice.id,
+    });
+    await AuditLogMongoDB.insertLog({
+      action: 'INVOICE_REMINDED',
+      actor_id: staff.id,
+      actor_role: staff.role,
+      actor_name: staff.full_name,
+      pg_ref_type: 'invoice',
+      pg_ref_id: invoice.id,
+      note: noteText,
+    });
+    return updated;
+  }
+
+  static async voidInvoice({ landlord, invoiceId, reason }) {
+    const cleanReason = String(reason || '').trim();
+    if (cleanReason.length < 5) {
+      throw httpError(400, 'Vui lòng nhập lý do hủy hóa đơn (tối thiểu 5 ký tự).');
+    }
+    const result = await withPgTransaction(async (client) => {
+      const invoice = await InvoiceDB.findById(invoiceId, client);
+      if (!invoice) throw httpError(404, 'Không tìm thấy hóa đơn.');
+      if (invoice.status === 'DA_THANH_TOAN') {
+        throw httpError(409, 'Không thể hủy hóa đơn đã thu tiền thành công.');
+      }
+      if (invoice.status === 'DA_HUY') {
+        throw httpError(409, 'Hóa đơn này đã được hủy trước đó.');
+      }
+      const voided = await InvoiceDB.voidInvoice(invoice.id, { void_reason: cleanReason, voided_by: landlord.id }, client);
+      for (const p of (invoice.payments || []).filter((x) => x.status === 'CHO_DOI_SOAT')) {
+        await PaymentDB.reconcile(p.id, { status: 'TU_CHOI', reconciled_by: landlord.id, reconcile_note: `Hóa đơn đã hủy: ${cleanReason}` }, client);
+      }
+      await MaintenanceTicketDB.unbillByInvoice(invoice.id, client);
+      return { invoice, voided };
+    });
+
+    try {
+      await AuditLogMongoDB.insertLog({
+        action: 'INVOICE_VOIDED',
+        actor_id: landlord.id,
+        actor_role: landlord.role,
+        actor_name: landlord.full_name,
+        pg_ref_type: 'invoice',
+        pg_ref_id: result.invoice.id,
+        before_state: { status: result.invoice.status, total_amount: result.invoice.total_amount },
+        after_state: { status: 'DA_HUY', void_reason: cleanReason },
+        note: `Hủy hóa đơn ${result.invoice.invoice_code}: ${cleanReason}`,
+      });
+      await NotificationMongoDB.create({
+        user_id: result.invoice.tenant_id,
+        title: `Hóa đơn ${result.invoice.invoice_code} đã được hủy`,
+        message: `Lý do: ${cleanReason}. Vui lòng theo dõi hóa đơn điều chỉnh mới.`,
+        pg_ref_type: 'invoice',
+        pg_ref_id: result.invoice.id,
+      });
+    } catch (e) {
+      console.error('Non-fatal MongoDB log error:', e.message);
+    }
+    return result.voided;
   }
 }
 
@@ -759,7 +1525,7 @@ class MaintenanceService {
     try {
       const result = await withPgTransaction(async (client) => {
         const cRes = await client.query(
-          `SELECT c.*, r.room_code FROM contracts c JOIN rooms r ON r.id = c.room_id
+          `SELECT c.*, r.room_code, r.floor FROM contracts c JOIN rooms r ON r.id = c.room_id
            WHERE c.tenant_id = $1 AND c.status IN ('ACTIVE','EXTEND_REQUESTED','CHECKOUT_REQUESTED')
            ORDER BY c.id DESC LIMIT 1`,
           [user.id]
@@ -782,7 +1548,8 @@ class MaintenanceService {
           },
           client
         );
-        return { ticket, contract };
+        const floorStaff = await UserDB.findStaffByFloor(contract.floor, client);
+        return { ticket, contract, floorStaff };
       });
 
       await TicketTimelineMongoDB.insertEvent({
@@ -811,8 +1578,9 @@ class MaintenanceService {
       });
 
       await NotificationMongoDB.create({
-        target_role: 'staff',
-        title: `Phiếu bảo trì mới ${result.ticket.ticket_code}`,
+        user_id: result.floorStaff ? result.floorStaff.id : null,
+        target_role: result.floorStaff ? null : 'landlord',
+        title: `Phiếu bảo trì mới ${result.ticket.ticket_code} (Tầng ${result.contract.floor})`,
         message: `Phòng ${result.contract.room_code}: ${title.trim()}`,
         pg_ref_type: 'maintenance_ticket',
         pg_ref_id: result.ticket.id,
@@ -831,6 +1599,7 @@ class MaintenanceService {
     }
     const ticket = await MaintenanceTicketDB.findById(ticketId);
     if (!ticket) throw httpError(404, 'Không tìm thấy phiếu bảo trì.');
+    assertStaffFloor(actor, ticket.floor);
     const updated = await MaintenanceTicketDB.assign(ticket.id, {
       assigned_staff_id: actor.id,
       technician_id: tech.id,
@@ -994,12 +1763,13 @@ class MaintenanceService {
     const uploadedKey = await MinIOStorage.putUploadFile(env.PRIVATE_BUCKET, 'maintenance/done', file);
     try {
       const updated = await MaintenanceTicketDB.complete(ticket.id, { completion_photo_key: uploadedKey });
+      const floorStaff = await UserDB.findStaffByFloor(ticket.floor);
       await TicketTimelineMongoDB.insertEvent({
         pg_ref_id: ticket.id,
         ticket_code: ticket.ticket_code,
         room_code: ticket.room_code,
-        event_type: 'COMPLETED_WAITING_CONFIRM',
-        summary: 'KTV hoàn thành sửa chữa, chờ khách nghiệm thu',
+        event_type: 'COMPLETED_WAITING_STAFF_APPROVAL',
+        summary: 'KTV hoàn thành sửa chữa, chờ nhân viên tầng duyệt',
         note: note || '',
         media_keys: [uploadedKey],
         actor_id: user.id,
@@ -1014,15 +1784,78 @@ class MaintenanceService {
         pg_ref_type: 'maintenance_ticket',
         pg_ref_id: ticket.id,
         before_state: { status: ticket.status },
-        after_state: { status: 'CHO_KHACH_XAC_NHAN' },
+        after_state: { status: 'CHO_NHAN_VIEN_DUYET' },
         media_keys: [uploadedKey],
         note: note || '',
+      });
+      await NotificationMongoDB.create({
+        user_id: floorStaff ? floorStaff.id : null,
+        target_role: floorStaff ? null : 'landlord',
+        title: `Chờ duyệt sửa chữa xong ${ticket.ticket_code}`,
+        message: `Phòng ${ticket.room_code}: KTV ${user.full_name} đã tải ảnh hoàn thành.`,
+        pg_ref_type: 'maintenance_ticket',
+        pg_ref_id: ticket.id,
       });
       return updated;
     } catch (err) {
       await MinIOStorage.removeObject(uploadedKey);
       throw err;
     }
+  }
+
+  static async staffApproveCompletion({ staff, ticketId, approved, note }) {
+    const ticket = await MaintenanceTicketDB.findById(ticketId);
+    if (!ticket) throw httpError(404, 'Không tìm thấy phiếu bảo trì.');
+    assertStaffFloor(staff, ticket.floor);
+    if (ticket.status !== 'CHO_NHAN_VIEN_DUYET') {
+      throw httpError(409, 'Phiếu này chưa ở trạng thái chờ nhân viên duyệt.');
+    }
+    const updated = await MaintenanceTicketDB.staffApproveCompletion(ticket.id, {
+      approved: Boolean(approved),
+      staffId: staff.id,
+      note,
+    });
+    await TicketTimelineMongoDB.insertEvent({
+      pg_ref_id: ticket.id,
+      ticket_code: ticket.ticket_code,
+      room_code: ticket.room_code,
+      event_type: approved ? 'STAFF_APPROVED_COMPLETION' : 'STAFF_REJECTED_COMPLETION',
+      summary: approved ? 'Nhân viên tầng đã duyệt hoàn thành sửa chữa' : 'Nhân viên yêu cầu kỹ thuật viên sửa lại',
+      note: note || '',
+      actor_id: staff.id,
+      actor_name: staff.full_name,
+      actor_role: staff.role,
+    });
+    await AuditLogMongoDB.insertLog({
+      action: approved ? 'TICKET_STAFF_APPROVED' : 'TICKET_STAFF_REJECTED',
+      actor_id: staff.id,
+      actor_role: staff.role,
+      actor_name: staff.full_name,
+      pg_ref_type: 'maintenance_ticket',
+      pg_ref_id: ticket.id,
+      before_state: { status: 'CHO_NHAN_VIEN_DUYET' },
+      after_state: { status: updated.status },
+      note: note || '',
+    });
+    if (ticket.technician_id) {
+      await NotificationMongoDB.create({
+        user_id: ticket.technician_id,
+        title: approved ? `Đã duyệt phiếu ${ticket.ticket_code}` : `Yêu cầu sửa lại ${ticket.ticket_code}`,
+        message: note || (approved ? 'Công việc đã hoàn tất đạt yêu cầu.' : 'Vui lòng kiểm tra và xử lý lại.'),
+        pg_ref_type: 'maintenance_ticket',
+        pg_ref_id: ticket.id,
+      });
+    }
+    if (approved) {
+      await NotificationMongoDB.create({
+        user_id: ticket.tenant_id,
+        title: `Đã sửa xong sự cố ${ticket.ticket_code}`,
+        message: `Nhân viên tầng đã nghiệm thu đạt yêu cầu phòng ${ticket.room_code}.`,
+        pg_ref_type: 'maintenance_ticket',
+        pg_ref_id: ticket.id,
+      });
+    }
+    return updated;
   }
 
   static async tenantConfirm({ user, ticketId, note }) {
@@ -1062,9 +1895,88 @@ class MaintenanceService {
 }
 
 class DashboardService {
+  static async getTodoSummary(user) {
+    const items = [];
+    const badges = {
+      MHDashboardVaTraCuu: 0,
+      MHCanLamHomNay: 0,
+      MHXuLyYeuCauKhach: 0,
+      MHLapHopDong: 0,
+      MHThanhLyTraPhong: 0,
+      MHDoiSoatThuNgan: 0,
+      MHDieuPhoiBaoTri: 0,
+      MHDuyetChiPhiBaoTri: 0,
+      MHXuLyKyThuat: 0,
+      MHCongViecVanHanh: 0,
+    };
+
+    if (user.role === 'landlord') {
+      const [bkRes, ctRes, qtRes] = await Promise.all([
+        pgPool.query(`SELECT COUNT(*)::int AS cnt FROM bookings WHERE status = 'CHO_CHU_DONG_DAU'`),
+        pgPool.query(`SELECT COUNT(*)::int AS cnt FROM contracts WHERE status IN ('EXTEND_REQUESTED', 'CHECKOUT_REQUESTED', 'CHECKOUT_PENDING_APPROVAL')`),
+        pgPool.query(`SELECT COUNT(*)::int AS cnt FROM maintenance_tickets WHERE status = 'CHO_DUYET_CHI_PHI'`),
+      ]);
+      const stampCnt = bkRes.rows[0].cnt;
+      const ctCnt = ctRes.rows[0].cnt;
+      const quoteCnt = qtRes.rows[0].cnt;
+      badges.MHLapHopDong = stampCnt;
+      badges.MHThanhLyTraPhong = ctCnt;
+      badges.MHDuyetChiPhiBaoTri = quoteCnt;
+      badges.MHDashboardVaTraCuu = stampCnt + ctCnt + quoteCnt;
+
+      if (stampCnt > 0) items.push({ level: 'urgent', count: `${stampCnt} hồ sơ`, title: 'Hồ sơ chờ đóng dấu hợp đồng', desc: 'Khách đã xem phòng và điền đủ thông tin.', btn: 'Đóng dấu ngay', view: 'MHLapHopDong' });
+      if (ctCnt > 0) items.push({ level: 'warn', count: `${ctCnt} hợp đồng`, title: 'Yêu cầu gia hạn / trả phòng', desc: 'Cần Chủ trọ phê duyệt hợp đồng.', btn: 'Xem ngay', view: 'MHThanhLyTraPhong' });
+      if (quoteCnt > 0) items.push({ level: 'warn', count: `${quoteCnt} báo giá`, title: 'Báo giá vật tư chờ duyệt', desc: 'Kỹ thuật viên đang chờ duyệt chi phí.', btn: 'Duyệt chi phí', view: 'MHDuyetChiPhiBaoTri' });
+    } else if (user.role === 'staff') {
+      const fl = user.managed_floor ? Number(user.managed_floor) : -1;
+      const [bkRes, clnRes, invRes, tkNewRes, tkAppRes, taskRes] = await Promise.all([
+        pgPool.query(`SELECT COUNT(*)::int AS cnt FROM bookings b JOIN rooms r ON r.id = b.room_id WHERE r.floor = $1 AND b.status = 'CHO_DUYET'`, [fl]),
+        pgPool.query(`SELECT COUNT(*)::int AS cnt FROM rooms WHERE floor = $1 AND status = 'DANG_CHUAN_BI'`, [fl]),
+        pgPool.query(`SELECT COUNT(*)::int AS cnt FROM invoices i JOIN rooms r ON r.id = i.room_id WHERE r.floor = $1 AND i.status IN ('CHO_DOI_SOAT', 'QUA_HAN', 'CHO_THANH_TOAN')`, [fl]),
+        pgPool.query(`SELECT COUNT(*)::int AS cnt FROM maintenance_tickets t JOIN rooms r ON r.id = t.room_id WHERE r.floor = $1 AND t.status = 'MOI_TAO'`, [fl]),
+        pgPool.query(`SELECT COUNT(*)::int AS cnt FROM maintenance_tickets t JOIN rooms r ON r.id = t.room_id WHERE r.floor = $1 AND t.status = 'CHO_NHAN_VIEN_DUYET'`, [fl]),
+        pgPool.query(`SELECT COUNT(*)::int AS cnt FROM staff_tasks WHERE assigned_to = $1 AND status <> 'HOAN_THANH'`, [user.id]),
+      ]);
+      const bkCnt = bkRes.rows[0].cnt;
+      const clnCnt = clnRes.rows[0].cnt;
+      const invCnt = invRes.rows[0].cnt;
+      const tkNew = tkNewRes.rows[0].cnt;
+      const tkApp = tkAppRes.rows[0].cnt;
+      const taskCnt = taskRes.rows[0].cnt;
+
+      badges.MHXuLyYeuCauKhach = bkCnt + clnCnt;
+      badges.MHDoiSoatThuNgan = invCnt;
+      badges.MHDieuPhoiBaoTri = tkNew + tkApp;
+      badges.MHCongViecVanHanh = taskCnt;
+      badges.MHCanLamHomNay = bkCnt + clnCnt + invCnt + tkNew + tkApp + taskCnt;
+
+      if (bkCnt > 0) items.push({ level: 'info', count: `${bkCnt} khách`, title: `Dẫn khách xem phòng Tầng ${fl}`, desc: 'Cập nhật kết quả sau khi dẫn khách đi xem.', btn: 'Xử lý ngay', view: 'MHXuLyYeuCauKhach' });
+      if (clnCnt > 0) items.push({ level: 'warn', count: `${clnCnt} phòng`, title: `Phòng cần dọn vệ sinh Tầng ${fl}`, desc: 'Chụp ảnh & xác nhận đã dọn sạch.', btn: 'Cập nhật dọn', view: 'MHXuLyYeuCauKhach' });
+      if (invCnt > 0) items.push({ level: 'urgent', count: `${invCnt} hóa đơn`, title: `Thu tiền & nhắc nợ Tầng ${fl}`, desc: 'Xác nhận chuyển khoản/tiền mặt hoặc gửi nhắc.', btn: 'Thu tiền', view: 'MHDoiSoatThuNgan' });
+      if (tkNew > 0) items.push({ level: 'warn', count: `${tkNew} sự cố`, title: `Điều phối thợ sửa Tầng ${fl}`, desc: 'Phân công kỹ thuật viên cho sự cố mới.', btn: 'Giao thợ', view: 'MHDieuPhoiBaoTri' });
+      if (tkApp > 0) items.push({ level: 'info', count: `${tkApp} phiếu`, title: `Duyệt sửa chữa xong Tầng ${fl}`, desc: 'Kiểm tra ảnh nghiệm thu của kỹ thuật viên.', btn: 'Duyệt ngay', view: 'MHDieuPhoiBaoTri' });
+      if (taskCnt > 0) items.push({ level: 'info', count: `${taskCnt} việc`, title: 'Công việc Chủ trọ giao', desc: 'Cập nhật tiến độ công việc được giao.', btn: 'Xem việc', view: 'MHCongViecVanHanh' });
+    } else if (user.role === 'technician') {
+      const tkRes = await pgPool.query(
+        `SELECT COUNT(*)::int AS cnt FROM maintenance_tickets WHERE technician_id = $1 AND status IN ('DA_PHAN_CONG', 'DANG_XU_LY')`,
+        [user.id]
+      );
+      const cnt = tkRes.rows[0].cnt;
+      badges.MHXuLyKyThuat = cnt;
+      badges.MHCanLamHomNay = cnt;
+      if (cnt > 0) items.push({ level: 'info', count: `${cnt} phiếu`, title: 'Sự cố cần sửa chữa', desc: 'Khảo sát, báo giá hoặc tải ảnh hoàn thành.', btn: 'Mở danh sách', view: 'MHXuLyKyThuat' });
+    }
+
+    return {
+      total_count: items.length ? (user.role === 'landlord' ? badges.MHDashboardVaTraCuu : badges.MHCanLamHomNay) : 0,
+      items,
+      nav_badges: badges,
+    };
+  }
+
   static async getSummary(user) {
     const isLandlord = user.role === 'landlord';
-    const [rooms, overdueRooms, invStats, costStats, openTickets, recentAudits] = await Promise.all([
+    const [rooms, overdueRooms, invStats, costStats, salaryStats, openTickets, recentAudits] = await Promise.all([
       RoomDB.listAll(),
       RoomDB.getOverduePreparing(48),
       pgPool.query(`
@@ -1080,6 +1992,7 @@ class DashboardService {
         FROM maintenance_tickets
         WHERE status = 'HOAN_THANH' AND cost_bearer = 'landlord'
       `),
+      pgPool.query(`SELECT COALESCE(SUM(net_salary), 0) AS salary_paid FROM staff_salaries WHERE status = 'DA_TRA'`),
       pgPool.query(`SELECT COUNT(*) AS open_count FROM maintenance_tickets WHERE status NOT IN ('HOAN_THANH','TU_CHOI')`),
       AuditLogMongoDB.queryLogs({ limit: 15 }),
     ]);
@@ -1091,6 +2004,7 @@ class DashboardService {
     const preparingRooms = rooms.filter((r) => r.status === 'DANG_CHUAN_BI').length;
     const revenue = Number(invStats.rows[0].revenue || 0);
     const expense = Number(costStats.rows[0].landlord_maintenance_cost || 0);
+    const salaryExpense = Number(salaryStats.rows[0].salary_paid || 0);
 
     return {
       role_scope: isLandlord ? 'FULL_LANDLORD' : 'LIMITED_STAFF',
@@ -1102,12 +2016,12 @@ class DashboardService {
         preparing: preparingRooms,
         occupancy_rate: totalRooms ? Math.round((rentedRooms / totalRooms) * 100) : 0,
       },
-      // Staff bị ẩn lợi nhuận ròng & tổng chi phí chủ trọ
       financials: isLandlord
         ? {
             revenue,
             expense,
-            net_profit: revenue - expense,
+            salary_expense: salaryExpense,
+            net_profit: revenue - expense - salaryExpense,
             overdue_debt: Number(invStats.rows[0].overdue_debt || 0),
             pending_revenue: Number(invStats.rows[0].pending_revenue || 0),
             overdue_count: Number(invStats.rows[0].overdue_count || 0),
@@ -1174,7 +2088,7 @@ class DashboardService {
           entity_id: String(inv.id),
           code: inv.invoice_code,
           room_code: inv.room_code,
-          summary: `Hóa đơn kỳ ${inv.billing_month} (${inv.status}) - ${Number(inv.total_amount).toLocaleString('vi-VN')} đ`,
+          summary: `Hóa đơn kỳ ${inv.billing_month} (${INVOICE_STATUS_VI[inv.status] || inv.status}) - ${Number(inv.total_amount).toLocaleString('vi-VN')} đ`,
           note: inv.tenant_name,
           materials: [],
           created_at: inv.created_at,
@@ -1257,6 +2171,7 @@ class DashboardService {
 
 module.exports = {
   httpError,
+  assertStaffFloor,
   AuthService,
   BookingService,
   ContractService,

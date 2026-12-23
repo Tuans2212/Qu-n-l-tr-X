@@ -114,7 +114,7 @@ Views.MHDieuPhoiBaoTri = async function (container) {
       ['DA_PHAN_CONG', 'Đã giao thợ'],
       ['CHO_DUYET_CHI_PHI', 'Chờ duyệt giá'],
       ['DANG_XU_LY', 'Đang sửa'],
-      ['CHO_KHACH_XAC_NHAN', 'Chờ khách kiểm tra'],
+      ['CHO_NHAN_VIEN_DUYET', 'Chờ NV duyệt'],
       ['HOAN_THANH', 'Xong'],
     ];
 
@@ -122,8 +122,8 @@ Views.MHDieuPhoiBaoTri = async function (container) {
       ? [
           { key: 'MOI_TAO', title: 'Mới báo' },
           { key: 'DA_PHAN_CONG', title: 'Đã giao thợ' },
-          { key: 'CHO_DUYET_CHI_PHI', title: 'Chờ duyệt giá' },
-          { key: 'DONE_GROUP', title: 'Đang sửa / Đã xong', match: ['DANG_XU_LY', 'CHO_KHACH_XAC_NHAN', 'HOAN_THANH'] },
+          { key: 'IN_PROGRESS', title: 'Đang sửa / Chờ giá', match: ['CHO_DUYET_CHI_PHI', 'DANG_XU_LY'] },
+          { key: 'STAFF_REVIEW', title: 'Chờ NV duyệt / Xong', match: ['CHO_NHAN_VIEN_DUYET', 'CHO_KHACH_XAC_NHAN', 'HOAN_THANH'] },
         ]
       : [{ key: st, title: UI.statusText(st) }];
 
@@ -151,22 +151,14 @@ Views.MHDieuPhoiBaoTri = async function (container) {
             ${statuses.map(([k, label]) => `<option value="${k}" ${st === k ? 'selected' : ''}>${esc(label)}</option>`).join('')}
           </select>
         </div>
-        <div class="form-grid mt-12" style="grid-template-columns:1fr 1fr;">
-          <div class="form-row">
-            <label for="cbbKyThuatVien">Thợ mặc định khi bấm nút giao nhanh</label>
-            <select id="cbbKyThuatVien">
-              ${data.technicians.map((tech) => `<option value="${tech.id}">${esc(tech.full_name)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-row">
-            <label for="txtGhiChuDieuPhoi">Lời nhắn cho thợ</label>
-            <input id="txtGhiChuDieuPhoi" type="text" placeholder="Ví dụ: Liên hệ khách trước khi lên phòng" />
-          </div>
+        <div class="form-row mt-12">
+          <label for="txtGhiChuDieuPhoi">Lời nhắn cho thợ (áp dụng khi giao việc)</label>
+          <input id="txtGhiChuDieuPhoi" type="text" placeholder="Ví dụ: Liên hệ khách trước khi lên phòng" />
         </div>
       </div>
 
       <div class="dispatch-layout">
-        <div class="kanban-board" id="dgvPhieuBaoTri" style="grid-template-columns:repeat(${Math.min(4, groups.length)}, minmax(240px, 1fr));">
+        <div class="kanban-board" id="dgvPhieuBaoTri" style="grid-template-columns:repeat(${Math.min(4, groups.length)}, minmax(0, 1fr));">
           ${groups.map((grp) => {
             const list = data.tickets.filter((t) => grp.match ? grp.match.includes(t.status) : t.status === grp.key);
             return `
@@ -188,8 +180,15 @@ Views.MHDieuPhoiBaoTri = async function (container) {
                       <div class="task-desc">${esc(t.description)}</div>
                       <div class="muted-sm">Thợ: <b>${esc(t.technician_name || 'Chưa giao thợ')}</b></div>
                       <div class="flex-row">${badge(t.status)}</div>
+                      ${t.completion_photo_url ? `<img src="${esc(t.completion_photo_url)}" alt="Ảnh sau sửa" style="width:100%;height:110px;object-fit:cover;border-radius:10px;cursor:pointer;" data-lb="${esc(t.completion_photo_url)}" data-cap="Ảnh sau sửa chữa" />` : ''}
                       ${canAssign ? `
                         <button type="button" class="btn btn-primary btn-block" data-pick-tech="${t.id}">${UI.icon('users')}<span>Chọn thợ</span></button>
+                      ` : ''}
+                      ${t.status === 'CHO_NHAN_VIEN_DUYET' ? `
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                          <button type="button" class="btn btn-success" data-staff-app="${t.id}" data-ok="1">Duyệt xong</button>
+                          <button type="button" class="btn btn-danger" data-staff-app="${t.id}" data-ok="0">Sửa lại</button>
+                        </div>
                       ` : ''}
                     </div>
                   `;
@@ -245,6 +244,18 @@ Views.MHDieuPhoiBaoTri = async function (container) {
         if (!draggedTicketId) return;
         e.preventDefault();
         await assignTicket(draggedTicketId, box.dataset.dropTech, box.dataset.techName);
+      });
+    });
+
+    container.querySelectorAll('[data-staff-app]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const approved = btn.dataset.ok === '1';
+        const note = container.querySelector('#txtGhiChuDieuPhoi')?.value || (approved ? 'Đã kiểm tra sửa chữa đạt chuẩn' : 'Chưa đạt, đề nghị kiểm tra sửa lại');
+        try {
+          const res = await API.post(`/api/maintenance/tickets/${btn.dataset.staffApp}/staff-approve`, { approved, note });
+          UI.toast(res.message, 'ok');
+          await load();
+        } catch (err) { UI.toast(UI.errorText(err), 'err'); }
       });
     });
 

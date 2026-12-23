@@ -13,7 +13,7 @@ import re
 import shutil
 import pymupdf
 
-BASE = "/Users/zitdumb/Downloads/OneDrive_1_10-18-2026/QuanLyPhongTroX_PTTKHDT_2026"
+BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PDF_PATH = os.path.join(BASE, "BaoCao_PTTKHDT_QuanLyPhongTroX.pdf")
 OUT_TXT = os.path.join(BASE, "scripts/extracted_pdf_v5.txt")
 PREVIEW_DIR = os.path.join(BASE, "report_assets/pdf_preview_v5")
@@ -156,6 +156,7 @@ for label, needle, start in [
     ("UI10", "3.3.10.", 45),
     ("UI11", "3.3.11.", 45),
     ("UI13", "3.3.13.", 45),
+    ("UI13c", "MHLuongNhanVien", 45),
     ("UI15", "3.3.15.", 45),
     ("Hinh3.18", "Hình 3.18:", 55),
     ("UC02Seq", "Hình 3.22:", 60),
@@ -168,6 +169,7 @@ for label, needle, start in [
     ("Hinh4.1", "Hình 4.1:", 90),
     ("Hinh4.3", "Hình 4.3:", 90),
     ("Hinh4.5", "Hình 4.5:", 90),
+    ("Seed", "Bảng 4.3:", 90),
     ("Refs", "TÀI LIỆU THAM KHẢO", 90),
 ]:
     p = find_page_exact(needle, start)

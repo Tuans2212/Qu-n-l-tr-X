@@ -1,11 +1,13 @@
 import os
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = "/Users/zitdumb/Downloads/OneDrive_1_10-18-2026/QuanLyPhongTroX_PTTKHDT_2026/backend/seed_assets"
+OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "backend", "seed_assets"))
 os.makedirs(OUT, exist_ok=True)
 
 def load_font(size, bold=False):
     candidates = [
+        "C:/Windows/Fonts/arialbd.ttf" if bold else "C:/Windows/Fonts/arial.ttf",
+        "C:/Windows/Fonts/segoeuib.ttf" if bold else "C:/Windows/Fonts/segoeui.ttf",
         "/System/Library/Fonts/Supplemental/Arial Bold.ttf" if bold else "/System/Library/Fonts/Supplemental/Arial.ttf",
         "/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf" if bold else "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
         "/System/Library/Fonts/Helvetica.ttc",
@@ -19,36 +21,80 @@ def load_font(size, bold=False):
     return ImageFont.load_default()
 
 def draw_room_image(filename, code, title, spec, price, palette):
+    """Draw a clean, minimal architectural room illustration with NO overlaid text/prices."""
     w, h = 900, 560
-    img = Image.new("RGB", (w, h), palette[0])
+    img = Image.new("RGB", (w, h), palette[1])
     d = ImageDraw.Draw(img)
-    # Gradient-like wall bands & window illustration
-    d.rectangle([0, 0, w, 340], fill=palette[1])
-    d.rectangle([0, 340, w, h], fill=palette[2])
-    # Window with sky
-    d.rounded_rectangle([540, 60, 820, 260], radius=12, fill="#dbeafe", outline="#ffffff", width=8)
-    d.line([680, 60, 680, 260], fill="#ffffff", width=6)
-    d.line([540, 160, 820, 160], fill="#ffffff", width=6)
-    # Bed silhouette
-    d.rounded_rectangle([520, 300, 820, 420], radius=14, fill="#f8fafc", outline="#94a3b8", width=3)
-    d.rounded_rectangle([535, 290, 625, 325], radius=10, fill="#93c5fd")
-    d.rounded_rectangle([635, 290, 725, 325], radius=10, fill="#bfdbfe")
-    d.rectangle([520, 355, 820, 420], fill=palette[3])
-    # Desk & lamp
-    d.rectangle([60, 345, 250, 360], fill="#78350f")
-    d.rectangle([75, 360, 90, 445], fill="#451a03")
-    d.rectangle([220, 360, 235, 445], fill="#451a03")
-    # Badge
-    d.rounded_rectangle([40, 38, 220, 96], radius=10, fill="#0f172a")
-    d.text((62, 50), code, font=load_font(34, True), fill="#ffffff")
-    # Card overlay
-    d.rounded_rectangle([40, 125, 495, 305], radius=14, fill=(255, 255, 255))
-    d.text((64, 148), title, font=load_font(26, True), fill="#0f172a")
-    d.text((64, 195), spec, font=load_font(20, False), fill="#475569")
-    d.text((64, 240), price, font=load_font(30, True), fill="#1d4ed8")
-    # Footer bar
-    d.rectangle([0, 495, w, h], fill="#0f172a")
-    d.text((40, 513), "HỆ THỐNG QUẢN LÝ PHÒNG TRỌ X  •  ẢNH CÔNG KHAI (MinIO bucket: public-rooms)", font=load_font(17, False), fill="#e2e8f0")
+
+    wall_top = palette[1]
+    floor_col = "#e5e0d8"
+    accent = palette[3]
+
+    # Back wall and subtle wainscoting
+    d.rectangle([0, 0, w, 355], fill=wall_top)
+    d.rectangle([0, 345, w, 360], fill="#d6d3d1")
+    # Floor with wood plank lines
+    d.rectangle([0, 360, w, h], fill=floor_col)
+    for y in [398, 440, 486, 530]:
+        d.line([0, y, w, y], fill="#d4cdc2", width=2)
+
+    # Large sunlit window on the right
+    d.rounded_rectangle([530, 56, 828, 286], radius=14, fill="#bae6fd", outline="#ffffff", width=10)
+    # Soft clouds / sky horizon
+    d.ellipse([560, 120, 670, 168], fill="#e0f2fe")
+    d.ellipse([615, 108, 725, 160], fill="#e0f2fe")
+    d.rectangle([535, 215, 823, 281], fill="#dbeafe")
+    # Window panes & curtains
+    d.line([679, 60, 679, 282], fill="#ffffff", width=8)
+    d.line([535, 172, 823, 172], fill="#ffffff", width=6)
+    d.rounded_rectangle([504, 48, 542, 336], radius=8, fill="#f1f5f9", outline="#cbd5e1", width=2)
+    d.rounded_rectangle([816, 48, 854, 336], radius=8, fill="#f1f5f9", outline="#cbd5e1", width=2)
+
+    # Sunlight polygon cast on floor
+    d.polygon([(530, 360), (828, 360), (770, 505), (430, 505)], fill="#efeae0")
+
+    # Minimal framed artwork on left wall
+    d.rounded_rectangle([120, 96, 300, 232], radius=8, fill="#ffffff", outline="#94a3b8", width=4)
+    d.rectangle([136, 112, 284, 216], fill="#f1f5f9")
+    d.ellipse([162, 134, 206, 178], fill=accent)
+    d.polygon([(140, 214), (210, 160), (266, 214)], fill="#cbd5e1")
+    d.polygon([(195, 214), (245, 172), (284, 214)], fill="#94a3b8")
+
+    # Area rug
+    d.rounded_rectangle([110, 412, 780, 520], radius=16, fill="#f8fafc", outline="#cbd5e1", width=2)
+
+    # Platform bed (center-right)
+    d.rounded_rectangle([392, 272, 766, 424], radius=14, fill="#78350f")  # headboard/frame
+    d.rounded_rectangle([404, 284, 754, 408], radius=12, fill="#ffffff", outline="#cbd5e1", width=2)  # mattress
+    # Pillows
+    d.rounded_rectangle([422, 294, 560, 340], radius=12, fill="#e2e8f0", outline="#cbd5e1", width=2)
+    d.rounded_rectangle([588, 294, 728, 340], radius=12, fill="#e2e8f0", outline="#cbd5e1", width=2)
+    # Blanket in accent color
+    d.rounded_rectangle([404, 344, 754, 426], radius=12, fill=accent)
+    d.rectangle([404, 344, 754, 362], fill="#f8fafc")
+    # Bed legs
+    d.rectangle([414, 424, 434, 456], fill="#451a03")
+    d.rectangle([724, 424, 744, 456], fill="#451a03")
+
+    # Wooden desk + chair on left
+    d.rounded_rectangle([62, 314, 268, 332], radius=4, fill="#92400e")
+    d.rectangle([76, 332, 92, 432], fill="#78350f")
+    d.rectangle([238, 332, 254, 432], fill="#78350f")
+    # Desk lamp
+    d.rectangle([104, 304, 144, 314], fill="#334155")
+    d.line([124, 304, 118, 258], fill="#334155", width=5)
+    d.polygon([(98, 260), (144, 260), (134, 232), (108, 232)], fill="#fbbf24")
+    # Small potted plant
+    d.polygon([(202, 314), (234, 314), (228, 286), (208, 286)], fill="#c2410c")
+    d.ellipse([194, 256, 224, 292], fill="#15803d")
+    d.ellipse([212, 250, 244, 288], fill="#16a34a")
+    d.ellipse([204, 238, 232, 272], fill="#22c55e")
+
+    # Ceiling pendant light
+    d.line([450, 0, 450, 62], fill="#475569", width=3)
+    d.polygon([(412, 92), (488, 92), (464, 58), (436, 58)], fill="#f8fafc", outline="#94a3b8", width=2)
+    d.ellipse([438, 86, 462, 102], fill="#fef08a")
+
     img.save(os.path.join(OUT, filename))
 
 def draw_evidence_card(filename, badge_text, accent, title, lines, footer):

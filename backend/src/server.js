@@ -5,6 +5,8 @@ const env = require('./config/env');
 const { pgPool, connectMongo, ensureMinioBuckets } = require('./config/databases');
 const apiRouter = require('./routes/api');
 const { seedIfNeeded } = require('./seed/seedData');
+const { InvoiceDB } = require('./repositories/PgRepositories');
+const { BookingService } = require('./services/DomainServices');
 
 const app = express();
 app.use(cors());
@@ -49,9 +51,26 @@ async function waitForDeps(maxRetries = 20) {
   throw new Error('Could not connect to backing services.');
 }
 
+async function runPeriodicMaintenance() {
+  try {
+    const overdue = await InvoiceDB.markOverdue();
+    if (overdue.length) console.log(`[Scheduler] Marked ${overdue.length} invoice(s) as QUA_HAN.`);
+  } catch (err) {
+    console.error('[Scheduler] markOverdue error:', err.message);
+  }
+  try {
+    const expired = await BookingService.expireStaleBookings();
+    if (expired.length) console.log(`[Scheduler] Auto-expired ${expired.length} stale booking(s).`);
+  } catch (err) {
+    console.error('[Scheduler] expireStaleBookings error:', err.message);
+  }
+}
+
 async function start() {
   await waitForDeps();
   await seedIfNeeded();
+  await runPeriodicMaintenance();
+  setInterval(runPeriodicMaintenance, 15 * 60 * 1000).unref();
   app.listen(env.PORT, '0.0.0.0', () => {
     console.log(`[Server] Quan Ly Phong Tro X listening at http://localhost:${env.PORT}`);
   });

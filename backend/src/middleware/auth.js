@@ -31,7 +31,7 @@ async function requireAuth(req, res, next) {
 
     const payload = jwt.verify(token, env.JWT_SECRET);
     const { rows } = await pgPool.query(
-      'SELECT id, username, full_name, phone, email, cccd, role, is_active FROM users WHERE id = $1',
+      'SELECT id, username, full_name, phone, email, cccd, role, managed_floor, base_salary, is_active FROM users WHERE id = $1 AND is_deleted = FALSE',
       [payload.sub]
     );
     if (!rows.length || !rows[0].is_active) {

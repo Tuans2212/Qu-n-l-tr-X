@@ -13,7 +13,8 @@ const API = {
     if (options.body && !(options.body instanceof FormData) && !headers['Content-Type']) {
       headers['Content-Type'] = 'application/json';
     }
-    const res = await fetch(path, { ...options, headers });
+    const method = (options.method || 'GET').toUpperCase();
+    const res = await fetch(path, { ...options, headers, cache: 'no-store' });
     let data = {};
     const ct = res.headers.get('content-type') || '';
     if (ct.includes('application/json')) {
@@ -27,6 +28,9 @@ const API = {
       err.data = data;
       throw err;
     }
+    if (method !== 'GET' && !path.startsWith('/api/auth/') && window.App && App.refreshNavBadges) {
+      setTimeout(() => App.refreshNavBadges(), 50);
+    }
     return data;
   },
   get(path) { return API.request(path); },
@@ -38,6 +42,9 @@ const API = {
   },
   patch(path, body) {
     return API.request(path, { method: 'PATCH', body: body instanceof FormData ? body : JSON.stringify(body) });
+  },
+  delete(path) {
+    return API.request(path, { method: 'DELETE' });
   },
 };
 

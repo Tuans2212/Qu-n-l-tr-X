@@ -1,40 +1,49 @@
 // Điều hướng màn hình, phân quyền menu, cỡ chữ và cửa sổ hồ sơ chi tiết
 
 const VIEW_META = {
-  MHDatGiuCho: { label: 'Xem phòng trống', icon: 'home', title: 'Xem phòng trống', desc: 'Chọn phòng phù hợp và đặt lịch xem phòng', group: 'Công khai', roles: ['guest'] },
-  MHDangNhap: { label: 'Đăng nhập', icon: 'lock', title: 'Đăng nhập', desc: 'Nhập tài khoản để vào phần quản lý của bạn', group: 'Tài khoản', roles: ['guest', 'tenant', 'staff', 'technician', 'landlord'] },
-  MHLapHopDong: { label: 'Lập hợp đồng', icon: 'contract', title: 'Lập hợp đồng mới', desc: 'Duyệt giữ chỗ và làm thủ tục nhận phòng', group: 'Hợp đồng & Khách', roles: ['staff', 'landlord'] },
+  MHDatGiuCho: { label: 'Xem phòng trống', icon: 'home', title: 'Xem phòng trống', desc: 'Chọn phòng phù hợp và đặt lịch xem phòng', group: 'Công khai', roles: ['guest', 'tenant'] },
+  MHDangNhap: { label: 'Đăng nhập', icon: 'lock', title: 'Đăng nhập', desc: 'Nhập tài khoản để vào phần quản lý của bạn', group: 'Tài khoản', roles: ['guest'] },
+  MHDangKy: { label: 'Đăng ký', icon: 'users', title: 'Đăng ký tài khoản', desc: 'Tạo tài khoản người thuê (1 SĐT / 1 tài khoản)', group: 'Tài khoản', roles: ['guest'] },
+  MHCanLamHomNay: { label: 'Cần làm hôm nay', icon: 'check', title: 'Việc cần làm hôm nay', desc: 'Hoàn thành xong mục nào sẽ tự động tắt khỏi danh sách', group: 'Tổng quan', roles: ['staff', 'technician'] },
+  MHXuLyYeuCauKhach: { label: 'Dẫn xem & Dọn phòng', icon: 'users', title: 'Dẫn xem, dọn phòng & lương', desc: 'Xử lý khách hẹn xem, xác nhận phòng sạch tầng mình', group: 'Tầng phụ trách', roles: ['staff'] },
+  MHLapHopDong: { label: 'Hợp đồng & Đóng dấu', icon: 'contract', title: 'Hợp đồng & Đóng dấu xác nhận', desc: 'Chủ trọ đóng dấu hồ sơ khách chốt và quản lý hợp đồng', group: 'Hợp đồng', roles: ['landlord'] },
   MHHopDongCuaToi: { label: 'Hợp đồng của tôi', icon: 'contract', title: 'Hợp đồng của tôi', desc: 'Xem thời hạn thuê, tiền cọc và gửi yêu cầu', group: 'Phòng của tôi', roles: ['tenant'] },
-  MHThanhLyTraPhong: { label: 'Gia hạn & Trả phòng', icon: 'repeat', title: 'Gia hạn & Trả phòng', desc: 'Duyệt gia hạn, hoàn cọc và xác nhận phòng sạch', group: 'Hợp đồng & Khách', roles: ['staff', 'landlord'] },
-  MHChotDienNuoc: { label: 'Ghi điện nước', icon: 'bolt', title: 'Ghi điện nước', desc: 'Chụp ảnh đồng hồ rồi nhập chỉ số mới', group: 'Điện nước & Thu tiền', roles: ['staff', 'landlord'] },
-  MHHoaDonCuaToi: { label: 'Hóa đơn của tôi', icon: 'money', title: 'Hóa đơn của tôi', desc: 'Xem tiền phòng, điện nước và gửi ảnh chuyển khoản', group: 'Phòng của tôi', roles: ['tenant'] },
-  MHDoiSoatThuNgan: { label: 'Thu tiền & Biên lai', icon: 'money', title: 'Thu tiền & Biên lai', desc: 'Kiểm tra ảnh chuyển khoản và xác nhận đã thu', group: 'Điện nước & Thu tiền', roles: ['staff', 'landlord'] },
-  MHBaoTriKhachThue: { label: 'Báo sửa chữa', icon: 'wrench', title: 'Báo sửa chữa', desc: 'Gửi ảnh sự cố và xác nhận sau khi thợ sửa xong', group: 'Phòng của tôi', roles: ['tenant'] },
-  MHDieuPhoiBaoTri: { label: 'Điều phối thợ', icon: 'wrench', title: 'Điều phối thợ sửa chữa', desc: 'Kéo phiếu sự cố thả vào tên kỹ thuật viên', group: 'Sửa chữa', roles: ['landlord'] },
+  MHThanhLyTraPhong: { label: 'Gia hạn & Trả phòng', icon: 'repeat', title: 'Gia hạn & Trả phòng', desc: 'Duyệt gia hạn và thanh lý hoàn cọc', group: 'Hợp đồng', roles: ['landlord'] },
+  MHChotDienNuoc: { label: 'Ghi điện nước', icon: 'bolt', title: 'Ghi điện nước', desc: 'Chụp ảnh đồng hồ rồi nhập chỉ số mới', group: 'Điện nước & Thu tiền', roles: ['staff'] },
+  MHHoaDonCuaToi: { label: 'Hóa đơn của tôi', icon: 'money', title: 'Hóa đơn của tôi', desc: 'Thanh toán Online (VietQR) hoặc Tiền mặt', group: 'Phòng của tôi', roles: ['tenant'] },
+  MHDoiSoatThuNgan: { label: 'Thu tiền & Nhắc nợ', icon: 'money', title: 'Thu tiền & Nhắc đóng tiền', desc: 'Xác nhận đã thu đủ (Online / Tiền mặt) hoặc gửi nhắc', group: 'Điện nước & Thu tiền', roles: ['staff'] },
+  MHBaoTriKhachThue: { label: 'Báo sửa chữa', icon: 'wrench', title: 'Báo sửa chữa', desc: 'Gửi ảnh sự cố và theo dõi xử lý', group: 'Phòng của tôi', roles: ['tenant'] },
+  MHDieuPhoiBaoTri: { label: 'Điều phối & Duyệt sửa', icon: 'wrench', title: 'Điều phối thợ & Duyệt sửa chữa', desc: 'Phân công kỹ thuật viên và duyệt kết quả sửa xong', group: 'Sửa chữa', roles: ['staff'] },
   MHXuLyKyThuat: { label: 'Việc sửa chữa', icon: 'wrench', title: 'Việc sửa chữa được giao', desc: 'Khảo sát, báo giá vật tư và tải ảnh hoàn thành', group: 'Sửa chữa', roles: ['technician'] },
-  MHDuyetChiPhiBaoTri: { label: 'Duyệt chi phí', icon: 'money', title: 'Duyệt chi phí sửa chữa', desc: 'Xem báo giá vật tư và chọn bên chịu phí', group: 'Sửa chữa', roles: ['landlord'] },
-  MHQuanTriHeThong: { label: 'Phòng & Bảng giá', icon: 'rooms', title: 'Phòng trọ & Bảng giá', desc: 'Sơ đồ các tầng, đơn giá dịch vụ và danh sách nhân sự', group: 'Quản lý', roles: ['landlord'] },
-  MHCongViecVanHanh: { label: 'Nhân viên & Việc', icon: 'users', title: 'Sắp xếp công việc nhân viên', desc: 'Kéo thả thẻ để đổi trạng thái hoặc giao lại việc', group: 'Quản lý', roles: ['landlord', 'staff'] },
-  MHDashboardVaTraCuu: { label: 'Trang chủ', icon: 'home', title: 'Trang chủ quản lý', desc: 'Việc cần làm hôm nay, tình hình phòng và thu chi', group: 'Tổng quan', roles: ['landlord'] },
+  MHDuyetChiPhiBaoTri: { label: 'Duyệt chi phí sửa', icon: 'money', title: 'Duyệt chi phí sửa chữa', desc: 'Xem báo giá vật tư và chọn bên chịu phí', group: 'Sửa chữa', roles: ['landlord'] },
+  MHQuanTriHeThong: { label: 'Phòng & Bảng giá', icon: 'rooms', title: 'Phòng trọ & Bảng giá', desc: 'Sơ đồ 4 tầng × 4 phòng và đơn giá dịch vụ', group: 'Quản lý', roles: ['landlord'] },
+  MHLuongNhanVien: { label: 'Lương nhân viên', icon: 'money', title: 'Thanh toán lương nhân viên', desc: 'Tính thưởng, khấu trừ và trả lương cho từng nhân viên', group: 'Quản lý', roles: ['landlord'] },
+  MHQuanLyTaiKhoan: { label: 'Tài khoản & Nhân sự', icon: 'users', title: 'Tài khoản, Phân tầng & Khách', desc: 'Sắp xếp nhân viên quản lý tầng và xóa tài khoản khách', group: 'Quản lý', roles: ['landlord'] },
+  MHCongViecVanHanh: { label: 'Công việc', icon: 'grid', title: 'Sắp xếp công việc nhân viên', desc: 'Giao việc theo tầng và theo dõi tiến độ', group: 'Quản lý', roles: ['landlord', 'staff'] },
+  MHDashboardVaTraCuu: { label: 'Hôm nay cần làm', icon: 'check', title: 'Hôm nay cần làm', desc: 'Việc cần duyệt, tình hình 4 tầng và thu chi tổng quan', group: 'Tổng quan', roles: ['landlord'] },
 };
 
-// Menu cố định theo từng vai trò
+// Menu cố định theo đúng phân quyền mới
 const LANDLORD_NAV = [
-  { key: 'MHDashboardVaTraCuu', label: 'Trang chủ', icon: 'home', views: ['MHDashboardVaTraCuu'] },
+  { key: 'MHDashboardVaTraCuu', label: 'Hôm nay cần làm', icon: 'check', views: ['MHDashboardVaTraCuu'] },
   { key: 'MHQuanTriHeThong', label: 'Phòng & Bảng giá', icon: 'rooms', views: ['MHQuanTriHeThong'] },
-  { key: 'MHLapHopDong', label: 'Hợp đồng & Khách', icon: 'contract', views: ['MHLapHopDong', 'MHThanhLyTraPhong'] },
-  { key: 'MHChotDienNuoc', label: 'Điện nước & Thu tiền', icon: 'bolt', views: ['MHChotDienNuoc', 'MHDoiSoatThuNgan'] },
-  { key: 'MHDieuPhoiBaoTri', label: 'Sửa chữa', icon: 'wrench', views: ['MHDieuPhoiBaoTri', 'MHDuyetChiPhiBaoTri'] },
-  { key: 'MHCongViecVanHanh', label: 'Nhân viên & Việc', icon: 'users', views: ['MHCongViecVanHanh'] },
+  { key: 'MHLapHopDong', label: 'Hợp đồng & Đóng dấu', icon: 'contract', views: ['MHLapHopDong', 'MHThanhLyTraPhong'] },
+  { key: 'MHDuyetChiPhiBaoTri', label: 'Duyệt chi phí sửa', icon: 'wrench', views: ['MHDuyetChiPhiBaoTri'] },
+  { key: 'MHLuongNhanVien', label: 'Lương nhân viên', icon: 'money', views: ['MHLuongNhanVien'] },
+  { key: 'MHQuanLyTaiKhoan', label: 'Tài khoản & Nhân sự', icon: 'users', views: ['MHQuanLyTaiKhoan'] },
+  { key: 'MHCongViecVanHanh', label: 'Giao việc nhân viên', icon: 'grid', views: ['MHCongViecVanHanh'] },
 ];
 
 const STAFF_NAV = [
-  { key: 'MHLapHopDong', label: 'Hợp đồng & Khách', icon: 'contract', views: ['MHLapHopDong', 'MHThanhLyTraPhong'] },
+  { key: 'MHCanLamHomNay', label: 'Cần làm hôm nay', icon: 'check', views: ['MHCanLamHomNay'] },
+  { key: 'MHXuLyYeuCauKhach', label: 'Dẫn xem & Dọn phòng', icon: 'users', views: ['MHXuLyYeuCauKhach'] },
   { key: 'MHChotDienNuoc', label: 'Điện nước & Thu tiền', icon: 'bolt', views: ['MHChotDienNuoc', 'MHDoiSoatThuNgan'] },
-  { key: 'MHCongViecVanHanh', label: 'Công việc của tôi', icon: 'users', views: ['MHCongViecVanHanh'] },
+  { key: 'MHDieuPhoiBaoTri', label: 'Điều phối & Duyệt sửa', icon: 'wrench', views: ['MHDieuPhoiBaoTri'] },
+  { key: 'MHCongViecVanHanh', label: 'Việc được giao', icon: 'grid', views: ['MHCongViecVanHanh'] },
 ];
 
 const TECH_NAV = [
+  { key: 'MHCanLamHomNay', label: 'Cần làm hôm nay', icon: 'check', views: ['MHCanLamHomNay'] },
   { key: 'MHXuLyKyThuat', label: 'Việc sửa chữa', icon: 'wrench', views: ['MHXuLyKyThuat'] },
 ];
 
@@ -42,12 +51,10 @@ const TENANT_NAV = [
   { key: 'MHHoaDonCuaToi', label: 'Hóa đơn của tôi', icon: 'money', views: ['MHHoaDonCuaToi'] },
   { key: 'MHHopDongCuaToi', label: 'Hợp đồng của tôi', icon: 'contract', views: ['MHHopDongCuaToi'] },
   { key: 'MHBaoTriKhachThue', label: 'Báo sửa chữa', icon: 'wrench', views: ['MHBaoTriKhachThue'] },
+  { key: 'MHDatGiuCho', label: 'Tìm phòng & Giữ chỗ', icon: 'home', views: ['MHDatGiuCho'] },
 ];
 
-const GUEST_NAV = [
-  { key: 'MHDatGiuCho', label: 'Xem phòng trống', icon: 'home', views: ['MHDatGiuCho'] },
-  { key: 'MHDangNhap', label: 'Đăng nhập', icon: 'lock', views: ['MHDangNhap'] },
-];
+const GUEST_NAV = [];
 
 const NAV_BY_ROLE = {
   landlord: LANDLORD_NAV,
@@ -59,24 +66,20 @@ const NAV_BY_ROLE = {
 
 const SUBNAV_GROUPS = [
   { views: ['MHLapHopDong', 'MHThanhLyTraPhong'], items: [
-    { view: 'MHLapHopDong', label: 'Lập hợp đồng mới', icon: 'contract' },
+    { view: 'MHLapHopDong', label: 'Hợp đồng & Đóng dấu', icon: 'contract' },
     { view: 'MHThanhLyTraPhong', label: 'Gia hạn & Trả phòng', icon: 'repeat' },
   ]},
   { views: ['MHChotDienNuoc', 'MHDoiSoatThuNgan'], items: [
     { view: 'MHChotDienNuoc', label: 'Ghi điện nước', icon: 'bolt' },
-    { view: 'MHDoiSoatThuNgan', label: 'Thu tiền & Biên lai', icon: 'money' },
-  ]},
-  { views: ['MHDieuPhoiBaoTri', 'MHDuyetChiPhiBaoTri'], items: [
-    { view: 'MHDieuPhoiBaoTri', label: 'Điều phối thợ', icon: 'wrench' },
-    { view: 'MHDuyetChiPhiBaoTri', label: 'Duyệt chi phí', icon: 'money' },
+    { view: 'MHDoiSoatThuNgan', label: 'Thu tiền & Nhắc nợ', icon: 'money' },
   ]},
 ];
 
 const DEFAULT_VIEW = {
   guest: 'MHDatGiuCho',
   landlord: 'MHDashboardVaTraCuu',
-  staff: 'MHCongViecVanHanh',
-  technician: 'MHXuLyKyThuat',
+  staff: 'MHCanLamHomNay',
+  technician: 'MHCanLamHomNay',
   tenant: 'MHHoaDonCuaToi',
 };
 
@@ -109,10 +112,12 @@ window.App = {
   async bootstrap(forceView = null) {
     App.applyA11yFromStorage();
     const token = API.getToken();
+    let hasActiveContract = true;
     if (token) {
       try {
         const me = await API.get('/api/auth/me');
         App.user = me.user;
+        hasActiveContract = me.has_active_contract !== false;
       } catch {
         API.setToken('');
         App.user = null;
@@ -122,10 +127,44 @@ window.App = {
     }
 
     const role = App.user ? App.user.role : 'guest';
+    document.body.classList.toggle('is-guest', role === 'guest');
+    App.navBadges = {};
     App.renderUserCard(role);
     App.renderSidebar(role);
-    const target = forceView && VIEW_META[forceView]?.roles.includes(role) ? forceView : DEFAULT_VIEW[role];
+    if (['landlord', 'staff', 'technician'].includes(role)) {
+      await App.refreshNavBadges();
+    }
+    const defaultForRole = role === 'tenant' && !hasActiveContract ? 'MHDatGiuCho' : DEFAULT_VIEW[role];
+    const target = forceView && VIEW_META[forceView]?.roles.includes(role) ? forceView : defaultForRole;
     await App.navigate(target);
+  },
+
+  async refreshNavBadges() {
+    const role = App.user ? App.user.role : 'guest';
+    if (['landlord', 'staff', 'technician'].includes(role)) {
+      try {
+        App.navBadges = await API.get('/api/dashboard/nav-badges');
+        App.applySidebarBadges();
+        App.renderSubnav(App.currentView, role);
+      } catch { /* ignore */ }
+    }
+  },
+
+  applySidebarBadges() {
+    const badges = App.navBadges || {};
+    document.querySelectorAll('#sidebarNav .nav-item').forEach((btn) => {
+      const views = (btn.dataset.views || btn.dataset.view || '').split(',');
+      let total = 0;
+      views.forEach((v) => { total += Number(badges[v] || 0); });
+      const old = btn.querySelector('.nav-badge');
+      if (old) old.remove();
+      if (total > 0) {
+        const span = document.createElement('span');
+        span.className = 'nav-badge';
+        span.textContent = total;
+        btn.appendChild(span);
+      }
+    });
   },
 
   renderUserCard(role) {
@@ -135,26 +174,29 @@ window.App = {
     const guestBtn = document.getElementById('btnQuickGuest');
 
     if (App.user) {
+      const floorChip = role === 'staff' && App.user.managed_floor
+        ? ` <span class="u-role" style="background:#fef3c7;color:#92400e;">Tầng ${App.user.managed_floor}</span>`
+        : '';
       card.innerHTML = `
         <div class="flex-row" style="gap:10px;flex-wrap:nowrap;">
           ${UI.avatar(App.user.full_name, App.user.id)}
           <div style="min-width:0;">
             <div class="u-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(App.user.full_name)}</div>
-            <span class="u-role">${esc(ROLE_LABELS[role] || 'Người dùng')}</span>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;"><span class="u-role">${esc(ROLE_LABELS[role] || 'Người dùng')}</span>${floorChip}</div>
           </div>
         </div>
       `;
       logoutBtn.style.display = 'inline-flex';
-      loginBtn.textContent = 'Đổi tài khoản';
-      guestBtn.style.display = 'none';
+      if (loginBtn) loginBtn.style.display = 'none';
+      if (guestBtn) guestBtn.style.display = 'none';
     } else {
       card.innerHTML = `
         <div class="u-name">Khách xem phòng</div>
         <span class="u-role">Chưa đăng nhập</span>
       `;
       logoutBtn.style.display = 'none';
-      loginBtn.textContent = 'Đăng nhập';
-      guestBtn.style.display = 'none';
+      if (loginBtn) loginBtn.style.display = 'none';
+      if (guestBtn) guestBtn.style.display = 'none';
     }
   },
 
@@ -172,6 +214,7 @@ window.App = {
     nav.querySelectorAll('.nav-item').forEach((btn) => {
       btn.addEventListener('click', () => App.navigate(btn.dataset.view));
     });
+    App.applySidebarBadges();
   },
 
   renderSubnav(viewKey, role) {
@@ -190,13 +233,18 @@ window.App = {
       return;
     }
     wrap.style.display = 'block';
+    const badges = App.navBadges || {};
     wrap.innerHTML = `
       <div class="subnav-tabs" role="tablist">
-        ${allowed.map((it) => `
-          <button type="button" role="tab" class="subnav-tab ${it.view === viewKey ? 'active' : ''}" data-subview="${it.view}">
-            ${UI.icon(it.icon)}<span>${esc(it.label)}</span>
-          </button>
-        `).join('')}
+        ${allowed.map((it) => {
+          const cnt = Number(badges[it.view] || 0);
+          return `
+            <button type="button" role="tab" class="subnav-tab ${it.view === viewKey ? 'active' : ''}" data-subview="${it.view}">
+              ${UI.icon(it.icon)}<span>${esc(it.label)}</span>
+              ${cnt > 0 ? `<span class="subnav-badge">${cnt}</span>` : ''}
+            </button>
+          `;
+        }).join('')}
       </div>
     `;
     wrap.querySelectorAll('[data-subview]').forEach((b) => {
@@ -208,13 +256,24 @@ window.App = {
     const meta = VIEW_META[viewKey];
     if (!meta) return;
     const role = App.user ? App.user.role : 'guest';
+    // Route guard: chặn mở view không thuộc quyền vai trò
+    if (!meta.roles.includes(role)) {
+      UI.toast('Bạn không có quyền mở màn hình này.', 'err');
+      const fallback = DEFAULT_VIEW[role] || 'MHDatGiuCho';
+      if (fallback !== viewKey) return App.navigate(fallback);
+      return;
+    }
     App.currentView = viewKey;
+    document.body.classList.toggle('is-guest', role === 'guest');
 
     const titleEl = document.getElementById('pageTitle');
     const descEl = document.getElementById('pageDesc');
     if (viewKey === 'MHDashboardVaTraCuu' && App.user) {
-      titleEl.textContent = `Xin chào, ${App.user.full_name}`;
+      titleEl.textContent = role === 'staff' ? `Trang chủ vận hành` : `Xin chào, ${App.user.full_name}`;
       descEl.textContent = `Hôm nay là ${fmtDateFull(new Date())}`;
+    } else if (viewKey === 'MHCongViecVanHanh' && role === 'staff') {
+      titleEl.textContent = 'Công việc của tôi';
+      descEl.textContent = 'Theo dõi và cập nhật tiến độ công việc được giao';
     } else {
       titleEl.textContent = meta.title;
       descEl.textContent = meta.desc;
@@ -463,11 +522,21 @@ window.App = {
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnLogout').addEventListener('click', () => {
     API.setToken('');
+    App.user = null;
     UI.toast('Đã đăng xuất.', 'ok');
     App.bootstrap('MHDangNhap');
   });
   document.getElementById('btnQuickLogin').addEventListener('click', () => App.navigate('MHDangNhap'));
   document.getElementById('btnQuickGuest').addEventListener('click', () => App.navigate('MHDatGiuCho'));
+
+  // Public header bindings
+  document.getElementById('publicBrandHome')?.addEventListener('click', () => App.navigate('MHDatGiuCho'));
+  document.getElementById('pubNavRooms')?.addEventListener('click', () => App.navigate('MHDatGiuCho'));
+  document.getElementById('pubBtnLogin')?.addEventListener('click', () => App.navigate('MHDangNhap'));
+  document.getElementById('pubBtnRegister')?.addEventListener('click', () => App.navigate('MHDangKy'));
+  document.getElementById('pubFontDown')?.addEventListener('click', () => App.changeFontScale(-1));
+  document.getElementById('pubFontReset')?.addEventListener('click', () => App.changeFontScale(0));
+  document.getElementById('pubFontUp')?.addEventListener('click', () => App.changeFontScale(1));
   document.getElementById('btnCloseInspector').addEventListener('click', () => {
     document.getElementById('inspectorModal').style.display = 'none';
   });

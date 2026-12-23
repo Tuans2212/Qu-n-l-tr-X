@@ -1,14 +1,63 @@
 const { pgPool } = require('../config/databases');
 
 class UserDB {
-  static async findByUsername(username) {
-    const { rows } = await pgPool.query('SELECT * FROM users WHERE username = $1', [username]);
+  static async findByUsername(username, client = pgPool) {
+    const { rows } = await client.query('SELECT * FROM users WHERE username = $1 AND is_deleted = FALSE', [username]);
+    return rows[0] || null;
+  }
+
+  static async findByPhone(phone, client = pgPool) {
+    if (!phone) return null;
+    const normalized = String(phone).replace(/\D/g, '');
+    const { rows } = await client.query(
+      `SELECT * FROM users WHERE is_deleted = FALSE AND regexp_replace(COALESCE(phone, ''), '\\D', '', 'g') = $1 LIMIT 1`,
+      [normalized]
+    );
+    return rows[0] || null;
+  }
+
+  static async updatePassword(id, password_hash, client = pgPool) {
+    const { rows } = await client.query(
+      `UPDATE users SET password_hash = $2 WHERE id = $1 AND is_deleted = FALSE
+       RETURNING id, username, full_name, phone, email, cccd, role, managed_floor, base_salary, is_active, created_at`,
+      [id, password_hash]
+    );
+    return rows[0] || null;
+  }
+
+  static async setActive(id, is_active, client = pgPool) {
+    const { rows } = await client.query(
+      `UPDATE users SET is_active = $2 WHERE id = $1 AND is_deleted = FALSE
+       RETURNING id, username, full_name, phone, email, cccd, role, managed_floor, base_salary, is_active, created_at`,
+      [id, Boolean(is_active)]
+    );
+    return rows[0] || null;
+  }
+
+  static async updateManagedFloor(id, managed_floor, client = pgPool) {
+    const val = managed_floor == null || managed_floor === '' ? null : Number(managed_floor);
+    const { rows } = await client.query(
+      `UPDATE users SET managed_floor = $2 WHERE id = $1 AND is_deleted = FALSE
+       RETURNING id, username, full_name, phone, email, cccd, role, managed_floor, base_salary, is_active, created_at`,
+      [id, val]
+    );
+    return rows[0] || null;
+  }
+
+  static async findStaffByFloor(floor, client = pgPool) {
+    const { rows } = await client.query(
+      `SELECT id, username, full_name, phone, email, cccd, role, managed_floor, base_salary, is_active
+       FROM users
+       WHERE role = 'staff' AND is_active = TRUE AND is_deleted = FALSE AND managed_floor = $1
+       ORDER BY id ASC LIMIT 1`,
+      [Number(floor)]
+    );
     return rows[0] || null;
   }
 
   static async findById(id, client = pgPool) {
     const { rows } = await client.query(
-      'SELECT id, username, full_name, phone, email, cccd, role, is_active, created_at FROM users WHERE id = $1',
+      'SELECT id, username, full_name, phone, email, cccd, role, managed_floor, base_salary, is_active, is_deleted, created_at FROM users WHERE id = $1 AND is_deleted = FALSE',
       [id]
     );
     return rows[0] || null;
@@ -16,47 +65,89 @@ class UserDB {
 
   static async listAll() {
     const { rows } = await pgPool.query(
-      'SELECT id, username, full_name, phone, email, cccd, role, is_active, created_at FROM users ORDER BY id ASC'
+      'SELECT id, username, full_name, phone, email, cccd, role, managed_floor, base_salary, is_active, created_at FROM users WHERE is_deleted = FALSE ORDER BY role ASC, managed_floor ASC NULLS LAST, id ASC'
     );
     return rows;
   }
 
   static async listByRole(role) {
     const { rows } = await pgPool.query(
-      'SELECT id, username, full_name, phone, email, cccd, role, is_active FROM users WHERE role = $1 AND is_active = TRUE ORDER BY id ASC',
+      'SELECT id, username, full_name, phone, email, cccd, role, managed_floor, base_salary, is_active FROM users WHERE role = $1 AND is_active = TRUE AND is_deleted = FALSE ORDER BY managed_floor ASC NULLS LAST, id ASC',
       [role]
     );
     return rows;
   }
 
-  static async create({ username, password_hash, full_name, phone, email, cccd, role }, client = pgPool) {
+  static async create({ username, password_hash, full_name, phone, email, cccd, role, managed_floor = null, base_salary = 7000000 }, client = pgPool) {
     const { rows } = await client.query(
-      `INSERT INTO users (username, password_hash, full_name, phone, email, cccd, role)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)
-       RETURNING id, username, full_name, phone, email, cccd, role, is_active, created_at`,
-      [username, password_hash, full_name, phone || null, email || null, cccd || null, role]
+      `INSERT INTO users (username, password_hash, full_name, phone, email, cccd, role, managed_floor, base_salary)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+       RETURNING id, username, full_name, phone, email, cccd, role, managed_floor, base_salary, is_active, created_at`,
+      [username, password_hash, full_name, phone || null, email || null, cccd || null, role, managed_floor, Number(base_salary || 0)]
     );
     return rows[0];
   }
 
-  static async update(id, { full_name, phone, email, cccd, is_active }) {
+  static async update(id, { full_name, phone, email, cccd, is_active, managed_floor, base_salary }) {
     const { rows } = await pgPool.query(
       `UPDATE users
        SET full_name = COALESCE($2, full_name),
            phone = COALESCE($3, phone),
            email = COALESCE($4, email),
            cccd = COALESCE($5, cccd),
-           is_active = COALESCE($6, is_active)
-       WHERE id = $1
-       RETURNING id, username, full_name, phone, email, cccd, role, is_active, created_at`,
-      [id, full_name, phone, email, cccd, is_active]
+           is_active = COALESCE($6, is_active),
+           managed_floor = COALESCE($7, managed_floor),
+           base_salary = COALESCE($8, base_salary)
+       WHERE id = $1 AND is_deleted = FALSE
+       RETURNING id, username, full_name, phone, email, cccd, role, managed_floor, base_salary, is_active, created_at`,
+      [id, full_name, phone, email, cccd, is_active, managed_floor ?? null, base_salary != null ? Number(base_salary) : null]
     );
     return rows[0] || null;
+  }
+
+  static async softOrHardDeleteTenant(id, client = pgPool) {
+    const [cRes, iRes, pRes, tRes] = await Promise.all([
+      client.query('SELECT COUNT(*)::int AS cnt FROM contracts WHERE tenant_id = $1', [id]),
+      client.query('SELECT COUNT(*)::int AS cnt FROM invoices WHERE tenant_id = $1', [id]),
+      client.query('SELECT COUNT(*)::int AS cnt FROM payments WHERE tenant_id = $1', [id]),
+      client.query('SELECT COUNT(*)::int AS cnt FROM maintenance_tickets WHERE tenant_id = $1', [id]),
+    ]);
+    const hasHistory = (cRes.rows[0].cnt + iRes.rows[0].cnt + pRes.rows[0].cnt + tRes.rows[0].cnt) > 0;
+
+    // Release any held rooms from pending bookings owned by this tenant
+    const bkRes = await client.query(`SELECT id, room_id, status FROM bookings WHERE tenant_id = $1`, [id]);
+    for (const bk of bkRes.rows) {
+      if (['CHO_DUYET', 'KHACH_CHOT_PHONG', 'CHO_CHU_DONG_DAU'].includes(bk.status)) {
+        await client.query(`UPDATE rooms SET status = 'TRONG', updated_at = NOW() WHERE id = $1 AND status = 'DANG_GIU_CHO'`, [bk.room_id]);
+      }
+    }
+
+    if (!hasHistory) {
+      await client.query(`DELETE FROM bookings WHERE tenant_id = $1`, [id]);
+      await client.query(`DELETE FROM users WHERE id = $1`, [id]);
+      return { mode: 'HARD_DELETED' };
+    }
+    await client.query(
+      `UPDATE bookings SET status = 'HUY', cancel_reason = 'Tài khoản khách đã bị xóa'
+       WHERE tenant_id = $1 AND status IN ('CHO_DUYET', 'KHACH_CHOT_PHONG', 'CHO_CHU_DONG_DAU')`,
+      [id]
+    );
+    await client.query(
+      `UPDATE users
+       SET is_deleted = TRUE,
+           is_active = FALSE,
+           deleted_at = NOW(),
+           username = username || '_del_' || id,
+           phone = NULL
+       WHERE id = $1`,
+      [id]
+    );
+    return { mode: 'SOFT_DELETED' };
   }
 }
 
 class RoomDB {
-  static async listAll({ status, maxPrice } = {}) {
+  static async listAll({ status, maxPrice, floor } = {}) {
     const params = [];
     const where = [];
     if (status && status !== 'ALL') {
@@ -67,12 +158,16 @@ class RoomDB {
       params.push(Number(maxPrice));
       where.push(`r.base_rent <= $${params.length}`);
     }
+    if (floor != null && floor !== '') {
+      params.push(Number(floor));
+      where.push(`r.floor = $${params.length}`);
+    }
     const sql = `
       SELECT r.*,
         ROUND(EXTRACT(EPOCH FROM (NOW() - r.preparing_since)) / 3600.0, 1) AS preparing_hours
       FROM rooms r
       ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
-      ORDER BY r.room_code ASC
+      ORDER BY r.floor ASC, r.room_code ASC
     `;
     const { rows } = await pgPool.query(sql, params);
     return rows;
@@ -170,33 +265,156 @@ class ServicePriceDB {
 }
 
 class BookingDB {
-  static async listAll() {
+  static async listAll({ floor, status } = {}) {
+    const params = [];
+    const where = [];
+    if (floor != null && floor !== '') {
+      params.push(Number(floor));
+      where.push(`r.floor = $${params.length}`);
+    }
+    if (status && status !== 'ALL') {
+      params.push(status);
+      where.push(`b.status = $${params.length}`);
+    }
     const { rows } = await pgPool.query(
-      `SELECT b.*, r.room_code, r.room_name, r.base_rent, r.status AS room_status
+      `SELECT b.*, r.room_code, r.room_name, r.floor, r.area_m2, r.base_rent, r.status AS room_status,
+              st.full_name AS assigned_staff_name, st.username AS assigned_staff_username
        FROM bookings b
        JOIN rooms r ON r.id = b.room_id
-       ORDER BY CASE WHEN b.status = 'CHO_DUYET' THEN 0 ELSE 1 END, b.created_at DESC`
+       LEFT JOIN users st ON st.id = b.assigned_staff_id
+       ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
+       ORDER BY CASE
+         WHEN b.status = 'CHO_CHU_DONG_DAU' THEN 0
+         WHEN b.status = 'CHO_DUYET' THEN 1
+         WHEN b.status = 'KHACH_CHOT_PHONG' THEN 2
+         ELSE 3 END, b.created_at DESC`,
+      params
     );
     return rows;
   }
 
   static async findById(id, client = pgPool) {
     const { rows } = await client.query(
-      `SELECT b.*, r.room_code, r.room_name, r.base_rent, r.status AS room_status
-       FROM bookings b JOIN rooms r ON r.id = b.room_id WHERE b.id = $1`,
+      `SELECT b.*, r.room_code, r.room_name, r.floor, r.area_m2, r.base_rent, r.status AS room_status,
+              st.full_name AS assigned_staff_name
+       FROM bookings b
+       JOIN rooms r ON r.id = b.room_id
+       LEFT JOIN users st ON st.id = b.assigned_staff_id
+       WHERE b.id = $1`,
       [id]
     );
     return rows[0] || null;
   }
 
-  static async create({ room_id, guest_name, guest_phone, guest_email, visit_date, note }, client = pgPool) {
+  static async create({ room_id, tenant_id = null, assigned_staff_id = null, guest_name, guest_phone, guest_email, visit_date, note }, client = pgPool) {
     const { rows } = await client.query(
-      `INSERT INTO bookings (room_id, guest_name, guest_phone, guest_email, visit_date, note, status)
-       VALUES ($1, $2, $3, $4, $5, $6, 'CHO_DUYET')
+      `INSERT INTO bookings (room_id, tenant_id, assigned_staff_id, guest_name, guest_phone, guest_email, visit_date, note, status, expires_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'CHO_DUYET', NOW() + INTERVAL '48 hours')
        RETURNING *`,
-      [room_id, guest_name, guest_phone, guest_email || null, visit_date, note || '']
+      [room_id, tenant_id, assigned_staff_id, guest_name, guest_phone, guest_email || null, visit_date, note || '']
     );
     return rows[0];
+  }
+
+  static async countPendingByPhoneOrTenant({ phone, tenantId }, client = pgPool) {
+    const cleanPhone = String(phone || '').replace(/\D/g, '');
+    const conds = [];
+    const params = [];
+    if (cleanPhone) {
+      params.push(cleanPhone);
+      conds.push(`regexp_replace(COALESCE(guest_phone, ''), '\\D', '', 'g') = $${params.length}`);
+    }
+    if (tenantId != null) {
+      params.push(Number(tenantId));
+      conds.push(`tenant_id = $${params.length}`);
+    }
+    if (!conds.length) return 0;
+    const { rows } = await client.query(
+      `SELECT COUNT(*)::int AS cnt FROM bookings WHERE status IN ('CHO_DUYET', 'KHACH_CHOT_PHONG', 'CHO_CHU_DONG_DAU') AND (${conds.join(' OR ')})`,
+      params
+    );
+    return rows[0]?.cnt || 0;
+  }
+
+  static async listByTenantOrPhone({ tenantId, phone }) {
+    const cleanPhone = String(phone || '').replace(/\D/g, '');
+    const conds = [`b.tenant_id = $1`];
+    const params = [Number(tenantId)];
+    if (cleanPhone) {
+      params.push(cleanPhone);
+      conds.push(`regexp_replace(COALESCE(b.guest_phone, ''), '\\D', '', 'g') = $${params.length}`);
+    }
+    const { rows } = await pgPool.query(
+      `SELECT b.*, r.room_code, r.room_name, r.base_rent, r.floor, r.area_m2, r.status AS room_status,
+              st.full_name AS assigned_staff_name, st.phone AS assigned_staff_phone
+       FROM bookings b
+       JOIN rooms r ON r.id = b.room_id
+       LEFT JOIN users st ON st.id = b.assigned_staff_id
+       WHERE ${conds.join(' OR ')}
+       ORDER BY b.created_at DESC`,
+      params
+    );
+    return rows;
+  }
+
+  static async markViewingConfirmed(id, { viewing_note, staffId }, client = pgPool) {
+    const { rows } = await client.query(
+      `UPDATE bookings
+       SET status = 'KHACH_CHOT_PHONG',
+           viewing_note = $2,
+           viewed_at = NOW(),
+           processed_by = $3
+       WHERE id = $1
+       RETURNING *`,
+      [id, viewing_note || 'Khách đã xem phòng và đồng ý chốt thuê', staffId]
+    );
+    return rows[0] || null;
+  }
+
+  static async submitTenantInfo(id, { tenantId, tenant_info_json }, client = pgPool) {
+    const { rows } = await client.query(
+      `UPDATE bookings
+       SET status = 'CHO_CHU_DONG_DAU',
+           tenant_id = COALESCE(tenant_id, $2),
+           tenant_info_json = $3::jsonb,
+           submitted_info_at = NOW()
+       WHERE id = $1
+       RETURNING *`,
+      [id, tenantId, JSON.stringify(tenant_info_json || {})]
+    );
+    return rows[0] || null;
+  }
+
+  static async expireStale(client = pgPool) {
+    const { rows } = await client.query(
+      `UPDATE bookings
+       SET status = 'HUY',
+           cancel_reason = COALESCE(cancel_reason, 'Tự động hủy do quá 48 giờ chưa xác nhận')
+       WHERE status = 'CHO_DUYET'
+         AND COALESCE(expires_at, created_at + INTERVAL '48 hours') < NOW()
+       RETURNING *`
+    );
+    return rows;
+  }
+
+  static async cancelByTenant(id, reason, client = pgPool) {
+    const { rows } = await client.query(
+      `UPDATE bookings
+       SET status = 'HUY',
+           cancel_reason = $2
+       WHERE id = $1
+       RETURNING *`,
+      [id, reason || 'Khách thuê tự hủy giữ chỗ']
+    );
+    return rows[0] || null;
+  }
+
+  static async countPendingByRoom(roomId, client = pgPool) {
+    const { rows } = await client.query(
+      `SELECT COUNT(*)::int AS cnt FROM bookings WHERE room_id = $1 AND status IN ('CHO_DUYET', 'KHACH_CHOT_PHONG', 'CHO_CHU_DONG_DAU')`,
+      [roomId]
+    );
+    return rows[0]?.cnt || 0;
   }
 
   static async updateStatus(id, status, processed_by, client = pgPool) {
@@ -229,8 +447,34 @@ class ContractDB {
        FROM contracts c
        JOIN rooms r ON r.id = c.room_id
        JOIN users u ON u.id = c.tenant_id
-       WHERE c.status IN ('ACTIVE', 'EXTEND_REQUESTED', 'CHECKOUT_REQUESTED')
+       WHERE c.status IN ('ACTIVE', 'EXTEND_REQUESTED', 'CHECKOUT_REQUESTED', 'CHECKOUT_PENDING_APPROVAL')
        ORDER BY r.room_code ASC`
+    );
+    return rows;
+  }
+
+  static async listActiveWithDebt() {
+    const { rows } = await pgPool.query(
+      `SELECT c.*, r.room_code, r.room_name, u.full_name AS tenant_name, u.phone AS tenant_phone,
+              req_u.full_name AS checkout_requested_by_name,
+              COALESCE((
+                SELECT SUM(i.total_amount) FROM invoices i
+                WHERE i.contract_id = c.id AND i.status IN ('CHO_THANH_TOAN', 'QUA_HAN')
+              ), 0) AS unpaid_debt_live,
+              COALESCE((
+                SELECT COUNT(*)::int FROM invoices i
+                WHERE i.contract_id = c.id AND i.status IN ('CHO_THANH_TOAN', 'QUA_HAN')
+              ), 0) AS unpaid_count,
+              COALESCE((
+                SELECT COUNT(*)::int FROM invoices i
+                WHERE i.contract_id = c.id AND i.status = 'CHO_DOI_SOAT'
+              ), 0) AS pending_reconcile_count
+       FROM contracts c
+       JOIN rooms r ON r.id = c.room_id
+       JOIN users u ON u.id = c.tenant_id
+       LEFT JOIN users req_u ON req_u.id = c.checkout_requested_by
+       WHERE c.status IN ('ACTIVE', 'EXTEND_REQUESTED', 'CHECKOUT_REQUESTED', 'CHECKOUT_PENDING_APPROVAL')
+       ORDER BY CASE WHEN c.status = 'CHECKOUT_PENDING_APPROVAL' THEN 0 ELSE 1 END, r.room_code ASC`
     );
     return rows;
   }
@@ -265,11 +509,12 @@ class ContractDB {
   static async create(data, client = pgPool) {
     const { rows } = await client.query(
       `INSERT INTO contracts
-       (contract_code, room_id, tenant_id, staff_id, booking_id, start_date, end_date, monthly_rent, deposit_amount, status, checkin_evidence_key)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'ACTIVE',$10)
+       (contract_code, room_id, tenant_id, staff_id, stamped_by, stamped_at, booking_id, start_date, end_date, monthly_rent, deposit_amount, status, checkin_evidence_key)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'ACTIVE',$12)
        RETURNING *`,
       [
         data.contract_code, data.room_id, data.tenant_id, data.staff_id,
+        data.stamped_by || data.staff_id, data.stamped_at || new Date(),
         data.booking_id || null, data.start_date, data.end_date,
         Number(data.monthly_rent), Number(data.deposit_amount), data.checkin_evidence_key || null,
       ]
@@ -288,18 +533,78 @@ class ContractDB {
     return rows[0] || null;
   }
 
-  static async terminate(id, { checkout_evidence_key, damage_fee, external_cleaning_fee, deposit_refund }, client = pgPool) {
+  static async terminate(id, { checkout_evidence_key, damage_fee, external_cleaning_fee, unpaid_debt = 0, deposit_refund, tenant_owe_more = 0, checkout_note = '' }, client = pgPool) {
     const { rows } = await client.query(
       `UPDATE contracts
        SET status = 'TERMINATED',
-           checkout_evidence_key = $2,
+           checkout_evidence_key = COALESCE($2, checkout_evidence_key),
            damage_fee = $3,
            external_cleaning_fee = $4,
-           deposit_refund = $5,
+           unpaid_debt = $5,
+           deposit_refund = $6,
+           tenant_owe_more = $7,
+           checkout_note = COALESCE(NULLIF($8, ''), checkout_note),
            terminated_at = NOW()
        WHERE id = $1
        RETURNING *`,
-      [id, checkout_evidence_key || null, Number(damage_fee || 0), Number(external_cleaning_fee || 0), Number(deposit_refund || 0)]
+      [
+        id,
+        checkout_evidence_key || null,
+        Number(damage_fee || 0),
+        Number(external_cleaning_fee || 0),
+        Number(unpaid_debt || 0),
+        Math.max(0, Number(deposit_refund || 0)),
+        Math.max(0, Number(tenant_owe_more || 0)),
+        checkout_note || '',
+      ]
+    );
+    return rows[0] || null;
+  }
+
+  static async markCheckoutPendingApproval(id, { checkout_evidence_key, damage_fee, external_cleaning_fee, unpaid_debt = 0, deposit_refund, tenant_owe_more = 0, checkout_requested_by, checkout_note = '' }, client = pgPool) {
+    const { rows } = await client.query(
+      `UPDATE contracts
+       SET status = 'CHECKOUT_PENDING_APPROVAL',
+           checkout_evidence_key = $2,
+           damage_fee = $3,
+           external_cleaning_fee = $4,
+           unpaid_debt = $5,
+           deposit_refund = $6,
+           tenant_owe_more = $7,
+           checkout_requested_by = $8,
+           checkout_note = $9
+       WHERE id = $1
+       RETURNING *`,
+      [
+        id,
+        checkout_evidence_key || null,
+        Number(damage_fee || 0),
+        Number(external_cleaning_fee || 0),
+        Number(unpaid_debt || 0),
+        Math.max(0, Number(deposit_refund || 0)),
+        Math.max(0, Number(tenant_owe_more || 0)),
+        checkout_requested_by || null,
+        checkout_note || '',
+      ]
+    );
+    return rows[0] || null;
+  }
+
+  static async rejectCheckoutPending(id, client = pgPool) {
+    const { rows } = await client.query(
+      `UPDATE contracts
+       SET status = 'ACTIVE',
+           checkout_evidence_key = NULL,
+           damage_fee = 0,
+           external_cleaning_fee = 0,
+           unpaid_debt = 0,
+           deposit_refund = NULL,
+           tenant_owe_more = 0,
+           checkout_requested_by = NULL,
+           checkout_note = NULL
+       WHERE id = $1
+       RETURNING *`,
+      [id]
     );
     return rows[0] || null;
   }
@@ -332,13 +637,21 @@ class ContractDB {
 }
 
 class UtilityReadingDB {
-  static async listAll() {
+  static async listAll({ floor } = {}) {
+    const params = [];
+    const where = [];
+    if (floor != null && floor !== '') {
+      params.push(Number(floor));
+      where.push(`r.floor = $${params.length}`);
+    }
     const { rows } = await pgPool.query(
-      `SELECT ur.*, r.room_code, u.full_name AS recorded_by_name
+      `SELECT ur.*, r.room_code, r.floor, u.full_name AS recorded_by_name
        FROM utility_readings ur
        JOIN rooms r ON r.id = ur.room_id
        JOIN users u ON u.id = ur.recorded_by
-       ORDER BY ur.billing_month DESC, r.room_code ASC`
+       ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
+       ORDER BY ur.billing_month DESC, r.room_code ASC`,
+      params
     );
     return rows;
   }
@@ -369,7 +682,7 @@ class UtilityReadingDB {
 }
 
 class InvoiceDB {
-  static async listAll({ status, tenantId } = {}) {
+  static async listAll({ status, tenantId, floor } = {}) {
     const params = [];
     const where = [];
     if (status && status !== 'ALL') {
@@ -380,8 +693,12 @@ class InvoiceDB {
       params.push(tenantId);
       where.push(`i.tenant_id = $${params.length}`);
     }
+    if (floor != null && floor !== '') {
+      params.push(Number(floor));
+      where.push(`r.floor = $${params.length}`);
+    }
     const { rows } = await pgPool.query(
-      `SELECT i.*, r.room_code, r.room_name, u.full_name AS tenant_name,
+      `SELECT i.*, r.room_code, r.room_name, r.floor, u.full_name AS tenant_name,
               ur.old_electric, ur.new_electric, ur.old_water, ur.new_water, ur.meter_photo_key
        FROM invoices i
        JOIN rooms r ON r.id = i.room_id
@@ -411,7 +728,7 @@ class InvoiceDB {
 
   static async findById(id, client = pgPool) {
     const { rows } = await client.query(
-      `SELECT i.*, r.room_code, u.full_name AS tenant_name,
+      `SELECT i.*, r.room_code, r.floor, u.full_name AS tenant_name,
               ur.old_electric, ur.new_electric, ur.old_water, ur.new_water, ur.meter_photo_key
        FROM invoices i
        JOIN rooms r ON r.id = i.room_id
@@ -452,14 +769,27 @@ class InvoiceDB {
     return rows[0];
   }
 
-  static async updateStatus(id, status, { paid_at = false } = {}, client = pgPool) {
+  static async updateStatus(id, status, { paid_at = false, payment_method = null } = {}, client = pgPool) {
     const { rows } = await client.query(
       `UPDATE invoices
        SET status = $2::VARCHAR,
-           paid_at = CASE WHEN $3::BOOLEAN THEN NOW() ELSE paid_at END
+           paid_at = CASE WHEN $3::BOOLEAN THEN NOW() ELSE paid_at END,
+           payment_method = COALESCE($4::VARCHAR, payment_method)
        WHERE id = $1
        RETURNING *`,
-      [id, status, paid_at]
+      [id, status, paid_at, payment_method]
+    );
+    return rows[0] || null;
+  }
+
+  static async markReminded(id, client = pgPool) {
+    const { rows } = await client.query(
+      `UPDATE invoices
+       SET remind_count = COALESCE(remind_count, 0) + 1,
+           last_reminded_at = NOW()
+       WHERE id = $1
+       RETURNING *`,
+      [id]
     );
     return rows[0] || null;
   }
@@ -473,12 +803,36 @@ class InvoiceDB {
     );
     return rows;
   }
+
+  static async findUnsettledByContract(contractId, client = pgPool) {
+    const { rows } = await client.query(
+      `SELECT * FROM invoices
+       WHERE contract_id = $1 AND status IN ('CHO_THANH_TOAN', 'QUA_HAN', 'CHO_DOI_SOAT')
+       ORDER BY billing_month ASC, id ASC`,
+      [contractId]
+    );
+    return rows;
+  }
+
+  static async voidInvoice(id, { void_reason, voided_by }, client = pgPool) {
+    const { rows } = await client.query(
+      `UPDATE invoices
+       SET status = 'DA_HUY',
+           void_reason = $2,
+           voided_by = $3,
+           voided_at = NOW()
+       WHERE id = $1
+       RETURNING *`,
+      [id, void_reason, voided_by]
+    );
+    return rows[0] || null;
+  }
 }
 
 class PaymentDB {
   static async findById(id, client = pgPool) {
     const { rows } = await client.query(
-      `SELECT p.*, i.invoice_code, i.room_id, r.room_code, i.status AS invoice_status
+      `SELECT p.*, i.invoice_code, i.room_id, r.room_code, r.floor, i.status AS invoice_status
        FROM payments p
        JOIN invoices i ON i.id = p.invoice_id
        JOIN rooms r ON r.id = i.room_id
@@ -490,10 +844,18 @@ class PaymentDB {
 
   static async create(data, client = pgPool) {
     const { rows } = await client.query(
-      `INSERT INTO payments (invoice_id, tenant_id, amount, transaction_ref, receipt_image_key, status)
-       VALUES ($1,$2,$3,$4,$5,'CHO_DOI_SOAT')
+      `INSERT INTO payments (invoice_id, tenant_id, amount, payment_method, transaction_ref, receipt_image_key, status)
+       VALUES ($1,$2,$3,$4,$5,$6,$7)
        RETURNING *`,
-      [data.invoice_id, data.tenant_id, Number(data.amount), data.transaction_ref, data.receipt_image_key]
+      [
+        data.invoice_id,
+        data.tenant_id,
+        Number(data.amount),
+        data.payment_method || 'ONLINE',
+        data.transaction_ref || null,
+        data.receipt_image_key || null,
+        data.status || 'CHO_DOI_SOAT',
+      ]
     );
     return rows[0];
   }
@@ -511,7 +873,7 @@ class PaymentDB {
 }
 
 class MaintenanceTicketDB {
-  static async listAll({ status, tenantId, technicianId } = {}) {
+  static async listAll({ status, tenantId, technicianId, floor } = {}) {
     const params = [];
     const where = [];
     if (status && status !== 'ALL') {
@@ -526,8 +888,12 @@ class MaintenanceTicketDB {
       params.push(technicianId);
       where.push(`t.technician_id = $${params.length}`);
     }
+    if (floor != null && floor !== '') {
+      params.push(Number(floor));
+      where.push(`r.floor = $${params.length}`);
+    }
     const { rows } = await pgPool.query(
-      `SELECT t.*, r.room_code, r.room_name,
+      `SELECT t.*, r.room_code, r.room_name, r.floor,
               ten.full_name AS tenant_name,
               tech.full_name AS technician_name,
               st.full_name AS staff_name
@@ -545,7 +911,7 @@ class MaintenanceTicketDB {
 
   static async findById(id, client = pgPool) {
     const { rows } = await client.query(
-      `SELECT t.*, r.room_code, r.room_name,
+      `SELECT t.*, r.room_code, r.room_name, r.floor,
               ten.full_name AS tenant_name,
               tech.full_name AS technician_name
        FROM maintenance_tickets t
@@ -617,13 +983,41 @@ class MaintenanceTicketDB {
   static async complete(id, { completion_photo_key }, client = pgPool) {
     const { rows } = await client.query(
       `UPDATE maintenance_tickets
-       SET status = 'CHO_KHACH_XAC_NHAN',
+       SET status = 'CHO_NHAN_VIEN_DUYET',
            completion_photo_key = $2,
            completed_at = NOW(),
            updated_at = NOW()
        WHERE id = $1
        RETURNING *`,
       [id, completion_photo_key]
+    );
+    return rows[0] || null;
+  }
+
+  static async staffApproveCompletion(id, { approved, staffId, note }, client = pgPool) {
+    if (approved) {
+      const { rows } = await client.query(
+        `UPDATE maintenance_tickets
+         SET status = 'HOAN_THANH',
+             approved_completion_by = $2,
+             approved_completion_note = $3,
+             confirmed_at = NOW(),
+             updated_at = NOW()
+         WHERE id = $1
+         RETURNING *`,
+        [id, staffId, note || '']
+      );
+      return rows[0] || null;
+    }
+    const { rows } = await client.query(
+      `UPDATE maintenance_tickets
+       SET status = 'DANG_XU_LY',
+           approved_completion_by = $2,
+           approved_completion_note = $3,
+           updated_at = NOW()
+       WHERE id = $1
+       RETURNING *`,
+      [id, staffId, note || 'Yêu cầu thợ sửa chữa lại']
     );
     return rows[0] || null;
   }
@@ -659,6 +1053,13 @@ class MaintenanceTicketDB {
     await client.query(
       `UPDATE maintenance_tickets SET billed_invoice_id = $2, updated_at = NOW() WHERE id = ANY($1::int[])`,
       [ticketIds, invoiceId]
+    );
+  }
+
+  static async unbillByInvoice(invoiceId, client = pgPool) {
+    await client.query(
+      `UPDATE maintenance_tickets SET billed_invoice_id = NULL, updated_at = NOW() WHERE billed_invoice_id = $1`,
+      [invoiceId]
     );
   }
 }
@@ -725,6 +1126,56 @@ class StaffTaskDB {
   }
 }
 
+class StaffSalaryDB {
+  static async listByMonth(month) {
+    const { rows } = await pgPool.query(
+      `SELECT u.id AS staff_id, u.username, u.full_name, u.phone, u.managed_floor, u.base_salary AS default_base_salary,
+              ss.id AS salary_id, ss.salary_month, ss.base_salary, ss.bonus, ss.deduction, ss.net_salary,
+              ss.payment_method, COALESCE(ss.status, 'CHUA_TRA') AS status, ss.note, ss.paid_at,
+              p.full_name AS paid_by_name
+       FROM users u
+       LEFT JOIN staff_salaries ss ON ss.staff_id = u.id AND ss.salary_month = $1
+       LEFT JOIN users p ON p.id = ss.paid_by
+       WHERE u.role = 'staff' AND u.is_deleted = FALSE
+       ORDER BY u.managed_floor ASC NULLS LAST, u.id ASC`,
+      [month]
+    );
+    return rows;
+  }
+
+  static async listByStaff(staffId) {
+    const { rows } = await pgPool.query(
+      `SELECT ss.*, p.full_name AS paid_by_name
+       FROM staff_salaries ss
+       LEFT JOIN users p ON p.id = ss.paid_by
+       WHERE ss.staff_id = $1
+       ORDER BY ss.salary_month DESC, ss.id DESC`,
+      [staffId]
+    );
+    return rows;
+  }
+
+  static async paySalary({ staff_id, salary_month, base_salary, bonus, deduction, net_salary, payment_method, note, paid_by }, client = pgPool) {
+    const { rows } = await client.query(
+      `INSERT INTO staff_salaries (staff_id, salary_month, base_salary, bonus, deduction, net_salary, payment_method, status, note, paid_by, paid_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,'DA_TRA',$8,$9,NOW())
+       ON CONFLICT (staff_id, salary_month) DO UPDATE
+       SET base_salary = EXCLUDED.base_salary,
+           bonus = EXCLUDED.bonus,
+           deduction = EXCLUDED.deduction,
+           net_salary = EXCLUDED.net_salary,
+           payment_method = EXCLUDED.payment_method,
+           status = 'DA_TRA',
+           note = EXCLUDED.note,
+           paid_by = EXCLUDED.paid_by,
+           paid_at = NOW()
+       RETURNING *`,
+      [staff_id, salary_month, Number(base_salary), Number(bonus), Number(deduction), Number(net_salary), payment_method || 'ONLINE', note || '', paid_by]
+    );
+    return rows[0];
+  }
+}
+
 module.exports = {
   UserDB,
   RoomDB,
@@ -736,4 +1187,5 @@ module.exports = {
   PaymentDB,
   MaintenanceTicketDB,
   StaffTaskDB,
+  StaffSalaryDB,
 };
