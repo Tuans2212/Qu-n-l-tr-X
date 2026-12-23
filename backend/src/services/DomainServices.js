@@ -2114,7 +2114,7 @@ class DashboardService {
     return results;
   }
 
-  static async inspectEntity(entityType, entityId) {
+  static async inspectEntity(entityType, entityId, user = null) {
     let pgRecord = null;
     let mongoDocs = { audit_logs: [], ticket_timelines: [], room_inspections: [] };
     const mediaKeys = new Set();
@@ -2164,13 +2164,13 @@ class DashboardService {
 
     const minioMedia = [];
     for (const key of mediaKeys) {
-      const presignedUrl = await MinIOStorage.getPresignedUrl(key, env.PRESIGN_EXPIRES_SECONDS);
+      const presignedUrl = MinIOStorage.getMediaUrl(key, user?.id || null, env.PRESIGN_EXPIRES_SECONDS);
       minioMedia.push({
         object_key: key,
         bucket: key.split('/')[0],
         presigned_url: presignedUrl,
         expires_in_seconds: env.PRESIGN_EXPIRES_SECONDS,
-        access_mode: key.startsWith(`${env.PUBLIC_BUCKET}/`) ? 'PUBLIC' : 'PRIVATE_PRESIGNED_10M',
+        access_mode: key.startsWith(`${env.PUBLIC_BUCKET}/`) ? 'PUBLIC' : 'PRIVATE_SIGNED_PROXY',
       });
     }
 

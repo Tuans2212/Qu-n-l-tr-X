@@ -7,6 +7,10 @@ const { requireAuth, requireRole } = require('../middleware/auth');
 const { canAccessPrivateObject } = require('../middleware/ownership');
 const { upload, handleMulterError } = require('../middleware/upload');
 const {
+  loginFailedLimiter, loginBurstLimiter, registerLimiter, bookingLimiter,
+} = require('../middleware/rateLimit');
+const { verifyPrivateMediaSignature } = require('../utils/mediaSign');
+const {
   UserDB, RoomDB, ServicePriceDB, BookingDB, ContractDB,
   UtilityReadingDB, InvoiceDB, MaintenanceTicketDB, StaffTaskDB, StaffSalaryDB,
 } = require('../repositories/PgRepositories');
@@ -49,8 +53,85 @@ router.get('/health', asyncHandler(async (req, res) => {
 }));
 
 // ============================================================================
-// MEDIA PROXY / PRESIGNED URL (Bảo mật 2 lớp RBAC + Ownership)
+// MEDIA PROXY (Đi qua backend: KHÔNG trả localhost:9000, hoạt động qua Cloudflare Tunnel)
 // ============================================================================
+router.get('/media/public/*', asyncHandler(async (req, res) => {
+  const rawRel = String(req.params[0] || '').trim();
+  if (!rawRel) throw httpError(400, 'Thiếu đường dẫn ảnh công khai.');
+  let decoded = '';
+  try {
+    decoded = rawRel.split('/').map(decodeURIComponent).join('/');
+  } catch {
+    throw httpError(400, 'Đường dẫn ảnh không hợp lệ.');
+  }
+  const key = `${env.PUBLIC_BUCKET}/${decoded}`;
+  try {
+    const { stat, stream } = await MinIOStorage.getObjectStream(key);
+    res.setHeader('Content-Type', stat.metaData?.['content-type'] || 'image/png');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    stream.on('error', () => {
+      if (!res.headersSent) res.status(404).end();
+    });
+    stream.pipe(res);
+  } catch {
+    return res.status(404).json({ error: 'NOT_FOUND', message: 'Không tìm thấy hình ảnh.' });
+  }
+}));
+
+router.get('/media/private', asyncHandler(async (req, res) => {
+  const key = String(req.query.key || '').trim();
+  const uid = String(req.query.uid || '').trim();
+  const exp = String(req.query.exp || '').trim();
+  const sig = String(req.query.sig || '').trim();
+
+  if (!verifyPrivateMediaSignature({ key, uid, exp, sig })) {
+    return res.status(401).json({
+      error: 'INVALID_OR_EXPIRED_SIGNATURE',
+      message: 'Liên kết ảnh riêng tư không hợp lệ hoặc đã hết hạn.',
+    });
+  }
+  if (!key.startsWith(`${env.PRIVATE_BUCKET}/`)) {
+    return res.status(403).json({
+      error: 'FORBIDDEN_BUCKET',
+      message: 'Chỉ hỗ trợ truy cập kho minh chứng riêng tư.',
+    });
+  }
+
+  const { rows } = await pgPool.query(
+    'SELECT id, username, role, is_active FROM users WHERE id = $1 AND is_deleted = FALSE',
+    [Number(uid)]
+  );
+  if (!rows.length || !rows[0].is_active) {
+    return res.status(401).json({
+      error: 'UNAUTHORIZED',
+      message: 'Tài khoản không hợp lệ hoặc đã bị khóa.',
+    });
+  }
+
+  const allowed = await canAccessPrivateObject(rows[0], key);
+  if (!allowed) {
+    return res.status(403).json({
+      error: 'FORBIDDEN_OWNERSHIP',
+      message: 'Bạn không có quyền truy cập tệp minh chứng riêng tư này.',
+    });
+  }
+
+  try {
+    const { stat, stream } = await MinIOStorage.getObjectStream(key);
+    res.setHeader('Content-Type', stat.metaData?.['content-type'] || 'image/png');
+    res.setHeader('Content-Disposition', 'inline');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cache-Control', 'private, no-store');
+    stream.on('error', () => {
+      if (!res.headersSent) res.status(404).end();
+    });
+    stream.pipe(res);
+  } catch {
+    return res.status(404).json({ error: 'NOT_FOUND', message: 'Không tìm thấy tệp minh chứng.' });
+  }
+}));
+
 router.get('/media/view', requireAuth, asyncHandler(async (req, res) => {
   const key = String(req.query.key || '').trim();
   if (!key) throw httpError(400, 'Thiếu tham số key.');
@@ -62,10 +143,14 @@ router.get('/media/view', requireAuth, asyncHandler(async (req, res) => {
         message: 'Bạn không có quyền truy cập tệp minh chứng riêng tư này.',
       });
     }
+  } else if (!key.startsWith(`${env.PUBLIC_BUCKET}/`)) {
+    return res.status(403).json({ error: 'FORBIDDEN_BUCKET', message: 'Đường dẫn tệp không hợp lệ.' });
   }
   const { stat, stream } = await MinIOStorage.getObjectStream(key);
   res.setHeader('Content-Type', stat.metaData?.['content-type'] || 'image/png');
-  res.setHeader('Cache-Control', 'private, max-age=300');
+  res.setHeader('Content-Disposition', 'inline');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'private, no-store');
   stream.pipe(res);
 }));
 
@@ -77,11 +162,13 @@ router.get('/media/presign', requireAuth, asyncHandler(async (req, res) => {
     if (!allowed) {
       return res.status(403).json({
         error: 'FORBIDDEN_OWNERSHIP',
-        message: 'Bạn không có quyền xin Presigned URL cho tệp riêng tư này.',
+        message: 'Bạn không có quyền xin liên kết xem cho tệp riêng tư này.',
       });
     }
+  } else if (!key.startsWith(`${env.PUBLIC_BUCKET}/`)) {
+    return res.status(403).json({ error: 'FORBIDDEN_BUCKET', message: 'Đường dẫn tệp không hợp lệ.' });
   }
-  const url = await MinIOStorage.getPresignedUrl(key, env.PRESIGN_EXPIRES_SECONDS);
+  const url = MinIOStorage.getMediaUrl(key, req.user.id, env.PRESIGN_EXPIRES_SECONDS);
   res.json({ object_key: key, presigned_url: url, expires_in_seconds: env.PRESIGN_EXPIRES_SECONDS });
 }));
 
@@ -96,7 +183,7 @@ router.get('/public/rooms', asyncHandler(async (req, res) => {
   res.json(rooms);
 }));
 
-router.post('/public/bookings', asyncHandler(async (req, res) => {
+router.post('/public/bookings', bookingLimiter, asyncHandler(async (req, res) => {
   let authUser = null;
   const authHeader = req.headers.authorization || '';
   if (authHeader.startsWith('Bearer ')) {
@@ -210,7 +297,7 @@ router.get('/staff/my-salaries', requireAuth, requireRole(['staff']), asyncHandl
 // ============================================================================
 // UC02: MHDangNhap & Đăng ký (chỉ tạo cứng role = 'tenant')
 // ============================================================================
-router.post('/auth/register', asyncHandler(async (req, res) => {
+router.post('/auth/register', registerLimiter, asyncHandler(async (req, res) => {
   const result = await AuthService.register(req.body);
   res.status(201).json({
     message: 'Đăng ký tài khoản người thuê thành công!',
@@ -218,7 +305,7 @@ router.post('/auth/register', asyncHandler(async (req, res) => {
   });
 }));
 
-router.post('/auth/login', asyncHandler(async (req, res) => {
+router.post('/auth/login', loginBurstLimiter, loginFailedLimiter, asyncHandler(async (req, res) => {
   const { username, password } = req.body;
   const result = await AuthService.login(username, password);
   res.json(result);
@@ -330,8 +417,8 @@ router.get('/contracts/my', requireAuth, requireRole(['tenant']), asyncHandler(a
   const enriched = await Promise.all(
     contracts.map(async (c) => ({
       ...c,
-      checkin_url: c.checkin_evidence_key ? await MinIOStorage.getPresignedUrl(c.checkin_evidence_key) : null,
-      checkout_url: c.checkout_evidence_key ? await MinIOStorage.getPresignedUrl(c.checkout_evidence_key) : null,
+      checkin_url: c.checkin_evidence_key ? MinIOStorage.getMediaUrl(c.checkin_evidence_key, req.user.id) : null,
+      checkout_url: c.checkout_evidence_key ? MinIOStorage.getMediaUrl(c.checkout_evidence_key, req.user.id) : null,
     }))
   );
   res.json(enriched);
@@ -509,13 +596,11 @@ router.get('/billing/my-invoices', requireAuth, requireRole(['tenant']), asyncHa
   const enriched = await Promise.all(
     invoices.map(async (inv) => ({
       ...inv,
-      meter_photo_url: inv.meter_photo_key ? await MinIOStorage.getPresignedUrl(inv.meter_photo_key) : null,
-      payments: await Promise.all(
-        inv.payments.map(async (p) => ({
-          ...p,
-          receipt_url: p.receipt_image_key ? await MinIOStorage.getPresignedUrl(p.receipt_image_key) : null,
-        }))
-      ),
+      meter_photo_url: inv.meter_photo_key ? MinIOStorage.getMediaUrl(inv.meter_photo_key, req.user.id) : null,
+      payments: inv.payments.map((p) => ({
+        ...p,
+        receipt_url: p.receipt_image_key ? MinIOStorage.getMediaUrl(p.receipt_image_key, req.user.id) : null,
+      })),
     }))
   );
   res.json(enriched);
@@ -562,13 +647,11 @@ router.get('/billing/invoices', requireAuth, requireRole(['staff', 'landlord']),
   const enriched = await Promise.all(
     invoices.map(async (inv) => ({
       ...inv,
-      meter_photo_url: inv.meter_photo_key ? await MinIOStorage.getPresignedUrl(inv.meter_photo_key) : null,
-      payments: await Promise.all(
-        inv.payments.map(async (p) => ({
-          ...p,
-          receipt_url: p.receipt_image_key ? await MinIOStorage.getPresignedUrl(p.receipt_image_key) : null,
-        }))
-      ),
+      meter_photo_url: inv.meter_photo_key ? MinIOStorage.getMediaUrl(inv.meter_photo_key, req.user.id) : null,
+      payments: inv.payments.map((p) => ({
+        ...p,
+        receipt_url: p.receipt_image_key ? MinIOStorage.getMediaUrl(p.receipt_image_key, req.user.id) : null,
+      })),
     }))
   );
   res.json(enriched);
@@ -646,8 +729,8 @@ router.get('/maintenance/my-tickets', requireAuth, requireRole(['tenant']), asyn
   const enriched = await Promise.all(
     tickets.map(async (t) => ({
       ...t,
-      issue_photo_url: t.issue_photo_key ? await MinIOStorage.getPresignedUrl(t.issue_photo_key) : null,
-      completion_photo_url: t.completion_photo_key ? await MinIOStorage.getPresignedUrl(t.completion_photo_key) : null,
+      issue_photo_url: t.issue_photo_key ? MinIOStorage.getMediaUrl(t.issue_photo_key, req.user.id) : null,
+      completion_photo_url: t.completion_photo_key ? MinIOStorage.getMediaUrl(t.completion_photo_key, req.user.id) : null,
     }))
   );
   res.json(enriched);
@@ -685,8 +768,8 @@ router.get('/maintenance/tickets', requireAuth, requireRole(['staff']), asyncHan
   const enriched = await Promise.all(
     tickets.map(async (t) => ({
       ...t,
-      issue_photo_url: t.issue_photo_key ? await MinIOStorage.getPresignedUrl(t.issue_photo_key) : null,
-      completion_photo_url: t.completion_photo_key ? await MinIOStorage.getPresignedUrl(t.completion_photo_key) : null,
+      issue_photo_url: t.issue_photo_key ? MinIOStorage.getMediaUrl(t.issue_photo_key, req.user.id) : null,
+      completion_photo_url: t.completion_photo_key ? MinIOStorage.getMediaUrl(t.completion_photo_key, req.user.id) : null,
     }))
   );
   res.json({ tickets: enriched, technicians, floor: req.user.managed_floor });
@@ -724,8 +807,8 @@ router.get('/maintenance/assigned', requireAuth, requireRole(['technician']), as
   const enriched = await Promise.all(
     tickets.map(async (t) => ({
       ...t,
-      issue_photo_url: t.issue_photo_key ? await MinIOStorage.getPresignedUrl(t.issue_photo_key) : null,
-      completion_photo_url: t.completion_photo_key ? await MinIOStorage.getPresignedUrl(t.completion_photo_key) : null,
+      issue_photo_url: t.issue_photo_key ? MinIOStorage.getMediaUrl(t.issue_photo_key, req.user.id) : null,
+      completion_photo_url: t.completion_photo_key ? MinIOStorage.getMediaUrl(t.completion_photo_key, req.user.id) : null,
     }))
   );
   res.json(enriched);
@@ -778,7 +861,7 @@ router.get('/maintenance/pending-approval', requireAuth, requireRole(['landlord'
   const enriched = await Promise.all(
     relevant.map(async (t) => ({
       ...t,
-      issue_photo_url: t.issue_photo_key ? await MinIOStorage.getPresignedUrl(t.issue_photo_key) : null,
+      issue_photo_url: t.issue_photo_key ? MinIOStorage.getMediaUrl(t.issue_photo_key, req.user.id) : null,
       timelines: await TicketTimelineMongoDB.findByTicketId(t.id),
     }))
   );
@@ -1102,7 +1185,7 @@ router.get('/admin/tasks', requireAuth, requireRole(['landlord', 'staff']), asyn
   const enriched = await Promise.all(
     tasks.map(async (t) => ({
       ...t,
-      evidence_url: t.evidence_key ? await MinIOStorage.getPresignedUrl(t.evidence_key) : null,
+      evidence_url: t.evidence_key ? MinIOStorage.getMediaUrl(t.evidence_key, req.user.id) : null,
     }))
   );
   res.json({ tasks: enriched, staff_list: staffList, rooms });
@@ -1235,7 +1318,7 @@ router.get('/dashboard/search', requireAuth, requireRole(['landlord', 'staff']),
 }));
 
 router.get('/dashboard/inspector/:entityType/:entityId', requireAuth, requireRole(['landlord', 'staff']), asyncHandler(async (req, res) => {
-  const data = await DashboardService.inspectEntity(req.params.entityType, req.params.entityId);
+  const data = await DashboardService.inspectEntity(req.params.entityType, req.params.entityId, req.user);
   res.json(data);
 }));
 

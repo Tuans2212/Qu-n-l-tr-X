@@ -43,23 +43,13 @@ function getMongoDb() {
   return mongoDb;
 }
 
-// MinIO internal client (for backend upload/remove/stat)
+// MinIO internal client (backend proxies all public & private media; never exposes localhost:9000)
 const minioClient = new Minio.Client({
   endPoint: env.MINIO_ENDPOINT,
   port: env.MINIO_PORT,
   useSSL: env.MINIO_USE_SSL,
   accessKey: env.MINIO_ACCESS_KEY,
   secretKey: env.MINIO_SECRET_KEY,
-});
-
-// MinIO presign client (signs URLs with browser-accessible host: localhost:9000)
-const minioPresignClient = new Minio.Client({
-  endPoint: env.MINIO_PRESIGN_HOST,
-  port: env.MINIO_PRESIGN_PORT,
-  useSSL: env.MINIO_USE_SSL,
-  accessKey: env.MINIO_ACCESS_KEY,
-  secretKey: env.MINIO_SECRET_KEY,
-  region: 'us-east-1',
 });
 
 async function ensureMinioBuckets() {
@@ -104,6 +94,5 @@ module.exports = {
   connectMongo,
   getMongoDb,
   minioClient,
-  minioPresignClient,
   ensureMinioBuckets,
 };

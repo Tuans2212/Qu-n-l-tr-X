@@ -1,17 +1,23 @@
 const path = require('path');
 const crypto = require('crypto');
 const env = require('../config/env');
-const { minioClient, minioPresignClient } = require('../config/databases');
+const { minioClient } = require('../config/databases');
+const { signPrivateMediaUrl } = require('../utils/mediaSign');
+
+const ALLOWED_BUCKETS = new Set([env.PUBLIC_BUCKET, env.PRIVATE_BUCKET]);
 
 function splitObjectKey(fullKey) {
   if (!fullKey) return null;
-  const cleaned = String(fullKey).replace(/^\/+/, '');
+  const cleaned = String(fullKey).replace(/\\/g, '/').replace(/^\/+/, '');
+  if (!cleaned || cleaned.includes('\0')) return null;
   const idx = cleaned.indexOf('/');
   if (idx <= 0) return null;
-  return {
-    bucket: cleaned.slice(0, idx),
-    objectName: cleaned.slice(idx + 1),
-  };
+  const bucket = cleaned.slice(0, idx);
+  const objectName = cleaned.slice(idx + 1);
+  if (!ALLOWED_BUCKETS.has(bucket) || !objectName) return null;
+  const segments = objectName.split('/');
+  if (segments.some((seg) => !seg || seg === '.' || seg === '..')) return null;
+  return { bucket, objectName };
 }
 
 class MinIOStorage {
@@ -64,19 +70,26 @@ class MinIOStorage {
     return { stat, stream };
   }
 
+  // Always proxy through backend so URLs work over localhost and Cloudflare Tunnel
   static getPublicUrl(fullObjectKey) {
     const parsed = splitObjectKey(fullObjectKey);
-    if (!parsed) return null;
-    return `${env.MINIO_PUBLIC_BASE_URL}/${parsed.bucket}/${parsed.objectName}`;
+    if (!parsed || parsed.bucket !== env.PUBLIC_BUCKET) return null;
+    const safePath = parsed.objectName.split('/').map(encodeURIComponent).join('/');
+    return `/api/media/public/${safePath}`;
   }
 
-  static async getPresignedUrl(fullObjectKey, expirySeconds = env.PRESIGN_EXPIRES_SECONDS) {
+  static getMediaUrl(fullObjectKey, userId = null, expirySeconds = env.PRESIGN_EXPIRES_SECONDS) {
     const parsed = splitObjectKey(fullObjectKey);
     if (!parsed) return null;
     if (parsed.bucket === env.PUBLIC_BUCKET) {
       return MinIOStorage.getPublicUrl(fullObjectKey);
     }
-    return minioPresignClient.presignedGetObject(parsed.bucket, parsed.objectName, expirySeconds);
+    if (!userId) return null;
+    return signPrivateMediaUrl(fullObjectKey, userId, expirySeconds);
+  }
+
+  static async getPresignedUrl(fullObjectKey, expirySeconds = env.PRESIGN_EXPIRES_SECONDS, userId = null) {
+    return MinIOStorage.getMediaUrl(fullObjectKey, userId, expirySeconds);
   }
 
   static async listObjects(bucket, prefix = '') {
