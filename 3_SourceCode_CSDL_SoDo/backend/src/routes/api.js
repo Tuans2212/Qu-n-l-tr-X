@@ -3,7 +3,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const env = require('../config/env');
 const { pgPool, getMongoDb } = require('../config/databases');
-const { requireAuth, requireRole } = require('../middleware/auth');
+const { requireAuth, requireRole, requirePermission, resolvePermissions, DEFAULT_ROLE_PERMISSIONS } = require('../middleware/auth');
 const { canAccessPrivateObject } = require('../middleware/ownership');
 const { upload, handleMulterError } = require('../middleware/upload');
 const {
@@ -19,7 +19,7 @@ const { MinIOStorage } = require('../repositories/MinIOStorage');
 const { presentUser, presentBooking, presentContract, decryptCccd } = require('../utils/crypto');
 const {
   httpError, assertStaffFloor, AuthService, BookingService, ContractService,
-  BillingService, MaintenanceService, DashboardService,
+  BillingService, MaintenanceService, CashflowService, DashboardService,
 } = require('../services/DomainServices');
 
 const router = express.Router();
@@ -67,7 +67,9 @@ router.get('/media/public/*', asyncHandler(async (req, res) => {
   const key = `${env.PUBLIC_BUCKET}/${decoded}`;
   try {
     const { stat, stream } = await MinIOStorage.getObjectStream(key);
-    res.setHeader('Content-Type', stat.metaData?.['content-type'] || 'image/png');
+    const ext = decoded.toLowerCase().split('.').pop();
+    const extMime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : ext === 'webp' ? 'image/webp' : ext === 'pdf' ? 'application/pdf' : 'image/png';
+    res.setHeader('Content-Type', stat.metaData?.['content-type'] || extMime);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Cache-Control', 'public, max-age=300');
     stream.on('error', () => {
@@ -173,34 +175,26 @@ router.get('/media/presign', requireAuth, asyncHandler(async (req, res) => {
 }));
 
 // ============================================================================
-// UC01: MHDatGiuCho (Khách vãng lai - công khai)
+// UC01: MHDatGiuCho (Khách hàng xem phòng công khai; BẮT BUỘC đăng nhập có CCCD khi đặt lịch)
 // ============================================================================
 router.get('/public/rooms', asyncHandler(async (req, res) => {
   const rooms = await BookingService.listPublicRooms({
     status: req.query.status || 'TRONG',
     maxPrice: req.query.maxPrice,
+    floor: req.query.floor,
   });
   res.json(rooms);
 }));
 
-router.post('/public/bookings', bookingLimiter, asyncHandler(async (req, res) => {
-  let authUser = null;
-  const authHeader = req.headers.authorization || '';
-  if (authHeader.startsWith('Bearer ')) {
-    try {
-      const payload = jwt.verify(authHeader.slice(7), env.JWT_SECRET);
-      const found = await UserDB.findById(payload.sub);
-      authUser = found && found.is_active ? found : null;
-    } catch {
-      authUser = null;
-    }
-  }
-  const booking = await BookingService.createBooking(req.body, authUser);
+const handleCreateBooking = asyncHandler(async (req, res) => {
+  const booking = await BookingService.createBooking(req.body || {}, req.user);
   res.status(201).json({
-    message: 'Gửi yêu cầu đặt lịch xem phòng/giữ chỗ thành công! Nhân viên sẽ sớm liên hệ xác nhận.',
+    message: 'Đặt lịch hẹn xem phòng thành công! Quản lý tầng phụ trách sẽ liên hệ đón bạn.',
     booking,
   });
-}));
+});
+router.post('/public/bookings', requireAuth, requireRole(['tenant']), bookingLimiter, handleCreateBooking);
+router.post('/bookings', requireAuth, requireRole(['tenant']), bookingLimiter, handleCreateBooking);
 
 router.get('/bookings/my', requireAuth, requireRole(['tenant']), asyncHandler(async (req, res) => {
   await BookingService.expireStaleBookings();
@@ -217,8 +211,8 @@ router.post('/bookings/:id/cancel', requireAuth, requireRole(['tenant']), asyncH
   res.json({ message: 'Đã hủy yêu cầu giữ chỗ và mở lại phòng trống.', booking });
 }));
 
-// Bước 2: Staff tầng dẫn khách xem phòng & xác nhận khách đồng ý chốt phòng
-router.post('/bookings/:id/viewing-result', requireAuth, requireRole(['staff', 'landlord']), asyncHandler(async (req, res) => {
+// Bước 2: Quản lý tầng dẫn khách xem phòng & xác nhận khách đồng ý chốt phòng
+router.post('/bookings/:id/viewing-result', requireAuth, requireRole(['staff', 'landlord']), requirePermission('manage_bookings'), asyncHandler(async (req, res) => {
   const agreed = req.body?.agreed !== false;
   const booking = await BookingService.recordViewingResult({
     actor: req.user,
@@ -228,8 +222,21 @@ router.post('/bookings/:id/viewing-result', requireAuth, requireRole(['staff', '
   });
   res.json({
     message: agreed
-      ? 'Đã ghi nhận khách đồng ý chốt phòng. Chờ khách điền đầy đủ thông tin hợp đồng.'
+      ? 'Đã ghi nhận khách đồng ý chốt phòng. Bạn có thể chuyển thẳng cho Chủ trọ ký hoặc chờ khách bổ sung thông tin.'
       : 'Đã cập nhật khách không chốt phòng và mở lại Trống.',
+    booking,
+  });
+}));
+
+// Bước 2B: Quản lý chuyển thẳng hồ sơ hợp đồng (tự lấy CCCD khách đã đăng ký) sang Chủ trọ ký
+router.post('/bookings/:id/transfer-to-landlord', requireAuth, requireRole(['staff', 'landlord']), requirePermission('manage_bookings'), asyncHandler(async (req, res) => {
+  const booking = await BookingService.transferToLandlord({
+    actor: req.user,
+    bookingId: parseId(req.params.id, 'Mã lịch hẹn'),
+    payload: req.body || {},
+  });
+  res.json({
+    message: 'Đã chuyển hồ sơ hợp đồng sang Chủ trọ chờ ký & đóng dấu!',
     booking,
   });
 }));
@@ -285,7 +292,10 @@ router.get('/staff/floor-requests', requireAuth, requireRole(['staff', 'landlord
       .filter((b) => ['CHO_DUYET', 'KHACH_CHOT_PHONG', 'CHO_CHU_DONG_DAU'].includes(b.status))
       .map(presentBooking),
     preparing_rooms: rooms.filter((r) => r.status === 'DANG_CHUAN_BI'),
-    rooms,
+    rooms: rooms.map((r) => ({
+      ...r,
+      public_image_url: r.public_image_key ? MinIOStorage.getPublicUrl(r.public_image_key) : null,
+    })),
     my_salaries: mySalaries,
   });
 }));
@@ -306,8 +316,8 @@ router.post('/auth/register', registerLimiter, asyncHandler(async (req, res) => 
 }));
 
 router.post('/auth/login', loginBurstLimiter, loginFailedLimiter, asyncHandler(async (req, res) => {
-  const { username, password } = req.body;
-  const result = await AuthService.login(username, password);
+  const { username, password, portal } = req.body;
+  const result = await AuthService.login(username, password, portal || null);
   res.json(result);
 }));
 
@@ -363,7 +373,60 @@ router.get('/contracts/bookings/:id/cccd', requireAuth, requireRole(['landlord']
   res.json({ booking_id: booking.id, cccd: fullCccd });
 }));
 
-router.post('/contracts/bookings/:id/reject', requireAuth, requireRole(['landlord', 'staff']), asyncHandler(async (req, res) => {
+// Chủ trọ xem tất cả hồ sơ hợp đồng đã ký kèm đếm ngược ngày hết hạn
+router.get('/contracts/signed', requireAuth, requireRole(['landlord']), asyncHandler(async (req, res) => {
+  const contracts = await ContractDB.listAll();
+  const mapped = contracts.map((c) => {
+    const days = Number(c.days_remaining);
+    let expiry_status = 'ACTIVE_OK';
+    if (c.status === 'TERMINATED') expiry_status = 'TERMINATED';
+    else if (days < 0) expiry_status = 'EXPIRED';
+    else if (days <= 30) expiry_status = 'EXPIRING_30';
+    else if (days <= 60) expiry_status = 'EXPIRING_60';
+    return presentContract({
+      ...c,
+      days_remaining: days,
+      expiry_status,
+    });
+  });
+  const summary = {
+    total: mapped.length,
+    active: mapped.filter((c) => c.status !== 'TERMINATED').length,
+    expiring_30: mapped.filter((c) => c.expiry_status === 'EXPIRING_30').length,
+    expiring_60: mapped.filter((c) => c.expiry_status === 'EXPIRING_60').length,
+    expired: mapped.filter((c) => c.expiry_status === 'EXPIRED').length,
+    terminated: mapped.filter((c) => c.expiry_status === 'TERMINATED').length,
+  };
+  res.json({ contracts: mapped, summary });
+}));
+
+// Chủ trọ xem đầy đủ CCCD của khách trên hợp đồng đã ký (có ghi audit)
+router.get('/contracts/:id/cccd', requireAuth, requireRole(['landlord']), asyncHandler(async (req, res) => {
+  const contractId = parseId(req.params.id, 'Mã hợp đồng');
+  const { rows } = await pgPool.query(
+    `SELECT c.id, c.contract_code, r.room_code, u.cccd
+     FROM contracts c
+     JOIN rooms r ON r.id = c.room_id
+     JOIN users u ON u.id = c.tenant_id
+     WHERE c.id = $1`,
+    [contractId]
+  );
+  if (!rows.length) throw httpError(404, 'Không tìm thấy hợp đồng.');
+  if (!rows[0].cccd) throw httpError(404, 'Tài khoản khách thuê chưa có CCCD.');
+  const fullCccd = decryptCccd(rows[0].cccd);
+  await AuditLogMongoDB.insertLog({
+    action: 'CCCD_VIEWED',
+    actor_id: req.user.id,
+    actor_role: req.user.role,
+    actor_name: req.user.full_name,
+    pg_ref_type: 'contract',
+    pg_ref_id: rows[0].id,
+    note: `Chủ trọ mở xem đầy đủ CCCD hợp đồng ${rows[0].contract_code} (phòng ${rows[0].room_code})`,
+  });
+  res.json({ contract_id: rows[0].id, cccd: fullCccd });
+}));
+
+router.post('/contracts/bookings/:id/reject', requireAuth, requireRole(['landlord', 'staff']), requirePermission('manage_bookings'), asyncHandler(async (req, res) => {
   const booking = await BookingDB.findById(Number(req.params.id));
   if (!booking) throw httpError(404, 'Không tìm thấy yêu cầu giữ chỗ.');
   assertStaffFloor(req.user, booking.floor);
@@ -521,6 +584,7 @@ router.post(
   '/contracts/rooms/:roomId/confirm-ready',
   requireAuth,
   requireRole(['staff', 'landlord']),
+  requirePermission('manage_cleaning'),
   upload.single('evidence'),
   handleMulterError,
   asyncHandler(async (req, res) => {
@@ -571,6 +635,7 @@ router.post(
   '/billing/readings-and-invoice',
   requireAuth,
   requireRole(['staff', 'landlord']),
+  requirePermission('manage_billing'),
   upload.single('meter_photo'),
   handleMulterError,
   asyncHandler(async (req, res) => {
@@ -657,7 +722,7 @@ router.get('/billing/invoices', requireAuth, requireRole(['staff', 'landlord']),
   res.json(enriched);
 }));
 
-router.post('/billing/payments/:id/reconcile', requireAuth, requireRole(['staff', 'landlord']), asyncHandler(async (req, res) => {
+router.post('/billing/payments/:id/reconcile', requireAuth, requireRole(['staff', 'landlord']), requirePermission('manage_billing'), asyncHandler(async (req, res) => {
   const { approved, note } = req.body;
   const out = await BillingService.reconcilePayment({
     staff: req.user,
@@ -671,7 +736,7 @@ router.post('/billing/payments/:id/reconcile', requireAuth, requireRole(['staff'
   });
 }));
 
-router.post('/billing/invoices/:id/confirm-direct', requireAuth, requireRole(['staff', 'landlord']), asyncHandler(async (req, res) => {
+router.post('/billing/invoices/:id/confirm-direct', requireAuth, requireRole(['staff', 'landlord']), requirePermission('manage_billing'), asyncHandler(async (req, res) => {
   const out = await BillingService.confirmDirectPayment({
     staff: req.user,
     invoiceId: parseId(req.params.id, 'Mã hóa đơn'),
@@ -687,7 +752,7 @@ router.post('/billing/invoices/:id/confirm-direct', requireAuth, requireRole(['s
   });
 }));
 
-router.post('/billing/invoices/:id/remind', requireAuth, requireRole(['staff', 'landlord']), asyncHandler(async (req, res) => {
+router.post('/billing/invoices/:id/remind', requireAuth, requireRole(['staff', 'landlord']), requirePermission('manage_billing'), asyncHandler(async (req, res) => {
   const updated = await BillingService.remindInvoice({
     staff: req.user,
     invoiceId: parseId(req.params.id, 'Mã hóa đơn'),
@@ -761,9 +826,10 @@ router.post('/maintenance/tickets/:id/confirm', requireAuth, requireRole(['tenan
 // UC10: MHDieuPhoiBaoTri (CHỈ Staff tầng điều phối thợ & duyệt sửa chữa xong!)
 // ============================================================================
 router.get('/maintenance/tickets', requireAuth, requireRole(['staff']), asyncHandler(async (req, res) => {
-  const [tickets, technicians] = await Promise.all([
+  const [tickets, technicians, rooms] = await Promise.all([
     MaintenanceTicketDB.listAll({ status: req.query.status || 'ALL', floor: req.user.managed_floor }),
     UserDB.listByRole('technician'),
+    RoomDB.listAll({ status: 'ALL', floor: req.user.managed_floor }),
   ]);
   const enriched = await Promise.all(
     tickets.map(async (t) => ({
@@ -772,10 +838,31 @@ router.get('/maintenance/tickets', requireAuth, requireRole(['staff']), asyncHan
       completion_photo_url: t.completion_photo_key ? MinIOStorage.getMediaUrl(t.completion_photo_key, req.user.id) : null,
     }))
   );
-  res.json({ tickets: enriched, technicians, floor: req.user.managed_floor });
+  res.json({ tickets: enriched, technicians, rooms, floor: req.user.managed_floor });
 }));
 
-router.post('/maintenance/tickets/:id/assign', requireAuth, requireRole(['staff']), asyncHandler(async (req, res) => {
+// Quản lý tạo & sắp xếp trực tiếp Kỹ thuật viên bảo trì cho Chủ trọ
+router.post(
+  '/maintenance/tickets/staff-create',
+  requireAuth,
+  requireRole(['staff', 'landlord']),
+  requirePermission('manage_maintenance'),
+  upload.single('issue_photo'),
+  handleMulterError,
+  asyncHandler(async (req, res) => {
+    const ticket = await MaintenanceService.staffCreateAndAssign({
+      actor: req.user,
+      payload: req.body || {},
+      file: req.file,
+    });
+    res.status(201).json({
+      message: `Đã tạo và giao phiếu ${ticket.ticket_code} cho kỹ thuật viên ${ticket.technician_name}.`,
+      ticket,
+    });
+  })
+);
+
+router.post('/maintenance/tickets/:id/assign', requireAuth, requireRole(['staff']), requirePermission('manage_maintenance'), asyncHandler(async (req, res) => {
   const ticket = await MaintenanceService.assignTicket({
     actor: req.user,
     ticketId: Number(req.params.id),
@@ -785,7 +872,7 @@ router.post('/maintenance/tickets/:id/assign', requireAuth, requireRole(['staff'
   res.json({ message: 'Đã điều phối phiếu bảo trì cho kỹ thuật viên.', ticket });
 }));
 
-router.post('/maintenance/tickets/:id/staff-approve', requireAuth, requireRole(['staff']), asyncHandler(async (req, res) => {
+router.post('/maintenance/tickets/:id/staff-approve', requireAuth, requireRole(['staff']), requirePermission('manage_maintenance'), asyncHandler(async (req, res) => {
   const approved = req.body?.approved !== false;
   const ticket = await MaintenanceService.staffApproveCompletion({
     staff: req.user,
@@ -823,7 +910,7 @@ router.post('/maintenance/tickets/:id/start', requireAuth, requireRole(['technic
   res.json({ message: 'Đã chuyển phiếu sang Đang xử lý.', ticket });
 }));
 
-router.post('/maintenance/tickets/:id/quote', requireAuth, requireRole(['technician']), asyncHandler(async (req, res) => {
+router.post('/maintenance/tickets/:id/quote', requireAuth, requireRole(['technician']), requirePermission('submit_quote'), asyncHandler(async (req, res) => {
   const ticket = await MaintenanceService.technicianQuote({
     user: req.user,
     ticketId: Number(req.params.id),
@@ -838,6 +925,7 @@ router.post(
   '/maintenance/tickets/:id/complete',
   requireAuth,
   requireRole(['technician']),
+  requirePermission('complete_ticket'),
   upload.single('completion_photo'),
   handleMulterError,
   asyncHandler(async (req, res) => {
@@ -964,7 +1052,40 @@ router.put('/admin/service-prices/:id', requireAuth, requireRole(['landlord']), 
 
 router.get('/admin/users', requireAuth, requireRole(['landlord']), asyncHandler(async (req, res) => {
   const users = await UserDB.listAll();
-  res.json(users.map(presentUser));
+  res.json(users.map((u) => {
+    const out = presentUser(u);
+    out.permissions = resolvePermissions(u.role, u.permissions);
+    return out;
+  }));
+}));
+
+router.patch('/admin/users/:id/permissions', requireAuth, requireRole(['landlord']), asyncHandler(async (req, res) => {
+  const existing = await UserDB.findById(parseId(req.params.id, 'Mã tài khoản'));
+  if (!existing) throw httpError(404, 'Không tìm thấy tài khoản.');
+  if (!['staff', 'technician'].includes(existing.role)) {
+    throw httpError(400, 'Chỉ cấp quyền chi tiết cho tài khoản Quản lý hoặc Kỹ thuật viên.');
+  }
+  const allowedKeys = Object.keys(DEFAULT_ROLE_PERMISSIONS[existing.role] || {});
+  const incoming = req.body?.permissions && typeof req.body.permissions === 'object' ? req.body.permissions : {};
+  const nextPerms = resolvePermissions(existing.role, existing.permissions);
+  for (const key of allowedKeys) {
+    if (key in incoming) nextPerms[key] = Boolean(incoming[key]);
+  }
+  const updated = await UserDB.updatePermissions(existing.id, nextPerms);
+  await AuditLogMongoDB.insertLog({
+    action: 'USER_PERMISSIONS_UPDATED',
+    actor_id: req.user.id,
+    actor_role: req.user.role,
+    actor_name: req.user.full_name,
+    pg_ref_type: 'user',
+    pg_ref_id: updated.id,
+    before_state: { permissions: resolvePermissions(existing.role, existing.permissions) },
+    after_state: { permissions: nextPerms },
+    note: `Chủ trọ cập nhật quyền hạn cho ${updated.full_name} (${updated.username})`,
+  });
+  const out = presentUser(updated);
+  out.permissions = resolvePermissions(updated.role, updated.permissions);
+  res.json({ message: `Đã lưu phân quyền cho ${updated.full_name}.`, user: out });
 }));
 
 router.post('/admin/users', requireAuth, requireRole(['landlord']), asyncHandler(async (req, res) => {
@@ -1299,6 +1420,49 @@ router.patch(
     });
   })
 );
+
+// ============================================================================
+// SỔ THU – CHI VẬN HÀNH (Quản lý & Chủ trọ — bảo vệ bất biến)
+// ============================================================================
+router.get('/cashflow', requireAuth, requireRole(['landlord', 'staff']), asyncHandler(async (req, res) => {
+  const out = await CashflowService.listEntries(req.user, {
+    entryType: req.query.entry_type || 'ALL',
+    floor: req.query.floor,
+    month: req.query.month,
+  });
+  const rooms = await RoomDB.listAll({
+    status: 'ALL',
+    floor: req.user.role === 'staff' ? req.user.managed_floor : undefined,
+  });
+  res.json({ ...out, rooms });
+}));
+
+router.post(
+  '/cashflow',
+  requireAuth,
+  requireRole(['landlord', 'staff']),
+  requirePermission('manage_cashflow'),
+  upload.single('evidence'),
+  handleMulterError,
+  asyncHandler(async (req, res) => {
+    const entry = await CashflowService.createEntry({
+      actor: req.user,
+      payload: req.body || {},
+      file: req.file,
+    });
+    res.status(201).json({
+      message: `Đã ghi nhận phiếu ${entry.entry_type === 'THU' ? 'Thu' : 'Chi'} ${entry.entry_code} (${entry.amount.toLocaleString('vi-VN')} đ).`,
+      entry,
+    });
+  })
+);
+
+router.delete('/cashflow/:id', requireAuth, asyncHandler(async (req, res) => {
+  return res.status(403).json({
+    error: 'IMMUTABLE_FINANCIAL_RECORD',
+    message: 'Nghiêm cấm xóa chứng từ trong sổ Thu – Chi.',
+  });
+}));
 
 // ============================================================================
 // UC15: Hôm nay cần làm theo vai trò & tầng + Live Nav Badges

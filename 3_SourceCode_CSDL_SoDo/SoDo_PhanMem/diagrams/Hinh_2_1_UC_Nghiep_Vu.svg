@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="880" viewBox="0 0 1580 880" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+<defs>
+  <marker id="vpSolidArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
+    <path d="M 0 0.8 L 11.2 5 L 0 9.2 Z" fill="#1E293B"/>
+  </marker>
+  <marker id="vpOpenArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
+    <path d="M 1 1 L 10.5 5 L 1 9" fill="none" stroke="#1E293B" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="actArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9.5" markerHeight="8" orient="auto">
+    <path d="M 0.5 1 L 10.8 5 L 0.5 9 Z" fill="#1E293B"/>
+  </marker>
+  <marker id="entArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="8.5" markerHeight="7.5" orient="auto">
+    <path d="M 1 1.2 L 10.5 5 L 1 8.8" fill="none" stroke="#C2641D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="archNavy" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9" markerHeight="7.5" orient="auto-start-reverse">
+    <path d="M 0 0.8 L 11 5 L 0 9.2 Z" fill="#0B436E"/>
+  </marker>
+  <marker id="archRed" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9" markerHeight="7.5" orient="auto-start-reverse">
+    <path d="M 0 0.8 L 11 5 L 0 9.2 Z" fill="#C81E1E"/>
+  </marker>
+  <marker id="archGreen" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9" markerHeight="7.5" orient="auto-start-reverse">
+    <path d="M 0 0.8 L 11 5 L 0 9.2 Z" fill="#0F7C60"/>
+  </marker>
+  <marker id="crowManyN" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="12" markerHeight="11" orient="auto">
+    <path d="M 1 7 L 15 1.8 M 1 7 L 15 7 M 1 7 L 15 12.2" fill="none" stroke="#334155" stroke-width="1.65" stroke-linecap="round"/>
+  </marker>
+  <marker id="crowOneN" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="9" markerHeight="11" orient="auto">
+    <line x1="6" y1="1.8" x2="6" y2="12.2" stroke="#334155" stroke-width="1.7"/>
+  </marker>
+  <marker id="inheritArrow" viewBox="0 0 16 14" refX="14.5" refY="7" markerWidth="13" markerHeight="11" orient="auto">
+    <path d="M 1 1 L 14.5 7 L 1 13 Z" fill="#FFFFFF" stroke="#0B436E" stroke-width="1.6"/>
+  </marker>
+</defs>
+<rect width="1580" height="880" fill="#FFFFFF"/>
+
+    <rect x="230" y="28" width="1100" height="820" rx="8" fill="#FFFFFF" stroke="#0B436E" stroke-width="1.8" stroke-dasharray="8 5"/>
+    <text x="780" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="#0B436E">Tổ chức: Nhà trọ X (26 phòng · 4 tầng)</text>
+
+    <g>
+      <circle cx="108" cy="266" r="13" fill="#A8E2FA" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="108" y1="279" x2="108" y2="306" stroke="#1E293B" stroke-width="1.6"/>
+      <line x1="90" y1="289" x2="126" y2="289" stroke="#1E293B" stroke-width="1.6"/>
+      <line x1="108" y1="306" x2="94" y2="327" stroke="#1E293B" stroke-width="1.6"/>
+      <line x1="108" y1="306" x2="122" y2="327" stroke="#1E293B" stroke-width="1.6"/>
+      <text x="108" y="346" text-anchor="middle" font-size="13.0" font-weight="700" fill="#0F172A">Khách hàng / Thuê</text>
+      <text x="108" y="362" text-anchor="middle" font-size="11.2" fill="#475569">(Web 1 · có CCCD)</text>
+    </g>
+    <g>
+      <circle cx="108" cy="526" r="13" fill="#A8E2FA" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="108" y1="539" x2="108" y2="566" stroke="#1E293B" stroke-width="1.6"/>
+      <line x1="90" y1="549" x2="126" y2="549" stroke="#1E293B" stroke-width="1.6"/>
+      <line x1="108" y1="566" x2="94" y2="587" stroke="#1E293B" stroke-width="1.6"/>
+      <line x1="108" y1="566" x2="122" y2="587" stroke="#1E293B" stroke-width="1.6"/>
+      <text x="108" y="606" text-anchor="middle" font-size="13.0" font-weight="700" fill="#0F172A">VietQR / Ngân hàng</text>
+      <text x="108" y="622" text-anchor="middle" font-size="11.2" fill="#475569">(Hệ thống ngoài)</text>
+    </g>
+    <g>
+      <circle cx="1450" cy="161" r="26" fill="#A8E2FA" stroke="#1E293B" stroke-width="1.5"/>
+      <path d="M 1443 135 L 1453 139 L 1445 145" fill="none" stroke="#1E293B" stroke-width="1.35"/>
+      <circle cx="1450" cy="153" r="7" fill="#A8E2FA" stroke="#1E293B" stroke-width="1.4"/>
+      <line x1="1450" y1="160" x2="1450" y2="174" stroke="#1E293B" stroke-width="1.45"/>
+      <line x1="1440" y1="166" x2="1460" y2="166" stroke="#1E293B" stroke-width="1.45"/>
+      <line x1="1450" y1="174" x2="1443" y2="182" stroke="#1E293B" stroke-width="1.45"/>
+      <line x1="1450" y1="174" x2="1457" y2="182" stroke="#1E293B" stroke-width="1.45"/>
+      <text x="1450" y="203" text-anchor="middle" font-size="11.0" font-style="italic" fill="#475569">&lt;&lt;business worker&gt;&gt;</text>
+      <text x="1450" y="220" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0F172A">Quản lý</text>
+    </g>
+    <g>
+      <circle cx="1450" cy="421" r="26" fill="#A8E2FA" stroke="#1E293B" stroke-width="1.5"/>
+      <path d="M 1443 395 L 1453 399 L 1445 405" fill="none" stroke="#1E293B" stroke-width="1.35"/>
+      <circle cx="1450" cy="413" r="7" fill="#A8E2FA" stroke="#1E293B" stroke-width="1.4"/>
+      <line x1="1450" y1="420" x2="1450" y2="434" stroke="#1E293B" stroke-width="1.45"/>
+      <line x1="1440" y1="426" x2="1460" y2="426" stroke="#1E293B" stroke-width="1.45"/>
+      <line x1="1450" y1="434" x2="1443" y2="442" stroke="#1E293B" stroke-width="1.45"/>
+      <line x1="1450" y1="434" x2="1457" y2="442" stroke="#1E293B" stroke-width="1.45"/>
+      <text x="1450" y="463" text-anchor="middle" font-size="11.0" font-style="italic" fill="#475569">&lt;&lt;business worker&gt;&gt;</text>
+      <text x="1450" y="480" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0F172A">Kỹ thuật viên</text>
+    </g>
+    <g>
+      <circle cx="1450" cy="676" r="26" fill="#A8E2FA" stroke="#1E293B" stroke-width="1.5"/>
+      <path d="M 1443 650 L 1453 654 L 1445 660" fill="none" stroke="#1E293B" stroke-width="1.35"/>
+      <circle cx="1450" cy="668" r="7" fill="#A8E2FA" stroke="#1E293B" stroke-width="1.4"/>
+      <line x1="1450" y1="675" x2="1450" y2="689" stroke="#1E293B" stroke-width="1.45"/>
+      <line x1="1440" y1="681" x2="1460" y2="681" stroke="#1E293B" stroke-width="1.45"/>
+      <line x1="1450" y1="689" x2="1443" y2="697" stroke="#1E293B" stroke-width="1.45"/>
+      <line x1="1450" y1="689" x2="1457" y2="697" stroke="#1E293B" stroke-width="1.45"/>
+      <text x="1450" y="718" text-anchor="middle" font-size="11.0" font-style="italic" fill="#475569">&lt;&lt;business worker&gt;&gt;</text>
+      <text x="1450" y="735" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0F172A">Chủ trọ (Admin)</text>
+    </g>
+
+    <!-- Khách hàng links -->
+    <line x1="138" y1="274" x2="346" y2="152" stroke="#334155" stroke-width="1.5"/>
+    <line x1="138" y1="292" x2="346" y2="322" stroke="#334155" stroke-width="1.5"/>
+    <line x1="138" y1="308" x2="346" y2="496" stroke="#334155" stroke-width="1.5"/>
+    <line x1="138" y1="322" x2="346" y2="668" stroke="#334155" stroke-width="1.5"/>
+
+    <!-- VietQR actor link -->
+    <line x1="138" y1="538" x2="348" y2="344" stroke="#0F7C60" stroke-width="1.8"/>
+
+    <!-- Quản lý links -->
+    <line x1="1420" y1="158" x2="616" y2="148" stroke="#1E293B" stroke-width="1.5"/>
+    <line x1="1420" y1="165" x2="616" y2="314" stroke="#1E293B" stroke-width="1.5"/>
+    <line x1="1420" y1="170" x2="1014" y2="316" stroke="#1E293B" stroke-width="1.5"/>
+    <line x1="1420" y1="175" x2="616" y2="490" stroke="#1E293B" stroke-width="1.5"/>
+    <line x1="1420" y1="180" x2="616" y2="660" stroke="#1E293B" stroke-width="1.35" stroke-dasharray="5 3"/>
+    <line x1="1420" y1="186" x2="1014" y2="660" stroke="#1E293B" stroke-width="1.5"/>
+
+    <!-- Kỹ thuật viên -->
+    <line x1="1420" y1="422" x2="622" y2="508" stroke="#B45309" stroke-width="1.6"/>
+
+    <!-- Chủ trọ -->
+    <path d="M 1420 648 L 1222 648 L 1222 128 L 614 128" fill="none" stroke="#0F7C60" stroke-width="1.55"/>
+    <path d="M 1420 656 L 1240 656 L 1240 288 L 614 288" fill="none" stroke="#0F7C60" stroke-width="1.55"/>
+    <path d="M 1420 664 L 1258 664 L 1258 344 L 1012 344" fill="none" stroke="#0F7C60" stroke-width="1.55"/>
+    <line x1="1420" y1="674" x2="622" y2="520" stroke="#0F7C60" stroke-width="1.5"/>
+    <path d="M 1420 684 L 1180 752 L 486 752 L 486 716" fill="none" stroke="#0F7C60" stroke-width="1.55"/>
+    <line x1="1420" y1="696" x2="1018" y2="684" stroke="#0F7C60" stroke-width="1.6"/>
+
+    <!-- <<include>> -->
+    <line x1="620" y1="324" x2="742" y2="324" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#vpOpenArrow)"/>
+    <rect x="634" y="302" width="92" height="19" fill="#FFFFFF"/>
+    <text x="680" y="312" text-anchor="middle" font-size="11.5" font-style="italic" font-weight="600" fill="#1E293B">&lt;&lt;include&gt;&gt;</text>
+
+    <g>
+      <ellipse cx="486" cy="148" rx="134" ry="42" fill="#B8E9FB" stroke="#1E293B" stroke-width="1.6"/>
+      <line x1="569.08" y1="115.24000000000001" x2="614.64" y2="148" stroke="#1E293B" stroke-width="1.35"/>
+      <line x1="614.64" y1="148" x2="569.08" y2="180.76" stroke="#1E293B" stroke-width="1.35"/>
+      <text x="480" y="140" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Đăng ký CCCD, Xem</text>
+           <text x="480" y="159" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">&amp; Đặt thuê phòng</text>
+    </g>
+    <g>
+      <ellipse cx="486" cy="324" rx="134" ry="44" fill="#B8E9FB" stroke="#1E293B" stroke-width="1.6"/>
+      <line x1="569.08" y1="289.68" x2="614.64" y2="324" stroke="#1E293B" stroke-width="1.35"/>
+      <line x1="614.64" y1="324" x2="569.08" y2="358.32" stroke="#1E293B" stroke-width="1.35"/>
+      <text x="480" y="316" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Thanh toán VietQR,</text>
+           <text x="480" y="335" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Thu–Chi &amp; Công nợ</text>
+    </g>
+    <g>
+      <ellipse cx="882" cy="324" rx="134" ry="44" fill="#B8E9FB" stroke="#1E293B" stroke-width="1.6"/>
+      <line x1="965.08" y1="289.68" x2="1010.64" y2="324" stroke="#1E293B" stroke-width="1.35"/>
+      <line x1="1010.64" y1="324" x2="965.08" y2="358.32" stroke="#1E293B" stroke-width="1.35"/>
+      <text x="876" y="316" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Chốt điện nước &amp;</text>
+           <text x="876" y="335" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Lập hóa đơn</text>
+    </g>
+    <g>
+      <ellipse cx="486" cy="502" rx="138" ry="45" fill="#B8E9FB" stroke="#1E293B" stroke-width="1.6"/>
+      <line x1="571.56" y1="466.9" x2="618.48" y2="502" stroke="#1E293B" stroke-width="1.35"/>
+      <line x1="618.48" y1="502" x2="571.56" y2="537.1" stroke="#1E293B" stroke-width="1.35"/>
+      <text x="480" y="494" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Yêu cầu bảo trì, Báo</text>
+           <text x="480" y="513" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">giá &amp; Nghiệm thu</text>
+    </g>
+    <g>
+      <ellipse cx="486" cy="672" rx="138" ry="44" fill="#B8E9FB" stroke="#1E293B" stroke-width="1.6"/>
+      <line x1="571.56" y1="637.68" x2="618.48" y2="672" stroke="#1E293B" stroke-width="1.35"/>
+      <line x1="618.48" y1="672" x2="571.56" y2="706.32" stroke="#1E293B" stroke-width="1.35"/>
+      <text x="480" y="664" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Hồ sơ HĐ hết hạn,</text>
+           <text x="480" y="683" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Gia hạn &amp; Thanh lý</text>
+    </g>
+    <g>
+      <ellipse cx="882" cy="672" rx="138" ry="44" fill="#B8E9FB" stroke="#1E293B" stroke-width="1.6"/>
+      <line x1="967.56" y1="637.68" x2="1014.48" y2="672" stroke="#1E293B" stroke-width="1.35"/>
+      <line x1="1014.48" y1="672" x2="967.56" y2="706.32" stroke="#1E293B" stroke-width="1.35"/>
+      <text x="876" y="664" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Quản trị, Cấp quyền</text>
+           <text x="876" y="683" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">&amp; Thống kê tiền</text>
+    </g>
+
+    <rect x="256" y="778" width="1048" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="780" y="800" text-anchor="middle" font-size="12.0" fill="#0F172A"><tspan font-weight="700" fill="#0F7C60">Đường xanh ngọc:</tspan> Chủ trọ (Admin) độc quyền ký HĐ, xem hạn HĐ đã ký, cấp quyền nhân viên, hủy hóa đơn &amp; thống kê lãi ròng.</text>
+    <text x="780" y="819" text-anchor="middle" font-size="11.6" font-style="italic" fill="#475569">Quản lý tiếp khách → chuyển HĐ cho Chủ trọ, quản lý sổ Thu–Chi &amp; sắp xếp KTV. VietQR / Ngân hàng là tác nhân ngoài xử lý chuyển khoản.</text>
+  
+</svg>

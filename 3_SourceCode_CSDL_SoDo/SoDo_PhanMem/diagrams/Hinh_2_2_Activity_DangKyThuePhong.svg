@@ -1,110 +1,140 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="680" viewBox="0 0 920 680" font-family="'Times New Roman', Arial, sans-serif">
-  <rect x="0" y="0" width="920" height="680" fill="#FFFFFF"/>
-  
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="690" viewBox="0 0 1240 690" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
 <defs>
-  <marker id="arrOpen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#8B1E24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <marker id="vpSolidArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
+    <path d="M 0 0.8 L 11.2 5 L 0 9.2 Z" fill="#1E293B"/>
   </marker>
-  <marker id="arrOpenGray" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
-    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <marker id="vpOpenArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
+    <path d="M 1 1 L 10.5 5 L 1 9" fill="none" stroke="#1E293B" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="arrOpenGreen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
-    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <marker id="actArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9.5" markerHeight="8" orient="auto">
+    <path d="M 0.5 1 L 10.8 5 L 0.5 9 Z" fill="#1E293B"/>
   </marker>
-  <marker id="arrInherit" viewBox="0 0 16 14" refX="14.5" refY="7" markerWidth="13" markerHeight="11" orient="auto">
-    <path d="M 1 1 L 14.5 7 L 1 13 Z" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.6"/>
+  <marker id="entArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="8.5" markerHeight="7.5" orient="auto">
+    <path d="M 1 1.2 L 10.5 5 L 1 8.8" fill="none" stroke="#C2641D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="diamondOpen" viewBox="0 0 18 12" refX="1.5" refY="6" markerWidth="14" markerHeight="10" orient="auto">
-    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.5"/>
+  <marker id="archNavy" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9" markerHeight="7.5" orient="auto-start-reverse">
+    <path d="M 0 0.8 L 11 5 L 0 9.2 Z" fill="#0B436E"/>
   </marker>
-  <marker id="diamondSolid" viewBox="0 0 18 12" refX="1.5" refY="6" markerWidth="14" markerHeight="10" orient="auto">
-    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#8B1E24" stroke="#8B1E24" stroke-width="1.3"/>
+  <marker id="archRed" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9" markerHeight="7.5" orient="auto-start-reverse">
+    <path d="M 0 0.8 L 11 5 L 0 9.2 Z" fill="#C81E1E"/>
   </marker>
-  <marker id="arrSolidBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#1E40AF"/>
+  <marker id="archGreen" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9" markerHeight="7.5" orient="auto-start-reverse">
+    <path d="M 0 0.8 L 11 5 L 0 9.2 Z" fill="#0F7C60"/>
   </marker>
-  <marker id="arrSolidGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#0F766E"/>
+  <marker id="crowManyN" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="12" markerHeight="11" orient="auto">
+    <path d="M 1 7 L 15 1.8 M 1 7 L 15 7 M 1 7 L 15 12.2" fill="none" stroke="#334155" stroke-width="1.65" stroke-linecap="round"/>
   </marker>
-  <marker id="arrSolidRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#8B1E24"/>
+  <marker id="crowOneN" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="9" markerHeight="11" orient="auto">
+    <line x1="6" y1="1.8" x2="6" y2="12.2" stroke="#334155" stroke-width="1.7"/>
   </marker>
-  <marker id="crowMany" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="13" markerHeight="12" orient="auto">
-    <path d="M 1 7 L 15 1.5 M 1 7 L 15 7 M 1 7 L 15 12.5" fill="none" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
-  </marker>
-  <marker id="crowOne" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="10" markerHeight="12" orient="auto">
-    <line x1="6" y1="1.5" x2="6" y2="12.5" stroke="#334155" stroke-width="1.8"/>
+  <marker id="inheritArrow" viewBox="0 0 16 14" refX="14.5" refY="7" markerWidth="13" markerHeight="11" orient="auto">
+    <path d="M 1 1 L 14.5 7 L 1 13 Z" fill="#FFFFFF" stroke="#0B436E" stroke-width="1.6"/>
   </marker>
 </defs>
-  
-  <circle cx="310" cy="36" r="11.5" fill="#111827"/>
-  <line x1="310" y1="48" x2="310" y2="76" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
-  <g>
-    <rect x="125" y="77" width="370" height="50" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="310" y="102" text-anchor="middle" dominant-baseline="middle" font-size="13.8" font-weight="600" fill="#111827">Tiếp nhận nhu cầu &amp; Dẫn khách xem phòng</text>
+<rect width="1240" height="690" fill="#FFFFFF"/>
+<rect x="0" y="0" width="390" height="54" fill="#EDF4FC"/><text x="195" y="28" text-anchor="middle" dominant-baseline="middle" font-size="15.2" font-weight="700" fill="#0B436E">Khách hàng (Web 1 :8080)</text><rect x="390" y="0" width="430" height="54" fill="#EDF4FC"/><text x="605" y="28" text-anchor="middle" dominant-baseline="middle" font-size="15.2" font-weight="700" fill="#0B436E">Quản lý (Web 2 :8081)</text><line x1="390" y1="0" x2="390" y2="690" stroke="#0B436E" stroke-width="1.65"/><rect x="820" y="0" width="420" height="54" fill="#EDF4FC"/><text x="1030" y="28" text-anchor="middle" dominant-baseline="middle" font-size="15.2" font-weight="700" fill="#0B436E">Chủ trọ (Admin — Web 2 :8081)</text><line x1="820" y1="0" x2="820" y2="690" stroke="#0B436E" stroke-width="1.65"/><line x1="0" y1="54" x2="1240" y2="54" stroke="#0B436E" stroke-width="1.8"/><rect x="1" y="1" width="1238" height="688" fill="none" stroke="#0B436E" stroke-width="2.1"/>
+      <circle cx="155" cy="92" r="11.5" fill="#0F172A"/>
+      <path d="M 155 104 L 155 128" fill="none" stroke="#1E293B" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#actArrow)"/>
+      <g>
+    <rect x="39" y="129" width="232" height="58" rx="10" fill="#DCE8FF" stroke="#2563EB" stroke-width="1.65"/>
+    <text x="155" y="150.45" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Đăng ký tài khoản bắt buộc</text><text x="155" y="167.54999999999998" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">nhập CCCD (9–12 số) &amp; SĐT</text>
   </g>
-  <line x1="310" y1="127" x2="310" y2="162" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
-  <g>
-    <polygon points="310,165 344,186 310,207 276,186" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <g>
-    <rect x="248.344" y="140.996" width="123.312" height="20.008" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="310" y="151.732" text-anchor="middle" dominant-baseline="middle" font-size="12.2" font-weight="bold" fill="#8B1E24">Chọn được phòng?</text>
+      <line x1="271" y1="158" x2="326" y2="158" stroke="#C2641D" stroke-width="1.65" stroke-dasharray="5 3.5" marker-end="url(#entArrow)"/>
+      <g>
+    <circle cx="340" cy="154" r="18" fill="#FEF3C7" stroke="#B45309" stroke-width="1.85"/>
+    <line x1="319" y1="174" x2="361" y2="174" stroke="#B45309" stroke-width="2.2"/>
+    <text x="340" y="189" text-anchor="middle" font-size="11.4" font-weight="700" fill="#9A3412">Tài khoản</text><text x="340" y="203" text-anchor="middle" font-size="11.4" font-weight="700" fill="#9A3412">&amp; CCCD</text>
   </g>
-  </g>
-  <line x1="344" y1="186" x2="564" y2="186" stroke="#8B1E24" stroke-width="1.7" marker-end="url(#arrOpen)"/>
-  <g>
-    <rect x="387.024" y="159.668" width="133.952" height="20.663999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="454" y="170.756" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="bold" fill="#8B1E24">[Không chọn được]</text>
-  </g>
-  <g><circle cx="580" cy="186" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/><circle cx="580" cy="186" r="8.2" fill="#111827"/></g>
-  <line x1="310" y1="207" x2="310" y2="250" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
-  <g>
-    <rect x="193.136" y="217.668" width="105.728" height="20.663999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="246" y="228.756" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="bold" fill="#14532D">[Đồng ý thuê]</text>
-  </g>
-  <g>
-    <rect x="115" y="251" width="390" height="50" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="310" y="276" text-anchor="middle" dominant-baseline="middle" font-size="13.8" font-weight="600" fill="#111827">Đặt giữ chỗ, thống nhất giá &amp; phí dịch vụ</text>
-  </g>
-  <line x1="310" y1="301" x2="310" y2="334" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
-  <g>
-    <rect x="130" y="335" width="360" height="50" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="310" y="360" text-anchor="middle" dominant-baseline="middle" font-size="13.8" font-weight="600" fill="#111827">Người thuê trọ đóng tiền đặt cọc giữ phòng</text>
-  </g>
-  <line x1="310" y1="385" x2="310" y2="420" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
-  <g>
-    <polygon points="310,423 344,444 310,465 276,444" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <g>
-    <rect x="251.76" y="398.996" width="116.48" height="20.008" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="310" y="409.732" text-anchor="middle" dominant-baseline="middle" font-size="12.2" font-weight="bold" fill="#8B1E24">Đã đóng đủ cọc?</text>
-  </g>
-  </g>
-  <line x1="344" y1="444" x2="568" y2="444" stroke="#8B1E24" stroke-width="1.7" marker-end="url(#arrOpen)"/>
-  <g>
-    <rect x="403.136" y="417.668" width="105.728" height="20.663999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="456" y="428.756" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="bold" fill="#8B1E24">[Chưa đủ cọc]</text>
-  </g>
-  <g>
-    <rect x="570" y="418" width="310" height="52" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="725" y="444" text-anchor="middle" dominant-baseline="middle" font-size="13.8" font-weight="600" fill="#111827">Hủy phiếu giữ chỗ &amp; mở lại phòng trống</text>
-  </g>
-  <line x1="725" y1="470" x2="725" y2="622" stroke="#8B1E24" stroke-width="1.7" marker-end="url(#arrOpen)"/>
-  <g><circle cx="725" cy="638" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/><circle cx="725" cy="638" r="8.2" fill="#111827"/></g>
-  <line x1="310" y1="465" x2="310" y2="508" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
-  <g>
-    <rect x="216.776" y="475.668" width="70.44800000000001" height="20.663999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="252" y="486.756" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="bold" fill="#14532D">[Đủ cọc]</text>
-  </g>
-  <g>
-    <rect x="115" y="509" width="390" height="50" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="310" y="534" text-anchor="middle" dominant-baseline="middle" font-size="13.8" font-weight="600" fill="#111827">Lập hợp đồng thuê &amp; biên bản bàn giao phòng</text>
-  </g>
-  <line x1="310" y1="559" x2="310" y2="584" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
-  <g>
-    <rect x="120" y="584" width="380" height="48" rx="17" ry="17" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="310" y="608" text-anchor="middle" dominant-baseline="middle" font-size="13.8" font-weight="600" fill="#111827">Ký hợp đồng, bàn giao chìa khóa &amp; nhận phòng</text>
-  </g>
-  <line x1="310" y1="632" x2="310" y2="646" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrOpen)"/>
-  <g><circle cx="310" cy="660" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/><circle cx="310" cy="660" r="8.2" fill="#111827"/></g>
 
+      <path d="M 155 187 L 155 224" fill="none" stroke="#1E293B" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#actArrow)"/>
+      <g>
+    <rect x="39" y="225" width="232" height="58" rx="10" fill="#DCE8FF" stroke="#2563EB" stroke-width="1.65"/>
+    <text x="155" y="246.45" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Chọn 1 trong 26 phòng trống</text><text x="155" y="263.55" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">&amp; đặt lịch hẹn xem (giữ 48h)</text>
+  </g>
+      <path d="M 271 254 L 486 254 L 486 314" fill="none" stroke="#1E293B" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#actArrow)"/>
+
+      <g>
+    <rect x="380" y="315" width="212" height="58" rx="10" fill="#DCE8FF" stroke="#2563EB" stroke-width="1.65"/>
+    <text x="486" y="336.45" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Dẫn khách xem phòng</text><text x="486" y="353.55" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">đúng tầng phụ trách</text>
+  </g>
+      <line x1="592" y1="344" x2="706" y2="344" stroke="#C2641D" stroke-width="1.65" stroke-dasharray="5 3.5" marker-end="url(#entArrow)"/>
+      <g>
+    <circle cx="744" cy="340" r="18" fill="#FEF3C7" stroke="#B45309" stroke-width="1.85"/>
+    <line x1="723" y1="360" x2="765" y2="360" stroke="#B45309" stroke-width="2.2"/>
+    <text x="744" y="375" text-anchor="middle" font-size="11.4" font-weight="700" fill="#9A3412">Phiếu hẹn xem</text><text x="744" y="389" text-anchor="middle" font-size="11.4" font-weight="700" fill="#9A3412">(48 giờ)</text>
+  </g>
+
+      <path d="M 486 373 L 486 412" fill="none" stroke="#1E293B" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#actArrow)"/>
+      <g>
+    <polygon points="486,418 516,442 486,466 456,442" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.65"/>
+    <text x="446" y="434.5" text-anchor="end" dominant-baseline="middle" font-size="11.8" font-weight="700" fill="#0F172A">Khách đồng ý</text><text x="446" y="449.5" text-anchor="end" dominant-baseline="middle" font-size="11.8" font-weight="700" fill="#0F172A">chốt phòng?</text>
+  </g>
+
+      <!-- [không chốt] -->
+      <path d="M 456 442 L 155 442 L 155 488" fill="none" stroke="#1E293B" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#actArrow)"/>
+      <g>
+    <rect x="267.2" y="421" width="89.6" height="18" rx="3" fill="#FFFFFF" opacity="0.92"/>
+    <text x="312" y="431" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-weight="700" fill="#B91C1C">[không chốt]</text>
+  </g>
+      <g>
+    <rect x="42" y="490" width="226" height="56" rx="10" fill="#DCE8FF" stroke="#2563EB" stroke-width="1.65"/>
+    <text x="155" y="510.45" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Nhận thông báo hủy phiếu</text><text x="155" y="527.55" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">phòng mở lại TRONG</text>
+  </g>
+      <path d="M 155 546 L 155 594" fill="none" stroke="#1E293B" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#actArrow)"/>
+      <g>
+    <circle cx="155" cy="608" r="13.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.1"/>
+    <circle cx="155" cy="608" r="7.5" fill="#0F172A"/>
+  </g>
+
+      <!-- [chốt] -> transfer to landlord -->
+      <path d="M 486 466 L 486 502" fill="none" stroke="#1E293B" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#actArrow)"/>
+      <g>
+    <rect x="533" y="473" width="89.6" height="18" rx="3" fill="#FFFFFF" opacity="0.92"/>
+    <text x="536" y="483" text-anchor="start" dominant-baseline="middle" font-size="11.8" font-weight="700" fill="#B91C1C">[chốt phòng]</text>
+  </g>
+      <g>
+    <rect x="370" y="503" width="232" height="58" rx="10" fill="#DCE8FF" stroke="#2563EB" stroke-width="1.65"/>
+    <text x="486" y="524.45" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Bấm Chuyển hợp đồng</text><text x="486" y="541.5500000000001" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">sang Chủ trọ (transfer)</text>
+  </g>
+      <path d="M 602 532 L 990 532 L 990 412" fill="none" stroke="#1E293B" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#actArrow)"/>
+
+      <g>
+    <rect x="868" y="353" width="244" height="58" rx="10" fill="#DCE8FF" stroke="#2563EB" stroke-width="1.65"/>
+    <text x="990" y="374.45" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Kiểm tra hồ sơ CCCD,</text><text x="990" y="391.55" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">tiền cọc &amp; điều khoản HĐ</text>
+  </g>
+      <path d="M 990 353 L 990 290" fill="none" stroke="#1E293B" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#actArrow)"/>
+      <g>
+    <polygon points="990,236 1020,260 990,284 960,260" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.65"/>
+    <text x="1030" y="252.5" text-anchor="start" dominant-baseline="middle" font-size="11.8" font-weight="700" fill="#0F172A">Hồ sơ hợp lệ</text><text x="1030" y="267.5" text-anchor="start" dominant-baseline="middle" font-size="11.8" font-weight="700" fill="#0F172A">&amp; duyệt ký?</text>
+  </g>
+
+      <!-- [từ chối] -->
+      <path d="M 960 260 L 835 260 L 835 620 L 296 620 L 296 532 L 268 532" fill="none" stroke="#1E293B" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#actArrow)"/>
+      <g>
+    <rect x="869.4" y="239" width="69.19999999999999" height="18" rx="3" fill="#FFFFFF" opacity="0.92"/>
+    <text x="904" y="249" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-weight="700" fill="#B91C1C">[từ chối]</text>
+  </g>
+
+      <!-- [duyệt ký] -->
+      <path d="M 990 236 L 990 186" fill="none" stroke="#1E293B" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#actArrow)"/>
+      <g>
+    <rect x="1039" y="201" width="76" height="18" rx="3" fill="#FFFFFF" opacity="0.92"/>
+    <text x="1042" y="211" text-anchor="start" dominant-baseline="middle" font-size="11.8" font-weight="700" fill="#B91C1C">[duyệt ký]</text>
+  </g>
+      <g>
+    <rect x="870" y="127" width="240" height="58" rx="10" fill="#DCE8FF" stroke="#2563EB" stroke-width="1.65"/>
+    <text x="990" y="148.45" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">Ký &amp; đóng dấu kích hoạt HĐ</text><text x="990" y="165.54999999999998" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="700" fill="#0F172A">(ACTIVE) → Phòng DANG_THUE</text>
+  </g>
+      <line x1="1110" y1="156" x2="1152" y2="156" stroke="#C2641D" stroke-width="1.65" stroke-dasharray="5 3.5" marker-end="url(#entArrow)"/>
+      <g>
+    <circle cx="1184" cy="152" r="18" fill="#FEF3C7" stroke="#B45309" stroke-width="1.85"/>
+    <line x1="1163" y1="172" x2="1205" y2="172" stroke="#B45309" stroke-width="2.2"/>
+    <text x="1184" y="187" text-anchor="middle" font-size="11.4" font-weight="700" fill="#9A3412">Hợp đồng</text><text x="1184" y="201" text-anchor="middle" font-size="11.4" font-weight="700" fill="#9A3412">đã ký</text>
+  </g>
+      <path d="M 990 127 L 990 102 L 1184 102" fill="none" stroke="#1E293B" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#actArrow)"/>
+      <g>
+    <circle cx="1198" cy="102" r="13.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.1"/>
+    <circle cx="1198" cy="102" r="7.5" fill="#0F172A"/>
+  </g>
+    
 </svg>

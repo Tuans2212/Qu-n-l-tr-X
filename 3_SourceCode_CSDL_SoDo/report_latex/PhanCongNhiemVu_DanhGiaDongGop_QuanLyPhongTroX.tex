@@ -3,7 +3,7 @@
 \setmainfont{Times New Roman}
 \setsansfont{Arial}
 \usepackage[vietnamese]{babel}
-\usepackage[top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.0cm]{geometry}
+\usepackage[top=1.9cm,bottom=1.9cm,left=2.0cm,right=2.0cm]{geometry}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{colortbl}
@@ -85,70 +85,64 @@
 
 \noindent
 \renewcommand{\arraystretch}{1.28}
-\begin{tabular}{|>{\centering\arraybackslash}p{1.8cm}|p{3.4cm}|p{10.5cm}|}
+\begin{tabular}{|>{\centering\arraybackslash}p{1.8cm}|p{3.6cm}|p{10.3cm}|}
   \hline
   \rowcolor{tblhdr}\textbf{Mức độ} & \textbf{Ý nghĩa} & \textbf{Tiêu chí nhận diện} \\ \hline
-  \cellcolor{gradeA}\textbf{\color{gradeAText}A} & Đóng góp nhiều nhất & Chủ trì định hướng kỹ thuật, hoàn thành phần lớn khối lượng phân tích, thiết kế, mã nguồn, bảo mật, kiểm thử và tài liệu báo cáo. \\ \hline
+  \cellcolor{gradeA}\textbf{\color{gradeAText}A} & Đóng góp nhiều nhất & Đảm nhận và hoàn thành toàn bộ khối lượng đồ án từ A--Z (khảo sát, phân tích, thiết kế, CSDL, mã nguồn, bảo mật, kiểm thử, báo cáo và hướng dẫn chạy). \\ \hline
   \textbf{B} & Đóng góp khá & Đảm nhận độc lập các phân hệ hoặc tài liệu quan trọng, hoàn thành đúng hạn và chất lượng tốt. \\ \hline
-  \cellcolor{gradeC}\textbf{\color{gradeCText}C} & Đóng góp trung bình & Tham gia hỗ trợ một số hạng mục phụ, rà soát nội dung/giao diện và tham gia thuyết trình theo phân công. \\ \hline
+  \cellcolor{gradeC}\textbf{\color{gradeCText}C} & Đóng góp trung bình / hạn chế & Không tham gia phần phân tích, thiết kế, lập trình và biên soạn báo cáo; chỉ tham gia thuyết trình và demo sản phẩm. \\ \hline
   \textbf{D} & Đóng góp ít nhất & Tham gia rất hạn chế, không hoàn thành đầy đủ phần việc được giao. \\ \hline
 \end{tabular}
 
-\vspace{12pt}
+\newpage
 \noindent{\large\bfseries\color{navy} 3. BẢNG PHÂN CÔNG NHIỆM VỤ CHI TIẾT}
 \vspace{4pt}
 
+\noindent
 {\small
-\renewcommand{\arraystretch}{1.20}
-\begin{tabular}{|>{\centering\arraybackslash}p{0.8cm}|p{4.3cm}|p{5.5cm}|>{\centering\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{2.2cm}|}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{5.8cm}|>{\centering\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{2.2cm}|}
   \hline
-  \rowcolor{tblhdr}\textbf{STT} & \textbf{Hạng mục công việc} & \textbf{Sản phẩm đầu ra chính} & \textbf{Chủ trì chính} & \textbf{Hỗ trợ} \\ \hline
-  1 & Khảo sát hiện trạng Nhà trọ X, thu thập 5 biểu mẫu giấy & Sơ đồ tổ chức, BM-01 đến BM-05, phạm vi đề tài & TV1 (Tuấn) & TV2 (Thiện) \\ \hline
-  2 & Phân tích yêu cầu chức năng & Bảng FR-01--FR-15 ánh xạ 1--1 UC01--UC15 & TV1 (Tuấn) & TV2 (Thiện) \\ \hline
+  \rowcolor{tblhdr}\textbf{STT} & \textbf{Hạng mục công việc} & \textbf{Sản phẩm đầu ra chính} & \textbf{Chủ trì chính} & \textbf{Hỗ trợ / Phối hợp} \\ \hline
+  1 & Khảo sát hiện trạng Nhà trọ X, thu thập 5 biểu mẫu giấy & Sơ đồ tổ chức, BM-01 đến BM-05, phạm vi đề tài & TV1 (Tuấn) & -- \\ \hline
+  2 & Phân tích yêu cầu chức năng & Bảng FR-01--FR-15 ánh xạ 1--1 UC01--UC15 & TV1 (Tuấn) & -- \\ \hline
   3 & Phân tích yêu cầu phi chức năng & Bảng NFR-01--NFR-08 (bảo mật, RBTV, hiệu năng, UX) & TV1 (Tuấn) & -- \\ \hline
-  4 & Mô hình hóa nghiệp vụ \& quy trình & Sơ đồ Use-Case nghiệp vụ, 6 Activity, 6 Swimlane & TV1 (Tuấn) & TV2 (Thiện) \\ \hline
-  5 & Mô hình hóa chức năng hệ thống & Sơ đồ Use-Case hệ thống (15 UC), 15 bảng đặc tả & TV1 (Tuấn) & TV2 (Thiện) \\ \hline
+  4 & Mô hình hóa nghiệp vụ \& quy trình & Sơ đồ Use-Case nghiệp vụ, 6 Activity, 6 Swimlane & TV1 (Tuấn) & -- \\ \hline
+  5 & Mô hình hóa chức năng hệ thống & Sơ đồ Use-Case hệ thống (15 UC), 15 bảng đặc tả & TV1 (Tuấn) & -- \\ \hline
   6 & Thiết kế CSDL \& ràng buộc toàn vẹn & ERD 12 bảng PostgreSQL 16, 6 RBTV, file \texttt{db/init.sql} & TV1 (Tuấn) & -- \\ \hline
   7 & Thiết kế hướng đối tượng 3 tầng & Sơ đồ lớp phân tích/thiết kế, 15 cặp 3 tầng \& Sequence & TV1 (Tuấn) & -- \\ \hline
   8 & Xây dựng Backend \& Đa kho dữ liệu & Node.js 24/Express, PG + MongoDB + MinIO, Docker Compose & TV1 (Tuấn) & -- \\ \hline
-  9 & Xây dựng Frontend \& UX thực tế & Giao diện 4 vai trò, Kanban, cỡ chữ A−/A/A+, badge tự giảm & TV1 (Tuấn) & TV2 (Thiện) \\ \hline
+  9 & Xây dựng Frontend \& UX thực tế & Giao diện 4 vai trò, Kanban, cỡ chữ A$-$/A/A+, badge tự giảm & TV1 (Tuấn) & -- \\ \hline
   10 & Bảo mật, Cloudflare Tunnel \& Kiểm thử & AES-256-GCM, HMAC proxy, \texttt{test\_system} (11/11), \texttt{test\_security} (12/12) & TV1 (Tuấn) & -- \\ \hline
-  11 & Báo cáo tiểu luận (LaTeX/Word), Slide \& Hướng dẫn chạy & PDF/DOCX 125+ trang, Slide HCMUE 24 trang, Hướng dẫn có ảnh & TV1 (Tuấn) & TV2 (Thiện) \\ \hline
-  12 & Rà soát kịch bản Demo \& thuyết trình bảo vệ & Thuyết trình phần Thiết kế, Kiểm thử \& Demo D4--D6 & TV1 (Tuấn) & TV2 (Thiện) \\ \hline
+  11 & Báo cáo tiểu luận (LaTeX/Word), Slide \& Hướng dẫn chạy & PDF/DOCX đầy đủ, Slide HCMUE 24 trang, Hướng dẫn có ảnh & TV1 (Tuấn) & -- \\ \hline
+  12 & Thuyết trình và demo sản phẩm & Thuyết trình giới thiệu và demo vận hành phần mềm & TV1 (Tuấn) & TV2 (Thiện) \\ \hline
 \end{tabular}
 }
 
-\vspace{14pt}
+\vspace{9pt}
 \noindent{\large\bfseries\color{navy} 4. TỔNG HỢP ĐÁNH GIÁ MỨC ĐỘ ĐÓNG GÓP CUỐI KỲ}
-\vspace{6pt}
+\vspace{3pt}
 
 \noindent
-\renewcommand{\arraystretch}{1.42}
-\begin{tabular}{|>{\centering\arraybackslash}p{0.9cm}|>{\centering\arraybackslash}p{3.0cm}|p{3.7cm}|>{\centering\arraybackslash}p{1.9cm}|p{5.9cm}|}
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|>{\centering\arraybackslash}p{0.8cm}|>{\centering\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{7.5cm}|}
   \hline
   \rowcolor{tblhdr}\textbf{STT} & \textbf{MSSV} & \textbf{Họ và tên} & \textbf{Mức độ} & \textbf{Nhận xét đóng góp thực tế} \\ \hline
-  1 & 50.01.104.175 & \textbf{Nguyễn Văn Tuấn}\newline\textit{(Nhóm trưởng)} & \cellcolor{gradeA}\fontsize{15}{18}\selectfont\bfseries\color{gradeAText} A & Chủ trì toàn bộ kiến trúc kỹ thuật, mô hình hóa UML/ERD, lập trình Backend 3 kho \& Frontend, bảo mật hệ thống (12/12), Cloudflare Tunnel, hoàn thiện báo cáo Word/PDF, slide bảo vệ và tài liệu hướng dẫn cài đặt. \\ \hline
-  2 & 50.01.104.153 & \textbf{Võ Tấn Thiện}\newline\textit{(Thành viên)} & \cellcolor{gradeC}\fontsize{15}{18}\selectfont\bfseries\color{gradeCText} C & Tham gia hỗ trợ khảo sát biểu mẫu, rà soát một số bảng đặc tả Use-Case và kịch bản kiểm thử giao diện, phối hợp thuyết trình bảo vệ phần thiết kế và demo D4--D6 theo phân công. \\ \hline
+  1 & 50.01.104.175 & \textbf{Nguyễn Văn Tuấn}\newline\textit{(Nhóm trưởng)} & \cellcolor{gradeA}\fontsize{15}{18}\selectfont\bfseries\color{gradeAText} A & Thực hiện toàn bộ đồ án từ A--Z: khảo sát hiện trạng và biểu mẫu, phân tích yêu cầu (FR-01--FR-15, NFR-01--NFR-08), mô hình hóa toàn bộ sơ đồ UML/ERD, thiết kế CSDL đa kho (PostgreSQL, MongoDB, MinIO), lập trình đầy đủ Backend và Frontend, triển khai bảo mật (12/12) và Cloudflare Tunnel, kiểm thử tự động (11/11), biên soạn hoàn chỉnh báo cáo tiểu luận (Word/PDF), tài liệu hướng dẫn cài đặt (Word/PDF) và slide bảo vệ. \\ \hline
+  2 & 50.01.104.153 & \textbf{Võ Tấn Thiện}\newline\textit{(Thành viên)} & \cellcolor{gradeC}\fontsize{15}{18}\selectfont\bfseries\color{gradeCText} C & Chỉ tham gia thuyết trình và demo sản phẩm; không tham gia các hạng mục khảo sát, phân tích, thiết kế, lập trình, kiểm thử và viết báo cáo. \\ \hline
 \end{tabular}
+}
 
-\vspace{14pt}
-\noindent{\large\bfseries\color{navy} 5. CAM KẾT VÀ XÁC NHẬN CỦA CÁC THÀNH VIÊN}
-\vspace{6pt}
+\vspace{9pt}
+\noindent{\large\bfseries\color{navy} 5. GHI CHÚ ĐÁNH GIÁ}
+\vspace{3pt}
 
-\noindent Hai thành viên trong nhóm xác nhận đã đọc, trao đổi công khai và thống nhất với bảng phân công nhiệm vụ cùng kết quả đánh giá mức độ đóng góp nêu trên (Nguyễn Văn Tuấn: mức \textbf{A}; Võ Tấn Thiện: mức \textbf{C}; hai thành viên được đánh giá khác mức theo đúng quy định của học phần).
+\noindent{\small Kết quả đánh giá mức độ đóng góp tuân thủ thang điểm \textbf{A/B/C/D} của học phần và đảm bảo các thành viên không được đánh giá cùng một mức đóng góp (Nguyễn Văn Tuấn: mức \textbf{A}; Võ Tấn Thiện: mức \textbf{C}).}
 
-\vspace{28pt}
-\noindent
-\begin{tabular}{@{}>{\centering\arraybackslash}p{7.8cm} >{\centering\arraybackslash}p{7.8cm}@{}}
-  \textbf{Thành viên (TV2)} & \textbf{Nhóm trưởng (TV1)} \\[3pt]
-  \textit{(Ký và ghi rõ họ tên)} & \textit{(Ký và ghi rõ họ tên)} \\[56pt]
-  \textbf{Võ Tấn Thiện} & \textbf{Nguyễn Văn Tuấn} \\[2pt]
-  MSSV: 50.01.104.153 & MSSV: 50.01.104.175
-\end{tabular}
-
-\vspace{28pt}
-\begin{center}
-  \textit{TP. Hồ Chí Minh, ngày 23 tháng 12 năm 2026}
-\end{center}
+\vspace{8pt}
+\begin{flushright}
+  \textit{TP. Hồ Chí Minh, ngày 25 tháng 12 năm 2026}
+\end{flushright}
 
 \end{document}

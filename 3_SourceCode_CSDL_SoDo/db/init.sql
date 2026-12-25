@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS users (
     role            VARCHAR(20) NOT NULL CHECK (role IN ('tenant', 'staff', 'technician', 'landlord')),
     managed_floor   INTEGER CHECK (managed_floor IS NULL OR managed_floor BETWEEN 1 AND 4),
     base_salary     NUMERIC(12,0) NOT NULL DEFAULT 7000000 CHECK (base_salary >= 0),
+    permissions     JSONB NOT NULL DEFAULT '{}'::jsonb,
     is_active       BOOLEAN NOT NULL DEFAULT TRUE,
     is_deleted      BOOLEAN NOT NULL DEFAULT FALSE,
     deleted_at      TIMESTAMPTZ,
@@ -40,6 +41,7 @@ CREATE TABLE IF NOT EXISTS rooms (
                             CHECK (status IN ('TRONG', 'DANG_GIU_CHO', 'DANG_THUE', 'DANG_CHUAN_BI')),
     preparing_since         TIMESTAMPTZ,
     public_image_key        TEXT,
+    image_source_url        TEXT,
     cleaning_evidence_key   TEXT,
     description             TEXT,
     updated_at              TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -250,6 +252,24 @@ CREATE TABLE IF NOT EXISTS staff_salaries (
     CONSTRAINT uq_staff_salary_month UNIQUE (staff_id, salary_month)
 );
 
+-- 13. Bảng sổ Thu – Chi vận hành (Quản lý & Chủ trọ)
+CREATE TABLE IF NOT EXISTS cashflow_entries (
+    id              SERIAL PRIMARY KEY,
+    entry_code      VARCHAR(30) NOT NULL UNIQUE,
+    entry_type      VARCHAR(10) NOT NULL CHECK (entry_type IN ('THU', 'CHI')),
+    category        VARCHAR(60) NOT NULL,
+    title           VARCHAR(160) NOT NULL,
+    amount          NUMERIC(12,0) NOT NULL CHECK (amount > 0),
+    payment_method  VARCHAR(20) NOT NULL DEFAULT 'CASH' CHECK (payment_method IN ('CASH', 'ONLINE')),
+    entry_date      DATE NOT NULL DEFAULT CURRENT_DATE,
+    floor           INTEGER CHECK (floor IS NULL OR floor BETWEEN 1 AND 4),
+    room_id         INTEGER REFERENCES rooms(id),
+    note            TEXT,
+    evidence_key    TEXT,
+    created_by      INTEGER NOT NULL REFERENCES users(id),
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- Indexes tối ưu truy vấn
 CREATE INDEX IF NOT EXISTS idx_rooms_status ON rooms(status);
 CREATE INDEX IF NOT EXISTS idx_contracts_tenant ON contracts(tenant_id);
@@ -257,6 +277,8 @@ CREATE INDEX IF NOT EXISTS idx_invoices_status ON invoices(status);
 CREATE INDEX IF NOT EXISTS idx_invoices_tenant ON invoices(tenant_id);
 CREATE INDEX IF NOT EXISTS idx_tickets_technician ON maintenance_tickets(technician_id);
 CREATE INDEX IF NOT EXISTS idx_tickets_status ON maintenance_tickets(status);
+CREATE INDEX IF NOT EXISTS idx_cashflow_date ON cashflow_entries(entry_date DESC);
+CREATE INDEX IF NOT EXISTS idx_cashflow_type ON cashflow_entries(entry_type);
 
 -- Trigger chặn DELETE tuyệt đối trên các bảng lịch sử tài chính
 CREATE OR REPLACE FUNCTION prevent_delete_financial_records()
@@ -280,6 +302,11 @@ FOR EACH ROW EXECUTE FUNCTION prevent_delete_financial_records();
 DROP TRIGGER IF EXISTS trg_no_delete_utility_readings ON utility_readings;
 CREATE TRIGGER trg_no_delete_utility_readings
 BEFORE DELETE ON utility_readings
+FOR EACH ROW EXECUTE FUNCTION prevent_delete_financial_records();
+
+DROP TRIGGER IF EXISTS trg_no_delete_cashflow_entries ON cashflow_entries;
+CREATE TRIGGER trg_no_delete_cashflow_entries
+BEFORE DELETE ON cashflow_entries
 FOR EACH ROW EXECUTE FUNCTION prevent_delete_financial_records();
 
 -- Trigger khóa cứng cột role của bảng users (Defense-in-Depth)

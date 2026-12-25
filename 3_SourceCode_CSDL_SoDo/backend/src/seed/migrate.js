@@ -43,11 +43,13 @@ function quoteLiteral(lit) {
 }
 
 async function ensureSchemaUpgrades(pool) {
-  // 1. Users: managed_floor, base_salary, soft delete, unique phone index
+  // 1. Users: managed_floor, base_salary, permissions, soft delete, unique phone index
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS managed_floor INTEGER CHECK (managed_floor IS NULL OR managed_floor BETWEEN 1 AND 4)`);
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS base_salary NUMERIC(12,0) NOT NULL DEFAULT 7000000 CHECK (base_salary >= 0)`);
+  await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS permissions JSONB NOT NULL DEFAULT '{}'::jsonb`);
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS is_deleted BOOLEAN NOT NULL DEFAULT FALSE`);
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ`);
+  await pool.query(`ALTER TABLE rooms ADD COLUMN IF NOT EXISTS image_source_url TEXT`);
   await pool.query(`
     CREATE UNIQUE INDEX IF NOT EXISTS uq_users_normalized_phone
     ON users (regexp_replace(phone, '\\D', '', 'g'))
@@ -140,6 +142,28 @@ async function ensureSchemaUpgrades(pool) {
     )
   `);
 
+  // 7b. Cashflow entries table (Sổ Thu – Chi vận hành)
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS cashflow_entries (
+        id              SERIAL PRIMARY KEY,
+        entry_code      VARCHAR(30) NOT NULL UNIQUE,
+        entry_type      VARCHAR(10) NOT NULL CHECK (entry_type IN ('THU', 'CHI')),
+        category        VARCHAR(60) NOT NULL,
+        title           VARCHAR(160) NOT NULL,
+        amount          NUMERIC(12,0) NOT NULL CHECK (amount > 0),
+        payment_method  VARCHAR(20) NOT NULL DEFAULT 'CASH' CHECK (payment_method IN ('CASH', 'ONLINE')),
+        entry_date      DATE NOT NULL DEFAULT CURRENT_DATE,
+        floor           INTEGER CHECK (floor IS NULL OR floor BETWEEN 1 AND 4),
+        room_id         INTEGER REFERENCES rooms(id),
+        note            TEXT,
+        evidence_key    TEXT,
+        created_by      INTEGER NOT NULL REFERENCES users(id),
+        created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+  await pool.query(`CREATE INDEX IF NOT EXISTS idx_cashflow_date ON cashflow_entries(entry_date DESC)`);
+  await pool.query(`CREATE INDEX IF NOT EXISTS idx_cashflow_type ON cashflow_entries(entry_type)`);
+
   // 8. Immutable role trigger on users
   await pool.query(`
     CREATE OR REPLACE FUNCTION prevent_update_user_role()
@@ -169,7 +193,7 @@ async function ensureSchemaUpgrades(pool) {
     END;
     $$ LANGUAGE plpgsql;
   `);
-  for (const tbl of ['invoices', 'payments', 'utility_readings']) {
+  for (const tbl of ['invoices', 'payments', 'utility_readings', 'cashflow_entries']) {
     await pool.query(`DROP TRIGGER IF EXISTS trg_no_delete_${tbl} ON ${tbl}`);
     await pool.query(`
       CREATE TRIGGER trg_no_delete_${tbl}
@@ -243,7 +267,7 @@ async function ensureLeastPrivilegeAppRole(pool, { dbName, adminUser, appUser, a
   await pool.query(`GRANT DELETE ON TABLE users, bookings TO ${appIdent}`);
 
   // Explicitly block DELETE & TRUNCATE on financial/audit tables
-  await pool.query(`REVOKE DELETE, TRUNCATE ON TABLE invoices, invoice_items, payments, utility_readings, staff_salaries FROM ${appIdent}`);
+  await pool.query(`REVOKE DELETE, TRUNCATE ON TABLE invoices, invoice_items, payments, utility_readings, staff_salaries, cashflow_entries FROM ${appIdent}`);
 
   // Ensure default privileges for any future tables created by admin
   await pool.query(`ALTER DEFAULT PRIVILEGES FOR ROLE ${adminIdent} IN SCHEMA public GRANT SELECT, INSERT, UPDATE ON TABLES TO ${appIdent}`);

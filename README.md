@@ -9,13 +9,14 @@
 
 Ứng dụng Web quản lý cơ sở nhà trọ mô hình **4 tầng × 4 phòng (16 phòng)**, áp dụng kiến trúc đa kho dữ liệu (**Polyglot Persistence**: PostgreSQL 16 + MongoDB 7 + MinIO S3), phân quyền chặt theo vai trò và cô lập dữ liệu theo tầng phụ trách (`managed_floor`).
 
-### Danh mục gói nộp bài (4 thư mục đánh số)
+### Danh mục gói nộp bài (theo đúng yêu cầu của giảng viên)
 | Thư mục | Tệp bàn giao | Mô tả |
 | :--- | :--- | :--- |
-| **[`1_BaoCao/`](1_BaoCao/)** | [`BaoCao_PTTKHDT_QuanLyPhongTroX.pdf`](1_BaoCao/BaoCao_PTTKHDT_QuanLyPhongTroX.pdf)<br>[`BaoCao_PTTKHDT_QuanLyPhongTroX.docx`](1_BaoCao/BaoCao_PTTKHDT_QuanLyPhongTroX.docx)<br>[`Slide_BaoVe_QuanLyPhongTroX_HCMUE.pptx`](1_BaoCao/Slide_BaoVe_QuanLyPhongTroX_HCMUE.pptx) | Báo cáo tiểu luận chuẩn HCMUE (**128 trang PDF + bản Word đồng bộ**, đầy đủ **FR-01–FR-15** & **NFR-01–NFR-08**, 75 hình ảnh/sơ đồ) và Slide thuyết trình 24 trang (`11:30` chính + `8:00` demo + 2 phụ lục). |
-| **[`2_PhanCong/`](2_PhanCong/)** | [`PhanCongNhiemVu_DanhGiaDongGop_QuanLyPhongTroX.pdf`](2_PhanCong/PhanCongNhiemVu_DanhGiaDongGop_QuanLyPhongTroX.pdf) | Bảng phân công nhiệm vụ 12 hạng mục & đánh giá mức độ đóng góp theo thang **A/B/C/D** (Nguyễn Văn Tuấn: **Mức A**, Võ Tấn Thiện: **Mức C** — không trùng mức). |
+| **[`1_BaoCao/`](1_BaoCao/)** | [`BaoCao_PTTKHDT_QuanLyPhongTroX.pdf`](1_BaoCao/BaoCao_PTTKHDT_QuanLyPhongTroX.pdf)<br>[`BaoCao_PTTKHDT_QuanLyPhongTroX.docx`](1_BaoCao/BaoCao_PTTKHDT_QuanLyPhongTroX.docx) | Báo cáo tiểu luận theo biểu mẫu HCMUE (**135 trang PDF + bản Word đồng bộ**, đầy đủ **FR-01–FR-15** & **NFR-01–NFR-08**, đã cập nhật Hình 2.1 và Hình 2.14). |
+| **[`2_PhanCong/`](2_PhanCong/)** | [`PhanCongNhiemVu_DanhGiaDongGop_QuanLyPhongTroX.pdf`](2_PhanCong/PhanCongNhiemVu_DanhGiaDongGop_QuanLyPhongTroX.pdf) | Bảng phân công nhiệm vụ 12 hạng mục & đánh giá mức độ đóng góp theo thang **A/B/C/D** (Nguyễn Văn Tuấn: **Mức A** — thực hiện toàn bộ từ A–Z; Võ Tấn Thiện: **Mức C** — chỉ tham gia thuyết trình và demo sản phẩm; không trùng mức, bỏ phần chữ ký). |
 | **[`3_SourceCode_CSDL_SoDo/`](3_SourceCode_CSDL_SoDo/)** | `backend/`, `frontend/`, `db/init.sql`, `deploy/`, `tests/`, `SoDo_PhanMem/` | Toàn bộ mã nguồn phần mềm, script CSDL PostgreSQL 12 bảng + 6 RBTV, Cloudflare Tunnel, kiểm thử tự động, file Visual Paradigm `.xmi`, 12 file `.puml` và toàn bộ sơ đồ PNG/SVG. |
 | **[`4_HuongDanChay/`](4_HuongDanChay/)** | [`HuongDan_Setup_Va_Chay_QuanLyPhongTroX.pdf`](4_HuongDanChay/HuongDan_Setup_Va_Chay_QuanLyPhongTroX.pdf)<br>[`HuongDan_Setup_Va_Chay_QuanLyPhongTroX.docx`](4_HuongDanChay/HuongDan_Setup_Va_Chay_QuanLyPhongTroX.docx) | Hướng dẫn cài đặt, cấu hình `.env`, Docker Compose, Cloudflare Tunnel & kiểm thử (**có 10 hình ảnh minh họa thực tế**, đủ cả PDF và Word). |
+| **[`5_SlideBaoVe/`](5_SlideBaoVe/)** | [`Slide_BaoVe_QuanLyPhongTroX.pptx`](5_SlideBaoVe/Slide_BaoVe_QuanLyPhongTroX.pptx) | Slide thuyết trình bảo vệ đồ án (được tách riêng để thư mục `1_BaoCao/` chỉ chứa đúng báo cáo Word và PDF theo yêu cầu). |
 
 ---
 
@@ -23,10 +24,9 @@
 
 ```text
 QuanLyPhongTroX_PTTKHDT_2026/
-├── 1_BaoCao/                                        # [Mục 1] Báo cáo tiểu luận (Word + PDF) & Slide bảo vệ
+├── 1_BaoCao/                                        # [Mục 1] Báo cáo tiểu luận (Word + PDF)
 │   ├── BaoCao_PTTKHDT_QuanLyPhongTroX.pdf
-│   ├── BaoCao_PTTKHDT_QuanLyPhongTroX.docx
-│   └── Slide_BaoVe_QuanLyPhongTroX_HCMUE.pptx
+│   └── BaoCao_PTTKHDT_QuanLyPhongTroX.docx
 ├── 2_PhanCong/                                      # [Mục 2] Phân công nhiệm vụ & đánh giá đóng góp (A/C)
 │   └── PhanCongNhiemVu_DanhGiaDongGop_QuanLyPhongTroX.pdf
 ├── 3_SourceCode_CSDL_SoDo/                          # [Mục 3] Source code + CSDL + Sơ đồ phần mềm
@@ -37,7 +37,7 @@ QuanLyPhongTroX_PTTKHDT_2026/
 │   ├── tests/                                       # test_system.mjs (11/11), test_security.mjs (12/12)
 │   ├── scripts/                                     # Script sinh báo cáo PDF/DOCX, phân công, hướng dẫn, slide, sơ đồ
 │   ├── report_latex/                                # Mã nguồn LaTeX của báo cáo, bảng phân công & hướng dẫn
-│   ├── report_assets/                               # Logo HCMUE, 27 ảnh chụp màn hình & ảnh minh họa terminal
+│   ├── report_assets/                               # Logo HCMUE, ảnh chụp màn hình, custom_diagrams & ảnh minh họa
 │   ├── SoDo_PhanMem/                                # File sơ đồ phần mềm (tập trung 1 nơi)
 │   │   ├── QuanLyPhongTroX_VP_Model.xmi             # Import trực tiếp vào Visual Paradigm (UML 2.1 XMI)
 │   │   ├── puml/                                    # 12 file PlantUML chuẩn stereotype
@@ -47,6 +47,8 @@ QuanLyPhongTroX_PTTKHDT_2026/
 ├── 4_HuongDanChay/                                  # [Mục 4] Hướng dẫn setup & chạy có hình ảnh (Word + PDF)
 │   ├── HuongDan_Setup_Va_Chay_QuanLyPhongTroX.pdf
 │   └── HuongDan_Setup_Va_Chay_QuanLyPhongTroX.docx
+├── 5_SlideBaoVe/                                    # [Tài liệu phụ] Slide thuyết trình bảo vệ
+│   └── Slide_BaoVe_QuanLyPhongTroX.pptx
 ├── .gitignore
 └── README.md                                        # Tài liệu tổng quan & hạn chế bảo mật
 ```

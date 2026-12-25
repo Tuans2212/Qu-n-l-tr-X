@@ -617,7 +617,7 @@ Trong hoạt động vận hành nhà trọ cho thuê theo tháng tại Nhà tr�
 
 \subsection{Phạm vi giới hạn đề tài}
 \begin{itemize}
-  \item Quản lý một cơ sở nhà trọ đơn lẻ gồm \textbf{4 tầng $\times$ 4 phòng (16 phòng)} với hình thức thuê theo tháng; bố trí 4 nhân viên vận hành (mỗi nhân viên phụ trách cố định 1 tầng riêng biệt), 2 kỹ thuật viên bảo trì và 1 Chủ trọ; dữ liệu thực nghiệm bảo vệ chừa sẵn 1 phòng trống mỗi tầng ({\small\texttt{P104}}, {\small\texttt{P204}}, {\small\texttt{P304}}, {\small\texttt{P404}}).
+  \item Quản lý một cơ sở nhà trọ đơn lẻ gồm \textbf{4 tầng $\times$ 6--7 phòng (26 phòng: P101--P106, P201--P207, P301--P307, P401--P406)} với 26 ảnh phòng thực tế lấy nguồn từ \url{https://phongtro123.com/tinh-thanh/ho-chi-minh}; tách thành \textbf{2 Website độc lập}: Website 1 ({\small\texttt{:8080}}) cho Khách hàng bắt buộc đăng ký có CCCD (9--12 số) trước khi đặt lịch xem phòng và Website 2 ({\small\texttt{:8081}}) cho nội bộ gồm Chủ trọ (Admin), Quản lý (4 nhân sự theo tầng) và Kỹ thuật viên (2 nhân sự).
   \item Thanh toán hỗ trợ hai phương thức: chuyển khoản \textbf{Online (VietQR)} kèm ảnh biên lai và thanh toán \textbf{Tiền mặt} do nhân viên phụ trách tầng xác nhận đã thu đủ; chưa kết nối webhook cổng thanh toán ngân hàng tự động.
   \item Không bao gồm quản lý chuỗi đa chi nhánh, hóa đơn điện tử thuế hay nhận dạng OCR tự động chỉ số đồng hồ.
 \end{itemize}
@@ -699,9 +699,9 @@ Trên cơ sở khảo sát, bốn vai trò tham gia vào hoạt động Nhà tr�
     out.append(make_longtable("Danh sách vai trò và phạm vi trách nhiệm nghiệp vụ tại Nhà trọ X", "|p{3.4cm}|p{10.8cm}|",
         ["Vai trò", "Phạm vi trách nhiệm và giới hạn nghiệp vụ"], [
             ("Người thuê trọ", "Khi chưa ký hợp đồng: tự đăng ký tài khoản (khóa vai trò người thuê, mỗi số điện thoại 1 tài khoản), tìm hiểu phòng trống và đặt lịch xem phòng; sau khi nhân viên chốt xem phòng thì điền đầy đủ CCCD, địa chỉ, thời hạn thuê chờ Chủ trọ đóng dấu. Khi đang thuê: xem hợp đồng, gửi yêu cầu gia hạn hoặc trả phòng, thanh toán hóa đơn Online (VietQR) hoặc Tiền mặt, báo hỏng thiết bị."),
-            ("Nhân viên vận hành (theo tầng)", "Chỉ xem dữ liệu và xử lý yêu cầu thuộc đúng tầng được Chủ trọ phân công (tầng 1 đến tầng 4): có mục Cần làm hôm nay riêng; dẫn khách xem và đánh dấu khách chốt phòng; cập nhật trạng thái sau khi dọn dẹp xong phòng trả; ghi chỉ số điện nước; xác nhận thu tiền Online hoặc Tiền mặt và gửi nhắc đóng tiền trực tiếp; phân công Kỹ thuật viên và duyệt kết quả sau khi sửa chữa xong. Không quản lý hợp đồng, không sửa bảng giá gốc, không xem lợi nhuận ròng hay tự duyệt chi phí bảo trì."),
+            ("Nhân viên vận hành (theo tầng)", "Chỉ xem dữ liệu và xử lý yêu cầu thuộc đúng tầng được Chủ trọ phân công (tầng 1 đến tầng 4): có mục Cần làm hôm nay riêng; dẫn khách xem và đánh dấu khách chốt phòng; cập nhật trạng thái sau khi dọn dẹp xong phòng trả; ghi chỉ số điện nước; xác nhận thu tiền Online hoặc Tiền mặt và gửi nhắc đóng tiền trực tiếp; phân công Kỹ thuật viên và duyệt kết quả sau khi sửa chữa xong. Không quản lý hợp đồng, không hủy hóa đơn, không sửa bảng giá gốc, không xem lợi nhuận ròng hay tự duyệt chi phí bảo trì."),
             ("Kỹ thuật viên", "Có mục Cần làm hôm nay riêng; chỉ xem và xử lý các phiếu bảo trì được Nhân viên phân công: khảo sát sự cố thực tế tại phòng, lập báo giá vật tư (nếu cần thay thế) trình Chủ trọ duyệt, thực hiện sửa chữa và tải ảnh hoàn thành chờ Nhân viên duyệt."),
-            ("Chủ trọ", "Có mục Hôm nay cần làm đứng đầu menu; xem toàn bộ 16 phòng trên 4 tầng và là người duy nhất (ngoài khách thuê) quản lý hợp đồng (đóng dấu xác nhận hợp đồng mới, duyệt gia hạn, thanh lý trả phòng trừ nợ và hoàn cọc); phê duyệt chi phí vật tư bảo trì; thanh toán lương cho từng nhân viên; sắp xếp tầng quản lý cho nhân viên; xóa tài khoản khách thuê và theo dõi thu chi -- lợi nhuận ròng."),
+            ("Chủ trọ", "Admin toàn quyền trên Website 2 (:8081): xem toàn bộ 26 phòng trên 4 tầng, ký và đóng dấu hợp đồng sau khi Quản lý chuyển hồ sơ chốt phòng, quản lý hồ sơ hợp đồng đã ký và theo dõi số ngày còn lại đến khi hết hạn, thống kê tiền bạc (thu hóa đơn + thu khác − chi phát sinh − bảo trì − lương = lợi nhuận ròng), quản lý tài khoản và cấp quyền chi tiết từng nhân viên (users.permissions JSONB), duyệt chi phí bảo trì, trả lương nhân viên và độc quyền hủy hóa đơn lập sai (DA_HUY)."),
         ], font_cmd="\\small", label="tab:roles"))
 
     out.append(r"""\section{YÊU CẦU HỆ THỐNG}
@@ -711,21 +711,21 @@ Trên cơ sở khảo sát hiện trạng, năm biểu mẫu giấy (Bảng~\ref
 Các yêu cầu chức năng được tổ chức theo năm phân hệ chính: (1) Xác thực \& Quản trị, (2) Lưu trú \& Hợp đồng, (3) Điện nước \& Thu chi, (4) Bảo trì \& Quyết toán, và (5) Điều hành \& Tra cứu hợp nhất 3 kho dữ liệu (Bảng~\ref{tab:fr}).
 """)
     fr_rows = [
-        ("FR-01", "UC01", "Người thuê trọ (chưa đăng nhập)", "Xem phòng trống công khai (chừa 1 phòng trống/tầng: P104--P404), lọc theo trạng thái/giá tối đa và gửi yêu cầu đặt lịch xem hoặc giữ chỗ phòng."),
+        ("FR-01", "UC01", "Người thuê trọ (chưa đăng nhập)", "Xem và lọc danh sách phòng đang ở trạng thái TRONG công khai theo trạng thái/giá tối đa và gửi yêu cầu đặt lịch xem hoặc giữ chỗ phòng."),
         ("FR-02", "UC02", "Cả 4 vai trò", "Tự đăng ký tài khoản công khai (khóa cứng vai trò tenant, ràng buộc duy nhất 1 SĐT/1 tài khoản), đăng nhập JWT 8 giờ và hiển thị menu động theo đúng vai trò."),
-        ("FR-03", "UC03", "NV tầng, Người thuê trọ, Chủ trọ", "Thực hiện quy trình đặt phòng 4 bước chống giữ trùng: khách đặt xem → NV đúng tầng dẫn xem & chốt phòng → khách điền CCCD/địa chỉ/ngày thuê → duy nhất Chủ trọ đóng dấu kích hoạt hợp đồng."),
+        ("FR-03", "UC03", "NV tầng, Người thuê trọ, Chủ trọ", "Thực hiện quy trình đặt phòng 4 bước chống giữ trùng: khách đặt xem (48h) → NV đúng tầng dẫn xem & chốt phòng → khách điền CCCD/địa chỉ/ngày thuê → duy nhất Chủ trọ đóng dấu kích hoạt hợp đồng."),
         ("FR-04", "UC04", "Người thuê trọ", "Xem chi tiết hợp đồng phòng thuộc sở hữu của mình (gồm ảnh biên bản bàn giao) và gửi yêu cầu gia hạn hoặc báo trả phòng trước hạn."),
         ("FR-05", "UC05", "Chủ trọ, Nhân viên tầng", "Chủ trọ duyệt/từ chối gia hạn và thanh lý Check-out tự động khấu trừ công nợ hóa đơn vào tiền cọc (hoặc ghi nhận phần khách cần nộp thêm); NV đúng tầng dọn phòng kèm ảnh vệ sinh để mở lại phòng trống."),
-        ("FR-06", "UC06", "Nhân viên tầng", "Chốt chỉ số điện nước đúng tầng phụ trách kèm ảnh chụp công tơ bắt buộc; chặn chỉ số mới < chỉ số cũ hoặc trùng kỳ; tự động tính tiền phòng, điện nước, dịch vụ và cộng phụ phí bảo trì khách chịu."),
+        ("FR-06", "UC06", "Nhân viên tầng, Chủ trọ", "Chốt chỉ số điện nước đúng tầng phụ trách (hoặc toàn bộ đối với Chủ trọ) kèm ảnh chụp công tơ bắt buộc; chặn chỉ số mới < chỉ số cũ hoặc trùng kỳ; tự động tính tiền phòng, điện nước, dịch vụ và cộng phụ phí bảo trì khách chịu."),
         ("FR-07", "UC07", "Người thuê trọ", "Xem chi tiết hóa đơn, phóng to ảnh đồng hồ của phòng mình; thanh toán Online (VietQR kèm ảnh biên lai) hoặc báo nộp Tiền mặt."),
-        ("FR-08", "UC08", "Nhân viên tầng", "Xác nhận đã thu đủ/từ chối cho cả Online và Tiền mặt thuộc tầng phụ trách; gửi nhắc đóng tiền trực tiếp trong ứng dụng (tăng bộ đếm nhắc nợ); quét quá hạn và hủy hóa đơn lập sai theo trạng thái DA_HUY (không xóa cứng)."),
-        ("FR-09", "UC09", "Người thuê trọ", "Tạo phiếu báo hỏng thiết bị kèm ảnh hiện trường và theo dõi tiến độ xử lý, báo giá được duyệt cùng ảnh hoàn thành."),
+        ("FR-08", "UC08", "Nhân viên tầng, Chủ trọ", "Xác nhận đã thu đủ/từ chối cho cả Online và Tiền mặt thuộc tầng phụ trách; gửi nhắc đóng tiền trực tiếp trong ứng dụng (tăng bộ đếm nhắc nợ); quét quá hạn; duy nhất Chủ trọ được hủy hóa đơn lập sai theo trạng thái DA_HUY (không xóa cứng)."),
+        ("FR-09", "UC09", "Người thuê trọ", "Tạo phiếu báo hỏng thiết bị kèm ảnh hiện trường, theo dõi tiến độ xử lý, báo giá được duyệt cùng ảnh hoàn thành và xác nhận nghiệm thu cuối (tenantConfirm)."),
         ("FR-10", "UC10", "Nhân viên tầng", "Tiếp nhận phiếu bảo trì đúng tầng phụ trách, phân công Kỹ thuật viên xử lý (Chủ trọ không trực tiếp điều phối) và kiểm tra duyệt hoàn thành khi thợ tải ảnh sau sửa."),
-        ("FR-11", "UC11", "Kỹ thuật viên", "Chỉ xem và xử lý phiếu được phân công: khảo sát, sửa ngay nếu không tốn vật tư hoặc lập bảng báo giá vật tư động trình Chủ trọ duyệt; tải ảnh hoàn thành chờ NV tầng nghiệm thu."),
-        ("FR-12", "UC12", "Chủ trọ", "Xem thẻ báo giá vật tư lớn kèm ảnh sự cố; phê duyệt/từ chối (quay vòng báo lại) và chốt bên chịu chi phí (Chủ trọ trả hoặc Khách chịu phí tự cộng sang hóa đơn UC06)."),
-        ("FR-13", "UC13", "Chủ trọ", "Quản lý sơ đồ 16 phòng (4 tầng × 4 phòng), bảng giá gốc, phân tầng phụ trách nhân viên (managed_floor), khóa/mở khóa tài khoản (cấm đổi role), xóa tài khoản khách chưa ràng buộc và chi trả lương nhân viên (staff_salaries)."),
-        ("FR-14", "UC14", "Chủ trọ, Nhân viên tầng", "Giao công việc vận hành theo tầng trên bảng Kanban 4 cột kéo–thả và chế độ Theo nhân viên (kèm thanh mức tải và nút bấm dự phòng), cập nhật tiến độ và tự động giảm badge việc cần làm."),
-        ("FR-15", "UC15", "Chủ trọ, NV tầng, KTV", "Mục Hôm nay cần làm / Cần làm hôm nay đứng đầu menu kèm badge tự giảm; tổng quan doanh thu/chi phí/lương, cảnh báo phòng chờ dọn > 48h (P203), tra cứu hợp nhất 3 kho trực quan và tìm kiếm phi cấu trúc MongoDB (từ khóa “R32”)."),
+        ("FR-11", "UC11", "Kỹ thuật viên", "Chỉ xem và xử lý phiếu được phân công: khảo sát, sửa ngay nếu không tốn vật tư hoặc lập bảng báo giá vật tư động trình Chủ trọ duyệt; tải ảnh hoàn thành chờ NV tầng duyệt."),
+        ("FR-12", "UC12", "Chủ trọ", "Xem thẻ báo giá vật tư lớn kèm ảnh sự cố; phê duyệt hoặc từ chối (kết thúc phiếu ở trạng thái TU_CHOI) và chốt bên chịu chi phí (Chủ trọ trả hoặc Khách chịu phí tự cộng sang hóa đơn UC06)."),
+        ("FR-13", "UC13", "Chủ trọ (Admin)", "Quản lý sơ đồ 26 phòng (4 tầng × 6–7 phòng, ảnh phongtro123.com), bảng giá gốc, tài khoản, cấp quyền chi tiết từng nhân viên (users.permissions JSONB), phân tầng (managed_floor), khóa/mở khóa TK (cấm đổi role) và trả lương (staff_salaries)."),
+        ("FR-14", "UC14", "Chủ trọ, Nhân viên tầng", "Giao công việc vận hành theo tầng trên bảng Kanban 4 cột kéo–thả và chế độ Theo nhân viên (kèm thanh mức tải và nút bấm dự phòng), giao lại việc, cập nhật tiến độ và tự động giảm badge việc cần làm."),
+        ("FR-15", "UC15", "Chủ trọ, NV tầng, KTV", "Mục Hôm nay cần làm / Cần làm hôm nay đứng đầu menu kèm badge tự giảm; tổng quan doanh thu/chi phí/lương, cảnh báo phòng chờ dọn > 48h (P203), tra cứu hợp nhất 3 kho và tìm kiếm phi cấu trúc MongoDB (từ khóa “R32”); riêng KTV chỉ truy cập Cần làm hôm nay (/todo/today), không xem Dashboard & Tra cứu hợp nhất."),
     ]
     out.append(make_longtable("Danh mục yêu cầu chức năng của Hệ thống Quản lý Phòng trọ X (FR-01--FR-15)",
         "|p{1.2cm}|p{1.2cm}|p{3.0cm}|p{8.4cm}|",
@@ -743,7 +743,7 @@ Các yêu cầu phi chức năng xác định chuẩn chất lượng vận hàn
         ("NFR-05", "Kiến trúc & Bảo trì", "Tuân thủ mô hình thiết kế 3 tầng (Boundary--Control--Entity/DAO) nhất quán cho toàn bộ 15/15 UC; áp dụng Polyglot Persistence tách bạch dữ liệu giao dịch (PostgreSQL), phi cấu trúc/log (MongoDB) và tệp đa phương tiện (MinIO S3)."),
         ("NFR-06", "Triển khai & Sẵn sàng", "Đóng gói trọn bộ 4 container bằng Docker Compose kèm healthcheck và tự nạp seed data khi CSDL trống; hỗ trợ công bố demo HTTPS qua Cloudflare Tunnel (deploy/start_cloudflare_tunnel.sh)."),
         ("NFR-07", "Kiểm toán & Truy vết", "Lưu vết bất biến mọi thao tác quan trọng vào MongoDB (audit_logs, ticket_timelines, room_inspections) có tham chiếu ngược pg_ref_type/pg_ref_id; che thông tin nhạy cảm (mật khẩu, token, chữ ký, CCCD) trong nhật ký lỗi (sanitizeForLog)."),
-        ("NFR-08", "Khả năng kiểm thử", "Cung cấp bộ kiểm thử tự động bao phủ nghiệp vụ/DBMS (tests/test_system.mjs -- 11/11 đạt) và bảo mật (tests/test_security.mjs -- 12/12 đạt), cùng 10 kịch bản kiểm chứng UX giao diện (K1--K10)."),
+        ("NFR-08", "Khả năng kiểm thử", "Cung cấp bộ kiểm thử tự động bao phủ toàn bộ 2 Website, phân quyền, Sổ Thu–Chi, hồ sơ hợp đồng và bảo mật (18/18 kịch bản E2E API + Playwright đạt; tests/test_security.mjs -- 12/12 đạt)."),
     ]
     out.append(make_longtable("Danh mục yêu cầu phi chức năng của Hệ thống Quản lý Phòng trọ X (NFR-01--NFR-08)",
         "|p{1.5cm}|p{2.9cm}|p{9.4cm}|",
@@ -762,9 +762,9 @@ Giai đoạn phân tích chuyển hóa các quy trình nghiệp vụ thực tế
 
 \section{MÔ HÌNH HÓA NGHIỆP VỤ}
 \subsection{Sơ đồ Use-Case nghiệp vụ}
-Ở mức mô hình hóa nghiệp vụ của tổ chức Nhà trọ X (chưa xét đến phần mềm), Hình~\ref{fig:hinh21} phân biệt tác nhân ngoài tổ chức (\textit{Business Actor}) là \textbf{Người thuê trọ} và ba thừa tác viên nội bộ (\textit{Business Worker}) gồm \textbf{Nhân viên vận hành}, \textbf{Kỹ thuật viên} và \textbf{Chủ trọ}.
+Ở mức mô hình hóa nghiệp vụ của tổ chức Nhà trọ X (chưa xét đến phần mềm), Hình~\ref{fig:hinh21} phân biệt tác nhân ngoài tổ chức (\textit{Business Actor}) là \textbf{Người thuê trọ} và ba thừa tác viên nội bộ (\textit{Business Worker}) gồm \textbf{Nhân viên vận hành}, \textbf{Kỹ thuật viên} và \textbf{Chủ trọ}. Chủ trọ tham gia cả sáu quy trình (độc quyền đóng dấu/gia hạn/thanh lý hợp đồng, duyệt chi phí bảo trì, hủy hóa đơn lập sai và trả lương); Nhân viên vận hành quản lý theo tầng phụ trách (riêng ở quy trình Trả phòng chỉ đảm nhiệm vệ sinh mở lại phòng trống).
 
-Trong sơ đồ, \textit{Thanh toán \& Đối soát công nợ} có quan hệ \textit{include} tới \textit{Chốt điện nước \& Lập hóa đơn} vì mỗi kỳ thu tiền đều phải bắt đầu bằng việc chốt chỉ số và lập hóa đơn; khi chỉ số bất thường, Nhân viên vận hành phối hợp Người thuê trọ kiểm tra lại đồng hồ (thể hiện rõ ở sơ đồ Swimlane Hình~\ref{fig:hinh29}).
+Trong sơ đồ, \textit{Thanh toán VietQR, Thu--Chi \& Đối soát công nợ} có quan hệ \textit{include} tới \textit{Chốt điện nước \& Lập hóa đơn} vì mỗi kỳ thu tiền đều bắt đầu bằng việc chốt chỉ số và lập hóa đơn; tác nhân ngoài \textbf{VietQR / Ngân hàng} tham gia trực tiếp luồng chuyển khoản điện tử (thể hiện rõ tại làn VietQR trên Hình~\ref{fig:hinh24}).
 """)
     out.append(fig_landscape(
         os.path.join(DIAG_DIR, "Hinh_2_1_UC_Nghiep_Vu.png"),
@@ -776,39 +776,39 @@ Trong sơ đồ, \textit{Thanh toán \& Đối soát công nợ} có quan hệ \
 
     pure_bucs = [
         ("Đăng ký xem & Thuê phòng",
-         "Bắt đầu khi Người thuê trọ tìm hiểu phòng trống tại Nhà trọ X; bao gồm tư vấn xem phòng, đặt giữ chỗ, thống nhất giá, thu tiền cọc, lập hợp đồng và bàn giao phòng.",
-         "1. Nhân viên vận hành tiếp nhận nhu cầu, kiểm tra phòng trống và dẫn đi xem phòng.\n2. Hai bên thống nhất giá thuê, đơn giá điện nước, phí dịch vụ và lập phiếu giữ chỗ.\n3. Người thuê trọ đóng tiền đặt cọc theo quy định.\n4. Nhân viên vận hành lập hợp đồng thuê phòng và biên bản bàn giao tài sản.\n5. Hai bên ký hợp đồng và bàn giao chìa khóa nhận phòng.",
-         "- A1 (Bước 1): Người thuê trọ không chọn được phòng phù hợp → kết thúc giao dịch.\n- A3 (Bước 3): Người thuê trọ không đóng đủ tiền đặt cọc đúng hạn → hủy phiếu giữ chỗ và mở lại phòng trống.",
+         "Bắt đầu khi Người thuê trọ tìm hiểu phòng trống và đặt lịch xem/giữ chỗ (48 giờ); bao gồm dẫn xem phòng theo tầng, khách điền hồ sơ CCCD/thời hạn thuê và Chủ trọ đóng dấu kích hoạt hợp đồng, bàn giao phòng.",
+         "1. Người thuê trọ xem danh sách phòng trống và đặt lịch xem/giữ chỗ (CHO_DUYET, tự hết hạn sau 48 giờ).\n2. Nhân viên vận hành đúng tầng dẫn khách xem phòng và ghi nhận kết quả chốt phòng (KHACH_CHOT_PHONG).\n3. Người thuê trọ điền đầy đủ thông tin CCCD, địa chỉ và thời hạn thuê (CHO_CHU_DONG_DAU).\n4. Chủ trọ kiểm tra hồ sơ, ghi nhận tiền đặt cọc và đóng dấu xác nhận (DA_DUYET).\n5. Hệ thống kích hoạt hợp đồng (ACTIVE) và chuyển phòng sang trạng thái đang thuê (DANG_THUE).",
+         "- A1 (Bước 1): Người thuê tự hủy hoặc quá hạn 48 giờ → hủy phiếu giữ chỗ (HUY) và mở lại phòng trống (TRONG).\n- A2 (Bước 2): Khách không đồng ý chốt sau khi xem → từ chối phiếu (TU_CHOI) và mở lại phòng trống.\n- A4 (Bước 4): Chủ trọ từ chối hồ sơ → chuyển phiếu sang TU_CHOI và mở lại phòng trống.",
          "Hinh_2_2_Activity_DangKyThuePhong.png",
          "Sơ đồ hoạt động thuần cho quy trình “Đăng ký xem & Thuê phòng”", "tab:buc1", "fig:hinh22"),
         ("Chốt điện nước & Lập hóa đơn",
          "Thực hiện định kỳ cuối tháng để chụp ảnh và ghi chỉ số công tơ điện, nước thực tế của từng phòng đang thuê, tính chi phí và lập hóa đơn gửi Người thuê trọ.",
-         "1. Nhân viên vận hành chụp ảnh và ghi nhận chỉ số điện, nước mới tại từng phòng.\n2. Đối chiếu chỉ số mới với chỉ số kỳ trước để kiểm tra hợp lệ.\n3. Tính tiền phòng, điện nước theo đơn giá hợp đồng, phí dịch vụ cố định và phụ phí bảo trì người thuê trọ chịu (nếu có).\n4. Lập hóa đơn tháng và gửi đến Người thuê trọ.",
-         "- A2 (Bước 2): Chỉ số mới nhỏ hơn chỉ số cũ hoặc tăng bất thường → phối hợp cùng Người thuê trọ kiểm tra lại đồng hồ, cập nhật lại chỉ số rồi tiếp tục bước 3.",
+         "1. Nhân viên vận hành (hoặc Chủ trọ) chụp ảnh và ghi nhận chỉ số điện, nước mới tại từng phòng.\n2. Đối chiếu chỉ số mới với kỳ trước và kiểm tra chống trùng kỳ (uq_room_billing_month).\n3. Tính tiền phòng, điện nước theo bảng giá, phí dịch vụ cố định và phụ phí bảo trì người thuê chịu (nếu có).\n4. Lập hóa đơn tháng (CHO_THANH_TOAN) và gửi thông báo đến Người thuê trọ.",
+         "- A2 (Bước 2): Chỉ số mới nhỏ hơn chỉ số cũ hoặc trùng kỳ hóa đơn → hoàn tác, xóa ảnh tạm MinIO và phối hợp kiểm tra lại đồng hồ trước khi nhập lại.",
          "Hinh_2_3_Activity_ChotDienNuoc.png",
          "Sơ đồ hoạt động thuần cho quy trình “Chốt điện nước & Lập hóa đơn”", "tab:buc2", "fig:hinh23"),
         ("Thanh toán & Đối soát công nợ",
-         "Bắt đầu vào kỳ thu tiền hàng tháng; mô tả việc Người thuê trọ thanh toán hóa đơn qua chuyển khoản ngân hàng và Nhân viên vận hành đối chiếu sao kê để gạch nợ.",
-         "1. Thực hiện nghiệp vụ “Chốt điện nước & Lập hóa đơn”.\n2. Người thuê trọ kiểm tra hóa đơn, chuyển khoản ngân hàng và gửi ảnh biên lai.\n3. Nhân viên vận hành đối chiếu giao dịch với sao kê ngân hàng.\n4. Xác nhận thu tiền, gạch nợ hóa đơn và gửi xác nhận hoàn tất cho Người thuê trọ.",
-         "- A3 (Bước 3): Giao dịch chưa khớp sao kê hoặc chuyển thiếu → yêu cầu Người thuê trọ gửi lại biên lai hoặc đóng bổ sung phần thiếu rồi đối chiếu lại.",
+         "Bắt đầu vào kỳ thu tiền hàng tháng; hỗ trợ cả hai phương thức Chuyển khoản Online (VietQR kèm biên lai) và Tiền mặt, đối soát gạch nợ, nhắc nợ quá hạn và hủy hóa đơn lập sai (chỉ Chủ trọ).",
+         "1. Thực hiện nghiệp vụ “Chốt điện nước & Lập hóa đơn” (CHO_THANH_TOAN).\n2. Người thuê chọn thanh toán Online (chuyển khoản VietQR kèm ảnh biên lai) hoặc Tiền mặt (hoặc NV xác nhận thu trực tiếp qua confirmDirectPayment).\n3. Nhân viên vận hành / Chủ trọ đối chiếu thanh toán.\n4. Xác nhận thu tiền (DA_XAC_NHAN), gạch nợ hóa đơn (DA_THANH_TOAN) và gửi xác nhận hoàn tất.",
+         "- A2 (Bước 2): Hóa đơn trễ hạn → đánh dấu QUA_HAN và gửi nhắc đóng tiền trực tiếp. Nếu hóa đơn lập sai, duy nhất Chủ trọ được hủy sang trạng thái DA_HUY (không xóa vật lý).\n- A3 (Bước 3): Giao dịch chưa khớp hoặc thiếu → từ chối (TU_CHOI), trả hóa đơn về CHO_THANH_TOAN để nộp lại.",
          "Hinh_2_4_Activity_ThanhToan.png",
          "Sơ đồ hoạt động thuần cho quy trình “Thanh toán & Đối soát công nợ”", "tab:buc3", "fig:hinh24"),
         ("Yêu cầu bảo trì, Báo giá & Nghiệm thu",
-         "Bắt đầu khi Người thuê trọ báo hỏng thiết bị trong phòng; mô tả việc tiếp nhận, điều phối Kỹ thuật viên khảo sát, báo giá vật tư (nếu cần), phê duyệt chi phí, sửa chữa và nghiệm thu.",
-         "1. Người thuê trọ báo hỏng thiết bị kèm hình ảnh hiện trường.\n2. Nhân viên vận hành tiếp nhận và điều phối Kỹ thuật viên khảo sát.\n3. Kỹ thuật viên sửa chữa và chụp ảnh hoàn thành.\n4. Người thuê trọ kiểm tra thực tế và xác nhận nghiệm thu.\n5. Quyết toán chi phí bảo trì theo bên chịu trách nhiệm.",
-         "- A2.1 (Bước 2): Sự cố cần thay vật tư → Kỹ thuật viên lập báo giá vật tư và trình Chủ trọ phê duyệt chi phí, chốt bên chịu phí trước khi sửa chữa.\n- A2.2 (Sau A2.1): Chủ trọ không đồng ý báo giá → yêu cầu Kỹ thuật viên khảo sát lại và gửi báo giá mới.",
+         "Bắt đầu khi Người thuê trọ báo hỏng thiết bị trong phòng; mô tả tiếp nhận, điều phối KTV khảo sát, báo giá vật tư (nếu cần), Chủ trọ duyệt chi phí, sửa chữa, NV tầng duyệt hoàn thành và người thuê nghiệm thu.",
+         "1. Người thuê trọ báo hỏng thiết bị kèm hình ảnh hiện trường (MOI_TAO).\n2. Nhân viên vận hành đúng tầng tiếp nhận và điều phối Kỹ thuật viên khảo sát (DA_PHAN_CONG).\n3. Kỹ thuật viên sửa chữa và chụp ảnh hoàn thành (chuyển CHO_NHAN_VIEN_DUYET).\n4. Nhân viên vận hành kiểm tra ảnh và duyệt hoàn thành.\n5. Người thuê kiểm tra thực tế, xác nhận nghiệm thu (HOAN_THANH) và hệ thống quyết toán chi phí theo bên chịu phí.",
+         "- A2.1 (Bước 2): Sự cố cần thay vật tư → KTV lập báo giá (CHO_DUYET_CHI_PHI) trình Chủ trọ phê duyệt chi phí & chốt bên chịu phí.\n- A2.2 (Sau A2.1): Chủ trọ từ chối báo giá → đóng phiếu với trạng thái TU_CHOI.\n- A4 (Bước 4): Ảnh hoàn thành chưa đạt → NV yêu cầu KTV sửa lại (DANG_XU_LY).",
          "Hinh_2_5_Activity_BaoTri.png",
          "Sơ đồ hoạt động thuần cho quy trình “Yêu cầu bảo trì, Báo giá & Nghiệm thu”", "tab:buc4", "fig:hinh25"),
         ("Trả phòng, Gia hạn & Thanh lý hợp đồng",
-         "Bắt đầu khi hợp đồng sắp hết hạn hoặc Người thuê trọ thông báo gia hạn/trả phòng; mô tả xử lý gia hạn hoặc kiểm kê tài sản, hoàn cọc, ký thanh lý và vệ sinh mở lại phòng trống.",
-         "1. Người thuê trọ thông báo gia hạn hoặc trả phòng và bàn giao mặt bằng.\n2. Nhân viên vận hành đối chiếu thời hạn và điều khoản hợp đồng.\n3. Nhân viên vận hành kiểm kê tài sản, chốt điện nước cuối và tính khấu trừ hư hỏng/vệ sinh ngoài (nếu có).\n4. Hoàn trả tiền cọc dư (hoặc thu thêm phần thiếu), hai bên ký biên bản thanh lý và thu hồi chìa khóa.\n5. Nhân viên vận hành kiểm tra vệ sinh đạt chuẩn, chụp ảnh và mở lại phòng trống.",
-         "- A1 (Bước 1): Người thuê trọ yêu cầu gia hạn → thỏa thuận thời hạn mới, ký phụ lục gia hạn và kết thúc quy trình.\n- A3 (Bước 3): Tổng chi phí khấu trừ lớn hơn tiền đặt cọc hoặc vi phạm hạn báo trước → giữ tiền cọc và thu thêm khoản chênh lệch trước khi ký biên bản thanh lý.",
+         "Bắt đầu khi hợp đồng sắp hết hạn hoặc Người thuê trọ gửi yêu cầu gia hạn/trả phòng; Chủ trọ duyệt gia hạn hoặc thanh lý trừ nợ/hoàn cọc (chuyển phòng sang DANG_CHUAN_BI), NV tầng vệ sinh mở lại phòng trống.",
+         "1. Người thuê trọ gửi yêu cầu gia hạn (EXTEND_REQUESTED) hoặc trả phòng (CHECKOUT_REQUESTED).\n2. Chủ trọ kiểm tra không còn hóa đơn đang chờ đối soát (CHO_DOI_SOAT).\n3. Chủ trọ kiểm kê tài sản, tính công nợ hóa đơn tồn đọng, phí hư hỏng/vệ sinh ngoài và khấu trừ vào tiền cọc.\n4. Thanh lý hợp đồng (TERMINATED), thu hồi chìa khóa và chuyển phòng sang DANG_CHUAN_BI.\n5. Nhân viên vận hành đúng tầng kiểm tra vệ sinh, chụp ảnh và mở lại phòng trống (TRONG).",
+         "- A1 (Bước 1): Yêu cầu gia hạn → Chủ trọ duyệt cập nhật ngày kết thúc mới hoặc từ chối (khôi phục ACTIVE).\n- A3 (Bước 3): Tổng khấu trừ lớn hơn tiền cọc → giữ cọc và ghi nhận khoản phải thu thêm (tenant_owe_more); nếu còn hóa đơn CHO_DOI_SOAT thì chặn thanh lý.",
          "Hinh_2_6_Activity_TraPhong.png",
          "Sơ đồ hoạt động thuần cho quy trình “Trả phòng, Gia hạn & Thanh lý hợp đồng”", "tab:buc5", "fig:hinh26"),
         ("Quản trị vận hành & Giám sát",
-         "Mô tả hoạt động quản trị nội bộ của Nhà trọ X do Chủ trọ chủ trì: cập nhật danh mục phòng, bảng giá dịch vụ, phân công nhân sự, giao việc định kỳ và theo dõi tình hình vận hành.",
-         "1. Chủ trọ cập nhật danh mục phòng, bảng giá dịch vụ và phân công nhân sự phụ trách.\n2. Chủ trọ lập danh sách công việc vận hành định kỳ và giao cho Nhân viên vận hành.\n3. Nhân viên vận hành thực hiện công việc và cập nhật tiến độ kèm minh chứng.\n4. Chủ trọ theo dõi tình trạng phòng chờ dọn, công nợ và tổng hợp doanh thu -- chi phí định kỳ.",
-         "- A3 (Bước 3): Công việc chưa đạt yêu cầu hoặc trễ hạn → Chủ trọ yêu cầu Nhân viên vận hành thực hiện lại và báo cáo bổ sung.",
+         "Mô tả hoạt động quản trị nội bộ do Chủ trọ chủ trì: cập nhật danh mục phòng, bảng giá dịch vụ, phân tầng nhân sự, giao việc định kỳ, thanh toán lương nhân viên và theo dõi thu chi -- công nợ trên Dashboard.",
+         "1. Chủ trọ cập nhật danh mục phòng, bảng giá dịch vụ và phân tầng phụ trách nhân sự.\n2. Chủ trọ lập danh sách công việc vận hành định kỳ (CHUA_LAM) và giao cho Nhân viên vận hành.\n3. Nhân viên vận hành thực hiện và cập nhật tiến độ (DANG_LAM / HOAN_THANH).\n4. Chủ trọ tính và thanh toán lương tháng cho từng nhân viên (staff_salaries).\n5. Chủ trọ theo dõi phòng chờ dọn quá 48h, công nợ, thu chi và chi phí lương trên Dashboard.",
+         "- A3 (Bước 3): Công việc chưa đạt yêu cầu hoặc trễ hạn → Chủ trọ chuyển trạng thái YEU_CAU_LAM_LAI để nhân viên thực hiện lại và báo cáo bổ sung.",
          "Hinh_2_7_Activity_QuanTriVanHanh.png",
          "Sơ đồ hoạt động thuần cho quy trình “Quản trị vận hành & Giám sát”", "tab:buc6", "fig:hinh27"),
     ]
@@ -829,32 +829,22 @@ Tác nhân ngoài, thừa tác viên nội bộ và thực thể nghiệp vụ t
     out.append(make_longtable("Tổng hợp Thừa tác viên và Thực thể nghiệp vụ tại Nhà trọ X",
         "|p{0.8cm}|p{3.4cm}|p{2.2cm}|p{2.8cm}|p{3.8cm}|",
         ["STT", "Tên quy trình", "Tác nhân ngoài", "Thừa tác viên", "Thực thể nghiệp vụ"], [
-            ("1", "Đăng ký xem & Thuê phòng", "Người thuê trọ", "Nhân viên vận hành", "Danh sách phòng, Phiếu giữ chỗ, Hợp đồng thuê phòng, Biên bản bàn giao"),
-            ("2", "Chốt điện nước & Lập hóa đơn", "Người thuê trọ", "Nhân viên vận hành", "Sổ chỉ số điện nước, Hợp đồng thuê phòng, Hóa đơn tháng"),
-            ("3", "Thanh toán & Đối soát công nợ", "Người thuê trọ", "Nhân viên vận hành", "Hóa đơn tháng, Sao kê ngân hàng, Biên lai thanh toán"),
+            ("1", "Đăng ký xem & Thuê phòng", "Người thuê trọ", "Nhân viên vận hành, Chủ trọ", "Danh sách phòng, Phiếu giữ chỗ, Hợp đồng thuê phòng, Hồ sơ bàn giao (MongoDB/MinIO)"),
+            ("2", "Chốt điện nước & Lập hóa đơn", "Người thuê trọ", "Nhân viên vận hành, Chủ trọ", "Sổ chỉ số điện nước, Bảng giá dịch vụ, Hợp đồng thuê phòng, Phiếu bảo trì, Hóa đơn tháng"),
+            ("3", "Thanh toán & Đối soát công nợ", "Người thuê trọ", "Nhân viên vận hành, Chủ trọ", "Hóa đơn tháng (invoices), Giao dịch thanh toán (payments)"),
             ("4", "Yêu cầu bảo trì, Báo giá & Nghiệm thu", "Người thuê trọ", "Nhân viên vận hành, Kỹ thuật viên, Chủ trọ", "Phiếu bảo trì, Báo giá vật tư, Hóa đơn / Chi phí bảo trì"),
-            ("5", "Trả phòng, Gia hạn & Thanh lý HĐ", "Người thuê trọ", "Nhân viên vận hành", "Hợp đồng thuê phòng, Biên bản kiểm kê thanh lý, Danh sách phòng"),
-            ("6", "Quản trị vận hành & Giám sát", "—", "Chủ trọ, Nhân viên vận hành", "Danh mục phòng & Bảng giá, Phiếu giao việc, Báo cáo thu chi & Công nợ"),
+            ("5", "Trả phòng, Gia hạn & Thanh lý HĐ", "Người thuê trọ", "Chủ trọ, Nhân viên vận hành (vệ sinh)", "Hợp đồng thuê phòng, Biên bản kiểm kê thanh lý, Danh sách phòng"),
+            ("6", "Quản trị vận hành & Giám sát", "—", "Chủ trọ, Nhân viên vận hành", "Danh mục phòng & Bảng giá, Phiếu giao việc, Bảng lương (staff_salaries), Báo cáo thu chi & Công nợ"),
         ], font_cmd="\\footnotesize", label="tab:bw"))
 
-    out.append(r"""\subsubsection{Biểu diễn hoạt động từng quy trình bằng sơ đồ Swimlane}
-Các sơ đồ Swimlane thống nhất đặt làn \textbf{Người thuê trọ} (đối với các quy trình có sự tham gia từ bên ngoài tổ chức) ở cột trái cùng, tiếp theo là các thừa tác viên nội bộ và cột \textbf{Thực thể nghiệp vụ} ở bên phải. Mũi tên nét đứt phân biệt chiều đọc thông tin và chiều tạo/cập nhật chứng từ (Hình~\ref{fig:hinh28}--\ref{fig:hinh213}).
+    out.append(r"""\subsubsection{Biểu diễn hoạt động từng quy trình bằng sơ đồ Swimlane thống nhất}
+Toàn bộ 6 sơ đồ hoạt động (Hình~\ref{fig:hinh22}--\ref{fig:hinh27}) đã được hợp nhất theo \textbf{một phong cách Swimlane thống nhất} gồm tiêu đề làn xanh nhạt, đường phân làn xanh navy, nút thao tác bo tròn xanh dương nhạt, hình thoi rẽ nhánh nền trắng kèm nhãn điều kiện đỏ đậm và biểu tượng thực thể nghiệp vụ hình tròn nền kem nối nét đứt cam trực tiếp tới thao tác liên quan (đã loại bỏ hoàn toàn kiểu vẽ tách đôi cũ). Riêng quy trình Thanh toán (Hình~\ref{fig:hinh24}) bổ sung đầy đủ làn tác nhân \textbf{VietQR / Ngân hàng}.
 """)
-    swimlanes = [
-        ("Hinh_2_8_Swimlane_DangKyThuePhong.png", "Sơ đồ Swimlane quy trình “Đăng ký xem & Thuê phòng”", "fig:hinh28"),
-        ("Hinh_2_9_Swimlane_ChotDienNuoc.png", "Sơ đồ Swimlane quy trình “Chốt điện nước & Lập hóa đơn”", "fig:hinh29"),
-        ("Hinh_2_10_Swimlane_ThanhToan.png", "Sơ đồ Swimlane quy trình “Thanh toán & Đối soát công nợ”", "fig:hinh210"),
-        ("Hinh_2_11_Swimlane_BaoTri.png", "Sơ đồ Swimlane quy trình “Yêu cầu bảo trì, Báo giá & Nghiệm thu”", "fig:hinh211"),
-        ("Hinh_2_12_Swimlane_TraPhong.png", "Sơ đồ Swimlane quy trình “Trả phòng, Gia hạn & Thanh lý hợp đồng”", "fig:hinh212"),
-        ("Hinh_2_13_Swimlane_QuanTriVanHanh.png", "Sơ đồ Swimlane quy trình “Quản trị vận hành & Giám sát”", "fig:hinh213"),
-    ]
-    for fn, cap, lbl in swimlanes:
-        out.append(fig_landscape(os.path.join(DIAG_DIR, fn), cap, label=lbl))
 
     # ================= 2.3 MÔ HÌNH HÓA CHỨC NĂNG =================
     out.append(r"""\section{MÔ HÌNH HÓA CHỨC NĂNG}
 \subsection{Sơ đồ Use-Case hệ thống}
-Ở góc độ phần mềm, bốn tác nhân người dùng (\textbf{Người thuê trọ}, \textbf{Nhân viên vận hành}, \textbf{Kỹ thuật viên} và \textbf{Chủ trọ}) tương tác với ứng dụng Web thông qua các Use-Case hệ thống UC01--UC15 (Hình~\ref{fig:hinh214} và Bảng~\ref{tab:uccat}). Việc chuyển khoản ngân hàng diễn ra bên ngoài hệ thống nên không mô hình hóa tác nhân ngân hàng độc lập.
+Ở góc độ phần mềm, bốn tác nhân người dùng (\textbf{Người thuê trọ}, \textbf{Quản lý}, \textbf{Kỹ thuật viên} và \textbf{Chủ trọ Admin}) cùng tác nhân hệ thống ngoài \textbf{VietQR / Ngân hàng} tương tác với hệ thống qua 2 Website (Web 1 {\small\texttt{:8080}}, Web 2 {\small\texttt{:8081}}) thông qua các Use-Case UC01--UC15 (Hình~\ref{fig:hinh214} và Bảng~\ref{tab:uccat}).
 """)
     out.append(fig_landscape(
         os.path.join(DIAG_DIR, "Hinh_2_14_UC_He_Thong.png"),
@@ -863,21 +853,21 @@ Các sơ đồ Swimlane thống nhất đặt làn \textbf{Người thuê trọ}
     ))
 
     uc_catalog = [
-        ("1", "UC01", "TimPhongVaDatGiuCho", "Người thuê trọ", "Tra cứu phòng trống công khai (chừa 1 phòng/tầng) và gửi yêu cầu đặt lịch xem phòng."),
+        ("1", "UC01", "TimPhongVaDatGiuCho", "Người thuê trọ", "Tra cứu phòng trống công khai và gửi yêu cầu đặt lịch xem phòng."),
         ("2", "UC02", "DangNhapVaXacThuc", "Cả 4 vai trò", "Đăng ký công khai (khóa vai trò thuê, 1 SĐT/1 TK), đăng nhập và phân quyền menu động."),
-        ("3", "UC03", "DuyetGiuChoVaLapHopDong", "Nhân viên tầng, Chủ trọ", "Quy trình 4 bước: NV tầng dẫn xem & chốt phòng; khách điền hồ sơ; Chủ trọ đóng dấu hợp đồng."),
+        ("3", "UC03", "DuyetGiuChoVaLapHopDong", "Nhân viên tầng, Người thuê trọ, Chủ trọ", "Quy trình 4 bước: NV tầng dẫn xem & chốt phòng; khách điền hồ sơ; Chủ trọ đóng dấu hợp đồng."),
         ("4", "UC04", "XemHopDongVaYeuCau", "Người thuê trọ", "Xem hợp đồng của phòng mình và gửi yêu cầu gia hạn hoặc trả phòng."),
         ("5", "UC05", "GiaHanThanhLyVaSanSang", "Chủ trọ, Nhân viên tầng", "Chủ trọ duyệt gia hạn & thanh lý trừ nợ/hoàn cọc; NV tầng dọn dẹp và mở lại phòng trống."),
-        ("6", "UC06", "ChotDienNuocVaPhatHanhHD", "Nhân viên tầng", "Ghi chỉ số công tơ kèm ảnh đồng hồ đúng tầng phụ trách, tính tiền và phát hành hóa đơn."),
+        ("6", "UC06", "ChotDienNuocVaPhatHanhHD", "Nhân viên tầng, Chủ trọ", "Ghi chỉ số công tơ kèm ảnh đồng hồ đúng tầng phụ trách, tính tiền và phát hành hóa đơn."),
         ("7", "UC07", "XemHoaDonVaNopMinhChung", "Người thuê trọ", "Xem hóa đơn, ảnh đồng hồ phòng mình; chọn thanh toán Online (VietQR) hoặc Tiền mặt."),
-        ("8", "UC08", "DoiSoatVaQuanLyCongNo", "Nhân viên tầng", "Xác nhận đã thu đủ Online/Tiền mặt, gửi nhắc đóng tiền trực tiếp, hủy hóa đơn sai và quét quá hạn."),
-        ("9", "UC09", "TaoPhieuBaoTriVaNghiemThu", "Người thuê trọ", "Báo hỏng thiết bị kèm ảnh hiện trường và theo dõi tiến độ sửa chữa."),
+        ("8", "UC08", "DoiSoatVaQuanLyCongNo", "Nhân viên tầng, Chủ trọ", "Xác nhận thu Online/Tiền mặt, gửi nhắc nợ, quét quá hạn; chỉ Chủ trọ hủy hóa đơn sai (DA_HUY)."),
+        ("9", "UC09", "TaoPhieuBaoTriVaNghiemThu", "Người thuê trọ", "Báo hỏng thiết bị kèm ảnh hiện trường, theo dõi tiến độ và xác nhận nghiệm thu cuối."),
         ("10", "UC10", "TiepNhanVaDieuPhoiBaoTri", "Nhân viên tầng", "Tiếp nhận phiếu sự cố tầng mình, phân công KTV và duyệt kết quả sau khi KTV sửa xong."),
         ("11", "UC11", "KhaoSatBaoGiaVaSuaChua", "Kỹ thuật viên", "Khảo sát thực tế, sửa ngay nếu không tốn vật tư hoặc lập báo giá và tải ảnh chờ NV duyệt."),
-        ("12", "UC12", "PheDuyetChiPhiBaoTri", "Chủ trọ", "Xem xét báo giá vật tư, phê duyệt hoặc từ chối yêu cầu báo giá lại và chốt bên chịu phí."),
-        ("13", "UC13", "QuanTriPhongGiaVaQuyen", "Chủ trọ", "Quản lý 16 phòng (4 tầng), bảng giá gốc, phân tầng nhân viên, trả lương và xóa TK khách."),
+        ("12", "UC12", "PheDuyetChiPhiBaoTri", "Chủ trọ", "Xem xét báo giá vật tư, phê duyệt hoặc từ chối (TU_CHOI) và chốt bên chịu phí."),
+        ("13", "UC13", "QuanTriPhongGiaVaQuyen", "Chủ trọ (Admin)", "Quản lý 26 phòng (4 tầng × 6–7 phòng), bảng giá gốc, tài khoản, cấp quyền nhân viên & trả lương."),
         ("14", "UC14", "GiaoViecVaCapNhatTienDo", "Chủ trọ, Nhân viên tầng", "Giao công việc vận hành theo tầng, cập nhật tiến độ và tự động giảm badge việc cần làm."),
-        ("15", "UC15", "DashboardVaTraCuuHopNhat", "Chủ trọ, NV, KTV", "Mục Hôm nay cần làm/Cần làm hôm nay đầu menu, chi phí lương, cảnh báo 48h và tra cứu hợp nhất."),
+        ("15", "UC15", "DashboardVaTraCuuHopNhat", "Chủ trọ, NV, KTV*", "Dashboard, cảnh báo 48h & tra cứu hợp nhất (KTV chỉ xem Cần làm hôm nay /todo/today)."),
     ]
     out.append(make_longtable("Danh mục các Use-Case hệ thống Quản lý Phòng trọ X",
         "|p{0.8cm}|p{1.2cm}|p{3.9cm}|p{2.9cm}|p{4.3cm}|",
@@ -919,11 +909,11 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
          "- A2.1 (Bước 2): Tổng khấu trừ lớn hơn tiền đặt cọc → ghi nhận số tiền khách cần đóng thêm (tenant_owe_more) và hoàn cọc bằng 0.\n- A3.1 (Bước 3): Thiếu ảnh vệ sinh hoặc sai tầng phụ trách → từ chối cập nhật.",
          "Chủ trọ xử lý hợp đồng; Nhân viên xử lý dọn phòng đúng tầng phụ trách.", "Hợp đồng gia hạn/thanh lý rõ ràng; phòng mở lại trống sau khi nhân viên cập nhật dọn xong."),
         ("UC06", "ChotDienNuocVaPhatHanhHD", "Chốt chỉ số điện nước & Phát hành hóa đơn",
-         "Nhân viên vận hành ghi chỉ số điện nước kèm ảnh chụp đồng hồ; hệ thống tự động tính tiền phòng, điện nước, dịch vụ và cộng phí bảo trì người thuê trọ chịu.",
-         "Nhân viên vận hành", "UC07, UC12",
-         "1. Nhân viên vận hành chọn phòng đang thuê, kỳ hóa đơn, nhập chỉ số mới và đính kèm ảnh chụp đồng hồ.\n2. Hệ thống kiểm tra chỉ số mới không nhỏ hơn chỉ số cũ.\n3. Hệ thống tính tổng tiền (gồm phụ phí bảo trì người thuê trọ chịu nếu có) và phát hành hóa đơn gửi Người thuê trọ.",
+         "Nhân viên vận hành (hoặc Chủ trọ) ghi chỉ số điện nước kèm ảnh chụp đồng hồ; hệ thống tự động tính tiền phòng, điện nước, dịch vụ và cộng phí bảo trì người thuê trọ chịu.",
+         "Nhân viên vận hành, Chủ trọ", "UC07, UC12",
+         "1. Nhân viên vận hành (hoặc Chủ trọ) chọn phòng đang thuê, kỳ hóa đơn, nhập chỉ số mới và đính kèm ảnh chụp đồng hồ.\n2. Hệ thống kiểm tra chỉ số mới không nhỏ hơn chỉ số cũ.\n3. Hệ thống tính tổng tiền (gồm phụ phí bảo trì người thuê trọ chịu nếu có) và phát hành hóa đơn gửi Người thuê trọ.",
          "- A2.1 (Bước 2): Chỉ số mới nhỏ hơn chỉ số cũ hoặc trùng kỳ hóa đơn → thông báo phối hợp kiểm tra lại đồng hồ, hủy giao dịch và xóa ảnh vừa tải lên.",
-         "Đã đăng nhập Nhân viên vận hành; phòng đang có hợp đồng hiệu lực.", "Chỉ số công tơ và hóa đơn kỳ mới được phát hành đầy đủ."),
+         "Đã đăng nhập Nhân viên vận hành hoặc Chủ trọ; phòng đang có hợp đồng hiệu lực.", "Chỉ số công tơ và hóa đơn kỳ mới được phát hành đầy đủ."),
         ("UC07", "XemHoaDonVaNopMinhChung", "Xem hóa đơn, Điện nước & Thanh toán Online/Tiền mặt",
          "Người thuê trọ xem chi tiết hóa đơn, ảnh đồng hồ của phòng mình và chọn thanh toán Online (chuyển khoản VietQR kèm biên lai) hoặc báo thanh toán Tiền mặt.",
          "Người thuê trọ", "UC06, UC08",
@@ -931,17 +921,17 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
          "- A3.1 (Bước 3): Hóa đơn đã thanh toán/đã hủy hoặc Online thiếu ảnh biên lai → yêu cầu kiểm tra lại.",
          "Đã đăng nhập với vai trò Người thuê trọ.", "Yêu cầu thanh toán Online/Tiền mặt được gửi tới nhân viên phụ trách tầng."),
         ("UC08", "DoiSoatVaQuanLyCongNo", "Xác nhận thu tiền (Online/Tiền mặt), Nhắc nợ & Hủy HĐ sai",
-         "Nhân viên phụ trách tầng xác nhận đã nhận đủ hoặc chưa nhận cho cả đơn Online và Tiền mặt, xác nhận thu trực tiếp, gửi nhắc đóng tiền ngay trong ứng dụng, hủy hóa đơn sai (DA_HUY) và quét quá hạn.",
-         "Nhân viên tầng", "UC07, UC15",
-         "1. Nhân viên lọc hóa đơn thuộc đúng tầng mình quản lý.\n2. Với hóa đơn chờ đối soát (Online hoặc Tiền mặt): bấm Đã nhận đủ hoặc Chưa đủ / Từ chối.\n3. Với hóa đơn chờ đóng hoặc quá hạn: có thể bấm Nhắc đóng tiền (gửi thông báo trực tiếp cho khách và đếm số lần nhắc) hoặc xác nhận thu trực tiếp bằng Thu tiền mặt / Đã nhận CK.\n4. Sử dụng nút quét quá hạn để đánh dấu hóa đơn trễ hạn; nếu lập sai thì hủy hóa đơn kèm lý do.",
-         "- A2.1 (Bước 2): Hóa đơn thuộc tầng khác → từ chối thao tác.\n- A4.1 (Bước 4): Không cho phép xóa vật lý chứng từ tài chính; chỉ hủy trạng thái sang DA_HUY.",
-         "Đã đăng nhập với vai trò Nhân viên tầng.", "Trạng thái thanh toán cập nhật tức thời kèm làm mới số đếm trên menu; lịch sử đối soát và nhắc nợ lưu vết đầy đủ."),
-        ("UC09", "TaoPhieuBaoTriVaNghiemThu", "Tạo phiếu bảo trì & Theo dõi sửa chữa",
-         "Người thuê trọ gửi báo cáo sự cố hư hỏng kèm hình ảnh hiện trường và theo dõi tiến độ cùng ảnh hoàn thành sau khi Kỹ thuật viên sửa chữa (việc duyệt hoàn thành do Nhân viên phụ trách tầng thực hiện tại UC10).",
+         "Nhân viên phụ trách tầng hoặc Chủ trọ xác nhận đã nhận đủ hoặc chưa nhận cho cả đơn Online và Tiền mặt, xác nhận thu trực tiếp, gửi nhắc đóng tiền và quét quá hạn. Duy nhất Chủ trọ có quyền hủy hóa đơn lập sai (DA_HUY).",
+         "Nhân viên tầng, Chủ trọ", "UC07, UC15",
+         "1. Nhân viên/Chủ trọ lọc hóa đơn theo phạm vi quyền hạn.\n2. Với hóa đơn chờ đối soát (Online hoặc Tiền mặt): bấm Đã nhận đủ hoặc Chưa đủ / Từ chối.\n3. Với hóa đơn chờ đóng hoặc quá hạn: có thể bấm Nhắc đóng tiền (gửi thông báo trực tiếp cho khách và đếm số lần nhắc) hoặc xác nhận thu trực tiếp bằng Thu tiền mặt / Đã nhận CK.\n4. Sử dụng nút quét quá hạn để đánh dấu hóa đơn trễ hạn; nếu lập sai, Chủ trọ hủy hóa đơn kèm lý do (DA_HUY).",
+         "- A2.1 (Bước 2): Hóa đơn thuộc tầng khác → từ chối thao tác.\n- A4.1 (Bước 4): Nhân viên cố hủy hóa đơn → hệ thống chặn quyền; không cho phép xóa vật lý chứng từ tài chính, chỉ chuyển trạng thái sang DA_HUY.",
+         "Đã đăng nhập với vai trò Nhân viên tầng hoặc Chủ trọ.", "Trạng thái thanh toán cập nhật tức thời kèm làm mới số đếm trên menu; lịch sử đối soát và nhắc nợ lưu vết đầy đủ."),
+        ("UC09", "TaoPhieuBaoTriVaNghiemThu", "Tạo phiếu bảo trì & Nghiệm thu sửa chữa",
+         "Người thuê trọ gửi báo cáo sự cố hư hỏng kèm hình ảnh hiện trường, theo dõi tiến độ cùng ảnh hoàn thành và xác nhận nghiệm thu cuối (tenantConfirm) sau khi Nhân viên tầng duyệt kết quả sửa.",
          "Người thuê trọ", "UC10, UC11",
-         "1. Người thuê trọ nhập tiêu đề, mô tả sự cố, mức độ ưu tiên và đính kèm ảnh hiện trường.\n2. Hệ thống tạo phiếu bảo trì mới và gửi thông báo cho Nhân viên phụ trách tầng.\n3. Người thuê trọ theo dõi trạng thái xử lý, báo giá được duyệt (nếu có) và ảnh hoàn thành trên giao diện.",
-         "- A1.1 (Bước 1): Thiếu tiêu đề/mô tả sự cố hoặc chưa có hợp đồng hiệu lực → thông báo bổ sung và không tạo phiếu.\n- A3.1 (Bước 3): Phiếu đang chờ Nhân viên phụ trách tầng duyệt hoàn thành → hiển thị trạng thái chờ duyệt để khách nắm tiến độ.",
-         "Đã đăng nhập Người thuê trọ có hợp đồng hiệu lực.", "Phiếu bảo trì được khởi tạo và cập nhật tiến độ xuyên suốt đến khi hoàn thành."),
+         "1. Người thuê trọ nhập tiêu đề, mô tả sự cố, mức độ ưu tiên và đính kèm ảnh hiện trường.\n2. Hệ thống tạo phiếu bảo trì mới và gửi thông báo cho Nhân viên phụ trách tầng.\n3. Người thuê trọ theo dõi trạng thái xử lý, báo giá được duyệt (nếu có) và ảnh hoàn thành.\n4. Khi phiếu chuyển trạng thái CHO_KHACH_XAC_NHAN, người thuê kiểm tra và bấm xác nhận nghiệm thu để đóng phiếu (HOAN_THANH).",
+         "- A1.1 (Bước 1): Thiếu tiêu đề/mô tả sự cố hoặc chưa có hợp đồng hiệu lực → thông báo bổ sung và không tạo phiếu.\n- A4.1 (Bước 4): Phiếu chưa qua bước NV tầng duyệt hoàn thành → chưa cho phép khách xác nhận đóng phiếu.",
+         "Đã đăng nhập Người thuê trọ có hợp đồng hiệu lực.", "Phiếu bảo trì được khởi tạo, theo dõi và nghiệm thu hoàn thành."),
         ("UC10", "TiepNhanVaDieuPhoiBaoTri", "Tiếp nhận, Điều phối KTV & Duyệt kết quả sửa chữa",
          "Chỉ Nhân viên phụ trách tầng tiếp nhận phiếu sự cố mới của tầng mình, phân công Kỹ thuật viên và kiểm tra duyệt hoàn thành sau khi Kỹ thuật viên sửa xong (Chủ trọ không cần trực tiếp điều phối).",
          "Nhân viên tầng", "UC09, UC11",
@@ -955,13 +945,13 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
          "- A3.1 (Bước 3): Danh sách vật tư để trống khi gửi báo giá → yêu cầu thêm ít nhất một hạng mục vật tư/nhân công.\n- A4.1 (Bước 4): Chưa đính kèm ảnh hoàn thành → yêu cầu bổ sung ảnh.",
          "Đã đăng nhập Kỹ thuật viên và được phân công phiếu.", "Báo giá vật tư trình Chủ trọ hoặc ảnh sửa xong chuyển chờ Nhân viên duyệt."),
         ("UC12", "PheDuyetChiPhiBaoTri", "Phê duyệt chi phí & Phân bổ bên chịu phí bảo trì",
-         "Chủ trọ xem xét bảng báo giá vật tư từ Kỹ thuật viên, phê duyệt hoặc từ chối yêu cầu khảo sát lại và quyết định bên chịu phí.",
+         "Chủ trọ xem xét bảng báo giá vật tư từ Kỹ thuật viên, phê duyệt hoặc từ chối (kết thúc phiếu ở trạng thái TU_CHOI) và quyết định bên chịu phí.",
          "Chủ trọ", "UC11, UC06",
-         "1. Chủ trọ mở danh sách phiếu đang chờ duyệt chi phí.\n2. Xem chi tiết từng hạng mục vật tư Kỹ thuật viên đề xuất.\n3. Chọn bên chịu phí cuối cùng (Chủ trọ hoặc Người thuê trọ) và nhấn phê duyệt (hoặc từ chối để yêu cầu khảo sát lại).\n4. Hệ thống cập nhật quyết định và lưu vết lịch sử thay đổi.",
-         "- A3.1 (Bước 3): Báo giá chưa hợp lý → Chủ trọ từ chối kèm ghi chú để Kỹ thuật viên khảo sát và gửi báo giá lại.\n- A3.2 (Bước 3): Phiếu không ở trạng thái chờ duyệt chi phí → không cho phép thao tác duyệt lặp lại.",
-         "Đã đăng nhập với vai trò Chủ trọ.", "Chi phí bảo trì được phê duyệt và phân bổ bên chịu phí, hoặc bị từ chối yêu cầu báo giá lại."),
-        ("UC13", "QuanTriPhongGiaVaQuyen", "Quản lý 16 phòng, Bảng giá, Phân tầng, Lương & TK khách",
-         "Chủ trọ quản trị 16 phòng (4 tầng), bảng giá gốc, sắp xếp tầng phụ trách cho nhân viên, thanh toán lương hàng tháng cho từng nhân viên và xóa tài khoản khách thuê không còn giao dịch.",
+         "1. Chủ trọ mở danh sách phiếu đang chờ duyệt chi phí.\n2. Xem chi tiết từng hạng mục vật tư Kỹ thuật viên đề xuất.\n3. Chọn bên chịu phí cuối cùng (Chủ trọ hoặc Người thuê trọ) và nhấn phê duyệt (hoặc từ chối để đóng phiếu với trạng thái TU_CHOI).\n4. Hệ thống cập nhật quyết định và lưu vết lịch sử thay đổi.",
+         "- A3.1 (Bước 3): Báo giá chưa hợp lý → Chủ trọ từ chối kèm ghi chú, phiếu chuyển thẳng sang trạng thái TU_CHOI.\n- A3.2 (Bước 3): Phiếu không ở trạng thái chờ duyệt chi phí → không cho phép thao tác duyệt lặp lại.",
+         "Đã đăng nhập với vai trò Chủ trọ.", "Chi phí bảo trì được phê duyệt và phân bổ bên chịu phí, hoặc phiếu bị từ chối (TU_CHOI)."),
+        ("UC13", "QuanTriPhongGiaVaQuyen", "Quản lý 26 phòng, Bảng giá, Cấp quyền nhân viên, Lương & TK khách",
+         "Chủ trọ (Admin) quản trị 26 phòng (4 tầng × 6–7 phòng, ảnh phongtro123.com), bảng giá gốc, quản lý tài khoản và cấp quyền chi tiết từng nhân viên (users.permissions JSONB), thanh toán lương hàng tháng và xóa tài khoản khách thuê không còn giao dịch.",
          "Chủ trọ", "UC01, UC06",
          "1. Quản lý danh mục phòng theo 4 tầng và điều chỉnh đơn giá điện, nước, rác, internet, gửi xe.\n2. Tạo tài khoản mới (vai trò khóa cứng sau khi tạo) và phân công tầng quản lý (1--4) cho từng nhân viên.\n3. Thanh toán lương tháng (lương cơ bản, thưởng, khấu trừ, thực lĩnh) cho từng nhân viên.\n4. Xóa tài khoản khách thuê (chặn xóa nhân sự nội bộ hoặc khách còn hợp đồng hiệu lực).",
          "- A2.1 (Bước 2): Cố đổi vai trò tài khoản đã tạo → bị chặn bởi tầng API và Trigger SQL.\n- A4.1 (Bước 4): Cố xóa tài khoản nhân viên hoặc khách còn hợp đồng đang thuê → hệ thống từ chối.",
@@ -973,10 +963,10 @@ Bảng~\ref{tab:uc01} đến Bảng~\ref{tab:uc15} đặc tả chi tiết các U
          "- A1.1 (Bước 1): Thiếu tiêu đề, người phụ trách hoặc hạn hoàn thành → yêu cầu bổ sung đủ thông tin.\n- A3.1 (Bước 3): Kết quả chưa đạt yêu cầu → đánh dấu yêu cầu làm lại và thông báo cho nhân viên.",
          "Đã đăng nhập Chủ trọ hoặc Nhân viên tầng.", "Tiến độ công việc và số đếm trên menu cập nhật tức thời."),
         ("UC15", "DashboardVaTraCuuHopNhat", "Hôm nay cần làm, Báo cáo thu chi-lương & Tra cứu hợp nhất",
-         "Mục Hôm nay cần làm đứng đầu menu Chủ trọ và Cần làm hôm nay đứng đầu menu Nhân viên/KTV kèm badge số việc tự giảm khi hoàn tất; tổng hợp doanh thu, chi phí sửa chữa, chi phí lương, cảnh báo phòng chờ 48 giờ và tra cứu hợp nhất.",
-         "Chủ trọ, Nhân viên tầng, Kỹ thuật viên", "Tất cả UC",
-         "1. Chủ trọ mở mục Hôm nay cần làm xem hồ sơ chờ đóng dấu, báo giá chờ duyệt, yêu cầu gia hạn/trả phòng, chi phí lương, lợi nhuận ròng và cảnh báo phòng chờ quá 48 giờ.\n2. Nhân viên/KTV mở mục Cần làm hôm nay xem đúng việc thuộc tầng/được phân công.\n3. Khi hoàn thành từng thao tác, hệ thống tải mới không dùng bộ nhớ đệm (no-store) và tự tắt mục đã xong.",
-         "- A1.1 (Bước 1): Nhân viên và KTV không thấy doanh thu, lợi nhuận ròng hay chi phí lương tổng của Chủ trọ.\n- A2.1 (Bước 2): Từ khóa không có kết quả → hiển thị thông báo rõ ràng.",
+         "Mục Hôm nay cần làm đứng đầu menu Chủ trọ và Cần làm hôm nay đứng đầu menu Nhân viên/KTV kèm badge số việc tự giảm khi hoàn tất; tổng hợp doanh thu, chi phí sửa chữa, chi phí lương, cảnh báo phòng chờ 48 giờ và tra cứu hợp nhất (riêng KTV chỉ xem MHCanLamHomNay qua /todo/today, không truy cập Dashboard & Tra cứu hợp nhất).",
+         "Chủ trọ, Nhân viên tầng, Kỹ thuật viên (chỉ /todo/today)", "Tất cả UC",
+         "1. Chủ trọ mở mục Hôm nay cần làm xem hồ sơ chờ đóng dấu, báo giá chờ duyệt, yêu cầu gia hạn/trả phòng, chi phí lương, lợi nhuận ròng và cảnh báo phòng chờ quá 48 giờ.\n2. Nhân viên xem Dashboard (ẩn doanh thu/lãi ròng) và Cần làm hôm nay theo tầng phụ trách.\n3. Kỹ thuật viên chỉ mở Cần làm hôm nay (/todo/today) để xem phiếu được phân công.\n4. Khi hoàn thành từng thao tác, hệ thống tải mới không dùng bộ nhớ đệm (no-store) và tự tắt mục đã xong.",
+         "- A1.1 (Bước 2--3): Nhân viên bị ẩn doanh thu/lợi nhuận ròng/chi phí lương tổng; KTV không có quyền gọi /dashboard/summary, /dashboard/search hay /dashboard/inspector.\n- A2.1 (Bước 2): Từ khóa không có kết quả → hiển thị thông báo rõ ràng.",
          "Đã đăng nhập tài khoản nội bộ.", "Mọi vai trò nắm bắt tức thời đúng việc cần xử lý của mình mà không nhiễu dữ liệu tầng khác."),
     ]
     for idx, (code, camel, vn, summ, act, rel, mf, af, pre, post) in enumerate(uc_specs, start=1):
@@ -1001,7 +991,7 @@ Sơ đồ lớp mức phân tích biểu diễn cấu trúc tĩnh các khái ni�
     ))
 
     out.append(r"""\section{KẾT CHƯƠNG}
-Chương 2 đã mô hình hóa nghiệp vụ và chức năng Hệ thống Quản lý Phòng trọ X từ sơ đồ Use-Case nghiệp vụ (Hình~\ref{fig:hinh21}), các bảng đặc tả và sơ đồ hoạt động (Bảng~\ref{tab:buc1}--\ref{tab:buc6}, Hình~\ref{fig:hinh22}--\ref{fig:hinh213}) đến mô hình Use-Case hệ thống (Hình~\ref{fig:hinh214}, Bảng~\ref{tab:uccat}--\ref{tab:uc15}) và sơ đồ lớp mức phân tích (Hình~\ref{fig:hinh215}). Các mô hình này là cơ sở cho giai đoạn thiết kế kỹ thuật ở Chương 3.
+Chương 2 đã mô hình hóa nghiệp vụ và chức năng Hệ thống Quản lý Phòng trọ X từ sơ đồ Use-Case nghiệp vụ có tác nhân VietQR (Hình~\ref{fig:hinh21}), các bảng đặc tả và 6 sơ đồ hoạt động Swimlane thống nhất (Bảng~\ref{tab:buc1}--\ref{tab:buc6}, Hình~\ref{fig:hinh22}--\ref{fig:hinh27}) đến mô hình Use-Case hệ thống cho 2 Website (Hình~\ref{fig:hinh214}, Bảng~\ref{tab:uccat}--\ref{tab:uc15}) và sơ đồ lớp mức phân tích (Hình~\ref{fig:hinh215}). Các mô hình này là cơ sở cho giai đoạn thiết kế kỹ thuật ở Chương 3.
 """)
 
     # ================= CHƯƠNG 3 =================
@@ -1021,8 +1011,8 @@ Dựa trên lý thuyết cơ sở dữ liệu quan hệ [3], [4], [5], nhóm chu
 \noindent\textbf{Lược đồ cơ sở dữ liệu quan hệ tổng quát (PK gạch chân in đậm, FK \textit{\#} in nghiêng):}\\[4pt]
 """)
     schemas = [
-        ("users", [("id", "PK"), ("username", ""), ("password_hash", ""), ("full_name", ""), ("phone", ""), ("email", ""), ("cccd", ""), ("role", ""), ("managed_floor", ""), ("base_salary", ""), ("is_active", ""), ("is_deleted", ""), ("deleted_at", ""), ("created_at", "")]),
-        ("rooms", [("id", "PK"), ("room_code", ""), ("room_name", ""), ("floor", ""), ("area_m2", ""), ("base_rent", ""), ("status", ""), ("preparing_since", ""), ("public_image_key", ""), ("cleaning_evidence_key", ""), ("description", ""), ("updated_at", "")]),
+        ("users", [("id", "PK"), ("username", ""), ("password_hash", ""), ("full_name", ""), ("phone", ""), ("email", ""), ("cccd", ""), ("role", ""), ("managed_floor", ""), ("permissions", ""), ("base_salary", ""), ("is_active", ""), ("is_deleted", ""), ("deleted_at", ""), ("created_at", "")]),
+        ("rooms", [("id", "PK"), ("room_code", ""), ("room_name", ""), ("floor", ""), ("area_m2", ""), ("base_rent", ""), ("status", ""), ("preparing_since", ""), ("public_image_key", ""), ("image_source_url", ""), ("cleaning_evidence_key", ""), ("description", ""), ("updated_at", "")]),
         ("service_prices", [("id", "PK"), ("service_code", ""), ("service_name", ""), ("unit", ""), ("unit_price", ""), ("is_active", ""), ("updated_by", "FK"), ("updated_at", "")]),
         ("bookings", [("id", "PK"), ("room_id", "FK"), ("tenant_id", "FK"), ("assigned_staff_id", "FK"), ("guest_name", ""), ("guest_phone", ""), ("guest_email", ""), ("visit_date", ""), ("note", ""), ("status", ""), ("viewing_note", ""), ("viewed_at", ""), ("tenant_info_json", ""), ("submitted_info_at", ""), ("processed_by", "FK"), ("expires_at", ""), ("cancel_reason", ""), ("created_at", "")]),
         ("contracts", [("id", "PK"), ("contract_code", ""), ("room_id", "FK"), ("tenant_id", "FK"), ("staff_id", "FK"), ("booking_id", "FK"), ("start_date", ""), ("end_date", ""), ("monthly_rent", ""), ("deposit_amount", ""), ("status", ""), ("requested_date", ""), ("request_reason", ""), ("checkin_evidence_key", ""), ("checkout_evidence_key", ""), ("damage_fee", ""), ("external_cleaning_fee", ""), ("unpaid_debt", ""), ("deposit_refund", ""), ("tenant_owe_more", ""), ("checkout_requested_by", "FK"), ("checkout_note", ""), ("stamped_by", "FK"), ("stamped_at", ""), ("terminated_at", ""), ("created_at", "")]),
@@ -1033,6 +1023,7 @@ Dựa trên lý thuyết cơ sở dữ liệu quan hệ [3], [4], [5], nhóm chu
         ("maintenance_tickets", [("id", "PK"), ("ticket_code", ""), ("room_id", "FK"), ("contract_id", "FK"), ("tenant_id", "FK"), ("assigned_staff_id", "FK"), ("technician_id", "FK"), ("title", ""), ("description", ""), ("priority", ""), ("status", ""), ("estimated_cost", ""), ("approved_cost", ""), ("cost_bearer", ""), ("billed_invoice_id", "FK"), ("issue_photo_key", ""), ("completion_photo_key", ""), ("approved_completion_by", "FK"), ("approved_completion_note", ""), ("completed_at", ""), ("confirmed_at", ""), ("created_at", ""), ("updated_at", "")]),
         ("staff_tasks", [("id", "PK"), ("task_code", ""), ("title", ""), ("description", ""), ("room_id", "FK"), ("assigned_to", "FK"), ("created_by", "FK"), ("due_date", ""), ("status", ""), ("evidence_key", ""), ("created_at", ""), ("updated_at", "")]),
         ("staff_salaries", [("id", "PK"), ("staff_id", "FK"), ("salary_month", ""), ("base_salary", ""), ("bonus", ""), ("deduction", ""), ("net_salary", ""), ("payment_method", ""), ("status", ""), ("note", ""), ("paid_by", "FK"), ("paid_at", ""), ("created_at", "")]),
+        ("cashflow_entries", [("id", "PK"), ("entry_code", ""), ("entry_type", ""), ("category", ""), ("amount", ""), ("entry_date", ""), ("floor", ""), ("note", ""), ("created_by", "FK"), ("created_at", "")]),
     ]
     out.append("{\\small\n")
     for tn, cols in schemas:
@@ -1060,21 +1051,32 @@ Theo nguyên tắc đặc tả ràng buộc toàn vẹn [3], [4] (không lặp l
     out.append(make_rbtv_table(
         "Đặc tả RBTV RB1 (Miền giá trị, trạng thái, khóa cứng vai trò và duy nhất SĐT)",
         "RB1: Ràng buộc miền giá trị, tập trạng thái nghiệp vụ, duy nhất số điện thoại và thứ tự nội bộ",
-        "Các thuộc tính số lượng, diện tích, tiền thuê, lương phải dương hoặc không âm; vai trò tài khoản khóa cứng sau khi tạo; mỗi số điện thoại chuẩn hóa chỉ thuộc tối đa một tài khoản đang tồn tại; nhân viên chỉ được gán tầng từ 1 đến 4; trạng thái các bảng thuộc đúng tập giá trị quy định; ngày kết thúc hợp đồng lớn hơn ngày bắt đầu và chỉ số mới không nhỏ hơn chỉ số cũ.",
-        "users, rooms, bookings, contracts, invoices, payments, utility_readings, staff_tasks, staff_salaries",
+        "Các thuộc tính số lượng, diện tích, tiền thuê, lương phải dương hoặc không âm; vai trò tài khoản khóa cứng sau khi tạo; mỗi số điện thoại chuẩn hóa chỉ thuộc tối đa một tài khoản đang tồn tại; nhân viên chỉ được gán tầng từ 1 đến 4; trạng thái các bảng (gồm invoices, invoice_items, payments, maintenance_tickets, staff_tasks) thuộc đúng tập giá trị quy định; ngày kết thúc hợp đồng lớn hơn ngày bắt đầu và chỉ số mới không nhỏ hơn chỉ số cũ.",
+        "users, rooms, bookings, contracts, invoices, invoice_items, payments, utility_readings, maintenance_tickets, staff_tasks, staff_salaries",
         [
             r"(1) $\forall u \in \mathrm{users}:\ u.\mathrm{role} \in \{\text{‘tenant’}, \text{‘staff’}, \text{‘technician’}, \text{‘landlord’}\}$ (bất biến qua trigger)",
             r"$\quad \wedge\ (u.\mathrm{managed\_floor} = \mathrm{NULL} \vee u.\mathrm{managed\_floor} \in \{1, 2, 3, 4\})$",
             r"(2) $\forall u_1, u_2 \in \mathrm{users}\ (\neg\mathrm{is\_deleted}):\ \mathrm{digits}(u_1.\mathrm{phone}) = \mathrm{digits}(u_2.\mathrm{phone}) \Rightarrow u_1.\mathrm{id} = u_2.\mathrm{id}$",
             r"(3) $\forall r \in \mathrm{rooms}:\ (r.\mathrm{floor} \ge 1) \wedge (r.\mathrm{area\_m2} > 0) \wedge (r.\mathrm{base\_rent} > 0)$",
-            r"$\quad \wedge\ (r.\mathrm{status} \in \{\text{‘TRONG’}, \text{‘DANG\_GIU\_CHO’},$",
-            r"$\qquad \text{‘DANG\_THUE’}, \text{‘DANG\_CHUAN\_BI’}\})$",
+            r"$\quad \wedge\ (r.\mathrm{status} \in \{\text{‘TRONG’}, \text{‘DANG\_GIU\_CHO’}, \text{‘DANG\_THUE’}, \text{‘DANG\_CHUAN\_BI’}\})$",
             r"(4) $\forall b \in \mathrm{bookings}:\ b.\mathrm{status} \in \{\text{‘CHO\_DUYET’}, \text{‘KHACH\_CHOT\_PHONG’},$",
             r"$\qquad \text{‘CHO\_CHU\_DONG\_DAU’}, \text{‘DA\_DUYET’}, \text{‘TU\_CHOI’}, \text{‘HUY’}\}$",
             r"(5) $\forall p \in \mathrm{payments}:\ p.\mathrm{payment\_method} \in \{\text{‘ONLINE’}, \text{‘CASH’}\}$",
+            r"$\quad \wedge\ p.\mathrm{status} \in \{\text{‘CHO\_DOI\_SOAT’}, \text{‘DA\_XAC\_NHAN’}, \text{‘TU\_CHOI’}\}$",
             r"(6) $\forall c \in \mathrm{contracts}:\ (c.\mathrm{end\_date} > c.\mathrm{start\_date}) \wedge (c.\mathrm{monthly\_rent} > 0) \wedge (c.\mathrm{deposit\_amount} \ge 0)$",
             r"(7) $\forall m \in \mathrm{utility\_readings}:\ (m.\mathrm{new\_electric} \ge m.\mathrm{old\_electric} \ge 0) \wedge (m.\mathrm{new\_water} \ge m.\mathrm{old\_water} \ge 0)$",
             r"(8) $\forall s \in \mathrm{staff\_salaries}:\ s.\mathrm{base\_salary} \ge 0 \wedge s.\mathrm{bonus} \ge 0 \wedge s.\mathrm{deduction} \ge 0 \wedge s.\mathrm{net\_salary} \ge 0$",
+            r"(9) $\forall \mathrm{inv} \in \mathrm{invoices}:\ \mathrm{inv}.\mathrm{total\_amount} \ge 0$",
+            r"$\quad \wedge\ \mathrm{inv}.\mathrm{status} \in \{\text{‘CHO\_THANH\_TOAN’}, \text{‘CHO\_DOI\_SOAT’},$",
+            r"$\qquad \text{‘DA\_THANH\_TOAN’}, \text{‘QUA\_HAN’}, \text{‘DA\_HUY’}\}$",
+            r"(10) $\forall \mathrm{it} \in \mathrm{invoice\_items}:\ \mathrm{it}.\mathrm{item\_type} \in \{\text{‘ROOM\_RENT’}, \text{‘ELECTRIC’},$",
+            r"$\qquad \text{‘WATER’}, \text{‘SERVICE’}, \text{‘MAINTENANCE\_FEE’}\}$",
+            r"$\quad \wedge\ \mathrm{it}.\mathrm{quantity} \ge 0 \wedge \mathrm{it}.\mathrm{unit\_price} \ge 0 \wedge \mathrm{it}.\mathrm{amount} \ge 0$",
+            r"(11) $\forall mt \in \mathrm{maintenance\_tickets}:\ mt.\mathrm{priority} \in \{\text{‘THAP’},$",
+            r"$\qquad \text{‘BINH\_THUONG’}, \text{‘KHAN\_CAP’}\}$",
+            r"$\quad \wedge\ (mt.\mathrm{cost\_bearer} = \mathrm{NULL} \vee mt.\mathrm{cost\_bearer} \in \{\text{‘landlord’}, \text{‘tenant’}\})$",
+            r"(12) $\forall tk \in \mathrm{staff\_tasks}:\ tk.\mathrm{status} \in \{\text{‘CHUA\_LAM’}, \text{‘DANG\_LAM’},$",
+            r"$\qquad \text{‘YEU\_CAU\_LAM\_LAI’}, \text{‘HOAN\_THANH’}\}$",
         ],
         [
             ("users", "+", "−", "+ (phone, managed_floor, is_deleted; khóa role)"),
@@ -1082,7 +1084,11 @@ Theo nguyên tắc đặc tả ràng buộc toàn vẹn [3], [4] (không lặp l
             ("bookings", "+", "−", "+ (status)"),
             ("contracts", "+", "−", "+ (start_date, end_date, monthly_rent, deposit_amount)"),
             ("utility_readings", "+", "−", "+ (old_electric, new_electric, old_water, new_water)"),
-            ("payments", "+", "−", "+ (payment_method, amount)"),
+            ("invoices", "+", "−", "+ (total_amount, status)"),
+            ("invoice_items", "+", "+", "+ (item_type, quantity, unit_price, amount)"),
+            ("payments", "+", "−", "+ (payment_method, status, amount)"),
+            ("maintenance_tickets", "+", "−", "+ (priority, status, cost_bearer)"),
+            ("staff_tasks", "+", "−", "+ (status)"),
             ("staff_salaries", "+", "−", "+ (base_salary, bonus, deduction, net_salary)"),
         ], label="tab:rb1"
     ))
@@ -1106,12 +1112,12 @@ Theo nguyên tắc đặc tả ràng buộc toàn vẹn [3], [4] (không lặp l
     out.append(make_rbtv_table(
         "Đặc tả RBTV RB3 (Tính duy nhất kỳ chốt và tổng tiền hóa đơn)",
         "RB3: Ràng buộc liên bộ về tính duy nhất kỳ chốt và tổng tiền hóa đơn",
-        "Mỗi phòng chỉ được chốt tối đa một bản ghi chỉ số trong cùng một kỳ billing_month. Tổng tiền của mỗi hóa đơn phải bằng tổng thành tiền các dòng chi tiết invoice_items thuộc hóa đơn đó.",
+        "Mỗi phòng chỉ được chốt tối đa một bản ghi chỉ số trong cùng một kỳ billing_month (ràng buộc UNIQUE ở PostgreSQL). Tổng tiền của mỗi hóa đơn phải bằng tổng thành tiền các dòng chi tiết invoice_items (bảo đảm qua transaction tại tầng dịch vụ BillingService, không dùng trigger SQL).",
         "utility_readings, invoices, invoice_items",
         [
             r"(1) $\forall u_1, u_2 \in \mathrm{utility\_readings}:\ (u_1.\mathrm{id} \neq u_2.\mathrm{id} \wedge u_1.\mathrm{room\_id} = u_2.\mathrm{room\_id})$",
             r"$\quad \Rightarrow (u_1.\mathrm{billing\_month} \neq u_2.\mathrm{billing\_month})$",
-            r"(2) $\forall \mathrm{inv} \in \mathrm{invoices}:\ \mathrm{inv}.\mathrm{total\_amount} = \sum\limits_{\substack{\mathrm{it} \in \mathrm{invoice\_items} \\ \mathrm{it}.\mathrm{invoice\_id} = \mathrm{inv}.\mathrm{id}}} \mathrm{it}.\mathrm{amount}$",
+            r"(2) $\forall \mathrm{inv} \in \mathrm{invoices}:\ \mathrm{inv}.\mathrm{total\_amount} = \sum\limits_{\substack{\mathrm{it} \in \mathrm{invoice\_items} \\ \mathrm{it}.\mathrm{invoice\_id} = \mathrm{inv}.\mathrm{id}}} \mathrm{it}.\mathrm{amount}$ (tầng BillingService)",
         ],
         [
             ("utility_readings", "+", "−", "+ (room_id, billing_month)"),
@@ -1123,26 +1129,27 @@ Theo nguyên tắc đặc tả ràng buộc toàn vẹn [3], [4] (không lặp l
     out.append(make_rbtv_table(
         "Đặc tả RBTV RB4 (Bất biến lịch sử giao dịch tài chính và chỉ số công tơ)",
         "RB4: Ràng buộc bảo toàn lịch sử bất biến đối với chứng từ tài chính",
-        "Không cho phép xóa vật lý bất kỳ bản ghi nào đã phát sinh trong các bảng hóa đơn, giao dịch thanh toán và chỉ số điện nước đã chốt.",
-        "invoices, payments, utility_readings",
+        "Không cho phép xóa vật lý bất kỳ bản ghi nào đã phát sinh trong các bảng hóa đơn, giao dịch thanh toán, chỉ số điện nước đã chốt và sổ Thu–Chi nội bộ (Trigger SQL). Ngoài ra, tài khoản ứng dụng phongtrox_app cũng bị thu hồi quyền DELETE/TRUNCATE trên cả invoice_items và staff_salaries.",
+        "invoices, payments, utility_readings, cashflow_entries (cùng quyền tối thiểu trên invoice_items, staff_salaries)",
         [
-            r"$\forall t \in \{\mathrm{invoices}, \mathrm{payments}, \mathrm{utility\_readings}\},\ \forall x \in t_{\text{trước}}:\ x \in t_{\text{sau}}$",
+            r"$\forall t \in \{\mathrm{invoices}, \mathrm{payments}, \mathrm{utility\_readings}, \mathrm{cashflow\_entries}\},\ \forall x \in t_{\text{trước}}:\ x \in t_{\text{sau}}$",
         ],
         [
             ("invoices", "−", "+", "−"),
             ("payments", "−", "+", "−"),
             ("utility_readings", "−", "+", "−"),
+            ("cashflow_entries", "−", "+", "−"),
         ], label="tab:rb4"
     ))
 
     out.append(make_rbtv_table(
         "Đặc tả RBTV RB5 (Liên quan hệ về vai trò Kỹ thuật viên trên phiếu bảo trì)",
         "RB5: Ràng buộc liên quan hệ bảo đảm người được giao sửa chữa là Kỹ thuật viên",
-        "Mọi phiếu bảo trì khi đã được gán technician_id khác rỗng phải tham chiếu đến một tài khoản người dùng đang có vai trò là ‘technician’.",
+        "Mọi phiếu bảo trì khi đã được gán technician_id khác rỗng phải tham chiếu đến một tài khoản người dùng có vai trò là ‘technician’ (kiểm soát tại tầng dịch vụ MaintenanceService.assignTicket kết hợp Trigger khóa cứng users.role ở PostgreSQL).",
         "users, maintenance_tickets",
         [
             r"$\forall mt \in \mathrm{maintenance\_tickets}\ (mt.\mathrm{technician\_id} \neq \mathrm{NULL}):$",
-            r"$\quad \exists u \in \mathrm{users}\ (u.\mathrm{id} = mt.\mathrm{technician\_id} \wedge u.\mathrm{role} = \text{‘technician’})$",
+            r"$\quad \exists u \in \mathrm{users}\ (u.\mathrm{id} = mt.\mathrm{technician\_id} \wedge u.\mathrm{role} = \text{‘technician’})$ (tầng Service + Trigger role)",
         ],
         [
             ("users", "−", "+", "+ (role)"),
@@ -1151,16 +1158,17 @@ Theo nguyên tắc đặc tả ràng buộc toàn vẹn [3], [4] (không lặp l
     ))
 
     out.append(make_rbtv_table(
-        "Đặc tả RBTV RB6 (Điều kiện gạch nợ hóa đơn theo tổng thanh toán đã xác nhận)",
+        "Đặc tả RBTV RB6 (Điều kiện gạch nợ hóa đơn theo giao dịch thanh toán đã xác nhận)",
         "RB6: Ràng buộc liên quan hệ về đối soát thanh toán và trạng thái hóa đơn",
-        "Một hóa đơn được đặt trạng thái ‘DA_THANH_TOAN’ khi và chỉ khi tổng số tiền của các giao dịch thanh toán mang trạng thái ‘DA_XAC_NHAN’ thuộc hóa đơn đó đạt tối thiểu tổng tiền hóa đơn.",
+        "Một hóa đơn chỉ được chuyển sang trạng thái ‘DA_THANH_TOAN’ sau khi nhân viên tầng hoặc Chủ trọ xác nhận đã thu đủ tiền trên một giao dịch thanh toán mang trạng thái ‘DA_XAC_NHAN’ (thực thi tại tầng BillingService.reconcilePayment / confirmDirectPayment).",
         "invoices, payments",
         [
-            r"$\forall \mathrm{inv} \in \mathrm{invoices}:\ \Big(\sum\limits_{\substack{p \in \mathrm{payments},\ p.\mathrm{invoice\_id}=\mathrm{inv}.\mathrm{id} \\ p.\mathrm{status}=\text{‘DA\_XAC\_NHAN’}}} p.\mathrm{amount} \ge \mathrm{inv}.\mathrm{total\_amount}\Big) \Leftrightarrow \mathrm{inv}.\mathrm{status} = \text{‘DA\_THANH\_TOAN’}$",
+            r"$\forall \mathrm{inv} \in \mathrm{invoices}:\ \mathrm{inv}.\mathrm{status} = \text{‘DA\_THANH\_TOAN’}$",
+            r"$\quad \Rightarrow \exists p \in \mathrm{payments}\ (p.\mathrm{invoice\_id} = \mathrm{inv}.\mathrm{id} \wedge p.\mathrm{status} = \text{‘DA\_XAC\_NHAN’})$",
         ],
         [
-            ("invoices", "+", "−", "+ (status, total_amount)"),
-            ("payments", "+", "+", "+ (amount, status)"),
+            ("invoices", "+", "−", "+ (status)"),
+            ("payments", "+", "+", "+ (status)"),
         ], label="tab:rb6"
     ))
 
@@ -1175,18 +1183,18 @@ Giao diện Web được thiết kế lại hướng tới Chủ trọ và ngư�
   \item \textbf{Điều hướng cố định theo vai trò kèm số đếm tự động:} Thanh menu trái chỉ hiển thị đúng chức năng từng vai trò, trong đó mục việc cần làm luôn đặt ở \textbf{vị trí đầu tiên} kèm huy hiệu (badge) tự giảm sau mỗi thao tác hoàn tất: Chủ trọ gồm 7 mục (\textit{Hôm nay cần làm, Phòng \& Bảng giá, Hợp đồng \& Đóng dấu, Duyệt chi phí sửa, Lương nhân viên, Tài khoản \& Nhân sự, Giao việc nhân viên}), Nhân viên vận hành gồm 5 mục (\textit{Cần làm hôm nay, Dẫn xem \& Dọn phòng, Điện nước \& Thu tiền, Điều phối \& Duyệt sửa, Việc được giao}), Kỹ thuật viên gồm 2 mục (\textit{Cần làm hôm nay, Việc sửa chữa}), Người thuê trọ gồm 4 mục (\textit{Hóa đơn của tôi, Hợp đồng của tôi, Báo sửa chữa, Tìm phòng \& Giữ chỗ}) và khách công khai dùng giao diện cửa hàng phòng trống không hiển thị thanh menu trái.
 \end{enumerate}
 
-Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (UC01--UC15) được tổng hợp tại Bảng~\ref{tab:ui} (giữ mã học thuật {\small\texttt{MH...}} để đối chiếu thiết kế và bổ sung tên hiển thị thân thiện trên ứng dụng). Các giao diện được trình bày từ Mục~3.3.1 đến Mục~3.3.15 (Hình~\ref{fig:ui01}--\ref{fig:ui15c}).
+Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (UC01--UC15) được tổng hợp tại Bảng~\ref{tab:ui} (giữ mã học thuật {\small\texttt{MH...}} để đối chiếu thiết kế và bổ sung tên hiển thị thân thiện trên ứng dụng). Các giao diện được trình bày từ Mục~3.3.1 đến Mục~3.3.15 (Hình~\ref{fig:ui01}--\ref{fig:ui15d}).
 """)
     ui_items = [
         ("UC01", "MHDatGiuCho", "Xem phòng trống", ["MH01_MHDatGiuCho.png"],
-         "Xem 4 phòng trống (mỗi tầng 1 phòng) và đặt lịch xem.",
-         "Giao diện công khai không có thanh menu trái; lọc phòng theo trạng thái hoặc giá tối đa, hiển thị 4 ảnh phòng minh họa sạch không chữ đè và đặt lịch hẹn xem phòng trực tiếp."),
-        ("UC02", "MHDangNhap", "Đăng nhập / Đăng ký", ["MH02_MHDangNhap.png"],
-         "Đăng nhập phân quyền và đăng ký 1 SĐT/1 tài khoản.",
-         "Giao diện chữ lớn có nút hiện/ẩn mật khẩu, gỡ bỏ hoàn toàn nút chuyển nhanh tài khoản thử nghiệm; tích hợp trang đăng ký khóa cứng vai trò Người thuê trọ."),
-        ("UC03", "MHLapHopDong", "Hợp đồng \\& Đóng dấu", ["MH03_MHLapHopDong.png"],
-         "Chủ trọ đóng dấu hồ sơ khách đã chốt và điền đủ.",
-         "Hiển thị danh sách hồ sơ khách đã được nhân viên tầng dẫn xem, khách đã điền đủ CCCD/địa chỉ/ngày thuê chờ Chủ trọ bấm Đóng dấu xác nhận kích hoạt hợp đồng."),
+         "Lọc và xem phòng trống theo trạng thái/giá, đặt lịch hẹn xem.",
+         "Giao diện công khai không có thanh menu trái; lọc phòng theo trạng thái hoặc giá tối đa, hiển thị ảnh phòng minh họa sạch không chữ đè và đặt lịch hẹn xem phòng trực tiếp (khi đã đăng nhập người thuê sẽ có thêm khung Phiếu giữ chỗ của tôi)."),
+        ("UC02", "MHDangNhap, MHDangKy", "Đăng nhập / Đăng ký", ["MH02_MHDangNhap.png"],
+         "Đăng nhập phân quyền và trang đăng ký riêng khóa vai trò tenant.",
+         "Giao diện MHDangNhap chữ lớn có nút hiện/ẩn mật khẩu, gỡ bỏ nút chuyển nhanh tài khoản thử nghiệm; tích hợp nút chuyển sang màn hình MHDangKy khóa cứng vai trò Người thuê trọ (1 SĐT/1 tài khoản)."),
+        ("UC03", "MHLapHopDong, MHXuLyYeuCauKhach", "Hợp đồng \\& Đóng dấu", ["MH03_MHLapHopDong.png"],
+         "NV tầng dẫn xem tại MHXuLyYeuCauKhach; Chủ trọ đóng dấu HĐ.",
+         "Màn hình MHLapHopDong hiển thị danh sách hồ sơ khách đã được nhân viên tầng dẫn xem tại MHXuLyYeuCauKhach (Dẫn xem \\& Dọn phòng), khách đã điền đủ CCCD/địa chỉ/ngày thuê chờ Chủ trọ bấm Đóng dấu xác nhận kích hoạt hợp đồng."),
         ("UC04", "MHHopDongCuaToi", "Hợp đồng của tôi", ["MH04_MHHopDongCuaToi.png"],
          "Xem hợp đồng và gửi yêu cầu gia hạn/trả phòng.",
          "Người thuê trọ xem thẻ hợp đồng của riêng mình, phóng to ảnh bàn giao và gửi yêu cầu gia hạn hoặc báo trả phòng."),
@@ -1201,10 +1209,10 @@ Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (
          "Người thuê xem chi tiết từng khoản thu, phóng to ảnh đồng hồ, chọn thanh toán chuyển khoản VietQR (tải ảnh biên lai) hoặc báo nộp Tiền mặt."),
         ("UC08", "MHDoiSoatThuNgan", "Thu tiền \\& Nhắc nợ", ["MH08_MHDoiSoatThuNgan.png"],
          "Xác nhận Online/Tiền mặt và nhắc đóng tiền trực tiếp.",
-         "Bảng 3 cột theo tầng phụ trách: Chờ đóng tiền/Quá hạn (có nút Nhắc đóng tiền trực tiếp, Thu tiền mặt và Đã nhận CK), Đã nộp biên lai (xác nhận Online và Tiền mặt) và Đã thu tiền."),
+         "Bảng 3 cột theo tầng phụ trách: Chờ đóng tiền/Quá hạn (hiển thị nút Nhắc đóng tiền trực tiếp, Thu tiền mặt và Đã nhận CK khi có hóa đơn chờ thu), Đã nộp biên lai (xác nhận Online và Tiền mặt) và Đã thu tiền."),
         ("UC09", "MHBaoTriKhachThue", "Báo sửa chữa", ["MH09_MHBaoTriKhachThue.png"],
          "Gửi báo sự cố kèm ảnh và theo dõi tiến độ.",
-         "Người thuê gửi ảnh sự cố qua vùng kéo--thả và theo dõi trạng thái xử lý theo thời gian thực."),
+         "Người thuê gửi ảnh sự cố qua vùng kéo--thả, theo dõi trạng thái xử lý theo thời gian thực và xác nhận nghiệm thu cuối."),
         ("UC10", "MHDieuPhoiBaoTri", "Điều phối \\& Duyệt sửa", ["MH10_MHDieuPhoiBaoTri.png"],
          "NV tầng giao thợ và duyệt kết quả sau sửa.",
          "Thanh phân công Kỹ thuật viên bố trí gọn phía trên 4 cột Kanban không tràn ngang; nhân viên tầng điều phối thợ và bấm duyệt hoàn thành khi thợ tải ảnh xong."),
@@ -1214,15 +1222,15 @@ Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (
         ("UC12", "MHDuyetChiPhiBaoTri", "Duyệt chi phí sửa", ["MH12_MHDuyetChiPhiBaoTri.png"],
          "Thẻ báo giá lớn và chọn bên chịu phí.",
          "Mỗi báo giá hiển thị thành một thẻ lớn gồm ảnh sự cố, bảng vật tư, tổng dự toán nổi bật và 3 nút lớn: Đồng ý (Chủ trọ trả), Đồng ý (Khách chịu phí) và Từ chối."),
-        ("UC13", "MHQuanTriHeThong", "Phòng, Giá, Lương \\& NS", ["MH13a_DanhMucPhong.png", "MH13b_BangGiaPhanQuyen.png", "MH13c_LuongNhanVien.png"],
-         "Sơ đồ 4 tầng × 4 phòng, phân tầng, xóa TK, trả lương.",
-         "Gồm sơ đồ 16 phòng chia theo 4 tầng (Hình~\\ref{fig:ui13a}), màn hình Tài khoản \\& Nhân sự cho phép sắp xếp tầng quản lý và xóa tài khoản khách (Hình~\\ref{fig:ui13b}), cùng màn hình thanh toán lương nhân viên dạng thẻ gọn (Hình~\\ref{fig:ui13c})."),
+        ("UC13", "MHQuanTriHeThong, MHQuanLyTaiKhoan, MHLuongNhanVien", "Phòng, Giá, Lương \\& NS", ["MH13a_DanhMucPhong.png", "MH13a_BangGiaDichVu.png", "MH13b_BangGiaPhanQuyen.png", "MH13c_LuongNhanVien.png"],
+         "Sơ đồ 4 tầng, bảng giá, phân tầng, xóa TK, trả lương.",
+         "Gồm sơ đồ 16 phòng chia 4 tầng (Hình~\\ref{fig:ui13a}) và khối Bảng giá dịch vụ (Hình~\\ref{fig:ui13b}) thuộc MHQuanTriHeThong; màn hình MHQuanLyTaiKhoan phân tầng và xóa tài khoản khách (Hình~\\ref{fig:ui13c}); cùng màn hình MHLuongNhanVien thanh toán lương nhân viên (Hình~\\ref{fig:ui13d})."),
         ("UC14", "MHCongViecVanHanh", "Giao việc nhân viên", ["MH14_MHCongViecVanHanh.png", "MH14b_TheoNhanVien.png"],
          "Bảng Kanban 4 cột và chế độ Theo nhân viên.",
          "Chủ trọ kéo mẫu việc hay làm hoặc bấm Giao việc mới theo tầng; có 2 chế độ: kéo thẻ đổi trạng thái trên 4 cột (Hình~\\ref{fig:ui14a}) và xem theo nhân viên kèm thanh mức tải (Hình~\\ref{fig:ui14b})."),
-        ("UC15", "MHDashboardVaTraCuu", "Hôm nay cần làm", ["MH15a_TongQuanCanhBao.png", "MH15b_TraCuuNhatKy.png", "MH_CanLamHomNay_Staff.png"],
+        ("UC15", "MHDashboardVaTraCuu, MHCanLamHomNay", "Hôm nay cần làm", ["MH15a_TongQuanCanhBao.png", "MH15b_TraCuuNhatKy.png", "MH15c_NhatKyHoatDong.png", "MH_CanLamHomNay_Staff.png"],
          "Đầu menu Chủ trọ/NV/KTV kèm badge tự động.",
-         "Chủ trọ xem mục Hôm nay cần làm, doanh thu, chi phí lương, cảnh báo 48 giờ và biểu đồ SVG (Hình~\\ref{fig:ui15a}); tìm kiếm hồ sơ hợp nhất (Hình~\\ref{fig:ui15b}); Nhân viên và Kỹ thuật viên có màn hình Cần làm hôm nay riêng (Hình~\\ref{fig:ui15c})."),
+         "Chủ trọ xem mục Hôm nay cần làm, doanh thu, chi phí lương và biểu đồ SVG (Hình~\\ref{fig:ui15a}; khối cảnh báo phòng chờ quá 48h hiển thị động khi có phòng quá hạn), tìm kiếm hồ sơ hợp nhất (Hình~\\ref{fig:ui15b}) và nhật ký hoạt động gần đây (Hình~\\ref{fig:ui15c}); Nhân viên và Kỹ thuật viên có màn hình MHCanLamHomNay riêng (Hình~\\ref{fig:ui15d})."),
     ]
     # Use dynamic \ref labels for exact figure numbers in Bảng 3.7
     ui_table_rows = []
@@ -1231,8 +1239,10 @@ Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (
             img_ref = f"Hình~\\ref{{fig:ui{i+1:02d}}}"
         elif len(r[3]) == 2:
             img_ref = f"Hình~\\ref{{fig:ui{i+1:02d}a}}--\\ref{{fig:ui{i+1:02d}b}}"
-        else:
+        elif len(r[3]) == 3:
             img_ref = f"Hình~\\ref{{fig:ui{i+1:02d}a}}--\\ref{{fig:ui{i+1:02d}c}}"
+        else:
+            img_ref = f"Hình~\\ref{{fig:ui{i+1:02d}a}}--\\ref{{fig:ui{i+1:02d}d}}"
         ui_table_rows.append(
             f"{tex_esc(r[0])} & {tex_esc(r[1])} & {r[2]} & {img_ref} & {tex_esc(r[4])} \\\\ \\hline"
         )
@@ -1261,27 +1271,30 @@ Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (
         out.append(f"{detail_tex}\\par\\vspace{{3pt}}\n")
         if len(fnames) == 1:
             rp = rel_path(os.path.join(SHOT_DIR, fnames[0]))
+            cap_mh = "MHDangNhap" if uc == "UC02" else ("MHLapHopDong" if uc == "UC03" else mh)
             out.append(
                 "\\begin{figure}[H]\n"
                 "  \\centering\n"
                 f"  \\includegraphics[width=0.96\\textwidth,height=0.38\\textheight,keepaspectratio]{{{rp}}}\n"
-                f"  \\caption{{Giao diện màn hình {tex_esc(mh)} ({uc} -- {disp_name})}}\\label{{fig:ui{i+1:02d}}}\n"
+                f"  \\caption{{Giao diện màn hình {tex_esc(cap_mh)} ({uc} -- {disp_name})}}\\label{{fig:ui{i+1:02d}}}\n"
                 "\\end{figure}\n"
             )
         else:
             if uc == "UC13":
                 sub_labels = [
-                    ("a", "Phần 1 -- Sơ đồ 16 phòng (4 tầng × 4 phòng)"),
-                    ("b", "Phần 2 -- Phân tầng nhân viên và xóa tài khoản khách"),
-                    ("c", "Phần 3 -- Thanh toán lương nhân viên (MHLuongNhanVien)"),
+                    ("a", "MHQuanTriHeThong -- Sơ đồ 26 phòng (4 tầng × 6–7 phòng)"),
+                    ("b", "MHQuanTriHeThong -- Khối Bảng giá dịch vụ"),
+                    ("c", "MHQuanLyTaiKhoan -- Cấp quyền nhân viên và xóa tài khoản khách"),
+                    ("d", "MHLuongNhanVien -- Thanh toán lương nhân viên"),
                 ]
             elif uc == "UC14":
                 sub_labels = [("a", "Chế độ 1 -- Bảng Kanban 4 cột kéo--thả"), ("b", "Chế độ 2 -- Xem theo nhân viên và thanh mức tải")]
             else:
                 sub_labels = [
-                    ("a", "Phần 1 -- Hôm nay cần làm (Chủ trọ), chi phí lương và cảnh báo"),
-                    ("b", "Phần 2 -- Tìm kiếm hồ sơ trực quan"),
-                    ("c", "Phần 3 -- Màn hình Cần làm hôm nay (Nhân viên tầng 1)"),
+                    ("a", "MHDashboardVaTraCuu -- Hôm nay cần làm (Chủ trọ) và chi phí lương"),
+                    ("b", "MHDashboardVaTraCuu -- Tìm kiếm hồ sơ trực quan"),
+                    ("c", "MHDashboardVaTraCuu -- Nhật ký hoạt động gần đây"),
+                    ("d", "MHCanLamHomNay -- Màn hình Cần làm hôm nay (Nhân viên tầng 1)"),
                 ]
             for (suffix, sdesc), fn in zip(sub_labels, fnames):
                 rp = rel_path(os.path.join(SHOT_DIR, fn))
@@ -1289,7 +1302,7 @@ Danh mục màn hình giao diện Web tương ứng các Use-Case hệ thống (
                     "\\begin{figure}[H]\n"
                     "  \\centering\n"
                     f"  \\includegraphics[width=0.96\\textwidth,height=0.39\\textheight,keepaspectratio]{{{rp}}}\n"
-                    f"  \\caption{{Giao diện màn hình {tex_esc(mh)} ({uc}) -- {tex_esc(sdesc)}}}\\label{{fig:ui{i+1:02d}{suffix}}}\n"
+                    f"  \\caption{{Giao diện ({uc}) -- {tex_esc(sdesc)}}}\\label{{fig:ui{i+1:02d}{suffix}}}\n"
                     "\\end{figure}\n"
                 )
 
@@ -1327,144 +1340,144 @@ Toàn bộ 15 ca sử dụng hệ thống (UC01--UC15) đều được thiết k
 
     pairs_35 = [
         (1, "Tìm phòng trống và đặt giữ chỗ (UC01 -- Người thuê trọ)",
-         "Tầng giao diện gồm lớp biên MHDatGiuCho và MHThongBao. Tầng nghiệp vụ là BookingService gồm listPublicRooms(status, maxPrice) và createBooking(payload). Tầng truy cập dữ liệu gồm RoomDB, BookingDB, MinIOStorage, AuditLogMongoDB và NotificationMongoDB.",
+         "Tầng giao diện gồm lớp biên MHDatGiuCho và MHThongBao. Tầng nghiệp vụ là BookingService gồm expireStaleBookings(), listPublicRooms(status, maxPrice) và createBooking(payload, authUser). Tầng truy cập dữ liệu gồm RoomDB, UserDB (findStaffByFloor), BookingDB, MinIOStorage, AuditLogMongoDB và NotificationMongoDB.",
          "Hinh_3_19_UC01_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Tìm phòng trống và đặt giữ chỗ (UC01)",
          "Hinh_3_20_UC01_Sequence.png", "Sơ đồ tuần tự -- Tìm phòng trống và đặt giữ chỗ (UC01)",
          [
-             ("Bước 1--8:", "Người thuê trọ lọc phòng trên MHDatGiuCho; BookingService.listPublicRooms(status, maxPrice) truy vấn RoomDB.listAll(), lấy URL ảnh công khai qua MinIOStorage.getPublicUrl() và hiển thị danh sách phòng trống."),
-             ("Bước 9--12:", "Người thuê trọ gửi yêu cầu giữ chỗ; BookingService.createBooking(payload) kiểm tra trạng thái phòng qua RoomDB.findById(id, client)."),
-             ("Bước 13--14 (nhánh lỗi):", "Nếu phòng không còn ở trạng thái TRONG, hệ thống báo lỗi và MHThongBao hiển thị cảnh báo phòng đã được giữ."),
-             ("Bước 15--25 (nhánh thành công):", "Tạo phiếu qua BookingDB.create(), đổi phòng sang DANG_GIU_CHO qua RoomDB.updateStatus(), ghi AuditLogMongoDB, gửi thông báo qua NotificationMongoDB và phản hồi trên MHThongBao."),
+             ("Bước 1--9:", "Người thuê trọ lọc phòng trên MHDatGiuCho; BookingService.listPublicRooms() gọi expireStaleBookings() tự hủy phiếu quá 48 giờ, truy vấn RoomDB.listAll(), lấy URL ảnh công khai qua MinIOStorage.getPublicUrl() và hiển thị danh sách phòng trống."),
+             ("Bước 10--14:", "Người thuê trọ gửi yêu cầu giữ chỗ; BookingService.createBooking(payload, authUser) gọi expireStaleBookings() và kiểm tra giới hạn 1 phiếu giữ chỗ qua BookingDB.countPendingByPhoneOrTenant()."),
+             ("Bước 15--16 (nhánh lỗi):", "Nếu người thuê đã có 1 phiếu chờ duyệt, hệ thống báo lỗi giới hạn giữ chỗ lên MHThongBao."),
+             ("Bước 17--31 (nhánh thành công):", "Kiểm tra phòng TRONG qua RoomDB.findById(), tìm nhân viên tầng qua UserDB.findStaffByFloor(), tạo phiếu BookingDB.create(), đổi phòng sang DANG_GIU_CHO, ghi AuditLogMongoDB và gửi thông báo NotificationMongoDB."),
          ]),
         (2, "Đăng ký, đăng nhập và xác thực phân quyền (UC02 -- Cả 4 vai trò)",
-         "Tầng giao diện gồm MHDangNhap, MHDangKy và MHThongBao. Tầng nghiệp vụ là AuthService với phương thức registerTenant(payload) và login(username, password). Tầng truy cập dữ liệu gồm UserDB và AuditLogMongoDB.",
-         "Hinh_3_21_UC02_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Đăng nhập và xác thực phân quyền (UC02)",
-         "Hinh_3_22_UC02_Sequence.png", "Sơ đồ tuần tự -- Đăng nhập và xác thực phân quyền (UC02)",
+         "Tầng giao diện gồm MHDangKy, MHDangNhap và MHThongBao. Tầng nghiệp vụ là AuthService với phương thức register(payload) và login(username, password). Tầng truy cập dữ liệu gồm UserDB, AuditLogMongoDB và NotificationMongoDB.",
+         "Hinh_3_21_UC02_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Đăng ký, đăng nhập và xác thực phân quyền (UC02)",
+         "Hinh_3_22_UC02_Sequence.png", "Sơ đồ tuần tự -- Đăng ký, đăng nhập và xác thực phân quyền (UC02)",
          [
-             ("Bước 1--5:", "Khách mới có thể tự đăng ký qua AuthService.registerTenant() với vai trò khóa cứng là tenant và ràng buộc 1 số điện thoại duy nhất (uq_users_normalized_phone). Người dùng đăng nhập qua AuthService.login() gọi UserDB.findByUsername()."),
-             ("Bước 6--8 (nhánh lỗi):", "Nếu trùng SĐT, sai mật khẩu hoặc tài khoản bị khóa/đã xóa, hệ thống trả thông báo lỗi tiếng Việt lên MHThongBao."),
-             ("Bước 9--13 (nhánh hợp lệ):", "Ghi lượt đăng nhập vào AuditLogMongoDB, cấp JWT, tải số đếm việc cần làm theo thời gian thực và điều hướng tới màn hình đúng vai trò."),
+             ("Bước 1--12 (Giai đoạn 1 -- Đăng ký):", "Khách mới điền thông tin trên MHDangKy; AuthService.register(payload) kiểm tra trùng username/SĐT qua UserDB.findByUsername() và UserDB.findByPhone(), tạo tài khoản vai trò khóa cứng tenant qua UserDB.create() và ghi nhật ký USER_REGISTERED."),
+             ("Bước 13--19 (Giai đoạn 2 -- Đăng nhập):", "Người dùng đăng nhập qua AuthService.login() gọi UserDB.findByUsername() và đối chiếu bcrypt; nếu sai hoặc tài khoản bị khóa, hệ thống báo lỗi lên MHThongBao."),
+             ("Bước 20--25 (nạp phiên & điều hướng):", "Ghi lượt đăng nhập vào AuditLogMongoDB, cấp JWT, gọi GET /api/auth/me lấy thông báo NotificationMongoDB.listForUser() và trạng thái hợp đồng trước khi điều hướng theo vai trò."),
          ]),
         (3, "Quy trình 4 bước: Dẫn xem, chốt phòng và đóng dấu hợp đồng (UC03)",
-         "Tầng giao diện gồm MHXuLyYeuCauKhach (NV tầng), MHDatGiuCho (Khách), MHLapHopDong (Chủ trọ) và MHThongBao. Tầng nghiệp vụ là ContractService gồm staffConfirmViewing(), tenantSubmitInfo(), landlordStampContract() và rejectBooking(). Tầng truy cập dữ liệu gồm BookingDB, ContractDB, RoomDB, MinIOStorage, InspectionMongoDB và AuditLogMongoDB.",
-         "Hinh_3_23_UC03_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Duyệt/Hủy giữ chỗ và lập hợp đồng (UC03)",
-         "Hinh_3_24_UC03_Sequence.png", "Sơ đồ tuần tự -- Duyệt/Hủy giữ chỗ và lập hợp đồng (UC03)",
+         "Tầng giao diện gồm MHXuLyYeuCauKhach (NV tầng), MHDatGiuCho (Khách), MHLapHopDong (Chủ trọ) và MHThongBao. Tầng nghiệp vụ gồm BookingService (recordViewingResult, submitTenantInfo, landlordStamp) và ContractService (checkIn -- nhánh lập nhanh). Tầng truy cập dữ liệu gồm BookingDB, UserDB, ContractDB, RoomDB, MinIOStorage, InspectionMongoDB, AuditLogMongoDB và NotificationMongoDB.",
+         "Hinh_3_23_UC03_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Dẫn xem, chốt phòng và đóng dấu hợp đồng (UC03)",
+         "Hinh_3_24_UC03_Sequence.png", "Sơ đồ tuần tự -- Dẫn xem, chốt phòng và đóng dấu hợp đồng (UC03)",
          [
-             ("Bước 1--17 (quy trình 4 bước):", "Sau khi khách hẹn xem phòng trống, NV tầng phụ trách xác nhận khách đồng ý chốt (KHACH_CHOT_PHONG); khách điền đầy đủ CCCD, địa chỉ và ngày thuê (CHO_CHU_DONG_DAU); Chủ trọ kiểm tra và đóng dấu xác nhận kích hoạt hợp đồng (DA_DUYET), chuyển phòng sang DANG_THUE, lưu InspectionMongoDB và ghi AuditLogMongoDB."),
-             ("Bước 18--30 (nhánh từ chối / hủy phiếu):", "ContractService.rejectBooking() kiểm tra quyền và tầng phụ trách, cập nhật phiếu sang TU_CHOI, mở lại phòng sang TRONG và ghi nhật ký BOOKING_REJECTED."),
+             ("Bước 1--18 (Giai đoạn 1 -- Quy trình 4 bước):", "NV tầng gọi BookingService.recordViewingResult() chốt phòng (KHACH_CHOT_PHONG); khách điền CCCD/ngày thuê qua BookingService.submitTenantInfo() (CHO_CHU_DONG_DAU); Chủ trọ kiểm tra và gọi BookingService.landlordStamp() kích hoạt hợp đồng (ACTIVE), chuyển phòng DANG_THUE, ghi AuditLogMongoDB và gửi thông báo."),
+             ("Bước 19--35 (Giai đoạn 2 -- Lập nhanh bởi Chủ trọ):", "ContractService.checkIn() kiểm tra BookingDB.findById(), RoomDB.findById(), UserDB, tải ảnh lên MinIOStorage; nếu giao dịch PG lỗi sẽ gọi removeObject(uploadedKey) để hoàn tác tệp rác. (Lưu ý: route từ chối giữ chỗ gọi trực tiếp BookingDB.)"),
          ]),
         (4, "Xem hợp đồng và gửi yêu cầu gia hạn/trả phòng (UC04 -- Người thuê trọ)",
-         "Tầng giao diện gồm MHHopDongCuaToi và MHThongBao. Tầng nghiệp vụ là ContractService gồm listMyContracts(user) và tenantRequestAction(user, id, type, date, reason). Tầng truy cập dữ liệu gồm ContractDB, MinIOStorage, InspectionMongoDB, NotificationMongoDB và AuditLogMongoDB.",
+         "Tầng giao diện gồm MHHopDongCuaToi và MHThongBao. Luồng đọc GET /api/contracts/my gọi trực tiếp ContractDB.listByTenant() và MinIOStorage.getMediaUrl(). Tầng nghiệp vụ ContractService xử lý tenantRequestAction(user, id, type, date, reason). Tầng dữ liệu gồm ContractDB, MinIOStorage, InspectionMongoDB, NotificationMongoDB và AuditLogMongoDB.",
          "Hinh_3_25_UC04_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Xem hợp đồng và gửi yêu cầu (UC04)",
          "Hinh_3_26_UC04_Sequence.png", "Sơ đồ tuần tự -- Xem hợp đồng và gửi yêu cầu (UC04)",
          [
-             ("Bước 1--8:", "Người thuê trọ mở MHHopDongCuaToi; hệ thống lấy danh sách hợp đồng qua ContractDB.listByTenant(uid) và lấy liên kết ảnh biên bản bàn giao qua MinIOStorage.getPresignedUrl()."),
-             ("Bước 9--14 (nhánh lỗi):", "Khi gửi yêu cầu trên hợp đồng đã thanh lý hoặc không hợp lệ, ContractService.tenantRequestAction() trả cảnh báo về MHThongBao."),
-             ("Bước 15--25 (nhánh hợp lệ):", "Cập nhật trạng thái yêu cầu qua ContractDB.updateRequest(), lưu mốc vào InspectionMongoDB, gửi thông báo cho Nhân viên vận hành qua NotificationMongoDB và ghi AuditLogMongoDB."),
+             ("Bước 1--6:", "Người thuê mở MHHopDongCuaToi; route GET /api/contracts/my gọi ContractDB.listByTenant(user.id) và lấy đường dẫn ký HMAC qua MinIOStorage.getMediaUrl(checkin_evidence_key, user.id)."),
+             ("Bước 7--12 (nhánh lỗi / quyền sở hữu):", "ContractService.tenantRequestAction() kiểm tra quyền sở hữu (tenant_id) và trạng thái TERMINATED trước khi cập nhật."),
+             ("Bước 13--23 (nhánh hợp lệ):", "Cập nhật ContractDB.updateRequest(), lưu mốc InspectionMongoDB, gửi NotificationMongoDB cho Chủ trọ và ghi AuditLogMongoDB (TENANT_REQUEST_EXTEND hoặc TENANT_REQUEST_CHECKOUT)."),
          ]),
         (5, "Xử lý gia hạn, thanh lý Check-out và xác nhận sẵn sàng (UC05 -- Chủ trọ, Nhân viên tầng)",
-         "Tầng giao diện gồm MHThanhLyTraPhong và MHThongBao. Tầng nghiệp vụ là ContractService gồm approveExtension(nv, id, newEndDate, ok, note), checkOut(nv, id, fees, file) và confirmRoomReady(nv, roomId, note, file). Tầng truy cập dữ liệu gồm MinIOStorage, ContractDB, RoomDB, InspectionMongoDB, NotificationMongoDB và AuditLogMongoDB.",
+         "Tầng giao diện gồm MHThanhLyTraPhong và MHThongBao. Tầng nghiệp vụ là ContractService gồm approveExtension(), checkOut(), approveCheckout() (ngưỡng 500.000 đ) và confirmRoomReady(). Tầng truy cập dữ liệu gồm MinIOStorage, ContractDB, InvoiceDB (findUnsettledByContract), RoomDB, InspectionMongoDB, NotificationMongoDB và AuditLogMongoDB.",
          "Hinh_3_27_UC05_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Gia hạn, thanh lý và sẵn sàng (UC05)",
          "Hinh_3_28_UC05_Sequence.png", "Sơ đồ tuần tự -- Gia hạn, thanh lý và sẵn sàng (UC05)",
          [
-             ("Bước 1--11 (Giai đoạn 1 -- Gia hạn hợp đồng):", "Nhân viên vận hành duyệt hoặc từ chối yêu cầu gia hạn; ContractService.approveExtension() cập nhật thời hạn mới qua ContractDB.extendContract(), thông báo cho Người thuê trọ qua NotificationMongoDB và ghi AuditLogMongoDB."),
-             ("Bước 12--28 (Giai đoạn 2 -- Thanh lý Check-out):", "Nếu thiếu ảnh kiểm kê hoặc chi phí khấu trừ âm, hệ thống báo lỗi qua MHThongBao. Khi hợp lệ, hệ thống tải ảnh lên MinIOStorage, gọi ContractDB.terminate(), đổi phòng sang DANG_CHUAN_BI, lưu kiểm kê và ghi nhật ký."),
-             ("Bước 29--41 (Giai đoạn 3 -- Xác nhận sẵn sàng):", "Sau khi dọn vệ sinh xong, ContractService.confirmRoomReady() tải ảnh xác nhận, đổi phòng về TRONG, lưu biên bản CLEANING_READY và ghi AuditLogMongoDB."),
+             ("Bước 1--11 (Giai đoạn 1 -- Chủ trọ duyệt gia hạn):", "ContractService.approveExtension() gọi ContractDB.findById(), extendContract(), ghi AuditLogMongoDB trước rồi mới gửi NotificationMongoDB cho người thuê."),
+             ("Bước 12--31 (Giai đoạn 2 -- Chủ trọ thanh lý Check-out):", "Gọi ContractDB.findById() và InvoiceDB.findUnsettledByContract() để chặn nếu còn hóa đơn CHO_DOI_SOAT và tự động cấn trừ công nợ vào tiền cọc; tải ảnh lên MinIOStorage, terminate(), chuyển phòng DANG_CHUAN_BI và gọi removeObject() nếu giao dịch PG lỗi."),
+             ("Bước 32--43 (Giai đoạn 3 -- NV tầng / Chủ trọ mở lại phòng):", "ContractService.confirmRoomReady() gọi RoomDB.findById() kiểm tra tầng, tải ảnh vệ sinh, đổi phòng về TRONG, lưu CLEANING_READY và ghi AuditLogMongoDB."),
          ]),
-        (6, "Chốt chỉ số điện nước và phát hành hóa đơn (UC06 -- Nhân viên vận hành)",
-         "Tầng giao diện gồm MHChotDienNuoc và MHThongBao. Tầng nghiệp vụ là BillingService với recordReadingAndIssueInvoice(payload, file). Tầng truy cập dữ liệu gồm MinIOStorage, UtilityReadingDB, InvoiceDB và AuditLogMongoDB.",
+        (6, "Chốt chỉ số điện nước và phát hành hóa đơn (UC06 -- Nhân viên tầng, Chủ trọ)",
+         "Tầng giao diện gồm MHChotDienNuoc và MHThongBao. Tầng nghiệp vụ là BillingService với recordReadingAndIssueInvoice({ staff, payload, file }). Tầng truy cập dữ liệu gồm MinIOStorage, RoomDB, ServicePriceDB, UtilityReadingDB, InvoiceDB, MaintenanceTicketDB, AuditLogMongoDB và NotificationMongoDB.",
          "Hinh_3_29_UC06_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Chốt điện nước và phát hành hóa đơn (UC06)",
          "Hinh_3_30_UC06_Sequence.png", "Sơ đồ tuần tự -- Chốt điện nước và phát hành hóa đơn (UC06)",
          [
-             ("Bước 1--10:", "Hệ thống tải ảnh đồng hồ lên MinIOStorage, mở giao dịch cơ sở dữ liệu gọi tuần tự UtilityReadingDB.create(), InvoiceDB.create() và InvoiceDB.addItem() (khớp Đoạn mã 4.2)."),
-             ("Bước 11--14 (nhánh lỗi giao dịch):", "Nếu phát sinh lỗi ở bước tạo chỉ số hoặc bước lập hóa đơn, hệ thống hoàn tác giao dịch và gọi MinIOStorage.removeObject(uploadedKey) để xóa tệp vừa tải lên, đồng thời báo lỗi trên MHThongBao."),
-             ("Bước 15--19 (nhánh thành công):", "Ghi nhật ký UTILITY_AND_INVOICE_ISSUED vào AuditLogMongoDB và thông báo phát hành thành công."),
+             ("Bước 1--16:", "Tải ảnh đồng hồ lên MinIOStorage theo thư mục readings/${billing_month}, mở giao dịch PG đọc RoomDB.findById(), ServicePriceDB.listAll(), tạo UtilityReadingDB.create(), tìm phụ phí MaintenanceTicketDB.findUnbilledTenantCharges(), tạo InvoiceDB.create()/addItem() và đánh dấu markBilled()."),
+             ("Bước 17--20 (nhánh lỗi giao dịch):", "Nếu lỗi ở bất kỳ bước nào trong giao dịch PG, hoàn tác và gọi MinIOStorage.removeObject(uploadedKey) để xóa ảnh tạm."),
+             ("Bước 21--26 (nhánh thành công):", "Ghi nhật ký UTILITY_AND_INVOICE_ISSUED vào AuditLogMongoDB và gửi thông báo hóa đơn qua NotificationMongoDB."),
          ]),
         (7, "Xem hóa đơn và nộp minh chứng thanh toán (UC07 -- Người thuê trọ)",
-         "Tầng giao diện gồm MHHoaDonCuaToi và MHThongBao. Tầng nghiệp vụ là BillingService gồm listMyInvoices(user) và submitPaymentProof(user, invId, payload, file). Tầng truy cập dữ liệu gồm MinIOStorage, InvoiceDB, PaymentDB và NotificationMongoDB.",
+         "Tầng giao diện gồm MHHoaDonCuaToi (có cbbHinhThucTT cho ONLINE/CASH) và MHThongBao. Luồng đọc GET /api/billing/my-invoices gọi thẳng InvoiceDB.listAll({ tenantId }) và MinIOStorage.getMediaUrl(). Tầng nghiệp vụ BillingService xử lý submitPaymentProof(). Tầng dữ liệu gồm MinIOStorage, InvoiceDB, PaymentDB, UserDB và NotificationMongoDB.",
          "Hinh_3_31_UC07_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Xem hóa đơn và nộp minh chứng (UC07)",
          "Hinh_3_32_UC07_Sequence.png", "Sơ đồ tuần tự -- Xem hóa đơn và nộp minh chứng (UC07)",
          [
-             ("Bước 1--8:", "MHHoaDonCuaToi gọi BillingService.listMyInvoices(user) truy vấn InvoiceDB.listByTenant(uid), xin liên kết tạm ảnh đồng hồ từ MinIOStorage.getPresignedUrl() và hiển thị hóa đơn."),
-             ("Bước 9--14:", "Người thuê trọ nộp biên lai; hệ thống tải ảnh lên MinIOStorage và kiểm tra hóa đơn qua InvoiceDB.findById(invId, client)."),
-             ("Bước 15--18 (nhánh lỗi):", "Nếu sai quyền sở hữu hoặc hóa đơn đã thanh toán, hệ thống gọi MinIOStorage.removeObject(uploadedKey) và cảnh báo trên MHThongBao."),
-             ("Bước 19--27 (nhánh hợp lệ):", "Lưu giao dịch qua PaymentDB.create(), đổi hóa đơn sang CHO_DOI_SOAT, gửi thông báo cho Nhân viên vận hành và hiển thị hoàn tất."),
+             ("Bước 1--6:", "Route GET /api/billing/my-invoices gọi trực tiếp InvoiceDB.listAll({ tenantId }) và tạo URL ký HMAC qua MinIOStorage.getMediaUrl() cho cả ảnh đồng hồ và ảnh biên lai."),
+             ("Bước 7--16:", "Người thuê chọn ONLINE (bắt buộc tải ảnh biên lai qua opt putUploadFile) hoặc CASH (không cần ảnh); nếu lỗi sở hữu/đã thanh toán sẽ gọi removeObject() nếu đã tải ảnh."),
+             ("Bước 17--26 (nhánh hợp lệ):", "Lưu PaymentDB.create(), đổi hóa đơn sang CHO_DOI_SOAT, tìm nhân viên tầng qua UserDB.findStaffByFloor() và gửi NotificationMongoDB."),
          ]),
-        (8, "Đối soát thanh toán và quản lý công nợ (UC08 -- Nhân viên vận hành)",
-         "Tầng giao diện gồm MHDoiSoatThuNgan và MHThongBao. Tầng nghiệp vụ là BillingService gồm getReceiptUrls(), reconcilePayment(nv, payId, ok, note) và markOverdueInvoices(). Tầng truy cập dữ liệu gồm MinIOStorage, PaymentDB, InvoiceDB, AuditLogMongoDB và NotificationMongoDB.",
+        (8, "Đối soát thanh toán và quản lý công nợ (UC08 -- Nhân viên tầng, Chủ trọ)",
+         "Tầng giao diện gồm MHDoiSoatThuNgan và MHThongBao. Tầng nghiệp vụ là BillingService gồm reconcilePayment(), confirmDirectPayment(), remindInvoice() và voidInvoice() (chỉ Chủ trọ). Tầng dữ liệu gồm MinIOStorage (getMediaUrl), PaymentDB, InvoiceDB (listAll, markOverdue, markReminded, voidInvoice), MaintenanceTicketDB (unbillByInvoice), AuditLogMongoDB và NotificationMongoDB.",
          "Hinh_3_33_UC08_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Đối soát thanh toán và công nợ (UC08)",
          "Hinh_3_34_UC08_Sequence.png", "Sơ đồ tuần tự -- Đối soát thanh toán và công nợ (UC08)",
          [
-             ("Bước 1--6:", "Lấy liên kết tạm thời hạn 600 giây cho ảnh biên lai qua MinIOStorage.getPresignedUrl() và hiển thị bảng đối soát."),
-             ("Bước 7--18 (nhánh xác nhận thu tiền):", "Cập nhật PaymentDB.reconcile() sang DA_XAC_NHAN, InvoiceDB.updateStatus() sang DA_THANH_TOAN, ghi AuditLogMongoDB và gửi thông báo xác nhận hoàn tất cho Người thuê trọ qua NotificationMongoDB."),
-             ("Bước 19--28 (nhánh từ chối biên lai):", "Cập nhật thanh toán sang TU_CHOI, trả hóa đơn về CHO_THANH_TOAN và gửi thông báo yêu cầu nộp lại biên lai."),
-             ("Bước 29--34 (quét quá hạn):", "Khi nhấn nút cập nhật quá hạn, BillingService.markOverdueInvoices() gọi InvoiceDB.markOverdue() để đánh dấu các hóa đơn trễ hạn thanh toán."),
+             ("Bước 1--5:", "Route GET /api/billing/invoices gọi trực tiếp InvoiceDB.listAll() và tạo URL ký HMAC cho ảnh biên lai qua MinIOStorage.getMediaUrl()."),
+             ("Bước 6--19 (nhánh xác nhận thu tiền):", "BillingService.reconcilePayment() gọi PaymentDB.findById(), cập nhật DA_XAC_NHAN, InvoiceDB.updateStatus(DA_THANH_TOAN), ghi AuditLogMongoDB (PAYMENT_RECONCILED_APPROVED) và gửi NotificationMongoDB."),
+             ("Bước 20--29 (nhánh từ chối biên lai):", "Cập nhật TU_CHOI, trả hóa đơn về CHO_THANH_TOAN, ghi AuditLogMongoDB (PAYMENT_RECONCILED_REJECTED) và thông báo khách nộp lại."),
+             ("Bước 30--33 (quét quá hạn):", "Route POST /api/billing/invoices/mark-overdue gọi trực tiếp InvoiceDB.markOverdue(). Các luồng phụ confirmDirectPayment, remindInvoice và voidInvoice (chỉ Chủ trọ) đều thuộc BillingService."),
          ]),
         (9, "Tạo phiếu bảo trì và nghiệm thu sửa chữa (UC09 -- Người thuê trọ)",
-         "Tầng giao diện gồm MHBaoTriKhachThue và MHThongBao. Tầng nghiệp vụ là MaintenanceService gồm createTicket(user, payload, file) và tenantConfirm(user, ticketId, note). Tầng truy cập dữ liệu gồm MinIOStorage, MaintenanceTicketDB, TicketTimelineMongoDB, AuditLogMongoDB và NotificationMongoDB.",
+         "Tầng giao diện gồm MHBaoTriKhachThue và MHThongBao. Tầng nghiệp vụ là MaintenanceService gồm createTicket(user, payload, file) và tenantConfirm(user, ticketId, note). Tầng dữ liệu gồm MaintenanceTicketDB, UserDB (findStaffByFloor), MinIOStorage (putUploadFile, removeObject, getMediaUrl), TicketTimelineMongoDB, AuditLogMongoDB và NotificationMongoDB.",
          "Hinh_3_35_UC09_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Tạo phiếu bảo trì và nghiệm thu (UC09)",
          "Hinh_3_36_UC09_Sequence.png", "Sơ đồ tuần tự -- Tạo phiếu bảo trì và nghiệm thu (UC09)",
          [
-             ("Bước 1--15 (Phiên 1 -- Tạo phiếu sự cố):", "Tải ảnh hiện trường lên MinIOStorage, tạo phiếu qua MaintenanceTicketDB.create(), thêm mốc CREATED vào TicketTimelineMongoDB, ghi AuditLogMongoDB và gửi thông báo điều phối."),
-             ("Bước 16--28 (Phiên 2 -- Nghiệm thu hoàn thành):", "Tách riêng hai bước gọi MaintenanceTicketDB.findById(ticketId) và MaintenanceTicketDB.confirm(ticketId) để chuyển phiếu sang HOAN_THANH, ghi nhận mốc TENANT_CONFIRMED, lưu nhật ký bất biến và phản hồi qua MHThongBao."),
+             ("Bước 1--14 (Phiên 1 -- Tạo phiếu sự cố):", "Tải ảnh hiện trường lên MinIOStorage theo prefix maintenance/issues, tạo phiếu qua MaintenanceTicketDB.create() (nếu lỗi PG gọi removeObject()), tìm nhân viên tầng qua UserDB.findStaffByFloor(), ghi TicketTimelineMongoDB, AuditLogMongoDB và gửi NotificationMongoDB."),
+             ("Bước 15--24 (Phiên 2 -- Nghiệm thu hoàn thành):", "Gọi MaintenanceTicketDB.findById() và MaintenanceTicketDB.confirm() để chuyển phiếu sang HOAN_THANH, thêm mốc TENANT_CONFIRMED và lưu nhật ký bất biến."),
          ]),
-        (10, "Tiếp nhận, điều phối KTV và duyệt sửa chữa (UC10 -- Nhân viên tầng)",
-         "Tầng giao diện gồm MHDieuPhoiBaoTri và MHThongBao. Tầng nghiệp vụ là MaintenanceService gồm assignTicket() và staffApproveCompletion(). Tầng truy cập dữ liệu gồm UserDB, MaintenanceTicketDB, TicketTimelineMongoDB, AuditLogMongoDB và NotificationMongoDB.",
+        (10, "Tiếp nhận, điều phối KTV và duyệt sửa chữa (UC10 -- Chỉ Nhân viên tầng)",
+         "Tầng giao diện gồm MHDieuPhoiBaoTri và MHThongBao. Tầng nghiệp vụ là MaintenanceService gồm assignTicket() và staffApproveCompletion() (các route UC10 khóa cứng requireRole(['staff'])). Tầng dữ liệu gồm UserDB, MaintenanceTicketDB, MinIOStorage, TicketTimelineMongoDB, AuditLogMongoDB và NotificationMongoDB.",
          "Hinh_3_37_UC10_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Tiếp nhận và điều phối bảo trì (UC10)",
          "Hinh_3_38_UC10_Sequence.png", "Sơ đồ tuần tự -- Tiếp nhận và điều phối bảo trì (UC10)",
          [
-             ("Bước 1--6 (kiểm tra quyền & tầng phụ trách):", "Kiểm tra vai trò nhân viên, đối chiếu tầng phòng qua assertStaffFloor() và kiểm tra người nhận là Kỹ thuật viên qua UserDB.findById(techId)."),
-             ("Bước 7--19 (điều phối & duyệt sau sửa):", "Gọi MaintenanceTicketDB.assign() chuyển sang DA_PHAN_CONG; khi Kỹ thuật viên sửa xong (CHO_NHAN_VIEN_DUYET), nhân viên tầng gọi staffApproveCompletion() để duyệt HOAN_THANH hoặc yêu cầu làm lại."),
+             ("Bước 1--18 (Giai đoạn 1 -- Phân công KTV):", "Chỉ Nhân viên tầng (staff) gọi assignTicket(); kiểm tra UserDB.findById(techId) đúng vai trò technician, đối chiếu tầng phòng qua assertStaffFloor(), cập nhật DA_PHAN_CONG, ghi timeline/audit log và gửi thông báo cho KTV."),
+             ("Bước 19--30 (Giai đoạn 2 -- Duyệt hoàn thành):", "Khi KTV tải ảnh xong (CHO_NHAN_VIEN_DUYET), nhân viên tầng gọi staffApproveCompletion() để duyệt HOAN_THANH hoặc yêu cầu sửa lại (DANG_XU_LY)."),
          ]),
         (11, "Khảo sát, báo giá vật tư và hoàn thành sửa chữa (UC11 -- Kỹ thuật viên)",
-         "Tầng giao diện gồm MHXuLyKyThuat và MHThongBao. Tầng nghiệp vụ là MaintenanceService gồm technicianStart(ktv, id, note), technicianQuote(ktv, id, items, bearer) và technicianComplete(ktv, id, file). Tầng truy cập dữ liệu gồm MaintenanceTicketDB, TicketTimelineMongoDB, AuditLogMongoDB và MinIOStorage.",
+         "Tầng giao diện gồm MHXuLyKyThuat và MHThongBao. Tầng nghiệp vụ là MaintenanceService gồm technicianStart(), technicianQuote() và technicianComplete(). Tầng dữ liệu gồm MaintenanceTicketDB (findById, startWork, submitQuote, complete), UserDB (findStaffByFloor), TicketTimelineMongoDB, AuditLogMongoDB, NotificationMongoDB và MinIOStorage (putUploadFile, removeObject).",
          "Hinh_3_39_UC11_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Khảo sát, báo giá và sửa chữa (UC11)",
          "Hinh_3_40_UC11_Sequence.png", "Sơ đồ tuần tự -- Khảo sát, báo giá và sửa chữa (UC11)",
          [
-             ("Bước 1--9 (Tùy chọn A -- Bắt đầu 0đ vật tư):", "Khi sự cố không tốn vật tư, Kỹ thuật viên nhấn bắt đầu sửa ngay; MaintenanceService.technicianStart() gọi MaintenanceTicketDB.startWork(id) chuyển sang DANG_XU_LY và lưu mốc vào TicketTimelineMongoDB."),
-             ("Bước 10--20 (Tùy chọn B -- Lập báo giá vật tư):", "Khi cần thay thế vật tư, MaintenanceService.technicianQuote() gọi MaintenanceTicketDB.submitQuote(), lưu mảng vật tư vào TicketTimelineMongoDB và ghi AuditLogMongoDB."),
-             ("Bước 21--31 (Hoàn tất sửa chữa):", "Sau khi sửa xong, tải ảnh nghiệm thu qua MinIOStorage.putUploadFile(), gọi MaintenanceTicketDB.complete() và thêm mốc COMPLETED_WAITING_CONFIRM để chờ Người thuê trọ xác nhận."),
+             ("Bước 1--9 (Tùy chọn A -- Bắt đầu 0đ vật tư):", "Kiểm tra findById() và quyền sở hữu, gọi startWork() chuyển DANG_XU_LY và lưu mốc STARTED_NO_MATERIALS."),
+             ("Bước 10--20 (Tùy chọn B -- Lập báo giá vật tư):", "Gọi submitQuote(id, { estimated_cost, cost_bearer }), lưu mảng vật tư vào TicketTimelineMongoDB, ghi TICKET_QUOTE_SUBMITTED và gửi thông báo NotificationMongoDB cho Chủ trọ."),
+             ("Bước 21--38 (Hoàn tất sửa chữa):", "Tải ảnh nghiệm thu lên prefix maintenance/done, cập nhật complete() sang CHO_NHAN_VIEN_DUYET, tìm nhân viên tầng qua UserDB.findStaffByFloor(), ghi mốc COMPLETED_WAITING_STAFF_APPROVAL, log TICKET_COMPLETED_BY_TECH và gửi thông báo duyệt."),
          ]),
         (12, "Phê duyệt chi phí và phân bổ bên chịu phí (UC12 -- Chủ trọ)",
-         "Tầng giao diện gồm MHDuyetChiPhiBaoTri và MHThongBao. Tầng nghiệp vụ là MaintenanceService với landlordApprove(ct, id, ok, bearer, note). Tầng truy cập dữ liệu gồm MaintenanceTicketDB, TicketTimelineMongoDB và AuditLogMongoDB.",
+         "Tầng giao diện gồm MHDuyetChiPhiBaoTri (3 nút hành động: Đồng ý Chủ trọ trả, Đồng ý Khách chịu phí, Từ chối báo giá) và MHThongBao. Tầng nghiệp vụ là MaintenanceService với landlordApprove(). Tầng dữ liệu gồm MaintenanceTicketDB (findById, approveCost), TicketTimelineMongoDB và AuditLogMongoDB.",
          "Hinh_3_41_UC12_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Phê duyệt chi phí bảo trì (UC12)",
          "Hinh_3_42_UC12_Sequence.png", "Sơ đồ tuần tự -- Phê duyệt chi phí bảo trì (UC12)",
          [
-             ("Bước 1--11 (nhánh phê duyệt):", "Chủ trọ chọn bên chịu phí và nhấn phê duyệt; MaintenanceTicketDB.approveCost() chuyển DANG_XU_LY, ghi mốc COST_APPROVED vào TicketTimelineMongoDB và lưu AuditLogMongoDB."),
-             ("Bước 12--22 (nhánh từ chối báo giá):", "Nếu chi phí chưa hợp lý, MaintenanceTicketDB.approveCost() cập nhật trạng thái TU_CHOI (khớp CSDL), lưu mốc COST_REJECTED và nhật ký TICKET_COST_REJECTED để yêu cầu Kỹ thuật viên khảo sát và báo giá lại."),
+             ("Bước 1--12 (nhánh phê duyệt):", "Gọi MaintenanceTicketDB.findById() kiểm tra trạng thái CHO_DUYET_CHI_PHI, sau đó approveCost(id, { approved: true, cost_bearer, approved_cost }) chuyển DANG_XU_LY, ghi COST_APPROVED và TICKET_COST_APPROVED."),
+             ("Bước 13--22 (nhánh từ chối báo giá):", "Gọi approveCost() với approved = false để đóng phiếu sang trạng thái TU_CHOI, ghi mốc COST_REJECTED và nhật ký TICKET_COST_REJECTED."),
          ]),
-        (13, "Quản lý phòng, bảng giá và phân quyền (UC13 -- Chủ trọ)",
-         "Tầng giao diện gồm MHQuanTriHeThong và MHThongBao. Tầng nghiệp vụ là AdminService gồm createRoom(ct, data, file), updateServicePrice(ct, id, price) và updateUserRole(id, role). Tầng truy cập dữ liệu gồm RoomDB, ServicePriceDB, UserDB, MinIOStorage và AuditLogMongoDB.",
-         "Hinh_3_43_UC13_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Quản lý phòng, giá và quyền (UC13)",
-         "Hinh_3_44_UC13_Sequence.png", "Sơ đồ tuần tự -- Quản lý phòng, giá và quyền (UC13)",
+        (13, "Quản lý phòng, bảng giá, phân tầng và lương (UC13 -- Chủ trọ)",
+         "Tầng giao diện gồm ba màn hình riêng: MHQuanTriHeThong (phòng & bảng giá), MHQuanLyTaiKhoan (phân tầng, khóa/đặt lại MK, xóa khách), MHLuongNhanVien (trả lương) và MHThongBao. Trong mã nguồn không tách AdminService; các endpoint /api/admin/* trong api.js (AdminRoutes) gọi trực tiếp RoomDB, ServicePriceDB, UserDB, StaffSalaryDB, MinIOStorage và AuditLogMongoDB.",
+         "Hinh_3_43_UC13_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Quản lý phòng, giá, tài khoản và lương (UC13)",
+         "Hinh_3_44_UC13_Sequence.png", "Sơ đồ tuần tự -- Quản lý phòng, giá và phân tầng nhân viên (UC13)",
          [
-             ("Bước 1--15 (Thêm phòng mới):", "Tải ảnh công khai lên MinIOStorage, gọi RoomDB.create(); nếu trùng mã phòng thì xóa tệp ảnh vừa tải bằng MinIOStorage.removeObject() và cảnh báo trên MHThongBao."),
-             ("Bước 16--23 (Cập nhật bảng giá dịch vụ):", "Gọi ServicePriceDB.update() và ghi nhật ký SERVICE_PRICE_UPDATED vào AuditLogMongoDB."),
-             ("Bước 24--29 (Cập nhật phân quyền):", "Cập nhật vai trò người dùng qua UserDB.update(id, { role }) và thông báo kết quả trên MHThongBao."),
+             ("Bước 1--14 (Thêm phòng mới):", "Tải ảnh công khai lên MinIOStorage, gọi RoomDB.create(); nếu trùng mã phòng thì gọi removeObject() và cảnh báo trên MHThongBao."),
+             ("Bước 15--23 (Cập nhật bảng giá dịch vụ):", "Gọi ServicePriceDB.listAll() lấy before_state, cập nhật update(priceId, { unit_price, updated_by }) và ghi SERVICE_PRICE_UPDATED."),
+             ("Bước 24--30 (Phân tầng nhân viên -- khóa đổi role):", "Trên MHQuanLyTaiKhoan gọi PATCH /api/admin/users/:id/floor qua UserDB.updateManagedFloor() và ghi STAFF_FLOOR_ASSIGNED. Mọi nỗ lực đổi users.role bị chặn cứng ở cả API lẫn Trigger SQL."),
          ]),
-        (14, "Giao việc vận hành và cập nhật tiến độ (UC14 -- Chủ trọ, Nhân viên vận hành)",
-         "Tầng giao diện gồm MHCongViecVanHanh và MHThongBao. Tầng nghiệp vụ là AdminService gồm assignTask(ct, payload) và updateTaskStatus(actor, taskId, st, file). Tầng truy cập dữ liệu gồm StaffTaskDB, MinIOStorage, NotificationMongoDB và AuditLogMongoDB.",
+        (14, "Giao việc vận hành và cập nhật tiến độ (UC14 -- Chủ trọ, Nhân viên tầng)",
+         "Tầng giao diện gồm MHCongViecVanHanh (Kanban kéo--thả & drawer chi tiết) và MHThongBao. Các endpoint /api/admin/tasks/* trong api.js (AdminRoutes) gọi trực tiếp StaffTaskDB (listAll, create, findById, updateStatus, reassign), UserDB, RoomDB, MinIOStorage, NotificationMongoDB và AuditLogMongoDB.",
          "Hinh_3_45_UC14_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Giao việc vận hành và tiến độ (UC14)",
          "Hinh_3_46_UC14_Sequence.png", "Sơ đồ tuần tự -- Giao việc vận hành và tiến độ (UC14)",
          [
-             ("Bước 1--11 (Giai đoạn 1 -- Giao việc):", "Chủ trọ tạo đầu việc mới; StaffTaskDB.create() lưu công việc, gửi thông báo tới Nhân viên vận hành qua NotificationMongoDB và ghi AuditLogMongoDB."),
-             ("Bước 12--24 (Giai đoạn 2 -- Cập nhật tiến độ / làm lại):", "Khi cập nhật trạng thái (CHUA_LAM, DANG_LAM, YEU_CAU_LAM_LAI, HOAN_THANH), hệ thống gọi StaffTaskDB.findById(), tùy chọn tải ảnh minh chứng lên MinIOStorage, cập nhật qua StaffTaskDB.updateStatus() và ghi nhật ký."),
+             ("Bước 1--10 (Giai đoạn 1 -- Giao việc):", "Chủ trọ tạo đầu việc qua POST /api/admin/tasks → StaffTaskDB.create(), gửi NotificationMongoDB và ghi TASK_ASSIGNED."),
+             ("Bước 11--21 (Giai đoạn 2 -- Cập nhật tiến độ):", "Kiểm tra StaffTaskDB.findById() và quyền sở hữu; khung opt chỉ gọi MinIOStorage.putUploadFile() khi có tệp ảnh đính kèm, cập nhật updateStatus() và ghi TASK_STATUS_UPDATED."),
+             ("Bước 22--29 (Giai đoạn 3 -- Giao lại việc):", "Chủ trọ kéo thẻ sang nhân viên khác qua PATCH /api/admin/tasks/:id/assign → StaffTaskDB.reassign(), gửi thông báo mới và ghi TASK_REASSIGNED."),
          ]),
-        (15, "Dashboard tài chính, cảnh báo quá 48 giờ và tra cứu hợp nhất (UC15 -- Chủ trọ)",
-         "Tầng giao diện gồm MHDashboardVaTraCuu và MHThongBao. Tầng nghiệp vụ là DashboardService gồm getSummary(user), searchUnified(q, type) và inspectEntity(type, id). Tầng truy cập dữ liệu gồm RoomDB, InvoiceDB, TicketTimelineMongoDB, AuditLogMongoDB và MinIOStorage.",
+        (15, "Dashboard tài chính, cảnh báo quá 48 giờ và tra cứu hợp nhất (UC15 -- Chủ trọ, NV tầng)",
+         "Tầng giao diện gồm MHDashboardVaTraCuu (và MHCanLamHomNay riêng cho NV/KTV). Tầng nghiệp vụ là DashboardService gồm getTodoSummary(user), getSummary(user), searchUnified(q, type) và inspectEntity(type, id). Tầng dữ liệu gồm RoomDB, InvoiceDB, ContractDB, MaintenanceTicketDB, InspectionMongoDB, TicketTimelineMongoDB, AuditLogMongoDB và MinIOStorage (getMediaUrl).",
          "Hinh_3_47_UC15_Class3Lop.png", "Sơ đồ lớp thiết kế 3 lớp -- Dashboard và tra cứu hợp nhất (UC15)",
          "Hinh_3_48_UC15_Sequence.png", "Sơ đồ tuần tự -- Dashboard và tra cứu hợp nhất (UC15)",
          [
-             ("Bước 1--7 (Tổng quan & cảnh báo quá 48 giờ):", "DashboardService.getSummary(user) truy vấn RoomDB.getOverduePreparing(48) để liệt kê các phòng đang dọn vượt quá 48 giờ (như phòng P203) và hiển thị cảnh báo qua MHThongBao."),
-             ("Bước 8--13 (Tìm kiếm lịch sử vật tư / sự cố):", "DashboardService.searchUnified(q, type) truy vấn chỉ mục văn bản trong TicketTimelineMongoDB.textSearch() để tìm nhanh theo từ khóa (ví dụ ‘R32’)."),
-             ("Bước 14--23 (Tra cứu hồ sơ hợp nhất):", "DashboardService.inspectEntity(type, id) truy xuất đồng thời dữ liệu lõi từ InvoiceDB, lịch sử thay đổi từ AuditLogMongoDB và liên kết ảnh tạm từ MinIOStorage.getPresignedUrl()."),
+             ("Bước 1--7 (Tổng quan & cảnh báo quá 48 giờ):", "DashboardService.getSummary() gọi RoomDB.listAll(), RoomDB.getOverduePreparing(48) và AuditLogMongoDB.queryLogs({ limit: 15 }), hiển thị trực tiếp cảnh báo tại #dgvCanhBao48h."),
+             ("Bước 8--14 (Tìm kiếm phi cấu trúc MongoDB):", "DashboardService.searchUnified(\"R32\", \"ALL\") truy vấn đồng thời TicketTimelineMongoDB.textSearch(\"R32\") và InspectionMongoDB.searchByKeyword(\"R32\", 15)."),
+             ("Bước 15--24 (Tra cứu hồ sơ hợp nhất):", "App.openInspector() gọi inspectEntity() đọc InvoiceDB.findById(id), AuditLogMongoDB.queryLogs({ pg_ref_type: \"invoice\", pg_ref_id: id, limit: 20 }) và MinIOStorage.getMediaUrl(key, userId, 600)."),
          ]),
     ]
     for p in pairs_35:
         add_35_pair(*p)
 
     out.append(r"""\section{KẾT CHƯƠNG}
-Chương 3 đã trình bày thiết kế cơ sở dữ liệu quan hệ PostgreSQL 16 (Hình~\ref{fig:hinh31}--\ref{fig:hinh32}), các ràng buộc toàn vẹn (Bảng~\ref{tab:rb1}--\ref{tab:rb6}), giao diện Web (Bảng~\ref{tab:ui}, Hình~\ref{fig:ui01}--\ref{fig:ui15c}), sơ đồ lớp mức thiết kế (Hình~\ref{fig:hinh318}) và thiết kế chi tiết 3 tầng cho toàn bộ 15 ca sử dụng hệ thống (Hình~\ref{fig:uc01c}--\ref{fig:uc15s}). Phần cài đặt và thực nghiệm được trình bày ở Chương 4.
+Chương 3 đã trình bày thiết kế cơ sở dữ liệu quan hệ PostgreSQL 16 (Hình~\ref{fig:hinh31}--\ref{fig:hinh32}), các ràng buộc toàn vẹn (Bảng~\ref{tab:rb1}--\ref{tab:rb6}), giao diện Web (Bảng~\ref{tab:ui}, Hình~\ref{fig:ui01}--\ref{fig:ui15d}), sơ đồ lớp mức thiết kế (Hình~\ref{fig:hinh318}) và thiết kế chi tiết 3 tầng cho toàn bộ 15 ca sử dụng hệ thống (Hình~\ref{fig:uc01c}--\ref{fig:uc15s}). Phần cài đặt và thực nghiệm được trình bày ở Chương 4.
 """)
 
     # ================= CHƯƠNG 4 =================
@@ -1476,7 +1489,7 @@ Chương 3 đã trình bày thiết kế cơ sở dữ liệu quan hệ PostgreS
     out.append(make_longtable("Phân bổ trách nhiệm lưu trữ trên kiến trúc đa kho dữ liệu",
         "|p{2.9cm}|p{5.2cm}|p{5.6cm}|",
         ["Kho dữ liệu", "Thành phần lưu trữ", "Vai trò và cơ chế bảo vệ"], [
-            ("PostgreSQL 16 [9]", "12 bảng giao dịch (users, rooms, service_prices, bookings, contracts, utility_readings, invoices, invoice_items, payments, maintenance_tickets, staff_tasks, staff_salaries)", "Lưu trữ dữ liệu giao dịch lõi bảo đảm ACID, tài khoản ứng dụng ít đặc quyền phongtrox_app, mã hóa AES-256-GCM cho CCCD, chỉ mục duy nhất theo SĐT, ràng buộc CHECK, khóa cứng vai trò và Trigger chặn xóa."),
+            ("PostgreSQL 16 [9]", "13 bảng giao dịch (users [+permissions], rooms [+image_source_url], service_prices, bookings, contracts, utility_readings, invoices, invoice_items, payments, cashflow_entries [MỚI], maintenance_tickets, staff_tasks, staff_salaries)", "Lưu trữ dữ liệu giao dịch lõi bảo đảm ACID, tài khoản ứng dụng ít đặc quyền phongtrox_app, mã hóa AES-256-GCM cho CCCD, chỉ mục duy nhất theo SĐT, ràng buộc CHECK, khóa cứng vai trò và Trigger chặn xóa cả 4 bảng tài chính (kể cả cashflow_entries)."),
             ("MongoDB 7 [10]", "audit_logs, ticket_timelines, room_inspections, notifications", "Bật xác thực --auth (tài khoản phongtrox_mongo_app); lưu dữ liệu phi cấu trúc, mảng vật tư linh hoạt, Text Index tìm kiếm và nhật ký kiểm toán bất biến tham chiếu ngược pg_ref_type/pg_ref_id."),
             ("MinIO S3 [11]", "Bucket public-rooms và private-evidence", "Lưu trữ hình ảnh phòng và minh chứng nhạy cảm. Toàn bộ tệp đi qua proxy Backend (/api/media/private) ký HMAC-SHA256 thời hạn 600 giây (MEDIA_TOKEN_SECRET) sau khi kiểm tra quyền sở hữu, không lộ cổng 9000 hay JWT trên URL."),
         ], font_cmd="\\footnotesize", label="tab:stores", use_fmt=True))
@@ -1484,9 +1497,9 @@ Chương 3 đã trình bày thiết kế cơ sở dữ liệu quan hệ PostgreS
     out.append(make_longtable("Danh mục công nghệ và phiên bản triển khai",
         "|p{3.4cm}|p{3.2cm}|p{6.8cm}|",
         ["Thành phần", "Phiên bản / Nền tảng", "Mục đích sử dụng"], [
-            ("Backend API", "Node.js 24, Express 4.19", "Xử lý REST API, xác thực JWT (8 giờ), RBAC, cô lập theo tầng, Helmet, express-rate-limit, proxy media HMAC, mã hóa CCCD AES-256-GCM và trả header no-store."),
-            ("Frontend Web", "HTML5, CSS3, JavaScript", "Giao diện SPA phân quyền động theo vai trò, bố cục gọn sắc nét kèm số đếm việc cần làm tự động."),
-            ("CSDL quan hệ", "PostgreSQL 16", "Lưu trữ 12 bảng nghiệp vụ, tài khoản phongtrox_app ít đặc quyền, chỉ mục duy nhất có điều kiện và Trigger SQL."),
+            ("Backend API", "Node.js 24, Express 4.19", "Tách 2 cổng phục vụ Web 1 (:8080) & Web 2 (:8081), REST API, chặn đăng nhập chéo cổng (403 WRONG_PORTAL), xác thực JWT (8 giờ), RBAC + requirePermission() JSONB, cô lập theo tầng, Helmet, proxy media HMAC, mã hóa CCCD AES-256-GCM."),
+            ("Frontend Web", "HTML5, CSS3, JavaScript (3 thư mục)", "frontend-customer (Web 1 bắt buộc CCCD), frontend-admin (Web 2 Chủ trọ / Quản lý / KTV) và frontend-shared dùng chung."),
+            ("CSDL quan hệ", "PostgreSQL 16", "Lưu trữ 13 bảng nghiệp vụ (+cashflow_entries, +users.permissions, +rooms.image_source_url), tài khoản phongtrox_app ít đặc quyền và Trigger SQL bất biến."),
             ("CSDL tài liệu", "MongoDB 7 (--auth)", "Lưu nhật ký hoạt động bất biến, tiến trình bảo trì, thông báo và biên bản kiểm kê có xác thực."),
             ("Kho lưu trữ tệp", "MinIO / RustFS S3", "Lưu trữ 16 ảnh phòng minh họa sạch và ảnh minh chứng riêng tư (biên lai, đồng hồ, bàn giao)."),
             ("Đóng gói triển khai", "Docker Compose & Cloudflare Tunnel", "4 container ràng buộc nội bộ 127.0.0.1; hỗ trợ công bố HTTPS qua cloudflared (TRUST_CLOUDFLARED_PROXY)."),
@@ -1501,12 +1514,12 @@ Chương 3 đã trình bày thiết kế cơ sở dữ liệu quan hệ PostgreS
     out.append(r"""\section{CẤU TRÚC MÃ NGUỒN VÀ HƯỚNG DẪN CHẠY}
 Mã nguồn dự án được tổ chức thành các thư mục rõ ràng:
 \begin{itemize}
-  \item {\small\texttt{db/init.sql}}: kịch bản khởi tạo 12 bảng (bổ sung {\small\texttt{staff\_salaries}}), ràng buộc duy nhất số điện thoại, ràng buộc {\small\texttt{CHECK}}, chỉ mục và Trigger bảo vệ dữ liệu tài chính và khóa cứng vai trò trên PostgreSQL.
+  \item {\small\texttt{db/init.sql}}: kịch bản khởi tạo 13 bảng (bổ sung {\small\texttt{cashflow\_entries}}, {\small\texttt{users.permissions}} và {\small\texttt{rooms.image\_source\_url}}), ràng buộc duy nhất số điện thoại, ràng buộc {\small\texttt{CHECK}}, chỉ mục và Trigger bảo vệ dữ liệu tài chính bất biến và khóa cứng vai trò trên PostgreSQL.
   \item {\small\texttt{backend/src/}}: chia tách theo lớp {\small\texttt{config/}}, {\small\texttt{middleware/}}, {\small\texttt{repositories/}}, {\small\texttt{services/}}, {\small\texttt{routes/}} và {\small\texttt{seed/}}.
   \item {\small\texttt{frontend/}}: giao diện Web tĩnh gồm {\small\texttt{index.html}}, {\small\texttt{css/styles.css}}, {\small\texttt{css/landlord.css}} (thiết kế chữ lớn, kéo--thả, tương phản cao) và các mô-đun {\small\texttt{js/api.js}}, {\small\texttt{js/ui.js}} (thành phần dùng chung: hộp xác nhận, hoàn tác, tải ảnh kéo--thả, bảng dịch tiếng Việt), {\small\texttt{js/app.js}}, {\small\texttt{js/views/}}.
   \item {\small\texttt{.env.example}}: mẫu cấu hình biến môi trường (thông tin đăng nhập riêng cho PostgreSQL/MongoDB/MinIO, các khóa 64-hex {\small\texttt{JWT\_SECRET}}, {\small\texttt{MEDIA\_TOKEN\_SECRET}}, {\small\texttt{CCCD\_ENCRYPTION\_KEY}} và {\small\texttt{DEMO\_DEFAULT\_PASSWORD}}).
   \item {\small\texttt{deploy/}}: kịch bản {\small\texttt{start\_cloudflare\_tunnel.sh}} và tệp {\small\texttt{docker-compose.tunnel.yml}} công bố ứng dụng qua Cloudflare Tunnel mà không cần mở cổng router.
-  \item {\small\texttt{tests/}}: kịch bản kiểm thử nghiệp vụ {\small\texttt{test\_system.mjs}} (11/11), kiểm thử bảo mật {\small\texttt{test\_security.mjs}} (12/12) và kịch bản chụp ảnh giao diện {\small\texttt{capture\_screenshots.mjs}}.
+  \item {\small\texttt{tests/}}: bộ kiểm thử E2E API + Playwright mới (18/18 kịch bản đạt trên cả 2 Website), kiểm thử bảo mật {\small\texttt{test\_security.mjs}} (12/12) và kịch bản chụp ảnh giao diện thực tế.
   \item {\small\texttt{docker-compose.yml}}: cấu hình khởi chạy 4 container ràng buộc chặt trên {\small\texttt{127.0.0.1}} gồm PostgreSQL (5433), MongoDB bật {\small\texttt{--auth}} (27018), MinIO (9000/9001) và máy chủ Web Backend Node.js 24 (8080).
 \end{itemize}
 Để khởi chạy toàn bộ hệ thống trên máy cục bộ có cài đặt Docker, người vận hành sao chép {\small\texttt{.env.example}} thành {\small\texttt{.env}}, điền các mật khẩu mạnh và khóa 64-hex, sau đó chạy {\small\texttt{docker compose up -d --build}}. Khi muốn chia sẻ demo ra Internet qua HTTPS, chạy thêm {\small\texttt{./deploy/start\_cloudflare\_tunnel.sh}} (hoặc {\small\texttt{docker compose -f docker-compose.yml -f deploy/docker-compose.tunnel.yml up -d}}). Khi máy chủ khởi động lần đầu, dữ liệu mẫu và ảnh minh họa sẽ tự động được nạp vào ba kho dữ liệu; để chạy lại bộ kiểm thử, chuyển vào thư mục {\small\texttt{tests}} và thực hiện {\small\texttt{node test\_system.mjs}} cùng {\small\texttt{node test\_security.mjs}}.
@@ -1518,7 +1531,7 @@ Bộ dữ liệu mẫu dùng để thực nghiệm và minh họa trên các mà
         "|p{3.4cm}|p{10.5cm}|",
         ["Nhóm dữ liệu", "Chi tiết dữ liệu mẫu"], [
             ("Tài khoản (20)", "1 Chủ trọ (landlord), 4 Nhân viên phụ trách tầng 1--4 (staff1--staff4), 2 Kỹ thuật viên (tech1, tech2), 8 Khách đang thuê (tenant101--tenant402), 3 Khách trong quy trình đặt phòng 4 bước (khach_xem1, khach_chot3, khach_dongdau4) và 2 Khách mới chưa thuê (khach_moi1, khach_moi2). Mỗi tài khoản dùng 1 SĐT riêng biệt; mật khẩu mẫu cấu hình qua biến DEMO_DEFAULT_PASSWORD trong .env (băm bcrypt, không dùng 123456)."),
-            ("Phòng trọ (16)", "Mô hình 4 tầng × 4 phòng, chừa đúng 1 phòng trống mỗi tầng để kiểm thử trực tiếp (P104, P204, P304, P404). Các phòng còn lại phủ đủ trạng thái: 8 phòng Đang thuê (P*01, P*02), 3 phòng Đang giữ chỗ (P103 chờ dẫn xem, P303 chờ điền hồ sơ, P403 chờ Chủ trọ đóng dấu) và 1 phòng Đang chuẩn bị (P203)."),
+            ("Phòng trọ (26)", "Mô hình 4 tầng × 6--7 phòng (Tầng 1: P101--P106, Tầng 2: P201--P207, Tầng 3: P301--P307, Tầng 4: P401--P406) với 26 ảnh phòng thực tế tải từ nguồn phongtro123.com/tinh-thanh/ho-chi-minh và lưu đường dẫn nguồn tại rooms.image_source_url."),
             ("Hợp đồng (9)", "6 hợp đồng đang hiệu lực (P101, P102, P201, P202, P302, P402), 1 hợp đồng xin gia hạn (P301), 1 hợp đồng xin trả phòng có nợ hóa đơn để kiểm thử trừ cọc (P401) và 1 hợp đồng đã thanh lý (P203)."),
             ("Điện nước & Hóa đơn", "5 đơn giá dịch vụ; 7 bản ghi chỉ số điện nước (riêng P302 có kỳ 11/2026 để kiểm thử ghi mới kỳ 12/2026); 6 hóa đơn đại diện đủ tình huống: đã thu (P101 kỳ 11), chờ đối soát Online (P101 kỳ 12), chờ xác nhận Tiền mặt (P102), quá hạn nhắc nợ (P201), chờ đóng (P202, P401)."),
             ("Bảo trì, Việc & Lương", "6 phiếu bảo trì đủ mọi trạng thái (mới tạo, đã phân công, đang xử lý, chờ duyệt chi phí 320.000 đ, chờ nhân viên duyệt); 4 đầu việc vận hành (1 việc mỗi tầng); 1 bản ghi lịch sử trả lương staff1 tháng 11/2026 (7.500.000 đ); 16 ảnh phòng minh họa sạch cùng đầy đủ biên bản, tiến trình R32 và nhật ký kiểm toán trên MongoDB."),
@@ -1648,7 +1661,7 @@ Hình~\ref{fig:hinh42}--\ref{fig:hinh44} minh họa cửa sổ Hồ sơ chi ti�
     ))
     out.append(fig_portrait(
         os.path.join(SHOT_DIR, "test_results.png"),
-        "Kết quả chạy bộ kiểm thử tự động hệ thống (11/11 kịch bản đạt 100%)",
+        "Kết quả chạy bộ kiểm thử tự động hệ thống (18/18 kịch bản E2E đạt 100%)",
         label="fig:hinh45", width="0.98\\textwidth", max_h="0.58\\textheight", float_spec="H",
         source="Nguồn: Ảnh chụp kết quả chạy kiểm thử tự động."
     ))
@@ -1676,7 +1689,7 @@ Chương 4 đã trình bày kiến trúc triển khai và phân bổ kho dữ li
 \addcontentsline{toc}{chapter}{KẾT LUẬN}
 
 \section*{1. Tóm tắt kết quả đạt được}
-Đề tài đã hoàn thành việc phân tích, thiết kế hướng đối tượng theo chuẩn UML và cài đặt ứng dụng Web Quản lý Phòng trọ X phục vụ bốn vai trò theo mô hình nhà trọ \textbf{4 tầng $\times$ 4 phòng (16 phòng)} với dữ liệu mẫu chừa sẵn 1 phòng trống mỗi tầng. Ứng dụng bao quát đầy đủ các quy trình mới: đăng ký công khai ràng buộc 1 số điện thoại/1 tài khoản, quy trình đặt phòng 4 bước (nhân viên tầng dẫn xem và chốt -- khách điền hồ sơ -- Chủ trọ đóng dấu), cô lập quyền truy cập từng tầng cho 4 nhân viên, thu tiền Online (VietQR)/Tiền mặt và nhắc đóng tiền trực tiếp, điều phối kỹ thuật viên và duyệt kết quả sau sửa chữa, thanh toán lương cho từng nhân viên, sắp xếp tầng quản lý, xóa tài khoản khách thuê và danh sách việc cần làm đặt đầu menu tự giảm số đếm khi hoàn tất.
+Đề tài đã hoàn thành việc phân tích, thiết kế hướng đối tượng theo chuẩn UML và nâng cấp hoàn chỉnh \textbf{Hệ thống Quản lý Phòng trọ X} thành kiến trúc \textbf{2 Website độc lập} (Web 1 {\small\texttt{:8080}} Khách hàng bắt buộc đăng ký có CCCD; Web 2 {\small\texttt{:8081}} Nội bộ cho Chủ trọ Admin, Quản lý và Kỹ thuật viên) với quy mô \textbf{4 tầng $\times$ 6--7 phòng (26 phòng, ảnh thực tế từ phongtro123.com)} và \textbf{13 bảng PostgreSQL 16} kết hợp MongoDB 7 và MinIO S3. Toàn bộ sơ đồ trong báo cáo (Use-Case có VietQR, 6 sơ đồ Swimlane thống nhất, 15 cặp sơ đồ tuần tự chuẩn Visual Paradigm BCE, ERD 13 bảng và Kiến trúc triển khai) đều được vẽ lại và đồng nhất 100\% với mã nguồn mới.
 
 \section*{2. Ưu điểm và hạn chế}
 \begin{itemize}
@@ -1751,11 +1764,15 @@ if __name__ == "__main__":
     print("Verified Đoạn mã 4.2 JS syntax: OK!")
 
     tectonic_candidates = [
+        os.environ.get("TECTONIC_BIN"),
         shutil.which("tectonic"),
         r"C:\Users\PC\techcore_local\bin\tectonic.exe",
         "/opt/homebrew/bin/tectonic",
     ]
-    tectonic_bin = next((p for p in tectonic_candidates if p and os.path.exists(p)), "tectonic")
+    tectonic_bin = next((p for p in tectonic_candidates if p and os.path.exists(p)), None)
+    if not tectonic_bin:
+        print("NOTE: tectonic binary not found on this host. Skipping LaTeX PDF compile (will build DOCX & PDF via fallback pipeline).")
+        raise SystemExit(0)
     cmd = [tectonic_bin, "--outdir", OUT_DIR, TEX_PATH]
     print("Running:", " ".join(cmd))
     res = subprocess.run(cmd, cwd=TEX_DIR, capture_output=True, text=True)

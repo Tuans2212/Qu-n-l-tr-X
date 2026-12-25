@@ -59,6 +59,7 @@ if (!mongoUri) {
 
 const env = {
   PORT: Number(process.env.PORT || 8080),
+  ADMIN_PORT: Number(process.env.ADMIN_PORT || 8081),
   PG_HOST: process.env.PG_HOST || '127.0.0.1',
   PG_PORT: Number(process.env.PG_PORT || 5433),
   PG_DATABASE,

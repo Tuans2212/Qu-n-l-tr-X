@@ -102,6 +102,7 @@ function presentUser(row) {
   const hasCccd = Boolean(row.cccd && String(row.cccd).trim());
   return {
     ...rest,
+    permissions: rest.permissions && typeof rest.permissions === 'object' ? rest.permissions : {},
     cccd: hasCccd ? maskCccd(row.cccd) : null,
     has_cccd: hasCccd,
   };

@@ -1,197 +1,209 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="936" viewBox="0 0 1680 936" font-family="'Times New Roman', Arial, sans-serif">
-  <rect x="0" y="0" width="1680" height="936" fill="#FFFFFF"/>
-  
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="990" viewBox="0 0 1720 990" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
 <defs>
-  <marker id="arrOpen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#8B1E24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <marker id="vpSolidArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
+    <path d="M 0 0.8 L 11.2 5 L 0 9.2 Z" fill="#1E293B"/>
   </marker>
-  <marker id="arrOpenGray" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
-    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <marker id="vpOpenArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
+    <path d="M 1 1 L 10.5 5 L 1 9" fill="none" stroke="#1E293B" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="arrOpenGreen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
-    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <marker id="actArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9.5" markerHeight="8" orient="auto">
+    <path d="M 0.5 1 L 10.8 5 L 0.5 9 Z" fill="#1E293B"/>
   </marker>
-  <marker id="arrInherit" viewBox="0 0 16 14" refX="14.5" refY="7" markerWidth="13" markerHeight="11" orient="auto">
-    <path d="M 1 1 L 14.5 7 L 1 13 Z" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.6"/>
+  <marker id="entArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="8.5" markerHeight="7.5" orient="auto">
+    <path d="M 1 1.2 L 10.5 5 L 1 8.8" fill="none" stroke="#C2641D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="diamondOpen" viewBox="0 0 18 12" refX="1.5" refY="6" markerWidth="14" markerHeight="10" orient="auto">
-    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.5"/>
+  <marker id="archNavy" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9" markerHeight="7.5" orient="auto-start-reverse">
+    <path d="M 0 0.8 L 11 5 L 0 9.2 Z" fill="#0B436E"/>
   </marker>
-  <marker id="diamondSolid" viewBox="0 0 18 12" refX="1.5" refY="6" markerWidth="14" markerHeight="10" orient="auto">
-    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#8B1E24" stroke="#8B1E24" stroke-width="1.3"/>
+  <marker id="archRed" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9" markerHeight="7.5" orient="auto-start-reverse">
+    <path d="M 0 0.8 L 11 5 L 0 9.2 Z" fill="#C81E1E"/>
   </marker>
-  <marker id="arrSolidBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#1E40AF"/>
+  <marker id="archGreen" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9" markerHeight="7.5" orient="auto-start-reverse">
+    <path d="M 0 0.8 L 11 5 L 0 9.2 Z" fill="#0F7C60"/>
   </marker>
-  <marker id="arrSolidGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#0F766E"/>
+  <marker id="crowManyN" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="12" markerHeight="11" orient="auto">
+    <path d="M 1 7 L 15 1.8 M 1 7 L 15 7 M 1 7 L 15 12.2" fill="none" stroke="#334155" stroke-width="1.65" stroke-linecap="round"/>
   </marker>
-  <marker id="arrSolidRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#8B1E24"/>
+  <marker id="crowOneN" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="9" markerHeight="11" orient="auto">
+    <line x1="6" y1="1.8" x2="6" y2="12.2" stroke="#334155" stroke-width="1.7"/>
   </marker>
-  <marker id="crowMany" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="13" markerHeight="12" orient="auto">
-    <path d="M 1 7 L 15 1.5 M 1 7 L 15 7 M 1 7 L 15 12.5" fill="none" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
-  </marker>
-  <marker id="crowOne" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="10" markerHeight="12" orient="auto">
-    <line x1="6" y1="1.5" x2="6" y2="12.5" stroke="#334155" stroke-width="1.8"/>
+  <marker id="inheritArrow" viewBox="0 0 16 14" refX="14.5" refY="7" markerWidth="13" markerHeight="11" orient="auto">
+    <path d="M 1 1 L 14.5 7 L 1 13 Z" fill="#FFFFFF" stroke="#0B436E" stroke-width="1.6"/>
   </marker>
 </defs>
+<rect width="1720" height="990" fill="#FFFFFF"/>
+
+    <rect x="242" y="24" width="1236" height="940" rx="12" fill="#FFFFFF" stroke="#0B436E" stroke-width="2"/>
+    <rect x="242" y="24" width="1236" height="44" rx="12" fill="#EDF4FC" stroke="#0B436E" stroke-width="2"/>
+    <rect x="242" y="52" width="1236" height="16" fill="#EDF4FC"/>
+    <line x1="242" y1="68" x2="1478" y2="68" stroke="#0B436E" stroke-width="1.6"/>
+    <text x="860" y="47" text-anchor="middle" dominant-baseline="middle" font-size="16.5" font-weight="700" fill="#0B436E">Hệ thống Quản lý Phòng trọ X (Web 1 Khách hàng :8080  |  Web 2 Nội bộ :8081)</text>
+
+    <g>
+      <circle cx="112" cy="210" r="12" fill="#A8E2FA" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="112" y1="222" x2="112" y2="246" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="96" y1="231" x2="128" y2="231" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="112" y1="246" x2="100" y2="264" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="112" y1="246" x2="124" y2="264" stroke="#1E293B" stroke-width="1.55"/>
+      <text x="112" y="282" text-anchor="middle" font-size="12.6" font-weight="700" fill="#0F172A">Người thuê trọ</text>
+      <text x="112" y="298" text-anchor="middle" font-size="10.8" fill="#475569">(Web 1 · có CCCD)</text>
+    </g>
+    <g>
+      <circle cx="112" cy="444" r="12" fill="#A8E2FA" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="112" y1="456" x2="112" y2="480" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="96" y1="465" x2="128" y2="465" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="112" y1="480" x2="100" y2="498" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="112" y1="480" x2="124" y2="498" stroke="#1E293B" stroke-width="1.55"/>
+      <text x="112" y="516" text-anchor="middle" font-size="12.6" font-weight="700" fill="#0F172A">VietQR / Ngân hàng</text>
+      <text x="112" y="532" text-anchor="middle" font-size="10.8" fill="#475569">(Hệ thống ngoài)</text>
+    </g>
+    <g>
+      <circle cx="112" cy="692" r="12" fill="#A8E2FA" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="112" y1="704" x2="112" y2="728" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="96" y1="713" x2="128" y2="713" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="112" y1="728" x2="100" y2="746" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="112" y1="728" x2="124" y2="746" stroke="#1E293B" stroke-width="1.55"/>
+      <text x="112" y="764" text-anchor="middle" font-size="12.6" font-weight="700" fill="#0F172A">Quản lý</text>
+      <text x="112" y="780" text-anchor="middle" font-size="10.8" fill="#475569">(Web 2 · 4 tầng)</text>
+    </g>
+    <g>
+      <circle cx="1608" cy="260" r="12" fill="#A8E2FA" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="1608" y1="272" x2="1608" y2="296" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="1592" y1="281" x2="1624" y2="281" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="1608" y1="296" x2="1596" y2="314" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="1608" y1="296" x2="1620" y2="314" stroke="#1E293B" stroke-width="1.55"/>
+      <text x="1608" y="332" text-anchor="middle" font-size="12.6" font-weight="700" fill="#0F172A">Kỹ thuật viên</text>
+      <text x="1608" y="348" text-anchor="middle" font-size="10.8" fill="#475569">(Web 2 · Bảo trì)</text>
+    </g>
+    <g>
+      <circle cx="1608" cy="600" r="12" fill="#A8E2FA" stroke="#1E293B" stroke-width="1.5"/>
+      <line x1="1608" y1="612" x2="1608" y2="636" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="1592" y1="621" x2="1624" y2="621" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="1608" y1="636" x2="1596" y2="654" stroke="#1E293B" stroke-width="1.55"/>
+      <line x1="1608" y1="636" x2="1620" y2="654" stroke="#1E293B" stroke-width="1.55"/>
+      <text x="1608" y="672" text-anchor="middle" font-size="12.6" font-weight="700" fill="#0F172A">Chủ trọ (Admin)</text>
+      <text x="1608" y="688" text-anchor="middle" font-size="10.8" fill="#475569">(Web 2 · Toàn quyền)</text>
+    </g>
+
+    <!-- Người thuê links -->
+    <path d="M 140 212 L 200 212 L 200 124 L 700 124" fill="none" stroke="#334155" stroke-width="1.35"/>
+    <line x1="140" y1="224" x2="296" y2="210" stroke="#334155" stroke-width="1.45"/>
+    <line x1="140" y1="236" x2="296" y2="296" stroke="#334155" stroke-width="1.45"/>
+    <line x1="140" y1="248" x2="296" y2="382" stroke="#334155" stroke-width="1.45"/>
+    <line x1="140" y1="260" x2="296" y2="468" stroke="#334155" stroke-width="1.45"/>
+    <path d="M 140 272 L 180 272 L 180 562 L 296 562" fill="none" stroke="#334155" stroke-width="1.25" stroke-dasharray="5 3"/>
+
+    <!-- VietQR actor link -> UC07 -->
+    <line x1="140" y1="454" x2="296" y2="394" stroke="#0F7C60" stroke-width="1.9"/>
+
+    <!-- Quản lý links -->
+    <path d="M 140 688 L 214 688 L 214 140 L 700 140" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="140" y1="698" x2="296" y2="574" stroke="#0F7C60" stroke-width="1.5"/>
+    <line x1="140" y1="710" x2="296" y2="658" stroke="#0F7C60" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <line x1="140" y1="722" x2="296" y2="744" stroke="#0F7C60" stroke-width="1.5"/>
+    <line x1="140" y1="734" x2="296" y2="830" stroke="#0F7C60" stroke-width="1.5"/>
+    <path d="M 140 704 L 660 426 L 692 426" fill="none" stroke="#0B436E" stroke-width="1.4"/>
+    <path d="M 140 718 L 660 606 L 692 606" fill="none" stroke="#0B436E" stroke-width="1.4"/>
+    <path d="M 140 740 L 660 756 L 692 756" fill="none" stroke="#0B436E" stroke-width="1.4"/>
+
+    <!-- Kỹ thuật viên -->
+    <path d="M 1580 264 L 1510 264 L 1510 124 L 1020 124" fill="none" stroke="#334155" stroke-width="1.35"/>
+    <line x1="1580" y1="286" x2="1420" y2="286" stroke="#B45309" stroke-width="1.6"/>
+    <path d="M 1580 306 L 1492 306 L 1492 746 L 1028 746" fill="none" stroke="#64748B" stroke-width="1.3" stroke-dasharray="5 3"/>
+
+    <!-- Chủ trọ -->
+    <path d="M 1580 594 L 1532 594 L 1532 140 L 1020 140" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="1580" y1="608" x2="1420" y2="472" stroke="#0F7C60" stroke-width="1.55"/>
+    <line x1="1580" y1="624" x2="1420" y2="634" stroke="#0F7C60" stroke-width="1.55"/>
+    <path d="M 1580 638 L 1056 606 L 1028 606" fill="none" stroke="#0F7C60" stroke-width="1.4"/>
+    <path d="M 1580 652 L 1056 762 L 1028 762" fill="none" stroke="#0F7C60" stroke-width="1.4"/>
+    <path d="M 1580 664 L 1546 664 L 1546 892 L 642 892 L 642 570 L 632 570" fill="none" stroke="#0F7C60" stroke-width="1.3"/>
+    <path d="M 642 658 L 632 658" fill="none" stroke="#0F7C60" stroke-width="1.3"/>
+    <path d="M 642 744 L 632 744" fill="none" stroke="#0F7C60" stroke-width="1.3"/>
+    <path d="M 642 830 L 632 830" fill="none" stroke="#0F7C60" stroke-width="1.3"/>
+
+    <!-- Center Column -->
+    <g>
+      <ellipse cx="860" cy="128" rx="162" ry="35" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="860" y="120" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC02</text>
+      <text x="860" y="137" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Đăng ký CCCD &amp; Xác thực 2 cổng</text>
+    </g>
+    <g>
+      <ellipse cx="860" cy="426" rx="168" ry="35" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="860" y="418" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC10</text>
+      <text x="860" y="435" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Tạo/Điều phối KTV &amp; Duyệt sửa</text>
+    </g>
+    <g>
+      <ellipse cx="860" cy="606" rx="168" ry="35" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="860" y="598" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC14</text>
+      <text x="860" y="615" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Giao việc Kanban &amp; Tiến độ</text>
+    </g>
+    <g>
+      <ellipse cx="860" cy="756" rx="170" ry="35" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="860" y="748" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC15</text>
+      <text x="860" y="765" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Thống kê tiền, 48h &amp; Tra cứu 3 kho</text>
+    </g>
+
+    <!-- Left Column -->
+    <g>
+      <ellipse cx="464" cy="210" rx="168" ry="33" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="464" y="202" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC01</text>
+      <text x="464" y="219" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Tìm 26 phòng &amp; Đặt hẹn xem</text>
+    </g>
+    <g>
+      <ellipse cx="464" cy="296" rx="168" ry="33" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="464" y="288" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC04</text>
+      <text x="464" y="305" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Xem HĐ &amp; YC gia hạn / trả</text>
+    </g>
+    <g>
+      <ellipse cx="464" cy="382" rx="168" ry="33" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="464" y="374" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC07</text>
+      <text x="464" y="391" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Hóa đơn &amp; Thanh toán VietQR</text>
+    </g>
+    <g>
+      <ellipse cx="464" cy="468" rx="168" ry="33" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="464" y="460" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC09</text>
+      <text x="464" y="477" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Báo hỏng &amp; Nghiệm thu BT</text>
+    </g>
+    <g>
+      <ellipse cx="464" cy="570" rx="168" ry="33" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="464" y="562" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC03</text>
+      <text x="464" y="579" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Tiếp khách, Chuyển HĐ &amp; Ký</text>
+    </g>
+    <g>
+      <ellipse cx="464" cy="658" rx="168" ry="33" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="464" y="650" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC05</text>
+      <text x="464" y="667" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Hồ sơ HĐ hết hạn &amp; Dọn phòng</text>
+    </g>
+    <g>
+      <ellipse cx="464" cy="744" rx="168" ry="33" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="464" y="736" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC06</text>
+      <text x="464" y="753" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Chốt điện nước &amp; Lập hóa đơn</text>
+    </g>
+    <g>
+      <ellipse cx="464" cy="830" rx="168" ry="33" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="464" y="822" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC08</text>
+      <text x="464" y="839" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Đối soát, Sổ Thu–Chi &amp; Hủy HĐ</text>
+    </g>
+
+    <!-- Right Column -->
+    <g>
+      <ellipse cx="1252" cy="286" rx="168" ry="35" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="1252" y="278" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC11</text>
+      <text x="1252" y="295" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Khảo sát, Báo giá &amp; Sửa chữa</text>
+    </g>
+    <g>
+      <ellipse cx="1252" cy="472" rx="168" ry="35" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="1252" y="464" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC12</text>
+      <text x="1252" y="481" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">Phê duyệt chi phí bảo trì</text>
+    </g>
+    <g>
+      <ellipse cx="1252" cy="634" rx="170" ry="36" fill="#E6F5FD" stroke="#0B436E" stroke-width="1.55"/>
+      <text x="1252" y="626" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="700" fill="#0B436E">UC13</text>
+      <text x="1252" y="643" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#0F172A">26 phòng, Tài khoản, Quyền &amp; Lương</text>
+    </g>
+
+    <text x="860" y="922" text-anchor="middle" font-size="11.4" font-style="italic" fill="#475569">Ghi chú: Web 1 chặn tài khoản nội bộ; Web 2 chặn tài khoản khách (403 WRONG_PORTAL). Khách phải có CCCD trước khi đặt lịch xem phòng.</text>
+    <text x="860" y="942" text-anchor="middle" font-size="11.2" font-style="italic" fill="#475569">Quản lý thực hiện Sổ Thu–Chi (cashflow_entries) &amp; sắp xếp KTV; Chủ trọ độc quyền ký HĐ, cấp quyền nhân viên &amp; xem lãi ròng.</text>
   
-  <rect x="236" y="28" width="1208" height="880" rx="8" fill="#FCFDFF" stroke="#8B1E24" stroke-width="2.1"/>
-  <rect x="236" y="28" width="1208" height="38" rx="8" fill="#FDF6E3" stroke="#8B1E24" stroke-width="2.1"/>
-  <rect x="236" y="52" width="1208" height="14" fill="#FDF6E3"/>
-  <line x1="236" y1="66" x2="1444" y2="66" stroke="#8B1E24" stroke-width="1.4"/>
-  <text x="840" y="48" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="bold" fill="#8B1E24">Hệ thống Phần mềm Quản lý Phòng trọ X</text>
-
-  <!-- 4 ACTORS -->
-  <g transform="translate(110,290)">
-    <circle cx="0" cy="-24" r="12.5" fill="#FFFFFF" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="0" y1="-11.5" x2="0" y2="15" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="-18" y1="-3" x2="18" y2="-3" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="0" y1="15" x2="-15" y2="34" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="0" y1="15" x2="15" y2="34" stroke="#8B1E24" stroke-width="2"/>
-    <text x="0" y="56" text-anchor="middle" dominant-baseline="middle" font-size="14.2" font-weight="bold" fill="#111827">Người thuê trọ</text>
-    
-  </g>
-  <g transform="translate(110,650)">
-    <circle cx="0" cy="-24" r="12.5" fill="#FFFFFF" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="0" y1="-11.5" x2="0" y2="15" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="-18" y1="-3" x2="18" y2="-3" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="0" y1="15" x2="-15" y2="34" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="0" y1="15" x2="15" y2="34" stroke="#8B1E24" stroke-width="2"/>
-    <text x="0" y="56" text-anchor="middle" dominant-baseline="middle" font-size="14.2" font-weight="bold" fill="#111827">Nhân viên vận hành</text>
-    
-  </g>
-  <g transform="translate(1570,250)">
-    <circle cx="0" cy="-24" r="12.5" fill="#FFFFFF" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="0" y1="-11.5" x2="0" y2="15" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="-18" y1="-3" x2="18" y2="-3" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="0" y1="15" x2="-15" y2="34" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="0" y1="15" x2="15" y2="34" stroke="#8B1E24" stroke-width="2"/>
-    <text x="0" y="56" text-anchor="middle" dominant-baseline="middle" font-size="14.2" font-weight="bold" fill="#111827">Kỹ thuật viên</text>
-    
-  </g>
-  <g transform="translate(1570,590)">
-    <circle cx="0" cy="-24" r="12.5" fill="#FFFFFF" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="0" y1="-11.5" x2="0" y2="15" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="-18" y1="-3" x2="18" y2="-3" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="0" y1="15" x2="-15" y2="34" stroke="#8B1E24" stroke-width="2"/>
-    <line x1="0" y1="15" x2="15" y2="34" stroke="#8B1E24" stroke-width="2"/>
-    <text x="0" y="56" text-anchor="middle" dominant-baseline="middle" font-size="14.2" font-weight="bold" fill="#111827">Chủ trọ</text>
-    
-  </g>
-
-  <!-- Lines: Người thuê trọ -> UC02, UC01, UC04, UC07, UC09 -->
-  <path d="M 140 258 L 194 258 L 194 118 L 692 118" fill="none" stroke="#8B1E24" stroke-width="1.4"/>
-  <line x1="140" y1="274" x2="292" y2="210" stroke="#8B1E24" stroke-width="1.5"/>
-  <line x1="140" y1="286" x2="292" y2="294" stroke="#8B1E24" stroke-width="1.5"/>
-  <line x1="140" y1="298" x2="292" y2="378" stroke="#8B1E24" stroke-width="1.5"/>
-  <line x1="140" y1="312" x2="292" y2="462" stroke="#8B1E24" stroke-width="1.5"/>
-
-  <!-- Lines: Nhân viên vận hành -> UC02, UC03, UC05, UC06, UC08, UC10, UC14, UC15 -->
-  <path d="M 140 618 L 208 618 L 208 134 L 692 134" fill="none" stroke="#8B1E24" stroke-width="1.25" stroke-dasharray="4,3"/>
-  <line x1="140" y1="630" x2="292" y2="562" stroke="#8B1E24" stroke-width="1.5"/>
-  <line x1="140" y1="642" x2="292" y2="646" stroke="#8B1E24" stroke-width="1.5"/>
-  <line x1="140" y1="654" x2="292" y2="730" stroke="#8B1E24" stroke-width="1.5"/>
-  <line x1="140" y1="666" x2="292" y2="812" stroke="#8B1E24" stroke-width="1.5"/>
-  <!-- Direct clean fan lines from Nhân viên -> center shared UCs (UC10, UC14, UC15) -->
-  <path d="M 140 626 L 642 420 L 680 420" fill="none" stroke="#1E3A5F" stroke-width="1.35"/>
-  <path d="M 140 650 L 642 600 L 680 600" fill="none" stroke="#1E3A5F" stroke-width="1.35"/>
-  <path d="M 140 676 L 642 742 L 680 742" fill="none" stroke="#1E3A5F" stroke-width="1.35"/>
-
-  <!-- Lines: Kỹ thuật viên -> UC02, UC11 -->
-  <path d="M 1540 226 L 1476 226 L 1476 118 L 988 118" fill="none" stroke="#8B1E24" stroke-width="1.4"/>
-  <line x1="1540" y1="252" x2="1388" y2="278" stroke="#8B1E24" stroke-width="1.6"/>
-
-  <!-- Lines: Chủ trọ -> UC02, UC12, UC13, UC10, UC14, UC15 -->
-  <path d="M 1540 554 L 1492 554 L 1492 134 L 988 134" fill="none" stroke="#8B1E24" stroke-width="1.25" stroke-dasharray="4,3"/>
-  <line x1="1540" y1="572" x2="1388" y2="462" stroke="#8B1E24" stroke-width="1.5"/>
-  <line x1="1540" y1="588" x2="1388" y2="626" stroke="#8B1E24" stroke-width="1.5"/>
-  <path d="M 1540 564 L 1038 420 L 1000 420" fill="none" stroke="#0F766E" stroke-width="1.35"/>
-  <path d="M 1540 602 L 1038 600 L 1000 600" fill="none" stroke="#0F766E" stroke-width="1.35"/>
-  <path d="M 1540 618 L 1038 742 L 1000 742" fill="none" stroke="#0F766E" stroke-width="1.35"/>
-
-  <!-- Center column: UC02 + shared UC10, UC14, UC15 -->
-  <g>
-    <ellipse cx="840" cy="126" rx="148" ry="34" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="840" y="114" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC02</text>
-    <text x="840" y="136" text-anchor="middle" dominant-baseline="middle" font-size="12.6" font-weight="600" fill="#111827">Đăng nhập &amp; Xác thực</text>
-  </g>
-  <g>
-    <ellipse cx="840" cy="420" rx="160" ry="34" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="840" y="408" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC10</text>
-    <text x="840" y="430" text-anchor="middle" dominant-baseline="middle" font-size="12.4" font-weight="600" fill="#111827">Tiếp nhận &amp; Điều phối BT</text>
-  </g>
-  <g>
-    <ellipse cx="840" cy="600" rx="160" ry="34" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="840" y="588" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC14</text>
-    <text x="840" y="610" text-anchor="middle" dominant-baseline="middle" font-size="12.4" font-weight="600" fill="#111827">Giao việc &amp; Tiến độ VH</text>
-  </g>
-  <g>
-    <ellipse cx="840" cy="742" rx="162" ry="34" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="840" y="730" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC15</text>
-    <text x="840" y="752" text-anchor="middle" dominant-baseline="middle" font-size="12.2" font-weight="600" fill="#111827">Dashboard, 48h &amp; Tra cứu</text>
-  </g>
-
-  <!-- Left column: Tenant (4) + Staff (4) -->
-  <g>
-    <ellipse cx="456" cy="210" rx="164" ry="33" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="456" y="198" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC01</text>
-    <text x="456" y="220" text-anchor="middle" dominant-baseline="middle" font-size="12.4" font-weight="600" fill="#111827">Tìm phòng &amp; Đặt giữ chỗ</text>
-  </g>
-  <g>
-    <ellipse cx="456" cy="294" rx="164" ry="33" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="456" y="282" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC04</text>
-    <text x="456" y="304" text-anchor="middle" dominant-baseline="middle" font-size="12.4" font-weight="600" fill="#111827">Xem HĐ &amp; YC gia hạn/trả</text>
-  </g>
-  <g>
-    <ellipse cx="456" cy="378" rx="164" ry="33" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="456" y="366" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC07</text>
-    <text x="456" y="388" text-anchor="middle" dominant-baseline="middle" font-size="12.2" font-weight="600" fill="#111827">Xem hóa đơn &amp; Nộp biên lai</text>
-  </g>
-  <g>
-    <ellipse cx="456" cy="462" rx="164" ry="33" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="456" y="450" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC09</text>
-    <text x="456" y="472" text-anchor="middle" dominant-baseline="middle" font-size="12.2" font-weight="600" fill="#111827">Tạo phiếu &amp; Nghiệm thu BT</text>
-  </g>
-  <g>
-    <ellipse cx="456" cy="562" rx="164" ry="33" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="456" y="550" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC03</text>
-    <text x="456" y="572" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="600" fill="#111827">Duyệt/Hủy giữ chỗ &amp; Check-in</text>
-  </g>
-  <g>
-    <ellipse cx="456" cy="646" rx="164" ry="33" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="456" y="634" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC05</text>
-    <text x="456" y="656" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="600" fill="#111827">Gia hạn, Thanh lý &amp; Sẵn sàng</text>
-  </g>
-  <g>
-    <ellipse cx="456" cy="730" rx="164" ry="33" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="456" y="718" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC06</text>
-    <text x="456" y="740" text-anchor="middle" dominant-baseline="middle" font-size="12.2" font-weight="600" fill="#111827">Chốt điện nước &amp; Hóa đơn</text>
-  </g>
-  <g>
-    <ellipse cx="456" cy="812" rx="164" ry="33" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="456" y="800" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC08</text>
-    <text x="456" y="822" text-anchor="middle" dominant-baseline="middle" font-size="12.2" font-weight="600" fill="#111827">Đối soát &amp; Quản lý công nợ</text>
-  </g>
-
-  <!-- Right column: KTV (1) + Landlord (2) -->
-  <g>
-    <ellipse cx="1224" cy="278" rx="164" ry="34" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="1224" y="266" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC11</text>
-    <text x="1224" y="288" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="600" fill="#111827">Khảo sát, Báo giá &amp; Sửa chữa</text>
-  </g>
-  <g>
-    <ellipse cx="1224" cy="462" rx="164" ry="34" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="1224" y="450" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC12</text>
-    <text x="1224" y="472" text-anchor="middle" dominant-baseline="middle" font-size="12.4" font-weight="600" fill="#111827">Phê duyệt chi phí bảo trì</text>
-  </g>
-  <g>
-    <ellipse cx="1224" cy="626" rx="164" ry="34" fill="#FFFFCC" stroke="#8B1E24" stroke-width="1.8"/>
-    <text x="1224" y="614" text-anchor="middle" dominant-baseline="middle" font-size="12.0" font-weight="bold" fill="#8B1E24">UC13</text>
-    <text x="1224" y="636" text-anchor="middle" dominant-baseline="middle" font-size="12.2" font-weight="600" fill="#111827">Quản lý phòng, giá &amp; quyền</text>
-  </g>
-
-  <text x="840" y="886" text-anchor="middle" font-size="12.2" font-style="italic" fill="#334155">Ghi chú: UC03–UC15 yêu cầu xác thực đăng nhập (UC02). Tại UC15, Nhân viên vận hành bị giới hạn quyền xem chỉ số lợi nhuận ròng và tổng chi phí bảo trì.</text>
-
 </svg>
