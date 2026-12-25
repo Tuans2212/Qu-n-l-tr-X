@@ -3,257 +3,267 @@
   
 <defs>
   <marker id="arrOpen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#8B1E24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#1E293B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
   <marker id="arrOpenGray" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
-    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
   <marker id="arrOpenGreen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
-    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
   <marker id="arrInherit" viewBox="0 0 16 14" refX="14.5" refY="7" markerWidth="13" markerHeight="11" orient="auto">
-    <path d="M 1 1 L 14.5 7 L 1 13 Z" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.6"/>
+    <path d="M 1 1 L 14.5 7 L 1 13 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
   </marker>
   <marker id="diamondOpen" viewBox="0 0 18 12" refX="1.5" refY="6" markerWidth="14" markerHeight="10" orient="auto">
-    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#FFFFFF" stroke="#8B1E24" stroke-width="1.5"/>
+    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
   </marker>
   <marker id="diamondSolid" viewBox="0 0 18 12" refX="1.5" refY="6" markerWidth="14" markerHeight="10" orient="auto">
-    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#8B1E24" stroke="#8B1E24" stroke-width="1.3"/>
+    <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="#1E293B" stroke="#1E293B" stroke-width="1.3"/>
   </marker>
   <marker id="arrSolidBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#1E40AF"/>
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#1E293B"/>
   </marker>
   <marker id="arrSolidGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#0F766E"/>
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#1E293B"/>
   </marker>
   <marker id="arrSolidRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#8B1E24"/>
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#1E293B"/>
   </marker>
   <marker id="crowMany" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="13" markerHeight="12" orient="auto">
-    <path d="M 1 7 L 15 1.5 M 1 7 L 15 7 M 1 7 L 15 12.5" fill="none" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
+    <path d="M 1 7 L 15 1.5 M 1 7 L 15 7 M 1 7 L 15 12.5" fill="none" stroke="#1E293B" stroke-width="1.75" stroke-linecap="round"/>
   </marker>
   <marker id="crowOne" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="10" markerHeight="12" orient="auto">
-    <line x1="6" y1="1.5" x2="6" y2="12.5" stroke="#334155" stroke-width="1.8"/>
+    <line x1="6" y1="1.5" x2="6" y2="12.5" stroke="#1E293B" stroke-width="1.8"/>
   </marker>
 </defs>
   
-  <!-- Inheritance hierarchy (NguoiThueTro, NhanVienVanHanh, KyThuatVien, ChuTro -> NguoiDung) -->
-  <line x1="477" y1="278" x2="1448" y2="278" stroke="#8B1E24" stroke-width="1.8"/>
-  <line x1="477" y1="173.2" x2="477" y2="278" stroke="#8B1E24" stroke-width="1.8"/>
-  <line x1="804" y1="223.79999999999998" x2="804" y2="278" stroke="#8B1E24" stroke-width="1.8"/>
-  <line x1="1126" y1="172.4" x2="1126" y2="278" stroke="#8B1E24" stroke-width="1.8"/>
-  <line x1="1448" y1="189" x2="1448" y2="278" stroke="#8B1E24" stroke-width="1.8"/>
-  <path d="M 477 278 L 318 278 L 318 128.4 L 290 128.4" fill="none" stroke="#8B1E24" stroke-width="1.8" marker-end="url(#arrInherit)"/>
+  <!-- Inheritance hierarchy -->
+  <line x1="477" y1="278" x2="1448" y2="278" stroke="#1E293B" stroke-width="1.7"/>
+  <line x1="477" y1="173.2" x2="477" y2="278" stroke="#1E293B" stroke-width="1.7"/>
+  <line x1="804" y1="223.79999999999998" x2="804" y2="278" stroke="#1E293B" stroke-width="1.7"/>
+  <line x1="1126" y1="172.4" x2="1126" y2="278" stroke="#1E293B" stroke-width="1.7"/>
+  <line x1="1448" y1="189" x2="1448" y2="278" stroke="#1E293B" stroke-width="1.7"/>
+  <path d="M 477 278 L 318 278 L 318 128.4 L 290 128.4" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arrInherit)"/>
 
-  <!-- ChuTro (1) -- chi trả -- (0..*) LuongNhanVien -->
-  <line x1="1586" y1="128" x2="1646" y2="128" stroke="#8B1E24" stroke-width="1.6"/>
-  <text x="1592" y="118" font-size="11.8" font-weight="bold" fill="#8B1E24">1</text>
-  <text x="1622" y="118" font-size="11.8" font-weight="bold" fill="#8B1E24">0..*</text>
+  <!-- ChuTro -- chi trả -- LuongNhanVien -->
+  <line x1="1586" y1="128" x2="1646" y2="128" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="1592" y="118" font-size="11.6" font-weight="bold" fill="#1E293B">1</text>
+  <text x="1622" y="118" font-size="11.6" font-weight="bold" fill="#1E293B">0..*</text>
   <g>
     <rect x="1587.44" y="138.98" width="57.120000000000005" height="18.04" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="1616" y="148.66" text-anchor="middle" dominant-baseline="middle" font-size="11" font-style="italic" fill="#8B1E24">chi trả</text>
+    <text x="1616" y="148.66" text-anchor="middle" dominant-baseline="middle" font-size="11" font-style="italic" fill="#1E293B">chi trả</text>
   </g>
 
-  <!-- NhanVienVanHanh (1) -- nhận lương -- (0..*) LuongNhanVien (top rail) -->
-  <path d="M 804 48 L 804 22 L 1768 22 L 1768 48" fill="none" stroke="#0F766E" stroke-width="1.45"/>
-  <text x="812" y="38" font-size="11.8" font-weight="bold" fill="#0F766E">1</text>
-  <text x="1776" y="38" font-size="11.8" font-weight="bold" fill="#0F766E">0..*</text>
+  <!-- QuanLy -- nhận lương -- LuongNhanVien -->
+  <path d="M 804 48 L 804 22 L 1768 22 L 1768 48" fill="none" stroke="#1E293B" stroke-width="1.45"/>
+  <text x="812" y="38" font-size="11.6" font-weight="bold" fill="#1E293B">1</text>
+  <text x="1776" y="38" font-size="11.6" font-weight="bold" fill="#1E293B">0..*</text>
   <g>
-    <rect x="1225.12" y="12.652000000000001" width="109.76000000000002" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="1280" y="22.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#0F766E">nhận bảng lương</text>
+    <rect x="1225.96" y="12.816" width="108.08" height="18.368" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="1280" y="22.672" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-style="italic" fill="#1E293B">nhận bảng lương</text>
   </g>
 
-  <!-- NguoiThueTro (0..1) -- đặt giữ chỗ -- (0..*) PhieuGiuCho -->
-  <path d="M 417 173.2 L 417 336 L 495 336 L 495 392" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
-  <text x="387" y="191.2" font-size="11.8" font-weight="bold" fill="#1E3A5F">0..1</text>
-  <text x="503" y="382" font-size="11.8" font-weight="bold" fill="#1E3A5F">0..*</text>
+  <!-- NguoiThueTro -- đặt giữ chỗ -- PhieuGiuCho -->
+  <path d="M 417 173.2 L 417 336 L 495 336 L 495 392" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="387" y="191.2" font-size="11.6" font-weight="bold" fill="#1E293B">0..1</text>
+  <text x="503" y="382" font-size="11.6" font-weight="bold" fill="#1E293B">0..*</text>
   <g>
     <rect x="414.504" y="326.816" width="82.992" height="18.368" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="456" y="336.672" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-style="italic" fill="#1E3A5F">đặt giữ chỗ</text>
+    <text x="456" y="336.672" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-style="italic" fill="#1E293B">đặt giữ chỗ</text>
   </g>
 
-  <!-- NguoiThueTro (1) -- ký -- (0..*) HopDongThue -->
-  <path d="M 465 173.2 L 465 312 L 837 312 L 837 392" fill="none" stroke="#1E3A5F" stroke-width="1.6"/>
-  <text x="473" y="191.2" font-size="12.2" font-weight="bold" fill="#1E3A5F">1</text>
-  <text x="846" y="382" font-size="12.2" font-weight="bold" fill="#1E3A5F">0..*</text>
+  <!-- NguoiThueTro -- ký kết -- HopDongThue -->
+  <path d="M 465 173.2 L 465 312 L 837 312 L 837 392" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="473" y="191.2" font-size="12.0" font-weight="bold" fill="#1E293B">1</text>
+  <text x="846" y="382" font-size="12.0" font-weight="bold" fill="#1E293B">0..*</text>
   <g>
-    <rect x="622.84" y="302.16" width="54.32000000000001" height="19.68" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="650" y="312.72" text-anchor="middle" dominant-baseline="middle" font-size="12" font-style="italic" fill="#1E3A5F">ký kết</text>
+    <rect x="623.512" y="302.488" width="52.976" height="19.023999999999997" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="650" y="312.696" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-style="italic" fill="#1E293B">ký kết</text>
   </g>
 
-  <!-- ChuTro (1) -- giao -- (0..*) CongViecVanHanh -->
-  <path d="M 1476 189 L 1476 336 L 1618 336 L 1618 392" fill="none" stroke="#8B1E24" stroke-width="1.6"/>
-  <text x="1484" y="209" font-size="12.2" font-weight="bold" fill="#8B1E24">1</text>
-  <text x="1626" y="380" font-size="12.2" font-weight="bold" fill="#8B1E24">0..*</text>
+  <!-- ChuTro -- giao việc -- CongViecVanHanh -->
+  <path d="M 1476 189 L 1476 336 L 1618 336 L 1618 392" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="1484" y="209" font-size="12.0" font-weight="bold" fill="#1E293B">1</text>
+  <text x="1626" y="380" font-size="12.0" font-weight="bold" fill="#1E293B">0..*</text>
   <g>
-    <rect x="1487.264" y="326.324" width="73.47200000000001" height="19.352" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="1524" y="336.708" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-style="italic" fill="#8B1E24">giao việc</text>
+    <rect x="1488.272" y="326.652" width="71.45600000000002" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="1524" y="336.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#1E293B">giao việc</text>
   </g>
 
-  <!-- NhanVienVanHanh (1) -- nhận -- (0..*) CongViecVanHanh -->
-  <path d="M 844 223.79999999999998 L 844 336 L 1530 336 L 1530 392" fill="none" stroke="#0F766E" stroke-width="1.5"/>
-  <text x="852" y="241.79999999999998" font-size="12.2" font-weight="bold" fill="#0F766E">1</text>
-  <text x="1500" y="382" font-size="12.2" font-weight="bold" fill="#0F766E">0..*</text>
+  <!-- QuanLy -- thực hiện -- CongViecVanHanh -->
+  <path d="M 844 223.79999999999998 L 844 336 L 1530 336 L 1530 392" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="852" y="241.79999999999998" font-size="12.0" font-weight="bold" fill="#1E293B">1</text>
+  <text x="1500" y="382" font-size="12.0" font-weight="bold" fill="#1E293B">0..*</text>
   <g>
-    <rect x="1113.264" y="326.324" width="73.47200000000001" height="19.352" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="1150" y="336.708" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-style="italic" fill="#0F766E">thực hiện</text>
+    <rect x="1114.272" y="326.652" width="71.45600000000002" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="1150" y="336.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#1E293B">thực hiện</text>
   </g>
 
-  <!-- KyThuatVien (0..1) -- xử lý -- (0..*) PhieuBaoTri -->
-  <path d="M 1156 172.4 L 1156 360 L 1786 360 L 1786 748" fill="none" stroke="#475569" stroke-width="1.5"/>
-  <text x="1164" y="190.4" font-size="12.2" font-weight="bold" fill="#475569">0..1</text>
-  <text x="1794" y="736" font-size="12.2" font-weight="bold" fill="#475569">0..*</text>
+  <!-- ChuTro -- ghi nhận -- SoThuChi -->
+  <path d="M 1566 189 L 1566 312 L 1768 312 L 1768 392" fill="none" stroke="#1E293B" stroke-width="1.45"/>
+  <text x="1776" y="382" font-size="11.6" font-weight="bold" fill="#1E293B">0..*</text>
   <g>
-    <rect x="1286.744" y="350.324" width="106.51200000000001" height="19.352" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="1340" y="360.708" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-style="italic" fill="#475569">xử lý kỹ thuật</text>
+    <rect x="1603.72" y="302.98" width="112.56" height="18.04" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="1660" y="312.66" text-anchor="middle" dominant-baseline="middle" font-size="11" font-style="italic" fill="#1E293B">ghi nhận thu chi</text>
+  </g>
+
+  <!-- KyThuatVien -- xử lý kỹ thuật -- PhieuBaoTri -->
+  <path d="M 1156 172.4 L 1156 360 L 1630 360 L 1630 748" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="1164" y="190.4" font-size="12.0" font-weight="bold" fill="#1E293B">0..1</text>
+  <text x="1600" y="738" font-size="12.0" font-weight="bold" fill="#1E293B">0..*</text>
+  <g>
+    <rect x="1288.312" y="350.652" width="103.37600000000002" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="1340" y="360.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#1E293B">xử lý kỹ thuật</text>
   </g>
 
   <!-- Row 2 associations -->
-  <line x1="292" y1="494" x2="390" y2="494" stroke="#8B1E24" stroke-width="1.65"/>
-  <text x="300" y="484" font-size="12.2" font-weight="bold">1</text>
-  <text x="362" y="484" font-size="12.2" font-weight="bold">0..*</text>
+  <line x1="292" y1="494" x2="390" y2="494" stroke="#1E293B" stroke-width="1.55"/>
+  <text x="300" y="484" font-size="12.0" font-weight="bold">1</text>
+  <text x="362" y="484" font-size="12.0" font-weight="bold">0..*</text>
   <g>
-    <rect x="307.568" y="504.324" width="66.864" height="19.352" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="341" y="514.708" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-style="italic" fill="#8B1E24">được đặt</text>
+    <rect x="308.464" y="504.652" width="65.072" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="341" y="514.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#1E293B">được đặt</text>
   </g>
 
-  <line x1="640" y1="494" x2="740" y2="494" stroke="#8B1E24" stroke-width="1.65"/>
-  <text x="646" y="484" font-size="12.2" font-weight="bold">0..1</text>
-  <text x="724" y="484" font-size="12.2" font-weight="bold">1</text>
+  <line x1="640" y1="494" x2="740" y2="494" stroke="#1E293B" stroke-width="1.55"/>
+  <text x="646" y="484" font-size="12.0" font-weight="bold">0..1</text>
+  <text x="724" y="484" font-size="12.0" font-weight="bold">1</text>
   <g>
-    <rect x="644.696" y="504.652" width="90.60800000000002" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="690" y="514.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#8B1E24">chuyển thành</text>
+    <rect x="645.3679999999999" y="504.816" width="89.26400000000001" height="18.368" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="690" y="514.672" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-style="italic" fill="#1E293B">chuyển thành</text>
   </g>
 
-  <line x1="1004" y1="494" x2="1106" y2="494" stroke="#8B1E24" stroke-width="1.65"/>
-  <text x="1012" y="484" font-size="12.2" font-weight="bold">1</text>
-  <text x="1078" y="484" font-size="12.2" font-weight="bold">0..*</text>
+  <line x1="1004" y1="494" x2="1106" y2="494" stroke="#1E293B" stroke-width="1.55"/>
+  <text x="1012" y="484" font-size="12.0" font-weight="bold">1</text>
+  <text x="1078" y="484" font-size="12.0" font-weight="bold">0..*</text>
   <g>
-    <rect x="1022.016" y="504.488" width="65.968" height="19.023999999999997" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="1055" y="514.696" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-style="italic" fill="#8B1E24">kèm theo</text>
+    <rect x="1022.4639999999999" y="504.652" width="65.072" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="1055" y="514.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#1E293B">kèm theo</text>
   </g>
 
-  <!-- PhongTro (1) -- cho thuê -- (0..*) HopDongThue -->
-  <path d="M 162 392 L 162 366 L 902 366 L 902 392" fill="none" stroke="#8B1E24" stroke-width="1.55"/>
-  <text x="170" y="382" font-size="12.2" font-weight="bold">1</text>
-  <text x="910" y="382" font-size="12.2" font-weight="bold">0..*</text>
+  <!-- PhongTro -- cho thuê -- HopDongThue -->
+  <path d="M 162 392 L 162 366 L 902 366 L 902 392" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="170" y="382" font-size="12.0" font-weight="bold">1</text>
+  <text x="910" y="382" font-size="12.0" font-weight="bold">0..*</text>
   <g>
-    <rect x="460.048" y="356.324" width="99.90400000000002" height="19.352" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="510" y="366.708" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-style="italic" fill="#8B1E24">cho thuê theo</text>
+    <rect x="461.504" y="356.652" width="96.99200000000002" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="510" y="366.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#1E293B">cho thuê theo</text>
   </g>
 
   <!-- PhongTro -> ChiSoDienNuoc -->
-  <line x1="152" y1="572" x2="152" y2="748" stroke="#8B1E24" stroke-width="1.6"/>
-  <text x="162" y="592" font-size="12.2" font-weight="bold">1</text>
-  <text x="162" y="736" font-size="12.2" font-weight="bold">0..*</text>
+  <line x1="152" y1="572" x2="152" y2="748" stroke="#1E293B" stroke-width="1.55"/>
+  <text x="162" y="592" font-size="12.0" font-weight="bold">1</text>
+  <text x="162" y="736" font-size="12.0" font-weight="bold">0..*</text>
   <g>
-    <rect x="168.56799999999998" y="676.324" width="66.864" height="19.352" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="202" y="686.708" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-style="italic" fill="#8B1E24">ghi nhận</text>
+    <rect x="169.464" y="676.652" width="65.072" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="202" y="686.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#1E293B">ghi nhận</text>
   </g>
 
   <!-- HopDongThue -> HoaDon -->
-  <path d="M 872 572 L 872 680 L 480 680 L 480 748" fill="none" stroke="#8B1E24" stroke-width="1.6"/>
-  <text x="880" y="592" font-size="12.2" font-weight="bold">1</text>
-  <text x="488" y="736" font-size="12.2" font-weight="bold">0..*</text>
+  <path d="M 872 572 L 872 680 L 480 680 L 480 748" fill="none" stroke="#1E293B" stroke-width="1.55"/>
+  <text x="880" y="592" font-size="12.0" font-weight="bold">1</text>
+  <text x="488" y="736" font-size="12.0" font-weight="bold">0..*</text>
   <g>
-    <rect x="606.832" y="670.324" width="126.33600000000003" height="19.352" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="670" y="680.708" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-style="italic" fill="#8B1E24">phát sinh hóa đơn</text>
+    <rect x="608.736" y="670.652" width="122.52800000000002" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="670" y="680.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#1E293B">phát sinh hóa đơn</text>
   </g>
 
   <!-- PhongTro -> PhieuBaoTri -->
-  <path d="M 258 572 L 258 714 L 1729 714 L 1729 748" fill="none" stroke="#8B1E24" stroke-width="1.5"/>
-  <text x="266" y="592" font-size="12.2" font-weight="bold">1</text>
-  <text x="1738" y="736" font-size="12.2" font-weight="bold">0..*</text>
+  <path d="M 258 572 L 258 714 L 1729 714 L 1729 748" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="266" y="592" font-size="12.0" font-weight="bold">1</text>
+  <text x="1738" y="736" font-size="12.0" font-weight="bold">0..*</text>
   <g>
-    <rect x="1067.008" y="704.324" width="165.98400000000004" height="19.352" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="1150" y="714.708" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-style="italic" fill="#8B1E24">phát sinh sự cố bảo trì</text>
+    <rect x="1069.584" y="704.652" width="160.83200000000002" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="1150" y="714.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#1E293B">phát sinh sự cố bảo trì</text>
   </g>
 
   <!-- Row 3 associations -->
-  <line x1="272" y1="846" x2="362" y2="846" stroke="#8B1E24" stroke-width="1.65"/>
+  <line x1="272" y1="846" x2="362" y2="846" stroke="#1E293B" stroke-width="1.55"/>
   <text x="278" y="836" font-size="11.6" font-weight="bold">0..1</text>
   <text x="334" y="836" font-size="11.6" font-weight="bold">0..*</text>
   <g>
-    <rect x="294" y="858.652" width="46" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="317" y="868.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#8B1E24">lập</text>
+    <rect x="294" y="858.816" width="46" height="18.368" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="317" y="868.672" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-style="italic" fill="#1E293B">lập</text>
   </g>
 
-  <line x1="598" y1="846" x2="688" y2="846" stroke="#8B1E24" stroke-width="1.75" marker-start="url(#diamondSolid)"/>
-  <text x="612" y="836" font-size="12.2" font-weight="bold">1</text>
-  <text x="660" y="836" font-size="12.2" font-weight="bold">1..*</text>
+  <line x1="598" y1="846" x2="688" y2="846" stroke="#1E293B" stroke-width="1.65" marker-start="url(#diamondSolid)"/>
+  <text x="612" y="836" font-size="12.0" font-weight="bold">1</text>
+  <text x="660" y="836" font-size="12.0" font-weight="bold">1..*</text>
   <g>
-    <rect x="613.264" y="858.488" width="59.472" height="19.023999999999997" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="643" y="868.696" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-style="italic" fill="#8B1E24">bao gồm</text>
+    <rect x="613.656" y="858.652" width="58.68800000000001" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="643" y="868.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#1E293B">bao gồm</text>
   </g>
 
-  <line x1="1012" y1="846" x2="924" y2="846" stroke="#8B1E24" stroke-width="1.65" stroke-dasharray="5,3"/>
+  <line x1="1012" y1="846" x2="924" y2="846" stroke="#1E293B" stroke-width="1.55"/>
   <text x="932" y="836" font-size="11.6" font-weight="bold">0..*</text>
   <text x="996" y="836" font-size="11.6" font-weight="bold">1</text>
   <g>
     <rect x="919.448" y="859.308" width="97.104" height="17.383999999999997" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="968" y="868.636" text-anchor="middle" dominant-baseline="middle" font-size="10.6" font-style="italic" fill="#8B1E24">tham chiếu giá</text>
+    <text x="968" y="868.636" text-anchor="middle" dominant-baseline="middle" font-size="10.6" font-style="italic" fill="#1E293B">tham chiếu giá</text>
   </g>
 
-  <!-- HoaDon (1) -- thanh toán -- (0..*) ThanhToan (bottom rail y=1042) -->
-  <path d="M 480 908.8 L 480 1042 L 1430 1042 L 1430 905.2" fill="none" stroke="#8B1E24" stroke-width="1.65"/>
-  <text x="488" y="928.8" font-size="12.2" font-weight="bold">1</text>
-  <text x="1438" y="925.2" font-size="12.2" font-weight="bold">0..*</text>
+  <!-- HoaDon -- thanh toán -- ThanhToan -->
+  <path d="M 480 908.8 L 480 1042 L 1430 1042 L 1430 905.2" fill="none" stroke="#1E293B" stroke-width="1.55"/>
+  <text x="488" y="928.8" font-size="12.0" font-weight="bold">1</text>
+  <text x="1438" y="925.2" font-size="12.0" font-weight="bold">0..*</text>
   <g>
-    <rect x="889.16" y="1032.16" width="141.68" height="19.68" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="960" y="1042.72" text-anchor="middle" dominant-baseline="middle" font-size="12" font-style="italic" fill="#8B1E24">được thanh toán bởi</text>
+    <rect x="891.288" y="1032.488" width="137.424" height="19.023999999999997" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="960" y="1042.696" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-style="italic" fill="#1E293B">được thanh toán bởi</text>
   </g>
 
-  <!-- NguoiThueTro (1) -- thực hiện -- (0..*) ThanhToan (outer top/left/bottom rail) -->
-  <path d="M 417 48 L 417 18 L 12 18 L 12 1082 L 1472 1082 L 1472 905.2" fill="none" stroke="#0F766E" stroke-width="1.5"/>
-  <text x="427" y="36" font-size="12.0" font-weight="bold" fill="#0F766E">1</text>
-  <text x="1482" y="925.2" font-size="12.0" font-weight="bold" fill="#0F766E">0..*</text>
+  <!-- NguoiThueTro -- thực hiện -- ThanhToan -->
+  <path d="M 417 48 L 417 18 L 12 18 L 12 1082 L 1472 1082 L 1472 905.2" fill="none" stroke="#1E293B" stroke-width="1.45"/>
+  <text x="427" y="36" font-size="11.8" font-weight="bold" fill="#1E293B">1</text>
+  <text x="1482" y="925.2" font-size="11.8" font-weight="bold" fill="#1E293B">0..*</text>
   <g>
-    <rect x="853.88" y="1072.324" width="212.24000000000004" height="19.352" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="960" y="1082.708" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-style="italic" fill="#0F766E">thanh toán (Online / Tiền mặt)</text>
+    <rect x="920.52" y="1072.488" width="78.96000000000001" height="19.023999999999997" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="960" y="1082.696" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-style="italic" fill="#1E293B">thanh toán</text>
   </g>
 
-  <!-- ChuTro (1) -- cấu hình -- (0..*) BangGiaDichVu (outer right rail) -->
-  <path d="M 1420 48 L 1420 34 L 1906 34 L 1906 1012 L 1130 1012 L 1130 907.6" fill="none" stroke="#475569" stroke-width="1.4"/>
-  <text x="1140" y="927.6" font-size="12.0" font-weight="bold" fill="#475569">0..*</text>
+  <!-- ChuTro -- cấu hình đơn giá -- BangGiaDichVu -->
+  <path d="M 1420 48 L 1420 34 L 1906 34 L 1906 1012 L 1130 1012 L 1130 907.6" fill="none" stroke="#1E293B" stroke-width="1.4"/>
+  <text x="1140" y="927.6" font-size="11.8" font-weight="bold" fill="#1E293B">0..*</text>
   <g>
-    <rect x="1450.136" y="1002.324" width="119.72800000000002" height="19.352" rx="3" fill="#FFFFFF" opacity="0.98" />
-    <text x="1510" y="1012.708" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-style="italic" fill="#475569">cấu hình đơn giá</text>
+    <rect x="1451.9279999999999" y="1002.652" width="116.14400000000002" height="18.695999999999998" rx="3" fill="#FFFFFF" opacity="0.98" />
+    <text x="1510" y="1012.684" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-style="italic" fill="#1E293B">cấu hình đơn giá</text>
   </g>
 
   <g>
-    <rect x="32" y="48" width="256" height="160.8" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="32" y="48" width="256" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="160" y="65.5" text-anchor="middle" dominant-baseline="middle" font-size="14.4" font-weight="bold" fill="#111827">NguoiDung</text><text x="42" y="96" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ maNguoiDung</text><text x="42" y="113.8" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ hoTen</text><text x="42" y="131.6" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ soDienThoai</text><text x="42" y="149.4" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ email</text><line x1="32" y1="163.2" x2="288" y2="163.2" stroke="#8B1E24" stroke-width="1.3"/><text x="42" y="177.2" font-family="Arial, sans-serif" font-size="12.1" fill="#111827">+ dangNhap()</text><text x="42" y="195" font-family="Arial, sans-serif" font-size="12.1" fill="#111827">+ capNhatHoSo()</text></g><g>
-    <rect x="348" y="48" width="258" height="125.2" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="348" y="48" width="258" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="477" y="65.5" text-anchor="middle" dominant-baseline="middle" font-size="14.4" font-weight="bold" fill="#111827">NguoiThueTro</text><text x="358" y="96" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ soCCCD</text><line x1="348" y1="109.8" x2="606" y2="109.8" stroke="#8B1E24" stroke-width="1.3"/><text x="358" y="123.8" font-family="Arial, sans-serif" font-size="12.1" fill="#111827">+ datGiuCho()</text><text x="358" y="141.6" font-family="Arial, sans-serif" font-size="12.1" fill="#111827">+ nopBienLai()</text><text x="358" y="159.4" font-family="Arial, sans-serif" font-size="12.1" fill="#111827">+ baoHongVaNghiemThu()</text></g><g>
-    <rect x="666" y="48" width="276" height="175.79999999999998" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="666" y="48" width="276" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="804" y="65.5" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="bold" fill="#111827">QuanLy</text><text x="676" y="96" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ tangPhuTrach</text><text x="676" y="113.4" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ permissions : JSON</text><text x="676" y="130.8" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ luongCoBan</text><line x1="666" y1="144.2" x2="942" y2="144.2" stroke="#8B1E24" stroke-width="1.3"/><text x="676" y="158.2" font-family="Arial, sans-serif" font-size="11.7" fill="#111827">+ tiepKhachChuyenHD()</text><text x="676" y="175.6" font-family="Arial, sans-serif" font-size="11.7" fill="#111827">+ ghiSoThuChi()</text><text x="676" y="193" font-family="Arial, sans-serif" font-size="11.7" fill="#111827">+ doiSoatVietQR()</text><text x="676" y="210.39999999999998" font-family="Arial, sans-serif" font-size="11.7" fill="#111827">+ sapXepKTV()</text></g><g>
-    <rect x="1002" y="48" width="248" height="124.4" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="1002" y="48" width="248" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="1126" y="65.5" text-anchor="middle" dominant-baseline="middle" font-size="14.200000000000001" font-weight="bold" fill="#111827">KyThuatVien</text><text x="1012" y="96" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ trangThaiHoatDong</text><line x1="1002" y1="109.6" x2="1250" y2="109.6" stroke="#8B1E24" stroke-width="1.3"/><text x="1012" y="123.6" font-family="Arial, sans-serif" font-size="11.9" fill="#111827">+ khaoSatSuCo()</text><text x="1012" y="141.2" font-family="Arial, sans-serif" font-size="11.9" fill="#111827">+ lapBaoGiaVatTu()</text><text x="1012" y="158.8" font-family="Arial, sans-serif" font-size="11.9" fill="#111827">+ hoanThanhSuaChua()</text></g><g>
-    <rect x="1310" y="48" width="276" height="141" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="1310" y="48" width="276" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="1448" y="65.5" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="bold" fill="#111827">ChuTro</text><text x="1320" y="96" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ vaiTro = landlord</text><line x1="1310" y1="109.4" x2="1586" y2="109.4" stroke="#8B1E24" stroke-width="1.3"/><text x="1320" y="123.4" font-family="Arial, sans-serif" font-size="11.7" fill="#111827">+ dongDauHopDong()</text><text x="1320" y="140.8" font-family="Arial, sans-serif" font-size="11.7" fill="#111827">+ giaHanThanhLyHD()</text><text x="1320" y="158.2" font-family="Arial, sans-serif" font-size="11.7" fill="#111827">+ duyetChiPhiBaoTri()</text><text x="1320" y="175.6" font-family="Arial, sans-serif" font-size="11.7" fill="#111827">+ traLuongNhanVien()</text></g><g>
-    <rect x="1646" y="48" width="244" height="157.2" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="1646" y="48" width="244" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="1768" y="65.5" text-anchor="middle" dominant-baseline="middle" font-size="13.8" font-weight="bold" fill="#111827">LuongNhanVien</text><text x="1656" y="96" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ thangLuong</text><text x="1656" y="113.2" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ luongCoBan, thuong</text><text x="1656" y="130.4" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ khauTru, thucLinh</text><text x="1656" y="147.6" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ hinhThuc, trangThai</text><line x1="1646" y1="160.8" x2="1890" y2="160.8" stroke="#8B1E24" stroke-width="1.3"/><text x="1656" y="174.8" font-family="Arial, sans-serif" font-size="11.5" fill="#111827">+ tinhThucLinh()</text><text x="1656" y="192" font-family="Arial, sans-serif" font-size="11.5" fill="#111827">+ xacNhanChiTra()</text></g><g>
-    <rect x="32" y="392" width="260" height="180" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="32" y="392" width="260" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="162" y="409.5" text-anchor="middle" dominant-baseline="middle" font-size="14.600000000000001" font-weight="bold" fill="#111827">PhongTro</text><text x="42" y="440" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ maPhong</text><text x="42" y="458" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ tenPhong</text><text x="42" y="476" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ tang</text><text x="42" y="494" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ dienTich</text><text x="42" y="512" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ giaThueCoBan</text><text x="42" y="530" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ trangThai</text><line x1="32" y1="544" x2="292" y2="544" stroke="#8B1E24" stroke-width="1.3"/><text x="42" y="558" font-family="Arial, sans-serif" font-size="12.3" fill="#111827">+ capNhatTrangThai()</text></g><g>
-    <rect x="390" y="392" width="250" height="194.8" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="390" y="392" width="250" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="515" y="409.5" text-anchor="middle" dominant-baseline="middle" font-size="14.200000000000001" font-weight="bold" fill="#111827">PhieuGiuCho</text><text x="400" y="440" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ maPhieu</text><text x="400" y="457.6" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ tenKhach</text><text x="400" y="475.2" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ soDienThoai</text><text x="400" y="492.8" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ ngayHenXem</text><text x="400" y="510.4" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ hanGiuCho</text><text x="400" y="528" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ trangThai</text><line x1="390" y1="541.6" x2="640" y2="541.6" stroke="#8B1E24" stroke-width="1.3"/><text x="400" y="555.6" font-family="Arial, sans-serif" font-size="11.9" fill="#111827">+ ghiNhanXem()</text><text x="400" y="573.2" font-family="Arial, sans-serif" font-size="11.9" fill="#111827">+ duyet()</text></g><g>
-    <rect x="740" y="392" width="264" height="180" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="740" y="392" width="264" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="872" y="409.5" text-anchor="middle" dominant-baseline="middle" font-size="14.600000000000001" font-weight="bold" fill="#111827">HopDongThue</text><text x="750" y="440" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ maHopDong</text><text x="750" y="458" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ ngayBatDau</text><text x="750" y="476" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ ngayKetThuc</text><text x="750" y="494" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ tienCoc</text><text x="750" y="512" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ trangThai</text><line x1="740" y1="526" x2="1004" y2="526" stroke="#8B1E24" stroke-width="1.3"/><text x="750" y="540" font-family="Arial, sans-serif" font-size="12.3" fill="#111827">+ giaHan()</text><text x="750" y="558" font-family="Arial, sans-serif" font-size="12.3" fill="#111827">+ thanhLy()</text></g><g>
-    <rect x="1106" y="392" width="256" height="144" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="1106" y="392" width="256" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="1234" y="409.5" text-anchor="middle" dominant-baseline="middle" font-size="14.600000000000001" font-weight="bold" fill="#111827">BienBanKiemKe</text><text x="1116" y="440" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ loaiKiemKe</text><text x="1116" y="458" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ danhSachNoiThat</text><text x="1116" y="476" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ ghiChu</text><text x="1116" y="494" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ anhMinhChung</text><line x1="1106" y1="508" x2="1362" y2="508" stroke="#8B1E24" stroke-width="1.3"/><text x="1116" y="522" font-family="Arial, sans-serif" font-size="12.3" fill="#111827">+ luuKiemKe()</text></g><g>
-    <rect x="1460" y="392" width="256" height="160.8" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="1460" y="392" width="256" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="1588" y="409.5" text-anchor="middle" dominant-baseline="middle" font-size="14.4" font-weight="bold" fill="#111827">CongViecVanHanh</text><text x="1470" y="440" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ maCongViec</text><text x="1470" y="457.8" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ tieuDe</text><text x="1470" y="475.6" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ hanHoanThanh</text><text x="1470" y="493.4" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ trangThai</text><line x1="1460" y1="507.2" x2="1716" y2="507.2" stroke="#8B1E24" stroke-width="1.3"/><text x="1470" y="521.2" font-family="Arial, sans-serif" font-size="12.1" fill="#111827">+ giaoViec()</text><text x="1470" y="539" font-family="Arial, sans-serif" font-size="12.1" fill="#111827">+ capNhatTienDo()</text></g><g>
-    <rect x="32" y="748" width="240" height="142" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="32" y="748" width="240" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="152" y="765.5" text-anchor="middle" dominant-baseline="middle" font-size="14.200000000000001" font-weight="bold" fill="#111827">ChiSoDienNuoc</text><text x="42" y="796" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ kyHoaDon</text><text x="42" y="813.6" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ dienCu, dienMoi</text><text x="42" y="831.2" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ nuocCu, nuocMoi</text><text x="42" y="848.8" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ anhDongHo</text><line x1="32" y1="862.4" x2="272" y2="862.4" stroke="#8B1E24" stroke-width="1.3"/><text x="42" y="876.4" font-family="Arial, sans-serif" font-size="11.9" fill="#111827">+ tinhTieuThu()</text></g><g>
-    <rect x="362" y="748" width="236" height="160.8" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="362" y="748" width="236" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="480" y="765.5" text-anchor="middle" dominant-baseline="middle" font-size="14.4" font-weight="bold" fill="#111827">HoaDon</text><text x="372" y="796" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ maHoaDon</text><text x="372" y="813.8" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ kyHoaDon</text><text x="372" y="831.6" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ hanThanhToan</text><text x="372" y="849.4" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ tongTien</text><text x="372" y="867.2" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ trangThai</text><line x1="362" y1="881" x2="598" y2="881" stroke="#8B1E24" stroke-width="1.3"/><text x="372" y="895" font-family="Arial, sans-serif" font-size="12.1" fill="#111827">+ phatHanh()</text></g><g>
-    <rect x="688" y="748" width="236" height="143" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="688" y="748" width="236" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="806" y="765.5" text-anchor="middle" dominant-baseline="middle" font-size="14.4" font-weight="bold" fill="#111827">ChiTietHoaDon</text><text x="698" y="796" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ loaiKhoanThu</text><text x="698" y="813.8" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ soLuong</text><text x="698" y="831.6" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ donGia</text><text x="698" y="849.4" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ thanhTien</text><line x1="688" y1="863.2" x2="924" y2="863.2" stroke="#8B1E24" stroke-width="1.3"/><text x="698" y="877.2" font-family="Arial, sans-serif" font-size="12.1" fill="#111827">+ tinhThanhTien()</text></g><g>
-    <rect x="1012" y="748" width="236" height="159.6" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="1012" y="748" width="236" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="1130" y="765.5" text-anchor="middle" dominant-baseline="middle" font-size="14.200000000000001" font-weight="bold" fill="#111827">BangGiaDichVu</text><text x="1022" y="796" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ maDichVu</text><text x="1022" y="813.6" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ tenDichVu</text><text x="1022" y="831.2" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ donViTinh</text><text x="1022" y="848.8" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ donGia</text><text x="1022" y="866.4" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ dangApDung</text><line x1="1012" y1="880" x2="1248" y2="880" stroke="#8B1E24" stroke-width="1.3"/><text x="1022" y="894" font-family="Arial, sans-serif" font-size="11.9" fill="#111827">+ capNhatDonGia()</text></g><g>
-    <rect x="1336" y="748" width="224" height="157.2" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="1336" y="748" width="224" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="1448" y="765.5" text-anchor="middle" dominant-baseline="middle" font-size="13.8" font-weight="bold" fill="#111827">ThanhToan</text><text x="1346" y="796" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ maGiaoDich</text><text x="1346" y="813.2" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ soTien</text><text x="1346" y="830.4" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ hinhThuc (VietQR/Cash)</text><text x="1346" y="847.6" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ anhBienLai</text><text x="1346" y="864.8" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ trangThai</text><line x1="1336" y1="878" x2="1560" y2="878" stroke="#8B1E24" stroke-width="1.3"/><text x="1346" y="892" font-family="Arial, sans-serif" font-size="11.5" fill="#111827">+ xacNhanDoiSoat()</text></g><g>
-    <rect x="1640" y="748" width="248" height="226" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.65"/>
-    <rect x="1640" y="748" width="248" height="34" fill="#FFF5C2" stroke="#8B1E24" stroke-width="1.65"/><text x="1764" y="765.5" text-anchor="middle" dominant-baseline="middle" font-size="13.8" font-weight="bold" fill="#111827">PhieuBaoTri</text><text x="1650" y="796" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ maPhieu</text><text x="1650" y="813.2" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ tieuDe</text><text x="1650" y="830.4" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ moTaSuCo</text><text x="1650" y="847.6" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ chiPhiDuToan</text><text x="1650" y="864.8" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ benChiuPhi</text><text x="1650" y="882" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ trangThai</text><line x1="1640" y1="895.2" x2="1888" y2="895.2" stroke="#8B1E24" stroke-width="1.3"/><text x="1650" y="909.2" font-family="Arial, sans-serif" font-size="11.5" fill="#111827">+ phanCong()</text><text x="1650" y="926.4000000000001" font-family="Arial, sans-serif" font-size="11.5" fill="#111827">+ baoGia()</text><text x="1650" y="943.6" font-family="Arial, sans-serif" font-size="11.5" fill="#111827">+ duyetChiPhi()</text><text x="1650" y="960.8000000000001" font-family="Arial, sans-serif" font-size="11.5" fill="#111827">+ nghiemThu()</text></g>
+    <rect x="32" y="48" width="256" height="160.8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="32" y="48" width="256" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="160" y="65.5" text-anchor="middle" dominant-baseline="middle" font-size="14.4" font-weight="bold" fill="#1E293B">NguoiDung</text><text x="42" y="96" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ maNguoiDung</text><text x="42" y="113.8" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ hoTen</text><text x="42" y="131.6" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ soDienThoai</text><text x="42" y="149.4" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ email</text><line x1="32" y1="163.2" x2="288" y2="163.2" stroke="#1E293B" stroke-width="1.3"/><text x="42" y="177.2" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ dangNhap()</text><text x="42" y="195" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ capNhatHoSo()</text></g><g>
+    <rect x="348" y="48" width="258" height="125.2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="348" y="48" width="258" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="477" y="65.5" text-anchor="middle" dominant-baseline="middle" font-size="14.4" font-weight="bold" fill="#1E293B">NguoiThueTro</text><text x="358" y="96" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ soCCCD</text><line x1="348" y1="109.8" x2="606" y2="109.8" stroke="#1E293B" stroke-width="1.3"/><text x="358" y="123.8" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ datGiuCho()</text><text x="358" y="141.6" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ nopBienLai()</text><text x="358" y="159.4" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ baoHongVaNghiemThu()</text></g><g>
+    <rect x="666" y="48" width="276" height="175.79999999999998" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="666" y="48" width="276" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="804" y="65.5" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="bold" fill="#1E293B">QuanLy</text><text x="676" y="96" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ tangPhuTrach</text><text x="676" y="113.4" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ permissions : JSON</text><text x="676" y="130.8" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ luongCoBan</text><line x1="666" y1="144.2" x2="942" y2="144.2" stroke="#1E293B" stroke-width="1.3"/><text x="676" y="158.2" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ tiepKhachChuyenHD()</text><text x="676" y="175.6" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ ghiSoThuChi()</text><text x="676" y="193" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ doiSoatVietQR()</text><text x="676" y="210.39999999999998" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ sapXepKTV()</text></g><g>
+    <rect x="1002" y="48" width="248" height="124.4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="1002" y="48" width="248" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="1126" y="65.5" text-anchor="middle" dominant-baseline="middle" font-size="14.200000000000001" font-weight="bold" fill="#1E293B">KyThuatVien</text><text x="1012" y="96" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ trangThaiHoatDong</text><line x1="1002" y1="109.6" x2="1250" y2="109.6" stroke="#1E293B" stroke-width="1.3"/><text x="1012" y="123.6" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ khaoSatSuCo()</text><text x="1012" y="141.2" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ lapBaoGiaVatTu()</text><text x="1012" y="158.8" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ hoanThanhSuaChua()</text></g><g>
+    <rect x="1310" y="48" width="276" height="141" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="1310" y="48" width="276" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="1448" y="65.5" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="bold" fill="#1E293B">ChuTro</text><text x="1320" y="96" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ vaiTro = landlord</text><line x1="1310" y1="109.4" x2="1586" y2="109.4" stroke="#1E293B" stroke-width="1.3"/><text x="1320" y="123.4" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ dongDauHopDong()</text><text x="1320" y="140.8" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ giaHanThanhLyHD()</text><text x="1320" y="158.2" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ duyetChiPhiBaoTri()</text><text x="1320" y="175.6" font-family="Arial, sans-serif" font-size="11.7" fill="#1E293B">+ traLuongNhanVien()</text></g><g>
+    <rect x="1646" y="48" width="244" height="157.2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="1646" y="48" width="244" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="1768" y="65.5" text-anchor="middle" dominant-baseline="middle" font-size="13.8" font-weight="bold" fill="#1E293B">LuongNhanVien</text><text x="1656" y="96" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ thangLuong</text><text x="1656" y="113.2" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ luongCoBan, thuong</text><text x="1656" y="130.4" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ khauTru, thucLinh</text><text x="1656" y="147.6" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ hinhThuc, trangThai</text><line x1="1646" y1="160.8" x2="1890" y2="160.8" stroke="#1E293B" stroke-width="1.3"/><text x="1656" y="174.8" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ tinhThucLinh()</text><text x="1656" y="192" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ xacNhanChiTra()</text></g><g>
+    <rect x="32" y="392" width="260" height="180" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="32" y="392" width="260" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="162" y="409.5" text-anchor="middle" dominant-baseline="middle" font-size="14.600000000000001" font-weight="bold" fill="#1E293B">PhongTro</text><text x="42" y="440" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ maPhong</text><text x="42" y="458" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ tenPhong</text><text x="42" y="476" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ tang</text><text x="42" y="494" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ dienTich</text><text x="42" y="512" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ giaThueCoBan</text><text x="42" y="530" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ trangThai</text><line x1="32" y1="544" x2="292" y2="544" stroke="#1E293B" stroke-width="1.3"/><text x="42" y="558" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ capNhatTrangThai()</text></g><g>
+    <rect x="390" y="392" width="250" height="194.8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="390" y="392" width="250" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="515" y="409.5" text-anchor="middle" dominant-baseline="middle" font-size="14.200000000000001" font-weight="bold" fill="#1E293B">PhieuGiuCho</text><text x="400" y="440" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ maPhieu</text><text x="400" y="457.6" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ tenKhach</text><text x="400" y="475.2" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ soDienThoai</text><text x="400" y="492.8" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ ngayHenXem</text><text x="400" y="510.4" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ hanGiuCho</text><text x="400" y="528" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ trangThai</text><line x1="390" y1="541.6" x2="640" y2="541.6" stroke="#1E293B" stroke-width="1.3"/><text x="400" y="555.6" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ ghiNhanXem()</text><text x="400" y="573.2" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ duyet()</text></g><g>
+    <rect x="740" y="392" width="264" height="180" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="740" y="392" width="264" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="872" y="409.5" text-anchor="middle" dominant-baseline="middle" font-size="14.600000000000001" font-weight="bold" fill="#1E293B">HopDongThue</text><text x="750" y="440" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ maHopDong</text><text x="750" y="458" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ ngayBatDau</text><text x="750" y="476" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ ngayKetThuc</text><text x="750" y="494" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ tienCoc</text><text x="750" y="512" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ trangThai</text><line x1="740" y1="526" x2="1004" y2="526" stroke="#1E293B" stroke-width="1.3"/><text x="750" y="540" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ giaHan()</text><text x="750" y="558" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ thanhLy()</text></g><g>
+    <rect x="1106" y="392" width="256" height="144" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="1106" y="392" width="256" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="1234" y="409.5" text-anchor="middle" dominant-baseline="middle" font-size="14.600000000000001" font-weight="bold" fill="#1E293B">BienBanKiemKe</text><text x="1116" y="440" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ loaiKiemKe</text><text x="1116" y="458" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ danhSachNoiThat</text><text x="1116" y="476" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ ghiChu</text><text x="1116" y="494" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ anhMinhChung</text><line x1="1106" y1="508" x2="1362" y2="508" stroke="#1E293B" stroke-width="1.3"/><text x="1116" y="522" font-family="Arial, sans-serif" font-size="12.3" fill="#1E293B">+ luuKiemKe()</text></g><g>
+    <rect x="1460" y="392" width="256" height="160.8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="1460" y="392" width="256" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="1588" y="409.5" text-anchor="middle" dominant-baseline="middle" font-size="14.4" font-weight="bold" fill="#1E293B">CongViecVanHanh</text><text x="1470" y="440" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ maCongViec</text><text x="1470" y="457.8" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ tieuDe</text><text x="1470" y="475.6" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ hanHoanThanh</text><text x="1470" y="493.4" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ trangThai</text><line x1="1460" y1="507.2" x2="1716" y2="507.2" stroke="#1E293B" stroke-width="1.3"/><text x="1470" y="521.2" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ giaoViec()</text><text x="1470" y="539" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ capNhatTienDo()</text></g><g>
+    <rect x="32" y="748" width="240" height="142" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="32" y="748" width="240" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="152" y="765.5" text-anchor="middle" dominant-baseline="middle" font-size="14.200000000000001" font-weight="bold" fill="#1E293B">ChiSoDienNuoc</text><text x="42" y="796" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ kyHoaDon</text><text x="42" y="813.6" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ dienCu, dienMoi</text><text x="42" y="831.2" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ nuocCu, nuocMoi</text><text x="42" y="848.8" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ anhDongHo</text><line x1="32" y1="862.4" x2="272" y2="862.4" stroke="#1E293B" stroke-width="1.3"/><text x="42" y="876.4" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ tinhTieuThu()</text></g><g>
+    <rect x="362" y="748" width="236" height="160.8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="362" y="748" width="236" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="480" y="765.5" text-anchor="middle" dominant-baseline="middle" font-size="14.4" font-weight="bold" fill="#1E293B">HoaDon</text><text x="372" y="796" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ maHoaDon</text><text x="372" y="813.8" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ kyHoaDon</text><text x="372" y="831.6" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ hanThanhToan</text><text x="372" y="849.4" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ tongTien</text><text x="372" y="867.2" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ trangThai</text><line x1="362" y1="881" x2="598" y2="881" stroke="#1E293B" stroke-width="1.3"/><text x="372" y="895" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ phatHanh()</text></g><g>
+    <rect x="688" y="748" width="236" height="143" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="688" y="748" width="236" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="806" y="765.5" text-anchor="middle" dominant-baseline="middle" font-size="14.4" font-weight="bold" fill="#1E293B">ChiTietHoaDon</text><text x="698" y="796" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ loaiKhoanThu</text><text x="698" y="813.8" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ soLuong</text><text x="698" y="831.6" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ donGia</text><text x="698" y="849.4" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ thanhTien</text><line x1="688" y1="863.2" x2="924" y2="863.2" stroke="#1E293B" stroke-width="1.3"/><text x="698" y="877.2" font-family="Arial, sans-serif" font-size="12.1" fill="#1E293B">+ tinhThanhTien()</text></g><g>
+    <rect x="1012" y="748" width="236" height="159.6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="1012" y="748" width="236" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="1130" y="765.5" text-anchor="middle" dominant-baseline="middle" font-size="14.200000000000001" font-weight="bold" fill="#1E293B">BangGiaDichVu</text><text x="1022" y="796" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ maDichVu</text><text x="1022" y="813.6" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ tenDichVu</text><text x="1022" y="831.2" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ donViTinh</text><text x="1022" y="848.8" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ donGia</text><text x="1022" y="866.4" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ dangApDung</text><line x1="1012" y1="880" x2="1248" y2="880" stroke="#1E293B" stroke-width="1.3"/><text x="1022" y="894" font-family="Arial, sans-serif" font-size="11.9" fill="#1E293B">+ capNhatDonGia()</text></g><g>
+    <rect x="1336" y="748" width="224" height="157.2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="1336" y="748" width="224" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="1448" y="765.5" text-anchor="middle" dominant-baseline="middle" font-size="13.8" font-weight="bold" fill="#1E293B">ThanhToan</text><text x="1346" y="796" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ maGiaoDich</text><text x="1346" y="813.2" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ soTien</text><text x="1346" y="830.4" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ hinhThuc</text><text x="1346" y="847.6" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ anhBienLai</text><text x="1346" y="864.8" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ trangThai</text><line x1="1336" y1="878" x2="1560" y2="878" stroke="#1E293B" stroke-width="1.3"/><text x="1346" y="892" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ xacNhanDoiSoat()</text></g><g>
+    <rect x="1640" y="748" width="248" height="226" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="1640" y="748" width="248" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="1764" y="765.5" text-anchor="middle" dominant-baseline="middle" font-size="13.8" font-weight="bold" fill="#1E293B">PhieuBaoTri</text><text x="1650" y="796" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ maPhieu</text><text x="1650" y="813.2" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ tieuDe</text><text x="1650" y="830.4" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ moTaSuCo</text><text x="1650" y="847.6" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ chiPhiDuToan</text><text x="1650" y="864.8" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ benChiuPhi</text><text x="1650" y="882" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ trangThai</text><line x1="1640" y1="895.2" x2="1888" y2="895.2" stroke="#1E293B" stroke-width="1.3"/><text x="1650" y="909.2" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ phanCong()</text><text x="1650" y="926.4000000000001" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ baoGia()</text><text x="1650" y="943.6" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ duyetChiPhi()</text><text x="1650" y="960.8000000000001" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ nghiemThu()</text></g><g>
+    <rect x="1646" y="392" width="244" height="174.4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65"/>
+    <rect x="1646" y="392" width="244" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.65"/><text x="1768" y="409.5" text-anchor="middle" dominant-baseline="middle" font-size="13.8" font-weight="bold" fill="#1E293B">SoThuChi</text><text x="1656" y="440" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ maPhieu</text><text x="1656" y="457.2" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ loai (Thu / Chi)</text><text x="1656" y="474.4" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ danhMuc, tieuDe</text><text x="1656" y="491.6" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ soTien, ngayGhi</text><text x="1656" y="508.8" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ hinhThuc, tang</text><line x1="1646" y1="522" x2="1890" y2="522" stroke="#1E293B" stroke-width="1.3"/><text x="1656" y="536" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ ghiNhanPhieu()</text><text x="1656" y="553.2" font-family="Arial, sans-serif" font-size="11.5" fill="#1E293B">+ thongKeThuChi()</text></g>
 
 </svg>

@@ -1,105 +1,95 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1340" height="520" viewBox="0 0 1340 520" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
 <defs>
-  <marker id="vpSolidArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
+  <marker id="umSolidArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
     <path d="M 0 0.8 L 11.2 5 L 0 9.2 Z" fill="#1E293B"/>
   </marker>
-  <marker id="vpOpenArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
-    <path d="M 1 1 L 10.5 5 L 1 9" fill="none" stroke="#1E293B" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <marker id="umOpenArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
+    <path d="M 1 1 L 10.5 5 L 1 9" fill="none" stroke="#1E293B" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="actArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9.5" markerHeight="8" orient="auto">
-    <path d="M 0.5 1 L 10.8 5 L 0.5 9 Z" fill="#1E293B"/>
+  <marker id="umInherit" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="14" markerHeight="12" orient="auto">
+    <path d="M 1 1 L 15 7 L 1 13 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
   </marker>
-  <marker id="entArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="8.5" markerHeight="7.5" orient="auto">
-    <path d="M 1 1.2 L 10.5 5 L 1 8.8" fill="none" stroke="#C2641D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <marker id="umCrowMany" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="12" markerHeight="11" orient="auto">
+    <path d="M 1 7 L 15 1.8 M 1 7 L 15 7 M 1 7 L 15 12.2" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/>
   </marker>
-  <marker id="archNavy" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9" markerHeight="7.5" orient="auto-start-reverse">
-    <path d="M 0 0.8 L 11 5 L 0 9.2 Z" fill="#0B436E"/>
-  </marker>
-  <marker id="archRed" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9" markerHeight="7.5" orient="auto-start-reverse">
-    <path d="M 0 0.8 L 11 5 L 0 9.2 Z" fill="#C81E1E"/>
-  </marker>
-  <marker id="archGreen" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="9" markerHeight="7.5" orient="auto-start-reverse">
-    <path d="M 0 0.8 L 11 5 L 0 9.2 Z" fill="#0F7C60"/>
-  </marker>
-  <marker id="crowManyN" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="12" markerHeight="11" orient="auto">
-    <path d="M 1 7 L 15 1.8 M 1 7 L 15 7 M 1 7 L 15 12.2" fill="none" stroke="#334155" stroke-width="1.65" stroke-linecap="round"/>
-  </marker>
-  <marker id="crowOneN" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="9" markerHeight="11" orient="auto">
-    <line x1="6" y1="1.8" x2="6" y2="12.2" stroke="#334155" stroke-width="1.7"/>
-  </marker>
-  <marker id="inheritArrow" viewBox="0 0 16 14" refX="14.5" refY="7" markerWidth="13" markerHeight="11" orient="auto">
-    <path d="M 1 1 L 14.5 7 L 1 13 Z" fill="#FFFFFF" stroke="#0B436E" stroke-width="1.6"/>
+  <marker id="umCrowOne" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="9" markerHeight="11" orient="auto">
+    <line x1="6" y1="1.8" x2="6" y2="12.2" stroke="#1E293B" stroke-width="1.7"/>
   </marker>
 </defs>
 <rect width="1340" height="520" fill="#FFFFFF"/>
 
-    <rect x="24" y="24" width="290" height="472" rx="12" fill="#EDF4FC" stroke="#0B436E" stroke-width="2"/>
-    <text x="169" y="58" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0B436E">Tầng Trình diễn (2 Website)</text>
+    <rect x="24" y="24" width="290" height="472" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+    <rect x="24" y="24" width="290" height="40" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.8"/>
+    <text x="169" y="45" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="700" fill="#1E293B">Tầng Trình diễn (2 Website)</text>
 
-    <rect x="44" y="84" width="250" height="114" rx="10" fill="#FEF2F2" stroke="#C81E1E" stroke-width="1.6"/>
-    <text x="169" y="110" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991B1B">Web 1: Khách hàng (:8080)</text>
-    <text x="169" y="134" text-anchor="middle" font-size="11.8" fill="#0F172A">Xem 26 phòng (phongtro123.com)</text>
-    <text x="169" y="154" text-anchor="middle" font-size="11.8" fill="#0F172A">Bắt buộc tạo TK có CCCD</text>
-    <text x="169" y="174" text-anchor="middle" font-size="11.2" font-weight="700" fill="#991B1B">Token: ptx_customer_token</text>
+    <rect x="44" y="84" width="250" height="114" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/>
+    <text x="169" y="110" text-anchor="middle" font-size="13.2" font-weight="700" fill="#1E293B">Web 1: Khách hàng (:8080)</text>
+    <text x="169" y="134" text-anchor="middle" font-size="11.6" fill="#1E293B">Xem 26 phòng (phongtro123.com)</text>
+    <text x="169" y="154" text-anchor="middle" font-size="11.6" fill="#1E293B">Đăng ký bắt buộc CCCD</text>
+    <text x="169" y="174" text-anchor="middle" font-size="11.0" font-weight="600" fill="#1E293B">Token: ptx_customer_token</text>
 
-    <rect x="44" y="218" width="250" height="138" rx="10" fill="#FFFFFF" stroke="#0B436E" stroke-width="1.6"/>
-    <text x="169" y="244" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B436E">Web 2: Nội bộ (:8081)</text>
-    <text x="169" y="268" text-anchor="middle" font-size="11.8" fill="#0F172A">Chủ trọ (Admin): Ký HĐ, Lãi ròng,</text>
-    <text x="169" y="286" text-anchor="middle" font-size="11.8" fill="#0F172A">Hồ sơ hết hạn, Cấp quyền NV</text>
-    <text x="169" y="308" text-anchor="middle" font-size="11.8" fill="#0F172A">Quản lý: Thu–Chi, Chuyển HĐ, KTV</text>
-    <text x="169" y="330" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0B436E">Token: ptx_admin_token</text>
+    <rect x="44" y="218" width="250" height="138" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/>
+    <text x="169" y="244" text-anchor="middle" font-size="13.2" font-weight="700" fill="#1E293B">Web 2: Nội bộ (:8081)</text>
+    <text x="169" y="268" text-anchor="middle" font-size="11.6" fill="#1E293B">Chủ trọ: Ký HĐ, Lãi ròng,</text>
+    <text x="169" y="286" text-anchor="middle" font-size="11.6" fill="#1E293B">Hồ sơ hết hạn, Cấp quyền NV</text>
+    <text x="169" y="308" text-anchor="middle" font-size="11.6" fill="#1E293B">Quản lý: Thu–Chi, Chuyển HĐ, KTV</text>
+    <text x="169" y="330" text-anchor="middle" font-size="11.0" font-weight="600" fill="#1E293B">Token: ptx_admin_token</text>
 
-    <rect x="44" y="376" width="250" height="94" rx="10" fill="#F0FDF9" stroke="#0F7C60" stroke-width="1.5"/>
-    <text x="169" y="402" text-anchor="middle" font-size="12.8" font-weight="700" fill="#0F7C60">Dịch vụ ngoài</text>
-    <text x="169" y="426" text-anchor="middle" font-size="11.8" fill="#0F172A">VietQR / Ngân hàng (Thanh toán)</text>
-    <text x="169" y="446" text-anchor="middle" font-size="11.8" fill="#0F172A">phongtro123.com (26 ảnh phòng)</text>
+    <rect x="44" y="376" width="250" height="94" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/>
+    <text x="169" y="402" text-anchor="middle" font-size="12.6" font-weight="700" fill="#1E293B">Dịch vụ ngoài</text>
+    <text x="169" y="426" text-anchor="middle" font-size="11.6" fill="#1E293B">VietQR / Ngân hàng (Thanh toán)</text>
+    <text x="169" y="446" text-anchor="middle" font-size="11.6" fill="#1E293B">phongtro123.com (26 ảnh phòng)</text>
 
-    <rect x="372" y="24" width="470" height="472" rx="12" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
-    <text x="607" y="58" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0F172A">Backend API (Node.js 24 / Express)</text>
+    <rect x="372" y="24" width="470" height="472" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+    <rect x="372" y="24" width="470" height="40" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.8"/>
+    <text x="607" y="45" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="700" fill="#1E293B">Backend API (Node.js 24 / Express)</text>
 
-    <rect x="394" y="84" width="426" height="86" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
-    <text x="607" y="110" text-anchor="middle" font-size="13.2" font-weight="700" fill="#92400E">Bảo mật &amp; Phân quyền 3 lớp</text>
-    <text x="607" y="132" text-anchor="middle" font-size="11.6" fill="#78350F">Chặn chéo cổng (403 WRONG_PORTAL) · JWT 8h · bcrypt</text>
-    <text x="607" y="152" text-anchor="middle" font-size="11.6" fill="#78350F">RBAC + requirePermission() JSONB + Cô lập tầng</text>
+    <rect x="394" y="84" width="426" height="86" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/>
+    <text x="607" y="110" text-anchor="middle" font-size="13.0" font-weight="700" fill="#1E293B">Bảo mật và Phân quyền</text>
+    <text x="607" y="132" text-anchor="middle" font-size="11.4" fill="#1E293B">Chặn chéo cổng (403 WRONG_PORTAL) · JWT 8h · bcrypt</text>
+    <text x="607" y="152" text-anchor="middle" font-size="11.4" fill="#1E293B">RBAC + requirePermission() JSONB + Cô lập tầng</text>
 
-    <rect x="394" y="188" width="426" height="122" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.35"/>
-    <text x="607" y="214" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0F172A">Tầng Nghiệp vụ (7 Services)</text>
-    <text x="607" y="238" text-anchor="middle" font-size="11.8" fill="#0F172A">AuthService · BookingService · ContractService</text>
-    <text x="607" y="260" text-anchor="middle" font-size="11.8" fill="#0F172A">BillingService · CashflowService · MaintenanceService</text>
-    <text x="607" y="282" text-anchor="middle" font-size="11.8" fill="#0F172A">DashboardService (Thống kê Lãi ròng &amp; Tra cứu 3 kho)</text>
-    <text x="607" y="300" text-anchor="middle" font-size="10.8" font-weight="700" fill="#B91C1C">Lỗi giao dịch PG → ROLLBACK + MinIO removeObject()</text>
+    <rect x="394" y="188" width="426" height="122" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/>
+    <text x="607" y="214" text-anchor="middle" font-size="13.0" font-weight="700" fill="#1E293B">Tầng Nghiệp vụ (7 Services)</text>
+    <text x="607" y="238" text-anchor="middle" font-size="11.6" fill="#1E293B">AuthService · BookingService · ContractService</text>
+    <text x="607" y="260" text-anchor="middle" font-size="11.6" fill="#1E293B">BillingService · CashflowService · MaintenanceService</text>
+    <text x="607" y="282" text-anchor="middle" font-size="11.6" fill="#1E293B">DashboardService (Thống kê lãi ròng &amp; tra cứu 3 kho)</text>
+    <text x="607" y="300" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">Lỗi giao dịch PG → ROLLBACK + MinIO removeObject()</text>
 
-    <rect x="394" y="328" width="426" height="142" rx="8" fill="#EDF4FC" stroke="#0B436E" stroke-width="1.35"/>
-    <text x="607" y="354" text-anchor="middle" font-size="12.8" font-weight="700" fill="#0B436E">Tầng Truy cập Dữ liệu (12 PG + 4 Mongo + MinIO)</text>
-    <text x="607" y="378" text-anchor="middle" font-size="10.4" fill="#0F172A">UserDB · RoomDB · ServicePriceDB · BookingDB · ContractDB</text>
-    <text x="607" y="398" text-anchor="middle" font-size="10.4" fill="#0F172A">UtilityReadingDB · InvoiceDB · PaymentDB · CashflowDB</text>
-    <text x="607" y="418" text-anchor="middle" font-size="10.4" fill="#0F172A">MaintenanceTicketDB · StaffTaskDB · StaffSalaryDB</text>
-    <text x="607" y="440" text-anchor="middle" font-size="9.8" fill="#0F7C60" font-weight="700">AuditLog · TicketTimeline · Inspection · Notification (MongoDB)</text>
-    <text x="607" y="458" text-anchor="middle" font-size="10.0" fill="#334155" font-weight="700">MinIOStorage · magic bytes ≤ 5MB · HMAC-SHA256 (600s)</text>
+    <rect x="394" y="328" width="426" height="142" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/>
+    <text x="607" y="354" text-anchor="middle" font-size="12.6" font-weight="700" fill="#1E293B">Tầng Truy cập Dữ liệu (13 PG + 4 Mongo + MinIO)</text>
+    <text x="607" y="378" text-anchor="middle" font-size="10.4" fill="#1E293B">UserDB · RoomDB · ServicePriceDB · BookingDB · ContractDB</text>
+    <text x="607" y="398" text-anchor="middle" font-size="10.4" fill="#1E293B">UtilityReadingDB · InvoiceDB · PaymentDB · CashflowDB</text>
+    <text x="607" y="418" text-anchor="middle" font-size="10.4" fill="#1E293B">MaintenanceTicketDB · StaffTaskDB · StaffSalaryDB</text>
+    <text x="607" y="440" text-anchor="middle" font-size="10.0" fill="#1E293B">AuditLog · TicketTimeline · Inspection · Notification (MongoDB)</text>
+    <text x="607" y="458" text-anchor="middle" font-size="10.0" font-weight="600" fill="#1E293B">MinIOStorage · magic bytes ≤ 5MB · HMAC-SHA256 (600s)</text>
 
-    <rect x="900" y="24" width="414" height="142" rx="12" fill="#EDF4FC" stroke="#0B436E" stroke-width="2"/>
-    <text x="1107" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#0B436E">PostgreSQL 16 (Cổng 5433)</text>
-    <text x="1107" y="84" text-anchor="middle" font-size="12.4" fill="#0F172A">13 bảng 3NF ACID (+cashflow_entries)</text>
-    <text x="1107" y="108" text-anchor="middle" font-size="12.2" fill="#0F172A">users.permissions JSONB · rooms.image_source_url</text>
-    <text x="1107" y="132" text-anchor="middle" font-size="12.0" fill="#0F172A">Trigger bất biến &amp; khóa role · CCCD AES-256-GCM</text>
+    <rect x="900" y="24" width="414" height="142" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+    <rect x="900" y="24" width="414" height="36" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.8"/>
+    <text x="1107" y="43" text-anchor="middle" dominant-baseline="middle" font-size="14.2" font-weight="700" fill="#1E293B">PostgreSQL 16 (Cổng 5433)</text>
+    <text x="1107" y="84" text-anchor="middle" font-size="12.2" fill="#1E293B">13 bảng 3NF ACID (gồm cashflow_entries)</text>
+    <text x="1107" y="108" text-anchor="middle" font-size="12.0" fill="#1E293B">users.permissions JSONB · rooms.image_source_url</text>
+    <text x="1107" y="132" text-anchor="middle" font-size="11.8" fill="#1E293B">Trigger bất biến &amp; khóa role · CCCD AES-256-GCM</text>
 
-    <rect x="900" y="188" width="414" height="142" rx="12" fill="#F0FDF9" stroke="#0F7C60" stroke-width="2"/>
-    <text x="1107" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#0F7C60">MongoDB 7 (--auth, Cổng 27018)</text>
-    <text x="1107" y="248" text-anchor="middle" font-size="12.4" fill="#0F172A">audit_logs (bất biến, chỉ insertOne)</text>
-    <text x="1107" y="272" text-anchor="middle" font-size="12.4" fill="#0F172A">ticket_timelines (Text Index “R32”)</text>
-    <text x="1107" y="296" text-anchor="middle" font-size="12.4" fill="#0F172A">room_inspections · notifications</text>
+    <rect x="900" y="188" width="414" height="142" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+    <rect x="900" y="188" width="414" height="36" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.8"/>
+    <text x="1107" y="207" text-anchor="middle" dominant-baseline="middle" font-size="14.2" font-weight="700" fill="#1E293B">MongoDB 7 (--auth, Cổng 27018)</text>
+    <text x="1107" y="248" text-anchor="middle" font-size="12.2" fill="#1E293B">audit_logs (chỉ insertOne)</text>
+    <text x="1107" y="272" text-anchor="middle" font-size="12.2" fill="#1E293B">ticket_timelines (Text Index “R32”)</text>
+    <text x="1107" y="296" text-anchor="middle" font-size="12.2" fill="#1E293B">room_inspections · notifications</text>
 
-    <rect x="900" y="352" width="414" height="142" rx="12" fill="#FEF2F2" stroke="#C81E1E" stroke-width="2"/>
-    <text x="1107" y="384" text-anchor="middle" font-size="15" font-weight="700" fill="#991B1B">MinIO S3 (Cổng 9000 / 9001)</text>
-    <text x="1107" y="412" text-anchor="middle" font-size="12.4" fill="#0F172A">Bucket public-rooms (26 ảnh phòng thực tế)</text>
-    <text x="1107" y="436" text-anchor="middle" font-size="12.4" fill="#0F172A">Bucket private-evidence (biên lai, công tơ)</text>
-    <text x="1107" y="460" text-anchor="middle" font-size="11.8" font-weight="700" fill="#991B1B">Proxy /api/media/private (HMAC 600s)</text>
+    <rect x="900" y="352" width="414" height="142" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+    <rect x="900" y="352" width="414" height="36" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.8"/>
+    <text x="1107" y="371" text-anchor="middle" dominant-baseline="middle" font-size="14.2" font-weight="700" fill="#1E293B">MinIO S3 (Cổng 9000 / 9001)</text>
+    <text x="1107" y="412" text-anchor="middle" font-size="12.2" fill="#1E293B">Bucket public-rooms (26 ảnh phòng thực tế)</text>
+    <text x="1107" y="436" text-anchor="middle" font-size="12.2" fill="#1E293B">Bucket private-evidence (biên lai, công tơ)</text>
+    <text x="1107" y="460" text-anchor="middle" font-size="11.6" font-weight="600" fill="#1E293B">Proxy /api/media/private (HMAC 600s)</text>
 
-    <line x1="314" y1="145" x2="372" y2="145" stroke="#C81E1E" stroke-width="2.1" marker-end="url(#archRed)"/>
-    <line x1="314" y1="286" x2="372" y2="286" stroke="#0B436E" stroke-width="2.1" marker-end="url(#archNavy)"/>
-    <line x1="314" y1="422" x2="372" y2="422" stroke="#0F7C60" stroke-width="2.1" marker-end="url(#archGreen)"/>
-    <line x1="842" y1="150" x2="900" y2="96" stroke="#0B436E" stroke-width="2.1" marker-end="url(#archNavy)"/>
-    <line x1="842" y1="258" x2="900" y2="258" stroke="#0F7C60" stroke-width="2.1" marker-end="url(#archGreen)"/>
-    <line x1="842" y1="366" x2="900" y2="420" stroke="#C81E1E" stroke-width="2.1" marker-end="url(#archRed)"/>
+    <line x1="314" y1="145" x2="372" y2="145" stroke="#1E293B" stroke-width="1.8" marker-end="url(#umSolidArrow)"/>
+    <line x1="314" y1="286" x2="372" y2="286" stroke="#1E293B" stroke-width="1.8" marker-end="url(#umSolidArrow)"/>
+    <line x1="314" y1="422" x2="372" y2="422" stroke="#1E293B" stroke-width="1.8" marker-end="url(#umSolidArrow)"/>
+    <line x1="842" y1="150" x2="900" y2="96" stroke="#1E293B" stroke-width="1.8" marker-end="url(#umSolidArrow)"/>
+    <line x1="842" y1="258" x2="900" y2="258" stroke="#1E293B" stroke-width="1.8" marker-end="url(#umSolidArrow)"/>
+    <line x1="842" y1="366" x2="900" y2="420" stroke="#1E293B" stroke-width="1.8" marker-end="url(#umSolidArrow)"/>
   
 </svg>

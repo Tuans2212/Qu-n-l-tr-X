@@ -23,15 +23,15 @@ if (fs.existsSync(OUT)) {
   fs.mkdirSync(OUT, { recursive: true });
 }
 
-const MAROON = '#8B1E24';
-const CREAM = '#FFFDE0';
-const CREAM_ACT = '#FFFFCC';
-const BLUE_UC = '#C8F4FF';
-const LANE_HDR = '#EAD98B';
-const ENTITY_BG = '#E8F5E9';
-const ENTITY_BORDER = '#2E7D32';
-const DARK_TEXT = '#111827';
-const MUTED = '#334155';
+const MAROON = '#1E293B';
+const CREAM = '#FFFFFF';
+const CREAM_ACT = '#FFFFFF';
+const BLUE_UC = '#FFFFFF';
+const LANE_HDR = '#F1F5F9';
+const ENTITY_BG = '#FFFFFF';
+const ENTITY_BORDER = '#1E293B';
+const DARK_TEXT = '#1E293B';
+const MUTED = '#1E293B';
 
 const DEFS = `
 <defs>
@@ -39,10 +39,10 @@ const DEFS = `
     <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="${MAROON}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
   <marker id="arrOpenGray" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
-    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="${MAROON}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
   <marker id="arrOpenGreen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
-    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="${MAROON}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
   <marker id="arrInherit" viewBox="0 0 16 14" refX="14.5" refY="7" markerWidth="13" markerHeight="11" orient="auto">
     <path d="M 1 1 L 14.5 7 L 1 13 Z" fill="#FFFFFF" stroke="${MAROON}" stroke-width="1.6"/>
@@ -54,19 +54,19 @@ const DEFS = `
     <path d="M 1.5 6 L 9 1.5 L 16.5 6 L 9 10.5 Z" fill="${MAROON}" stroke="${MAROON}" stroke-width="1.3"/>
   </marker>
   <marker id="arrSolidBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#1E40AF"/>
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="${MAROON}"/>
   </marker>
   <marker id="arrSolidGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#0F766E"/>
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="${MAROON}"/>
   </marker>
   <marker id="arrSolidRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
     <path d="M 0 1 L 10 5 L 0 9 Z" fill="${MAROON}"/>
   </marker>
   <marker id="crowMany" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="13" markerHeight="12" orient="auto">
-    <path d="M 1 7 L 15 1.5 M 1 7 L 15 7 M 1 7 L 15 12.5" fill="none" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
+    <path d="M 1 7 L 15 1.5 M 1 7 L 15 7 M 1 7 L 15 12.5" fill="none" stroke="${MAROON}" stroke-width="1.75" stroke-linecap="round"/>
   </marker>
   <marker id="crowOne" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="10" markerHeight="12" orient="auto">
-    <line x1="6" y1="1.5" x2="6" y2="12.5" stroke="#334155" stroke-width="1.8"/>
+    <line x1="6" y1="1.5" x2="6" y2="12.5" stroke="${MAROON}" stroke-width="1.8"/>
   </marker>
 </defs>`;
 
@@ -160,7 +160,7 @@ function classBox(x, y, w, name, attrs = [], methods = [], stereotype = '', icon
   const totalH = headerH + attrH + methH;
   let svg = `<g>
     <rect x="${x}" y="${y}" width="${w}" height="${totalH}" fill="${CREAM}" stroke="${MAROON}" stroke-width="1.65"/>
-    <rect x="${x}" y="${y}" width="${w}" height="${headerH}" fill="#FFF5C2" stroke="${MAROON}" stroke-width="1.65"/>`;
+    <rect x="${x}" y="${y}" width="${w}" height="${headerH}" fill="#F1F5F9" stroke="${MAROON}" stroke-width="1.65"/>`;
   if (icon === 'boundary') {
     svg += `<g transform="translate(${x + w - 24},${y + 17}) scale(0.55)">
       <line x1="-22" y1="-12" x2="-22" y2="12" stroke="${MAROON}" stroke-width="2.4"/>
@@ -349,8 +349,8 @@ function buildSwimlane(lanes, nodes, flows, entities, w = 1380, h = 680) {
 // SEQUENCE DIAGRAM BUILDER (supports phaseDividers for sequential stages,
 // altFragments ONLY for mutually exclusive branches!)
 // ============================================================================
-function buildSequenceDiagram(columns, messages, altFragments = [], width = 1600, continuousCols = null, phaseDividers = []) {
-  return buildSequenceDiagramVP(columns, messages, altFragments, width, continuousCols, phaseDividers);
+function buildSequenceDiagram(columns, messages, altFragments = [], width = 1600, continuousCols = null, phaseDividers = [], sdTitle = 'Tương tác hệ thống') {
+  return buildSequenceDiagramVP(columns, messages, altFragments, width, continuousCols, phaseDividers, sdTitle);
 }
 function _buildSequenceDiagramLegacy(columns, messages, altFragments = [], width = 1600, continuousCols = null, phaseDividers = []) {
   const padX = 24;
@@ -613,11 +613,11 @@ function class3Layer(ui, biz, dbs, extraUI = null) {
   });
   const totalH = Math.max(...cDBs.map((c) => c.bottom)) + padBot;
 
-  // UI -> extraUI (dashed call)
+  // UI -> extraUI (solid call)
   if (cExtra) {
     const lastUI = cUIs[cUIs.length - 1];
     const ly = padTop + 48;
-    s += `<line x1="${lastUI.right}" y1="${ly}" x2="${cExtra.x}" y2="${ly}" stroke="${MAROON}" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrOpen)"/>`;
+    s += `<line x1="${lastUI.right}" y1="${ly}" x2="${cExtra.x}" y2="${ly}" stroke="${MAROON}" stroke-width="1.5" marker-end="url(#arrOpen)"/>`;
     s += labelTag((lastUI.right + cExtra.x) / 2, ly - 15, 'gọi', MAROON, '#FFFFFF', 11.6);
   }
 
@@ -1413,133 +1413,139 @@ const ac = [
   classBox(362,  748, 236, 'HoaDon', ['+ maHoaDon', '+ kyHoaDon', '+ hanThanhToan', '+ tongTien', '+ trangThai'], ['+ phatHanh()'], '', '', 12.6),
   classBox(688,  748, 236, 'ChiTietHoaDon', ['+ loaiKhoanThu', '+ soLuong', '+ donGia', '+ thanhTien'], ['+ tinhThanhTien()'], '', '', 12.6),
   classBox(1012, 748, 236, 'BangGiaDichVu', ['+ maDichVu', '+ tenDichVu', '+ donViTinh', '+ donGia', '+ dangApDung'], ['+ capNhatDonGia()'], '', '', 12.4),
-  classBox(1336, 748, 224, 'ThanhToan', ['+ maGiaoDich', '+ soTien', '+ hinhThuc (VietQR/Cash)', '+ anhBienLai', '+ trangThai'], ['+ xacNhanDoiSoat()'], '', '', 12.0),
+  classBox(1336, 748, 224, 'ThanhToan', ['+ maGiaoDich', '+ soTien', '+ hinhThuc', '+ anhBienLai', '+ trangThai'], ['+ xacNhanDoiSoat()'], '', '', 12.0),
   classBox(1640, 748, 248, 'PhieuBaoTri', ['+ maPhieu', '+ tieuDe', '+ moTaSuCo', '+ chiPhiDuToan', '+ benChiuPhi', '+ trangThai'], ['+ phanCong()', '+ baoGia()', '+ duyetChiPhi()', '+ nghiemThu()'], '', '', 12.0),
+  classBox(1646, 392, 244, 'SoThuChi', ['+ maPhieu', '+ loai (Thu / Chi)', '+ danhMuc, tieuDe', '+ soTien, ngayGhi', '+ hinhThuc, tang'], ['+ ghiNhanPhieu()', '+ thongKeThuChi()'], '', '', 12.0),
 ];
 
 diagrams['Hinh_2_15_SoDoLop_PhanTich'] = wrapSvg(1920, 1110, `
-  <!-- Inheritance hierarchy (NguoiThueTro, NhanVienVanHanh, KyThuatVien, ChuTro -> NguoiDung) -->
-  <line x1="${ac[1].cx}" y1="278" x2="${ac[4].cx}" y2="278" stroke="${MAROON}" stroke-width="1.8"/>
-  <line x1="${ac[1].cx}" y1="${ac[1].bottom}" x2="${ac[1].cx}" y2="278" stroke="${MAROON}" stroke-width="1.8"/>
-  <line x1="${ac[2].cx}" y1="${ac[2].bottom}" x2="${ac[2].cx}" y2="278" stroke="${MAROON}" stroke-width="1.8"/>
-  <line x1="${ac[3].cx}" y1="${ac[3].bottom}" x2="${ac[3].cx}" y2="278" stroke="${MAROON}" stroke-width="1.8"/>
-  <line x1="${ac[4].cx}" y1="${ac[4].bottom}" x2="${ac[4].cx}" y2="278" stroke="${MAROON}" stroke-width="1.8"/>
-  <path d="M ${ac[1].cx} 278 L 318 278 L 318 ${ac[0].cy} L ${ac[0].right + 2} ${ac[0].cy}" fill="none" stroke="${MAROON}" stroke-width="1.8" marker-end="url(#arrInherit)"/>
+  <!-- Inheritance hierarchy -->
+  <line x1="${ac[1].cx}" y1="278" x2="${ac[4].cx}" y2="278" stroke="${MAROON}" stroke-width="1.7"/>
+  <line x1="${ac[1].cx}" y1="${ac[1].bottom}" x2="${ac[1].cx}" y2="278" stroke="${MAROON}" stroke-width="1.7"/>
+  <line x1="${ac[2].cx}" y1="${ac[2].bottom}" x2="${ac[2].cx}" y2="278" stroke="${MAROON}" stroke-width="1.7"/>
+  <line x1="${ac[3].cx}" y1="${ac[3].bottom}" x2="${ac[3].cx}" y2="278" stroke="${MAROON}" stroke-width="1.7"/>
+  <line x1="${ac[4].cx}" y1="${ac[4].bottom}" x2="${ac[4].cx}" y2="278" stroke="${MAROON}" stroke-width="1.7"/>
+  <path d="M ${ac[1].cx} 278 L 318 278 L 318 ${ac[0].cy} L ${ac[0].right + 2} ${ac[0].cy}" fill="none" stroke="${MAROON}" stroke-width="1.7" marker-end="url(#arrInherit)"/>
 
-  <!-- ChuTro (1) -- chi trả -- (0..*) LuongNhanVien -->
-  <line x1="${ac[4].right}" y1="128" x2="${ac[5].x}" y2="128" stroke="${MAROON}" stroke-width="1.6"/>
-  <text x="${ac[4].right + 6}" y="118" font-size="11.8" font-weight="bold" fill="${MAROON}">1</text>
-  <text x="${ac[5].x - 24}" y="118" font-size="11.8" font-weight="bold" fill="${MAROON}">0..*</text>
+  <!-- ChuTro -- chi trả -- LuongNhanVien -->
+  <line x1="${ac[4].right}" y1="128" x2="${ac[5].x}" y2="128" stroke="${MAROON}" stroke-width="1.5"/>
+  <text x="${ac[4].right + 6}" y="118" font-size="11.6" font-weight="bold" fill="${MAROON}">1</text>
+  <text x="${ac[5].x - 24}" y="118" font-size="11.6" font-weight="bold" fill="${MAROON}">0..*</text>
   ${labelTag(1616, 148, 'chi trả', MAROON, '#FFFFFF', 11.0, '', true)}
 
-  <!-- NhanVienVanHanh (1) -- nhận lương -- (0..*) LuongNhanVien (top rail) -->
-  <path d="M ${ac[2].cx} ${ac[2].y} L ${ac[2].cx} 22 L ${ac[5].cx} 22 L ${ac[5].cx} ${ac[5].y}" fill="none" stroke="#0F766E" stroke-width="1.45"/>
-  <text x="${ac[2].cx + 8}" y="38" font-size="11.8" font-weight="bold" fill="#0F766E">1</text>
-  <text x="${ac[5].cx + 8}" y="38" font-size="11.8" font-weight="bold" fill="#0F766E">0..*</text>
-  ${labelTag(1280, 22, 'nhận bảng lương', '#0F766E', '#FFFFFF', 11.4, '', true)}
+  <!-- QuanLy -- nhận lương -- LuongNhanVien -->
+  <path d="M ${ac[2].cx} ${ac[2].y} L ${ac[2].cx} 22 L ${ac[5].cx} 22 L ${ac[5].cx} ${ac[5].y}" fill="none" stroke="${MAROON}" stroke-width="1.45"/>
+  <text x="${ac[2].cx + 8}" y="38" font-size="11.6" font-weight="bold" fill="${MAROON}">1</text>
+  <text x="${ac[5].cx + 8}" y="38" font-size="11.6" font-weight="bold" fill="${MAROON}">0..*</text>
+  ${labelTag(1280, 22, 'nhận bảng lương', MAROON, '#FFFFFF', 11.2, '', true)}
 
-  <!-- NguoiThueTro (0..1) -- đặt giữ chỗ -- (0..*) PhieuGiuCho -->
-  <path d="M ${ac[1].cx - 60} ${ac[1].bottom} L ${ac[1].cx - 60} 336 L ${ac[7].cx - 20} 336 L ${ac[7].cx - 20} ${ac[7].y}" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
-  <text x="${ac[1].cx - 90}" y="${ac[1].bottom + 18}" font-size="11.8" font-weight="bold" fill="#1E3A5F">0..1</text>
-  <text x="${ac[7].cx - 12}" y="${ac[7].y - 10}" font-size="11.8" font-weight="bold" fill="#1E3A5F">0..*</text>
-  ${labelTag(456, 336, 'đặt giữ chỗ', '#1E3A5F', '#FFFFFF', 11.2, '', true)}
+  <!-- NguoiThueTro -- đặt giữ chỗ -- PhieuGiuCho -->
+  <path d="M ${ac[1].cx - 60} ${ac[1].bottom} L ${ac[1].cx - 60} 336 L ${ac[7].cx - 20} 336 L ${ac[7].cx - 20} ${ac[7].y}" fill="none" stroke="${MAROON}" stroke-width="1.5"/>
+  <text x="${ac[1].cx - 90}" y="${ac[1].bottom + 18}" font-size="11.6" font-weight="bold" fill="${MAROON}">0..1</text>
+  <text x="${ac[7].cx - 12}" y="${ac[7].y - 10}" font-size="11.6" font-weight="bold" fill="${MAROON}">0..*</text>
+  ${labelTag(456, 336, 'đặt giữ chỗ', MAROON, '#FFFFFF', 11.2, '', true)}
 
-  <!-- NguoiThueTro (1) -- ký -- (0..*) HopDongThue -->
-  <path d="M ${ac[1].cx - 12} ${ac[1].bottom} L ${ac[1].cx - 12} 312 L ${ac[8].cx - 35} 312 L ${ac[8].cx - 35} ${ac[8].y}" fill="none" stroke="#1E3A5F" stroke-width="1.6"/>
-  <text x="${ac[1].cx - 4}" y="${ac[1].bottom + 18}" font-size="12.2" font-weight="bold" fill="#1E3A5F">1</text>
-  <text x="${ac[8].cx - 26}" y="${ac[8].y - 10}" font-size="12.2" font-weight="bold" fill="#1E3A5F">0..*</text>
-  ${labelTag(650, 312, 'ký kết', '#1E3A5F', '#FFFFFF', 12.0, '', true)}
+  <!-- NguoiThueTro -- ký kết -- HopDongThue -->
+  <path d="M ${ac[1].cx - 12} ${ac[1].bottom} L ${ac[1].cx - 12} 312 L ${ac[8].cx - 35} 312 L ${ac[8].cx - 35} ${ac[8].y}" fill="none" stroke="${MAROON}" stroke-width="1.5"/>
+  <text x="${ac[1].cx - 4}" y="${ac[1].bottom + 18}" font-size="12.0" font-weight="bold" fill="${MAROON}">1</text>
+  <text x="${ac[8].cx - 26}" y="${ac[8].y - 10}" font-size="12.0" font-weight="bold" fill="${MAROON}">0..*</text>
+  ${labelTag(650, 312, 'ký kết', MAROON, '#FFFFFF', 11.6, '', true)}
 
-  <!-- ChuTro (1) -- giao -- (0..*) CongViecVanHanh -->
-  <path d="M ${ac[4].cx + 28} ${ac[4].bottom} L ${ac[4].cx + 28} 336 L ${ac[10].cx + 30} 336 L ${ac[10].cx + 30} ${ac[10].y}" fill="none" stroke="${MAROON}" stroke-width="1.6"/>
-  <text x="${ac[4].cx + 36}" y="${ac[4].bottom + 20}" font-size="12.2" font-weight="bold" fill="${MAROON}">1</text>
-  <text x="${ac[10].cx + 38}" y="${ac[10].y - 12}" font-size="12.2" font-weight="bold" fill="${MAROON}">0..*</text>
-  ${labelTag(1524, 336, 'giao việc', MAROON, '#FFFFFF', 11.8, '', true)}
+  <!-- ChuTro -- giao việc -- CongViecVanHanh -->
+  <path d="M ${ac[4].cx + 28} ${ac[4].bottom} L ${ac[4].cx + 28} 336 L ${ac[10].cx + 30} 336 L ${ac[10].cx + 30} ${ac[10].y}" fill="none" stroke="${MAROON}" stroke-width="1.5"/>
+  <text x="${ac[4].cx + 36}" y="${ac[4].bottom + 20}" font-size="12.0" font-weight="bold" fill="${MAROON}">1</text>
+  <text x="${ac[10].cx + 38}" y="${ac[10].y - 12}" font-size="12.0" font-weight="bold" fill="${MAROON}">0..*</text>
+  ${labelTag(1524, 336, 'giao việc', MAROON, '#FFFFFF', 11.4, '', true)}
 
-  <!-- NhanVienVanHanh (1) -- nhận -- (0..*) CongViecVanHanh -->
-  <path d="M ${ac[2].cx + 40} ${ac[2].bottom} L ${ac[2].cx + 40} 336 L ${ac[10].cx - 58} 336 L ${ac[10].cx - 58} ${ac[10].y}" fill="none" stroke="#0F766E" stroke-width="1.5"/>
-  <text x="${ac[2].cx + 48}" y="${ac[2].bottom + 18}" font-size="12.2" font-weight="bold" fill="#0F766E">1</text>
-  <text x="${ac[10].cx - 88}" y="${ac[10].y - 10}" font-size="12.2" font-weight="bold" fill="#0F766E">0..*</text>
-  ${labelTag(1150, 336, 'thực hiện', '#0F766E', '#FFFFFF', 11.8, '', true)}
+  <!-- QuanLy -- thực hiện -- CongViecVanHanh -->
+  <path d="M ${ac[2].cx + 40} ${ac[2].bottom} L ${ac[2].cx + 40} 336 L ${ac[10].cx - 58} 336 L ${ac[10].cx - 58} ${ac[10].y}" fill="none" stroke="${MAROON}" stroke-width="1.5"/>
+  <text x="${ac[2].cx + 48}" y="${ac[2].bottom + 18}" font-size="12.0" font-weight="bold" fill="${MAROON}">1</text>
+  <text x="${ac[10].cx - 88}" y="${ac[10].y - 10}" font-size="12.0" font-weight="bold" fill="${MAROON}">0..*</text>
+  ${labelTag(1150, 336, 'thực hiện', MAROON, '#FFFFFF', 11.4, '', true)}
 
-  <!-- KyThuatVien (0..1) -- xử lý -- (0..*) PhieuBaoTri -->
-  <path d="M ${ac[3].cx + 30} ${ac[3].bottom} L ${ac[3].cx + 30} 360 L 1786 360 L 1786 ${ac[16].y}" fill="none" stroke="#475569" stroke-width="1.5"/>
-  <text x="${ac[3].cx + 38}" y="${ac[3].bottom + 18}" font-size="12.2" font-weight="bold" fill="#475569">0..1</text>
-  <text x="1794" y="${ac[16].y - 12}" font-size="12.2" font-weight="bold" fill="#475569">0..*</text>
-  ${labelTag(1340, 360, 'xử lý kỹ thuật', '#475569', '#FFFFFF', 11.8, '', true)}
+  <!-- ChuTro -- ghi nhận -- SoThuChi -->
+  <path d="M ${ac[4].right - 20} ${ac[4].bottom} L ${ac[4].right - 20} 312 L ${ac[17].cx} 312 L ${ac[17].cx} ${ac[17].y}" fill="none" stroke="${MAROON}" stroke-width="1.45"/>
+  <text x="${ac[17].cx + 8}" y="${ac[17].y - 10}" font-size="11.6" font-weight="bold" fill="${MAROON}">0..*</text>
+  ${labelTag(1660, 312, 'ghi nhận thu chi', MAROON, '#FFFFFF', 11.0, '', true)}
+
+  <!-- KyThuatVien -- xử lý kỹ thuật -- PhieuBaoTri -->
+  <path d="M ${ac[3].cx + 30} ${ac[3].bottom} L ${ac[3].cx + 30} 360 L 1630 360 L 1630 748" fill="none" stroke="${MAROON}" stroke-width="1.5"/>
+  <text x="${ac[3].cx + 38}" y="${ac[3].bottom + 18}" font-size="12.0" font-weight="bold" fill="${MAROON}">0..1</text>
+  <text x="1600" y="738" font-size="12.0" font-weight="bold" fill="${MAROON}">0..*</text>
+  ${labelTag(1340, 360, 'xử lý kỹ thuật', MAROON, '#FFFFFF', 11.4, '', true)}
 
   <!-- Row 2 associations -->
-  <line x1="${ac[6].right}" y1="494" x2="${ac[7].x}" y2="494" stroke="${MAROON}" stroke-width="1.65"/>
-  <text x="${ac[6].right + 8}" y="484" font-size="12.2" font-weight="bold">1</text>
-  <text x="${ac[7].x - 28}" y="484" font-size="12.2" font-weight="bold">0..*</text>
-  ${labelTag(341, 514, 'được đặt', MAROON, '#FFFFFF', 11.8, '', true)}
+  <line x1="${ac[6].right}" y1="494" x2="${ac[7].x}" y2="494" stroke="${MAROON}" stroke-width="1.55"/>
+  <text x="${ac[6].right + 8}" y="484" font-size="12.0" font-weight="bold">1</text>
+  <text x="${ac[7].x - 28}" y="484" font-size="12.0" font-weight="bold">0..*</text>
+  ${labelTag(341, 514, 'được đặt', MAROON, '#FFFFFF', 11.4, '', true)}
 
-  <line x1="${ac[7].right}" y1="494" x2="${ac[8].x}" y2="494" stroke="${MAROON}" stroke-width="1.65"/>
-  <text x="${ac[7].right + 6}" y="484" font-size="12.2" font-weight="bold">0..1</text>
-  <text x="${ac[8].x - 16}" y="484" font-size="12.2" font-weight="bold">1</text>
-  ${labelTag(690, 514, 'chuyển thành', MAROON, '#FFFFFF', 11.4, '', true)}
+  <line x1="${ac[7].right}" y1="494" x2="${ac[8].x}" y2="494" stroke="${MAROON}" stroke-width="1.55"/>
+  <text x="${ac[7].right + 6}" y="484" font-size="12.0" font-weight="bold">0..1</text>
+  <text x="${ac[8].x - 16}" y="484" font-size="12.0" font-weight="bold">1</text>
+  ${labelTag(690, 514, 'chuyển thành', MAROON, '#FFFFFF', 11.2, '', true)}
 
-  <line x1="${ac[8].right}" y1="494" x2="${ac[9].x}" y2="494" stroke="${MAROON}" stroke-width="1.65"/>
-  <text x="${ac[8].right + 8}" y="484" font-size="12.2" font-weight="bold">1</text>
-  <text x="${ac[9].x - 28}" y="484" font-size="12.2" font-weight="bold">0..*</text>
-  ${labelTag(1055, 514, 'kèm theo', MAROON, '#FFFFFF', 11.6, '', true)}
+  <line x1="${ac[8].right}" y1="494" x2="${ac[9].x}" y2="494" stroke="${MAROON}" stroke-width="1.55"/>
+  <text x="${ac[8].right + 8}" y="484" font-size="12.0" font-weight="bold">1</text>
+  <text x="${ac[9].x - 28}" y="484" font-size="12.0" font-weight="bold">0..*</text>
+  ${labelTag(1055, 514, 'kèm theo', MAROON, '#FFFFFF', 11.4, '', true)}
 
-  <!-- PhongTro (1) -- cho thuê -- (0..*) HopDongThue -->
-  <path d="M ${ac[6].cx} ${ac[6].y} L ${ac[6].cx} 366 L ${ac[8].cx + 30} 366 L ${ac[8].cx + 30} ${ac[8].y}" fill="none" stroke="${MAROON}" stroke-width="1.55"/>
-  <text x="${ac[6].cx + 8}" y="${ac[6].y - 10}" font-size="12.2" font-weight="bold">1</text>
-  <text x="${ac[8].cx + 38}" y="${ac[8].y - 10}" font-size="12.2" font-weight="bold">0..*</text>
-  ${labelTag(510, 366, 'cho thuê theo', MAROON, '#FFFFFF', 11.8, '', true)}
+  <!-- PhongTro -- cho thuê -- HopDongThue -->
+  <path d="M ${ac[6].cx} ${ac[6].y} L ${ac[6].cx} 366 L ${ac[8].cx + 30} 366 L ${ac[8].cx + 30} ${ac[8].y}" fill="none" stroke="${MAROON}" stroke-width="1.5"/>
+  <text x="${ac[6].cx + 8}" y="${ac[6].y - 10}" font-size="12.0" font-weight="bold">1</text>
+  <text x="${ac[8].cx + 38}" y="${ac[8].y - 10}" font-size="12.0" font-weight="bold">0..*</text>
+  ${labelTag(510, 366, 'cho thuê theo', MAROON, '#FFFFFF', 11.4, '', true)}
 
   <!-- PhongTro -> ChiSoDienNuoc -->
-  <line x1="${ac[11].cx}" y1="${ac[6].bottom}" x2="${ac[11].cx}" y2="${ac[11].y}" stroke="${MAROON}" stroke-width="1.6"/>
-  <text x="${ac[11].cx + 10}" y="${ac[6].bottom + 20}" font-size="12.2" font-weight="bold">1</text>
-  <text x="${ac[11].cx + 10}" y="${ac[11].y - 12}" font-size="12.2" font-weight="bold">0..*</text>
-  ${labelTag(ac[11].cx + 50, 686, 'ghi nhận', MAROON, '#FFFFFF', 11.8, '', true)}
+  <line x1="${ac[11].cx}" y1="${ac[6].bottom}" x2="${ac[11].cx}" y2="${ac[11].y}" stroke="${MAROON}" stroke-width="1.55"/>
+  <text x="${ac[11].cx + 10}" y="${ac[6].bottom + 20}" font-size="12.0" font-weight="bold">1</text>
+  <text x="${ac[11].cx + 10}" y="${ac[11].y - 12}" font-size="12.0" font-weight="bold">0..*</text>
+  ${labelTag(ac[11].cx + 50, 686, 'ghi nhận', MAROON, '#FFFFFF', 11.4, '', true)}
 
   <!-- HopDongThue -> HoaDon -->
-  <path d="M ${ac[8].cx} ${ac[8].bottom} L ${ac[8].cx} 680 L ${ac[12].cx} 680 L ${ac[12].cx} ${ac[12].y}" fill="none" stroke="${MAROON}" stroke-width="1.6"/>
-  <text x="${ac[8].cx + 8}" y="${ac[8].bottom + 20}" font-size="12.2" font-weight="bold">1</text>
-  <text x="${ac[12].cx + 8}" y="${ac[12].y - 12}" font-size="12.2" font-weight="bold">0..*</text>
-  ${labelTag(670, 680, 'phát sinh hóa đơn', MAROON, '#FFFFFF', 11.8, '', true)}
+  <path d="M ${ac[8].cx} ${ac[8].bottom} L ${ac[8].cx} 680 L ${ac[12].cx} 680 L ${ac[12].cx} ${ac[12].y}" fill="none" stroke="${MAROON}" stroke-width="1.55"/>
+  <text x="${ac[8].cx + 8}" y="${ac[8].bottom + 20}" font-size="12.0" font-weight="bold">1</text>
+  <text x="${ac[12].cx + 8}" y="${ac[12].y - 12}" font-size="12.0" font-weight="bold">0..*</text>
+  ${labelTag(670, 680, 'phát sinh hóa đơn', MAROON, '#FFFFFF', 11.4, '', true)}
 
   <!-- PhongTro -> PhieuBaoTri -->
   <path d="M ${ac[6].right - 34} ${ac[6].bottom} L ${ac[6].right - 34} 714 L ${ac[16].cx - 35} 714 L ${ac[16].cx - 35} ${ac[16].y}" fill="none" stroke="${MAROON}" stroke-width="1.5"/>
-  <text x="${ac[6].right - 26}" y="${ac[6].bottom + 20}" font-size="12.2" font-weight="bold">1</text>
-  <text x="${ac[16].cx - 26}" y="${ac[16].y - 12}" font-size="12.2" font-weight="bold">0..*</text>
-  ${labelTag(1150, 714, 'phát sinh sự cố bảo trì', MAROON, '#FFFFFF', 11.8, '', true)}
+  <text x="${ac[6].right - 26}" y="${ac[6].bottom + 20}" font-size="12.0" font-weight="bold">1</text>
+  <text x="${ac[16].cx - 26}" y="${ac[16].y - 12}" font-size="12.0" font-weight="bold">0..*</text>
+  ${labelTag(1150, 714, 'phát sinh sự cố bảo trì', MAROON, '#FFFFFF', 11.4, '', true)}
 
   <!-- Row 3 associations -->
-  <line x1="${ac[11].right}" y1="846" x2="${ac[12].x}" y2="846" stroke="${MAROON}" stroke-width="1.65"/>
+  <line x1="${ac[11].right}" y1="846" x2="${ac[12].x}" y2="846" stroke="${MAROON}" stroke-width="1.55"/>
   <text x="${ac[11].right + 6}" y="836" font-size="11.6" font-weight="bold">0..1</text>
   <text x="${ac[12].x - 28}" y="836" font-size="11.6" font-weight="bold">0..*</text>
-  ${labelTag(317, 868, 'lập', MAROON, '#FFFFFF', 11.4, '', true)}
+  ${labelTag(317, 868, 'lập', MAROON, '#FFFFFF', 11.2, '', true)}
 
-  <line x1="${ac[12].right}" y1="846" x2="${ac[13].x}" y2="846" stroke="${MAROON}" stroke-width="1.75" marker-start="url(#diamondSolid)"/>
-  <text x="${ac[12].right + 14}" y="836" font-size="12.2" font-weight="bold">1</text>
-  <text x="${ac[13].x - 28}" y="836" font-size="12.2" font-weight="bold">1..*</text>
-  ${labelTag(643, 868, 'bao gồm', MAROON, '#FFFFFF', 11.6, '', true)}
+  <line x1="${ac[12].right}" y1="846" x2="${ac[13].x}" y2="846" stroke="${MAROON}" stroke-width="1.65" marker-start="url(#diamondSolid)"/>
+  <text x="${ac[12].right + 14}" y="836" font-size="12.0" font-weight="bold">1</text>
+  <text x="${ac[13].x - 28}" y="836" font-size="12.0" font-weight="bold">1..*</text>
+  ${labelTag(643, 868, 'bao gồm', MAROON, '#FFFFFF', 11.4, '', true)}
 
-  <line x1="${ac[14].x}" y1="846" x2="${ac[13].right}" y2="846" stroke="${MAROON}" stroke-width="1.65" stroke-dasharray="5,3"/>
+  <line x1="${ac[14].x}" y1="846" x2="${ac[13].right}" y2="846" stroke="${MAROON}" stroke-width="1.55"/>
   <text x="${ac[13].right + 8}" y="836" font-size="11.6" font-weight="bold">0..*</text>
   <text x="${ac[14].x - 16}" y="836" font-size="11.6" font-weight="bold">1</text>
   ${labelTag(968, 868, 'tham chiếu giá', MAROON, '#FFFFFF', 10.6, '', true)}
 
-  <!-- HoaDon (1) -- thanh toán -- (0..*) ThanhToan (bottom rail y=1042) -->
-  <path d="M ${ac[12].cx} ${ac[12].bottom} L ${ac[12].cx} 1042 L ${ac[15].cx - 18} 1042 L ${ac[15].cx - 18} ${ac[15].bottom}" fill="none" stroke="${MAROON}" stroke-width="1.65"/>
-  <text x="${ac[12].cx + 8}" y="${ac[12].bottom + 20}" font-size="12.2" font-weight="bold">1</text>
-  <text x="${ac[15].cx - 10}" y="${ac[15].bottom + 20}" font-size="12.2" font-weight="bold">0..*</text>
-  ${labelTag(960, 1042, 'được thanh toán bởi', MAROON, '#FFFFFF', 12.0, '', true)}
+  <!-- HoaDon -- thanh toán -- ThanhToan -->
+  <path d="M ${ac[12].cx} ${ac[12].bottom} L ${ac[12].cx} 1042 L ${ac[15].cx - 18} 1042 L ${ac[15].cx - 18} ${ac[15].bottom}" fill="none" stroke="${MAROON}" stroke-width="1.55"/>
+  <text x="${ac[12].cx + 8}" y="${ac[12].bottom + 20}" font-size="12.0" font-weight="bold">1</text>
+  <text x="${ac[15].cx - 10}" y="${ac[15].bottom + 20}" font-size="12.0" font-weight="bold">0..*</text>
+  ${labelTag(960, 1042, 'được thanh toán bởi', MAROON, '#FFFFFF', 11.6, '', true)}
 
-  <!-- NguoiThueTro (1) -- thực hiện -- (0..*) ThanhToan (outer top/left/bottom rail) -->
-  <path d="M ${ac[1].cx - 60} ${ac[1].y} L ${ac[1].cx - 60} 18 L 12 18 L 12 1082 L ${ac[15].cx + 24} 1082 L ${ac[15].cx + 24} ${ac[15].bottom}" fill="none" stroke="#0F766E" stroke-width="1.5"/>
-  <text x="${ac[1].cx - 50}" y="36" font-size="12.0" font-weight="bold" fill="#0F766E">1</text>
-  <text x="${ac[15].cx + 34}" y="${ac[15].bottom + 20}" font-size="12.0" font-weight="bold" fill="#0F766E">0..*</text>
-  ${labelTag(960, 1082, 'thanh toán (Online / Tiền mặt)', '#0F766E', '#FFFFFF', 11.8, '', true)}
+  <!-- NguoiThueTro -- thực hiện -- ThanhToan -->
+  <path d="M ${ac[1].cx - 60} ${ac[1].y} L ${ac[1].cx - 60} 18 L 12 18 L 12 1082 L ${ac[15].cx + 24} 1082 L ${ac[15].cx + 24} ${ac[15].bottom}" fill="none" stroke="${MAROON}" stroke-width="1.45"/>
+  <text x="${ac[1].cx - 50}" y="36" font-size="11.8" font-weight="bold" fill="${MAROON}">1</text>
+  <text x="${ac[15].cx + 34}" y="${ac[15].bottom + 20}" font-size="11.8" font-weight="bold" fill="${MAROON}">0..*</text>
+  ${labelTag(960, 1082, 'thanh toán', MAROON, '#FFFFFF', 11.6, '', true)}
 
-  <!-- ChuTro (1) -- cấu hình -- (0..*) BangGiaDichVu (outer right rail) -->
-  <path d="M ${ac[4].cx - 28} ${ac[4].y} L ${ac[4].cx - 28} 34 L 1906 34 L 1906 1012 L ${ac[14].cx} 1012 L ${ac[14].cx} ${ac[14].bottom}" fill="none" stroke="#475569" stroke-width="1.4"/>
-  <text x="${ac[14].cx + 10}" y="${ac[14].bottom + 20}" font-size="12.0" font-weight="bold" fill="#475569">0..*</text>
-  ${labelTag(1510, 1012, 'cấu hình đơn giá', '#475569', '#FFFFFF', 11.8, '', true)}
+  <!-- ChuTro -- cấu hình đơn giá -- BangGiaDichVu -->
+  <path d="M ${ac[4].cx - 28} ${ac[4].y} L ${ac[4].cx - 28} 34 L 1906 34 L 1906 1012 L ${ac[14].cx} 1012 L ${ac[14].cx} ${ac[14].bottom}" fill="none" stroke="${MAROON}" stroke-width="1.4"/>
+  <text x="${ac[14].cx + 10}" y="${ac[14].bottom + 20}" font-size="11.8" font-weight="bold" fill="${MAROON}">0..*</text>
+  ${labelTag(1510, 1012, 'cấu hình đơn giá', MAROON, '#FFFFFF', 11.4, '', true)}
 
   ${ac.map((c) => c.svg).join('')}
 `);
@@ -1558,39 +1564,35 @@ function dbTablePG(x, y, w, name, cols) {
   const cNameW = w - cTag - cType - cNull;
 
   let s = `<g>
-    <rect x="${x}" y="${y}" width="${w}" height="${totalH}" fill="#FFFFFF" stroke="#334155" stroke-width="1.75"/>
-    <rect x="${x}" y="${y}" width="${w}" height="${hdrH}" fill="#DCE6F1" stroke="#334155" stroke-width="1.75"/>
-    <text x="${x + 12}" y="${y + hdrH / 2 + 1}" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#0F172A">${esc(name)}</text>
-    <rect x="${x}" y="${y + hdrH}" width="${w}" height="${subH}" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
-    <text x="${x + cTag + 6}" y="${y + hdrH + subH / 2 + 0.5}" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.2" font-weight="bold" fill="#334155">Column Name</text>
-    <text x="${x + cTag + cNameW + 6}" y="${y + hdrH + subH / 2 + 0.5}" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.2" font-weight="bold" fill="#334155">Data Type</text>
-    <text x="${x + w - cNull / 2}" y="${y + hdrH + subH / 2 + 0.5}" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.2" font-weight="bold" fill="#334155">Nulls</text>
-    <line x1="${x + cTag}" y1="${y + hdrH}" x2="${x + cTag}" y2="${y + totalH}" stroke="#CBD5E1" stroke-width="1"/>
-    <line x1="${x + cTag + cNameW}" y1="${y + hdrH}" x2="${x + cTag + cNameW}" y2="${y + totalH}" stroke="#CBD5E1" stroke-width="1"/>
-    <line x1="${x + w - cNull}" y1="${y + hdrH}" x2="${x + w - cNull}" y2="${y + totalH}" stroke="#CBD5E1" stroke-width="1"/>`;
+    <rect x="${x}" y="${y}" width="${w}" height="${totalH}" fill="#FFFFFF" stroke="${MAROON}" stroke-width="1.75"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${hdrH}" fill="#F1F5F9" stroke="${MAROON}" stroke-width="1.75"/>
+    <text x="${x + 12}" y="${y + hdrH / 2 + 1}" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="${MAROON}">${esc(name)}</text>
+    <rect x="${x}" y="${y + hdrH}" width="${w}" height="${subH}" fill="#F1F5F9" stroke="${MAROON}" stroke-width="0.9"/>
+    <text x="${x + cTag + 6}" y="${y + hdrH + subH / 2 + 0.5}" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.2" font-weight="bold" fill="${MAROON}">Column Name</text>
+    <text x="${x + cTag + cNameW + 6}" y="${y + hdrH + subH / 2 + 0.5}" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.2" font-weight="bold" fill="${MAROON}">Data Type</text>
+    <text x="${x + w - cNull / 2}" y="${y + hdrH + subH / 2 + 0.5}" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.2" font-weight="bold" fill="${MAROON}">Nulls</text>
+    <line x1="${x + cTag}" y1="${y + hdrH}" x2="${x + cTag}" y2="${y + totalH}" stroke="${MAROON}" stroke-width="0.6"/>
+    <line x1="${x + cTag + cNameW}" y1="${y + hdrH}" x2="${x + cTag + cNameW}" y2="${y + totalH}" stroke="${MAROON}" stroke-width="0.6"/>
+    <line x1="${x + w - cNull}" y1="${y + hdrH}" x2="${x + w - cNull}" y2="${y + totalH}" stroke="${MAROON}" stroke-width="0.6"/>`;
 
   cols.forEach(([tag, colName, dtype, isNull], i) => {
     const ry = y + hdrH + subH + i * rowH;
-    if (i % 2 === 1) s += `<rect x="${x + 1}" y="${ry}" width="${w - 2}" height="${rowH}" fill="#F8FAFC"/>`;
     if (tag === 'PK') {
-      s += `<circle cx="${x + 14}" cy="${ry + 13}" r="4.5" fill="#F59E0B" stroke="#78350F" stroke-width="1.1"/>
-            <line x1="${x + 18}" y1="${ry + 13}" x2="${x + 32}" y2="${ry + 13}" stroke="#78350F" stroke-width="1.5"/>
-            <line x1="${x + 27}" y1="${ry + 13}" x2="${x + 27}" y2="${ry + 18}" stroke="#78350F" stroke-width="1.4"/>
-            <line x1="${x + 32}" y1="${ry + 13}" x2="${x + 32}" y2="${ry + 18}" stroke="#78350F" stroke-width="1.4"/>`;
+      s += `<text x="${x + cTag / 2}" y="${ry + 13.5}" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="${MAROON}">PK</text>`;
     } else if (tag === 'FK') {
-      s += `<text x="${x + cTag / 2}" y="${ry + 13.5}" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F766E">FK</text>`;
+      s += `<text x="${x + cTag / 2}" y="${ry + 13.5}" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="${MAROON}">FK</text>`;
     } else if (tag === 'UQ') {
-      s += `<text x="${x + cTag / 2}" y="${ry + 13.5}" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#92400E">UQ</text>`;
+      s += `<text x="${x + cTag / 2}" y="${ry + 13.5}" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="${MAROON}">UQ</text>`;
     }
     const fw = tag === 'PK' ? 'bold' : 'normal';
     const fi = tag === 'FK' ? 'italic' : 'normal';
-    s += `<text x="${x + cTag + 6}" y="${ry + 13.5}" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="14.6" font-weight="${fw}" font-style="${fi}" fill="#0F172A">${esc(colName)}</text>`;
-    s += `<text x="${x + cTag + cNameW + 6}" y="${ry + 13.5}" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.5" fill="#334155">${esc(dtype)}</text>`;
+    s += `<text x="${x + cTag + 6}" y="${ry + 13.5}" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="14.6" font-weight="${fw}" font-style="${fi}" fill="${MAROON}">${esc(colName)}</text>`;
+    s += `<text x="${x + cTag + cNameW + 6}" y="${ry + 13.5}" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.5" fill="${MAROON}">${esc(dtype)}</text>`;
     const bx = x + w - cNull / 2 - 6;
     const by = ry + 7;
-    s += `<rect x="${bx}" y="${by}" width="12.5" height="12.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>`;
+    s += `<rect x="${bx}" y="${by}" width="12.5" height="12.5" fill="#FFFFFF" stroke="${MAROON}" stroke-width="1.1"/>`;
     if (isNull) {
-      s += `<path d="M ${bx + 2} ${by + 6.2} L ${bx + 5.2} ${by + 9.4} L ${bx + 10.5} ${by + 3.0}" fill="none" stroke="#0F172A" stroke-width="1.6"/>`;
+      s += `<path d="M ${bx + 2} ${by + 6.2} L ${bx + 5.2} ${by + 9.4} L ${bx + 10.5} ${by + 3.0}" fill="none" stroke="${MAROON}" stroke-width="1.5"/>`;
     }
   });
   s += `</g>`;
@@ -1600,9 +1602,9 @@ function dbTablePG(x, y, w, name, cols) {
 function dbStub(x, y, w, name) {
   return {
     svg: `<g>
-      <rect x="${x}" y="${y}" width="${w}" height="68" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,3"/>
-      <text x="${x + w / 2}" y="${y + 24}" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#334155">${esc(name)} (xem Hình 3.1)</text>
-      <text x="${x + w / 2}" y="${y + 49}" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.5" fill="#475569">PK: id (SERIAL)</text>
+      <rect x="${x}" y="${y}" width="${w}" height="68" fill="#F1F5F9" stroke="${MAROON}" stroke-width="1.5"/>
+      <text x="${x + w / 2}" y="${y + 24}" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="15.5" font-weight="bold" fill="${MAROON}">${esc(name)}</text>
+      <text x="${x + w / 2}" y="${y + 49}" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.5" fill="${MAROON}">PK: id (SERIAL)</text>
     </g>`,
     x, y, w, h: 68, right: x + w, bottom: y + 68, cx: x + w / 2,
   };
@@ -1662,35 +1664,25 @@ const p1Salaries = dbTablePG(656, 944, 480, 'staff_salaries', [
 ]);
 
 diagrams['Hinh_3_1_MoHinhDuLieuQuanHe_Phan1'] = wrapSvg(1780, 1410, `
-  <!-- Distinct FK lines -->
-  <path d="M 290 72 L 290 26 L 1476 26 L 1476 72" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(880, 26, 'users.id → bookings (tenant_id / assigned_staff_id / processed_by)', '#334155', '#FFFFFF', 11.4)}
-  <line x1="250" y1="${p1Users.bottom}" x2="250" y2="636" stroke="#334155" stroke-width="1.7" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(172, 594, 'tenant_id / staff_id / stamped_by / checkout_req', '#334155', '#FFFFFF', 10.2)}
-  <path d="M 410 ${p1Users.bottom} L 410 568 L 896 568 L 896 636" fill="none" stroke="#0F766E" stroke-width="1.5" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(660, 568, 'updated_by', '#0F766E', '#FFFFFF', 11.0)}
-  <path d="M 520 ${p1Users.bottom} L 520 536 L 1380 536 L 1380 636" fill="none" stroke="#1E40AF" stroke-width="1.5" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(960, 536, 'assigned_to / created_by', '#1E40AF', '#FFFFFF', 11.0)}
-  <path d="M 542 460 L 620 460 L 620 1120 L 656 1120" fill="none" stroke="#92400E" stroke-width="1.55" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(622, 916, 'staff_id', '#92400E', '#FFFFFF', 10.2)}
-  <text x="622" y="932" text-anchor="middle" font-size="9.6" fill="#92400E" font-weight="bold">paid_by</text>
+  <!-- Solid monochrome FK lines -->
+  <path d="M 290 72 L 290 26 L 1476 26 L 1476 72" fill="none" stroke="${MAROON}" stroke-width="1.5" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(880, 26, 'users.id → bookings (tenant_id / assigned_staff_id / processed_by)', MAROON, '#FFFFFF', 11.4)}
+  <line x1="250" y1="${p1Users.bottom}" x2="250" y2="636" stroke="${MAROON}" stroke-width="1.55" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(172, 594, 'tenant_id / staff_id / stamped_by / checkout_req', MAROON, '#FFFFFF', 10.2)}
+  <path d="M 410 ${p1Users.bottom} L 410 568 L 896 568 L 896 636" fill="none" stroke="${MAROON}" stroke-width="1.45" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(660, 568, 'updated_by', MAROON, '#FFFFFF', 11.0)}
+  <path d="M 520 ${p1Users.bottom} L 520 536 L 1380 536 L 1380 636" fill="none" stroke="${MAROON}" stroke-width="1.45" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(960, 536, 'assigned_to / created_by', MAROON, '#FFFFFF', 11.0)}
+  <path d="M 542 460 L 620 460 L 620 1120 L 656 1120" fill="none" stroke="${MAROON}" stroke-width="1.45" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(622, 916, 'staff_id / paid_by', MAROON, '#FFFFFF', 10.0)}
 
-  <line x1="${p1Rooms.right}" y1="220" x2="${p1Bookings.x}" y2="220" stroke="#334155" stroke-width="1.7" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  <path d="M 760 ${p1Rooms.bottom} L 760 598 L 500 598 L 500 636" fill="none" stroke="#334155" stroke-width="1.6" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  <path d="M 1020 ${p1Rooms.bottom} L 1020 598 L 1280 598 L 1280 636" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,4" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  <path d="M 1468 ${p1Bookings.bottom} L 1468 616 L 560 616 L 560 636" fill="none" stroke="#8B1E24" stroke-width="1.5" stroke-dasharray="6,4" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(1020, 616, 'booking_id (0..1 – 1)', '#8B1E24', '#FFFFFF', 11.0)}
+  <line x1="${p1Rooms.right}" y1="220" x2="${p1Bookings.x}" y2="220" stroke="${MAROON}" stroke-width="1.55" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  <path d="M 760 ${p1Rooms.bottom} L 760 598 L 500 598 L 500 636" fill="none" stroke="${MAROON}" stroke-width="1.5" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  <path d="M 1020 ${p1Rooms.bottom} L 1020 598 L 1280 598 L 1280 636" fill="none" stroke="${MAROON}" stroke-width="1.45" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  <path d="M 1468 ${p1Bookings.bottom} L 1468 616 L 560 616 L 560 636" fill="none" stroke="${MAROON}" stroke-width="1.45" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(1020, 616, 'booking_id (0..1 – 1)', MAROON, '#FFFFFF', 11.0)}
 
   ${[p1Users, p1Rooms, p1Bookings, p1Contracts, p1Prices, p1Tasks, p1Salaries].map((t) => t.svg).join('')}
-
-  <rect x="1224" y="1062" width="504" height="292" rx="8" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
-  <text x="1248" y="1102" font-family="Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0F172A">CHÚ THÍCH LƯỢC ĐỒ (PHẦN 1/2: 7 BẢNG)</text>
-  <text x="1248" y="1142" font-family="Arial, sans-serif" font-size="13.2" fill="#1E293B">• PK (in đậm, chìa khóa vàng): Khóa chính SERIAL.</text>
-  <text x="1248" y="1176" font-family="Arial, sans-serif" font-size="13.2" fill="#1E293B">• FK (in nghiêng): Khóa ngoại | UQ: UNIQUE.</text>
-  <text x="1248" y="1210" font-family="Arial, sans-serif" font-size="13.2" fill="#1E293B">• Nulls: ☐ = NOT NULL | ☑ = cho phép NULL.</text>
-  <text x="1248" y="1244" font-family="Arial, sans-serif" font-size="13.2" fill="#1E293B">• users.cccd lưu TEXT (mã hóa AES-256-GCM).</text>
-  <text x="1248" y="1278" font-family="Arial, sans-serif" font-size="13.2" fill="#1E293B">• Bổ sung permissions (JSONB), image_source_url</text>
-  <text x="1248" y="1304" font-family="Arial, sans-serif" font-size="13.2" fill="#1E293B">  &amp; bảng cashflow_entries (tổng 13 bảng ACID).</text>
 `);
 
 // HÌNH 3.2: Phần 2 — Điện nước, Thanh toán & Bảo trì (5 bảng + 3 stub tham chiếu)
@@ -1734,55 +1726,44 @@ const p2Tickets = dbTablePG(1090, 560, 566, 'maintenance_tickets', [
   ['', 'approved_completion_note', 'TEXT', true], ['', 'completed_at', 'TIMESTAMPTZ', true], ['', 'confirmed_at', 'TIMESTAMPTZ', true],
   ['', 'created_at', 'TIMESTAMPTZ', false], ['', 'updated_at', 'TIMESTAMPTZ', false],
 ]);
-const p2Cashflow = dbTablePG(576, 916, 480, 'cashflow_entries (MỚI)', [
+const p2Cashflow = dbTablePG(576, 896, 480, 'cashflow_entries', [
   ['PK', 'id', 'SERIAL', false], ['UQ', 'entry_code', 'VARCHAR(30)', false], ['', 'entry_type', 'VARCHAR(10)', false],
-  ['', 'category', 'VARCHAR(80)', false], ['', 'amount', 'NUMERIC(12,0)', false], ['', 'entry_date', 'DATE', false],
-  ['', 'floor', 'INTEGER', true], ['', 'note', 'TEXT', true], ['FK', 'created_by', 'INTEGER', false],
-  ['', 'created_at', 'TIMESTAMPTZ', false],
+  ['', 'category', 'VARCHAR(60)', false], ['', 'title', 'VARCHAR(160)', false], ['', 'amount', 'NUMERIC(12,0)', false],
+  ['', 'payment_method', 'VARCHAR(20)', false], ['', 'entry_date', 'DATE', false], ['', 'floor', 'INTEGER', true],
+  ['FK', 'room_id', 'INTEGER', true], ['', 'note', 'TEXT', true], ['', 'evidence_key', 'TEXT', true],
+  ['FK', 'created_by', 'INTEGER', false], ['', 'created_at', 'TIMESTAMPTZ', false],
 ]);
 
-diagrams['Hinh_3_2_MoHinhDuLieuQuanHe_Phan2'] = wrapSvg(1720, 1340, `
-  <!-- Stub FK connections -->
-  <line x1="198" y1="${p2StubUsers.bottom}" x2="198" y2="178" stroke="#0F766E" stroke-width="1.5" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(198, 138, 'recorded_by', '#0F766E', '#FFFFFF', 11.2)}
-  <path d="M 300 ${p2StubUsers.bottom} L 300 124 L 680 124 L 680 178" fill="none" stroke="#0F766E" stroke-width="1.5" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(490, 124, 'tenant_id / issued_by / voided_by', '#0F766E', '#FFFFFF', 11.0)}
-  <!-- users -> payments (outer left rail) -->
-  <path d="M 48 68 L 22 68 L 22 920 L 48 920" fill="none" stroke="#0F766E" stroke-width="1.45" marker-end="url(#crowMany)"/>
-  <!-- users -> maintenance_tickets (outer top-to-right rail) -->
-  <path d="M 198 34 L 198 14 L 1696 14 L 1696 760 L 1656 760" fill="none" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#crowMany)"/>
-  ${labelTag(980, 14, 'users.id → tickets (tenant/assigned_staff/technician/approved_completion_by)', '#0F766E', '#FFFFFF', 10.6)}
+diagrams['Hinh_3_2_MoHinhDuLieuQuanHe_Phan2'] = wrapSvg(1720, 1360, `
+  <!-- Solid monochrome FK connections -->
+  <line x1="198" y1="${p2StubUsers.bottom}" x2="198" y2="178" stroke="${MAROON}" stroke-width="1.45" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(198, 138, 'recorded_by', MAROON, '#FFFFFF', 11.0)}
+  <path d="M 300 ${p2StubUsers.bottom} L 300 124 L 680 124 L 680 178" fill="none" stroke="${MAROON}" stroke-width="1.45" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(490, 124, 'tenant_id / issued_by / voided_by', MAROON, '#FFFFFF', 10.8)}
+  <path d="M 48 68 L 22 68 L 22 920 L 48 920" fill="none" stroke="${MAROON}" stroke-width="1.4" marker-end="url(#crowMany)"/>
+  <path d="M 198 34 L 198 14 L 1696 14 L 1696 760 L 1656 760" fill="none" stroke="${MAROON}" stroke-width="1.4" marker-end="url(#crowMany)"/>
+  ${labelTag(980, 14, 'users.id → maintenance_tickets', MAROON, '#FFFFFF', 10.6)}
 
-  <line x1="810" y1="${p2StubRooms.bottom}" x2="810" y2="178" stroke="#334155" stroke-width="1.5" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(810, 144, 'room_id', '#334155', '#FFFFFF', 11.2)}
-  <path d="M 730 ${p2StubRooms.bottom} L 730 152 L 400 152 L 400 178" fill="none" stroke="#334155" stroke-width="1.4" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  <!-- rooms -> maintenance_tickets -->
-  <path d="M 960 72 L 1140 72 L 1140 560" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#crowMany)"/>
-  ${labelTag(1140, 128, 'room_id', '#334155', '#FFFFFF', 10.4)}
+  <line x1="810" y1="${p2StubRooms.bottom}" x2="810" y2="178" stroke="${MAROON}" stroke-width="1.45" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(810, 144, 'room_id', MAROON, '#FFFFFF', 11.0)}
+  <path d="M 730 ${p2StubRooms.bottom} L 730 152 L 400 152 L 400 178" fill="none" stroke="${MAROON}" stroke-width="1.4" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  <path d="M 960 72 L 1140 72 L 1140 560" fill="none" stroke="${MAROON}" stroke-width="1.4" marker-end="url(#crowMany)"/>
+  ${labelTag(1140, 128, 'room_id', MAROON, '#FFFFFF', 10.4)}
 
-  <path d="M 1340 ${p2StubContracts.bottom} L 1340 144 L 980 144 L 980 178" fill="none" stroke="#1E40AF" stroke-width="1.5" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(1150, 144, 'contract_id', '#1E40AF', '#FFFFFF', 11.0)}
-  <path d="M 1590 ${p2StubContracts.bottom} L 1590 120 L 1676 120 L 1676 610 L 1656 610" fill="none" stroke="#1E40AF" stroke-width="1.4" stroke-dasharray="6,4" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  <path d="M 1340 ${p2StubContracts.bottom} L 1340 144 L 980 144 L 980 178" fill="none" stroke="${MAROON}" stroke-width="1.45" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(1150, 144, 'contract_id', MAROON, '#FFFFFF', 10.8)}
+  <path d="M 1590 ${p2StubContracts.bottom} L 1590 120 L 1676 120 L 1676 610 L 1656 610" fill="none" stroke="${MAROON}" stroke-width="1.4" marker-end="url(#crowMany)"/>
 
-  <!-- Core entity FK lines -->
-  <line x1="${p2Readings.right}" y1="340" x2="${p2Invoices.x}" y2="340" stroke="#334155" stroke-width="1.75" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(576, 318, '1–0..1', '#334155', '#FFFFFF', 11.0)}
-  <line x1="${p2Invoices.right}" y1="290" x2="${p2InvItems.x}" y2="290" stroke="#334155" stroke-width="1.75" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(1140, 268, '1–1..*', '#334155', '#FFFFFF', 11.0)}
-  <path d="M 740 ${p2Invoices.bottom} L 740 848 L 548 848" fill="none" stroke="#8B1E24" stroke-width="1.75" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(644, 826, 'invoice_id (1–0..*)', '#8B1E24', '#FFFFFF', 11.2)}
-  <path d="M 960 ${p2Invoices.bottom} L 960 848 L 1090 848" fill="none" stroke="#475569" stroke-width="1.65" stroke-dasharray="6,4" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
-  ${labelTag(1025, 874, 'billed_invoice_id', '#475569', '#FFFFFF', 10.6)}
+  <line x1="${p2Readings.right}" y1="340" x2="${p2Invoices.x}" y2="340" stroke="${MAROON}" stroke-width="1.55" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(576, 318, '1–0..1', MAROON, '#FFFFFF', 10.8)}
+  <line x1="${p2Invoices.right}" y1="290" x2="${p2InvItems.x}" y2="290" stroke="${MAROON}" stroke-width="1.55" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(1140, 268, '1–1..*', MAROON, '#FFFFFF', 10.8)}
+  <path d="M 740 ${p2Invoices.bottom} L 740 848 L 548 848" fill="none" stroke="${MAROON}" stroke-width="1.55" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(644, 826, 'invoice_id (1–0..*)', MAROON, '#FFFFFF', 10.8)}
+  <path d="M 960 ${p2Invoices.bottom} L 960 848 L 1090 848" fill="none" stroke="${MAROON}" stroke-width="1.5" marker-start="url(#crowOne)" marker-end="url(#crowMany)"/>
+  ${labelTag(1025, 874, 'billed_invoice_id', MAROON, '#FFFFFF', 10.4)}
 
   ${[p2StubUsers, p2StubRooms, p2StubContracts, p2Readings, p2Invoices, p2InvItems, p2Payments, p2Tickets, p2Cashflow].map((t) => t.svg).join('')}
-
-  <rect x="48" y="1116" width="496" height="196" rx="8" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
-  <text x="68" y="1152" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">CHÚ THÍCH (PHẦN 2/2: 6 BẢNG)</text>
-  <text x="68" y="1186" font-family="Arial, sans-serif" font-size="12.2" fill="#1E293B">• Tổng 13 bảng PostgreSQL 16 (3NF).</text>
-  <text x="68" y="1216" font-family="Arial, sans-serif" font-size="12.2" fill="#1E293B">• 4 bảng gắn Trigger chặn DELETE (RB4):</text>
-  <text x="68" y="1240" font-family="Arial, sans-serif" font-size="11.6" fill="#991B1B">  invoices, payments, utility_readings,</text>
-  <text x="68" y="1264" font-family="Arial, sans-serif" font-size="11.6" fill="#991B1B">  cashflow_entries (bất biến Thu–Chi).</text>
-  <text x="68" y="1294" font-family="Arial, sans-serif" font-size="11.6" fill="#1E293B">• Hỗ trợ đối soát VietQR &amp; Tiền mặt.</text>
 `);
 
 // ============================================================================
@@ -1861,54 +1842,54 @@ const dc = [
   classBox(1246, 486, 244, 'StaffTask', ['- id : int', '- taskCode : String', '- assignee : User', '- room : Room', '- evidenceKey : String', '- dueDate : Date', '- status : TaskStatus'], ['+ updateStatus(st) : void', '+ reassign(userId) : void'], '', '', 10.6),
   classBox(1534, 486, 254, 'StaffSalary', ['- id : int', '- staff, paidBy : User', '- salaryMonth : String', '- baseSalary, bonus : Decimal', '- deduction, netSalary : Decimal', '- paymentMethod : String', '- status : String'], ['+ calcNetSalary() : Decimal', '+ markPaid(method) : void'], '', '', 10.4),
 
-  // Row 3: 5 Repository / Storage classes (y=904)
-  classBox(32,   904, 314, 'AuditLogMongoDB', ['- collection : String'], ['+ <<static>> insertLog(doc)', '+ <<static>> queryLogs(filter)'], 'Repository', '', 11.2),
-  classBox(382,  904, 326, 'TicketTimelineMongoDB', ['- collection : String'], ['+ <<static>> insertEvent(doc)', '+ <<static>> textSearch(q)'], 'Repository', '', 11.2),
-  classBox(744,  904, 326, 'InspectionMongoDB', ['- collection : String'], ['+ <<static>> insertInspection(doc)', '+ <<static>> findByContractOrRoom()'], 'Repository', '', 11.0),
-  classBox(1106, 904, 322, 'NotificationMongoDB', ['- collection : String'], ['+ <<static>> create(doc)', '+ <<static>> listForUser(user)'], 'Repository', '', 11.2),
-  classBox(1464, 904, 324, 'MinIOStorage', ['- publicBucket : String', '- privateBucket : String', '- expiresSec : int'], ['+ <<static>> putUploadFile()', '+ <<static>> removeObject()', '+ <<static>> getMediaUrl(key, uid)'], 'Storage', '', 11.0),
+  // Row 3: 5 Repository / Storage + CashflowEntry (y=904)
+  classBox(32,   904, 286, 'AuditLogMongoDB', ['- collection : String'], ['+ <<static>> insertLog(doc)', '+ <<static>> queryLogs(filter)'], 'Repository', '', 10.6),
+  classBox(342,  904, 294, 'TicketTimelineMongoDB', ['- collection : String'], ['+ <<static>> insertEvent(doc)', '+ <<static>> textSearch(q)'], 'Repository', '', 10.6),
+  classBox(660,  904, 294, 'InspectionMongoDB', ['- collection : String'], ['+ <<static>> insertInspection(doc)', '+ <<static>> findByContractOrRoom()'], 'Repository', '', 10.4),
+  classBox(978,  904, 278, 'NotificationMongoDB', ['- collection : String'], ['+ <<static>> create(doc)', '+ <<static>> listForUser(user)'], 'Repository', '', 10.6),
+  classBox(1280, 904, 260, 'MinIOStorage', ['- publicBucket : String', '- privateBucket : String'], ['+ <<static>> putUploadFile()', '+ <<static>> removeObject()', '+ <<static>> getMediaUrl()'], 'Storage', '', 10.4),
+  classBox(1564, 904, 240, 'CashflowEntry', ['- id : int', '- entryCode, entryType : String', '- category, title : String', '- amount : Decimal', '- paymentMethod : String', '- entryDate : Date'], ['+ create() : CashflowEntry'], '', '', 10.0),
 ];
 
-diagrams['Hinh_3_18_SoDoLop_ThietKe'] = wrapSvg(1836, 1106, `
+diagrams['Hinh_3_18_SoDoLop_ThietKe'] = wrapSvg(1836, 1126, `
   <!-- User -> Contract (top rail y=14) -->
   <path d="M ${dc[0].cx} ${dc[0].y} L ${dc[0].cx} 14 L ${dc[3].cx} 14 L ${dc[3].cx} ${dc[3].y}" fill="none" stroke="${MAROON}" stroke-width="1.4"/>
   <text x="${dc[0].cx + 8}" y="28" font-size="11">1</text><text x="${dc[3].cx + 8}" y="28" font-size="11">0..*</text>
 
   <!-- Row 1 horizontal -->
-  <line x1="${dc[1].right}" y1="150" x2="${dc[2].x}" y2="150" stroke="${MAROON}" stroke-width="1.5" marker-end="url(#arrOpen)"/>
+  <line x1="${dc[1].right}" y1="150" x2="${dc[2].x}" y2="150" stroke="${MAROON}" stroke-width="1.45" marker-end="url(#arrOpen)"/>
   <text x="${dc[1].right + 8}" y="142" font-size="11">1</text><text x="${dc[2].x - 26}" y="142" font-size="11">0..*</text>
-  <line x1="${dc[2].right}" y1="150" x2="${dc[3].x}" y2="150" stroke="${MAROON}" stroke-width="1.5" marker-end="url(#arrOpen)"/>
+  <line x1="${dc[2].right}" y1="150" x2="${dc[3].x}" y2="150" stroke="${MAROON}" stroke-width="1.45" marker-end="url(#arrOpen)"/>
   <text x="${dc[2].right + 6}" y="142" font-size="11">0..1</text><text x="${dc[3].x - 16}" y="142" font-size="11">1</text>
-  <line x1="${dc[3].right}" y1="150" x2="${dc[4].x}" y2="150" stroke="${MAROON}" stroke-width="1.5" marker-end="url(#arrOpen)"/>
+  <line x1="${dc[3].right}" y1="150" x2="${dc[4].x}" y2="150" stroke="${MAROON}" stroke-width="1.45" marker-end="url(#arrOpen)"/>
   <text x="${dc[3].right + 8}" y="142" font-size="11">1</text><text x="${dc[4].x - 26}" y="142" font-size="11">0..*</text>
 
-  <!-- Clean corridor 1 (y=396..466) between Row 1 and Row 2 -->
+  <!-- Clean corridor 1 between Row 1 and Row 2 -->
   <path d="M ${dc[1].cx} ${dc[1].bottom} L ${dc[1].cx} 404 L ${dc[3].cx - 60} 404 L ${dc[3].cx - 60} ${dc[3].bottom}" fill="none" stroke="${MAROON}" stroke-width="1.4"/>
-  <path d="M ${dc[1].cx + 46} ${dc[1].bottom} L ${dc[1].cx + 46} 422 L ${dc[9].cx} 422 L ${dc[9].cx} ${dc[9].y}" fill="none" stroke="#1E3A5F" stroke-width="1.3"/>
-  <path d="M ${dc[9].cx} 422 L ${dc[10].cx} 422 L ${dc[10].cx} ${dc[10].y}" fill="none" stroke="#1E3A5F" stroke-width="1.3"/>
+  <path d="M ${dc[1].cx + 46} ${dc[1].bottom} L ${dc[1].cx + 46} 422 L ${dc[9].cx} 422 L ${dc[9].cx} ${dc[9].y}" fill="none" stroke="${MAROON}" stroke-width="1.35"/>
+  <path d="M ${dc[9].cx} 422 L ${dc[10].cx} 422 L ${dc[10].cx} ${dc[10].y}" fill="none" stroke="${MAROON}" stroke-width="1.35"/>
   <path d="M ${dc[3].cx} ${dc[3].bottom} L ${dc[3].cx} 444 L ${dc[6].cx - 30} 444 L ${dc[6].cx - 30} ${dc[6].y}" fill="none" stroke="${MAROON}" stroke-width="1.4" marker-end="url(#arrOpen)"/>
   <path d="M ${dc[4].cx} ${dc[4].bottom} L ${dc[4].cx} 462 L ${dc[6].cx + 30} 462 L ${dc[6].cx + 30} ${dc[6].y}" fill="none" stroke="${MAROON}" stroke-width="1.4" marker-end="url(#arrOpen)"/>
 
-  <!-- Row 2 horizontal: Invoice 1 ◆-- 1..* InvoiceItem (KHÔNG nối trực tiếp ServicePrice) -->
+  <!-- Invoice 1 ◆-- 1..* InvoiceItem -->
   <line x1="${dc[6].right}" y1="590" x2="${dc[7].x}" y2="590" stroke="${MAROON}" stroke-width="1.6" marker-start="url(#diamondSolid)"/>
   <text x="${dc[6].right + 14}" y="582" font-size="11">1</text><text x="${dc[7].x - 26}" y="582" font-size="11">1..*</text>
 
-  <!-- Clean corridor 2 (y=806..882) between Row 2 and Row 3 -->
-  <path d="M ${dc[6].cx} ${dc[6].bottom} L ${dc[6].cx} 810 L ${dc[8].cx} 810 L ${dc[8].cx} ${dc[8].bottom}" fill="none" stroke="${MAROON}" stroke-width="1.5" marker-end="url(#arrOpen)"/>
-  <path d="M ${dc[9].cx - 80} ${dc[9].bottom} L ${dc[9].cx - 80} 826 L ${dc[6].cx + 50} 826 L ${dc[6].cx + 50} ${dc[6].bottom}" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <!-- Clean corridor 2 between Row 2 and Row 3 (solid monochrome) -->
+  <path d="M ${dc[6].cx} ${dc[6].bottom} L ${dc[6].cx} 810 L ${dc[8].cx} 810 L ${dc[8].cx} ${dc[8].bottom}" fill="none" stroke="${MAROON}" stroke-width="1.45" marker-end="url(#arrOpen)"/>
+  <path d="M ${dc[9].cx - 80} ${dc[9].bottom} L ${dc[9].cx - 80} 826 L ${dc[6].cx + 50} 826 L ${dc[6].cx + 50} ${dc[6].bottom}" fill="none" stroke="${MAROON}" stroke-width="1.3"/>
+  <path d="M ${dc[6].cx - 40} ${dc[6].bottom} L ${dc[6].cx - 40} 844 L ${dc[12].cx} 844 L ${dc[12].cx} ${dc[12].y}" fill="none" stroke="${MAROON}" stroke-width="1.3" marker-end="url(#arrOpen)"/>
+  <path d="M ${dc[9].cx - 30} ${dc[9].bottom} L ${dc[9].cx - 30} 858 L ${dc[13].cx} 858 L ${dc[13].cx} ${dc[13].y}" fill="none" stroke="${MAROON}" stroke-width="1.3" marker-end="url(#arrOpen)"/>
+  <path d="M ${dc[8].cx + 50} ${dc[8].bottom} L ${dc[8].cx + 50} 872 L ${dc[14].cx} 872 L ${dc[14].cx} ${dc[14].y}" fill="none" stroke="${MAROON}" stroke-width="1.3" marker-end="url(#arrOpen)"/>
+  <path d="M ${dc[9].cx + 50} ${dc[9].bottom} L ${dc[9].cx + 50} 844 L ${dc[15].cx} 844 L ${dc[15].cx} ${dc[15].y}" fill="none" stroke="${MAROON}" stroke-width="1.3" marker-end="url(#arrOpen)"/>
+  <path d="M ${dc[10].cx} ${dc[10].bottom} L ${dc[10].cx} 884 L ${dc[16].cx} 884 L ${dc[16].cx} ${dc[16].y}" fill="none" stroke="${MAROON}" stroke-width="1.3" marker-end="url(#arrOpen)"/>
 
-  <path d="M ${dc[6].cx - 40} ${dc[6].bottom} L ${dc[6].cx - 40} 844 L ${dc[12].cx} 844 L ${dc[12].cx} ${dc[12].y}" fill="none" stroke="#475569" stroke-width="1.35" stroke-dasharray="5,4" marker-end="url(#arrOpenGray)"/>
-  <path d="M ${dc[9].cx - 30} ${dc[9].bottom} L ${dc[9].cx - 30} 858 L ${dc[13].cx} 858 L ${dc[13].cx} ${dc[13].y}" fill="none" stroke="#475569" stroke-width="1.35" stroke-dasharray="5,4" marker-end="url(#arrOpenGray)"/>
-  <path d="M ${dc[8].cx + 50} ${dc[8].bottom} L ${dc[8].cx + 50} 872 L ${dc[14].cx} 872 L ${dc[14].cx} ${dc[14].y}" fill="none" stroke="#475569" stroke-width="1.35" stroke-dasharray="5,4" marker-end="url(#arrOpenGray)"/>
-  <path d="M ${dc[9].cx + 50} ${dc[9].bottom} L ${dc[9].cx + 50} 844 L ${dc[15].cx} 844 L ${dc[15].cx} ${dc[15].y}" fill="none" stroke="#475569" stroke-width="1.35" stroke-dasharray="5,4" marker-end="url(#arrOpenGray)"/>
-  <path d="M ${dc[10].cx} ${dc[10].bottom} L ${dc[10].cx} 884 L ${dc[16].cx} 884 L ${dc[16].cx} ${dc[16].y}" fill="none" stroke="${MAROON}" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrOpen)"/>
-  ${labelTag(1580, 868, '<<uses>> MinIO *_key', MAROON, '#FFFFFF', 10.4)}
-
-  <!-- Outer side rails: User -> StaffTask & User -> StaffSalary (1 -- 0..*) & Room -> MinIO -->
-  <path d="M ${dc[0].x} 130 L 14 130 L 14 800 L ${dc[10].cx + 40} 800 L ${dc[10].cx + 40} ${dc[10].bottom}" fill="none" stroke="#0F766E" stroke-width="1.25" stroke-dasharray="5,4"/>
-  <path d="M ${dc[0].cx + 30} ${dc[0].y} L ${dc[0].cx + 30} 6 L 1818 6 L 1818 590 L ${dc[11].right} 590" fill="none" stroke="#92400E" stroke-width="1.3" stroke-dasharray="5,3"/>
-  ${labelTag(1620, 6, 'User (1) – (0..*) StaffSalary', '#92400E', '#FFFFFF', 10.2)}
-  <path d="M ${dc[1].cx} ${dc[1].y} L ${dc[1].cx} 22 L 1806 22 L 1806 980 L ${dc[16].right} 980" fill="none" stroke="${MAROON}" stroke-width="1.25" stroke-dasharray="5,4" marker-end="url(#arrOpen)"/>
+  <!-- Outer side rails: User -> StaffTask, User -> StaffSalary, Room -> MinIO, User -> CashflowEntry -->
+  <path d="M ${dc[0].x} 130 L 14 130 L 14 800 L ${dc[10].cx + 40} 800 L ${dc[10].cx + 40} ${dc[10].bottom}" fill="none" stroke="${MAROON}" stroke-width="1.25"/>
+  <path d="M ${dc[0].cx + 30} ${dc[0].y} L ${dc[0].cx + 30} 6 L 1818 6 L 1818 590 L ${dc[11].right} 590" fill="none" stroke="${MAROON}" stroke-width="1.25"/>
+  ${labelTag(1620, 6, 'User (1) – (0..*) StaffSalary', MAROON, '#FFFFFF', 10.2)}
+  <path d="M ${dc[1].cx} ${dc[1].y} L ${dc[1].cx} 22 L 1806 22 L 1806 882 L ${dc[16].cx + 60} 882 L ${dc[16].cx + 60} ${dc[16].y}" fill="none" stroke="${MAROON}" stroke-width="1.25" marker-end="url(#arrOpen)"/>
+  <path d="M 1818 590 L 1818 985 L ${dc[17].right} 985" fill="none" stroke="${MAROON}" stroke-width="1.25" marker-end="url(#arrOpen)"/>
 
   ${dc.map((c) => c.svg).join('')}
 `);
@@ -1921,11 +1902,11 @@ diagrams['Hinh_3_18_SoDoLop_ThietKe'] = wrapSvg(1836, 1106, `
 
 // --- UC01 (3.19 / 3.20) ---
 diagrams['Hinh_3_19_UC01_Class3Lop'] = class3Layer(
-  { name: 'MHDatGiuCho', controls: ['cbbTrangThaiLoc : Select', 'txtGiaToiDa : Number', 'btnLocPhong : Button', 'dgvPhongTrong : Table', 'cbbPhongChon : Select', 'dtpNgayXemPhong : Date', 'txtHoTenKhach : Input', 'txtSoDienThoai : Input', 'txtEmailKhach : Input', 'txtGhiChu : Input', 'btnGuiYeuCauGiuCho : Button'], methods: ['+ HienThi()', '+ btnLocPhong_Click()', '+ btnGuiYeuCauGiuCho_Click()'] },
-  { name: 'BookingService', attrs: ['- roomDB : RoomDB', '- userDB : UserDB', '- bookingDB : BookingDB', '- minio : MinIOStorage', '- audit : AuditLogMongoDB', '- notify : NotificationMongoDB'], methods: ['+ <<static>> expireStaleBookings()', '+ <<static>> listPublicRooms(status, maxPrice)', '+ <<static>> createBooking(payload, authUser = null)'] },
+  { name: 'MHDatGiuCho', controls: ['cbbTangLoc : Select', 'cbbTrangThaiLoc : Select', 'txtGiaToiDa : Number', 'btnLocPhong : Button', 'dgvPhongTrong : Grid', 'cbbPhongChon : Select', 'dtpNgayXemPhong : Date', 'txtGhiChu : Input', 'btnGuiYeuCauGiuCho : Button'], methods: ['+ HienThi()', '+ btnLocPhong_Click()', '+ btnGuiYeuCauGiuCho_Click()'] },
+  { name: 'BookingService', attrs: ['- roomDB : RoomDB', '- userDB : UserDB', '- bookingDB : BookingDB', '- minio : MinIOStorage', '- audit : AuditLogMongoDB', '- notify : NotificationMongoDB'], methods: ['+ <<static>> expireStaleBookings()', '+ <<static>> listPublicRooms({ status, maxPrice, floor })', '+ <<static>> createBooking(payload, authUser)'] },
   [
     { name: 'RoomDB', methods: ['+ <<static>> listAll(filter)', '+ <<static>> findById(id, client)', '+ <<static>> updateStatus(id, st, opts, client)'] },
-    { name: 'UserDB', methods: ['+ <<static>> findStaffByFloor(floor, client)'] },
+    { name: 'UserDB', methods: ['+ <<static>> findById(id)', '+ <<static>> findStaffByFloor(floor, client)'] },
     { name: 'BookingDB', methods: ['+ <<static>> expireStale(client)', '+ <<static>> countPendingByRoom(roomId, client)', '+ <<static>> countPendingByPhoneOrTenant(opts, client)', '+ <<static>> create(data, client)'] },
     { name: 'MinIOStorage', methods: ['+ <<static>> getPublicUrl(key)'] },
     { name: 'AuditLogMongoDB', methods: ['+ <<static>> insertLog(doc)'] },
@@ -1947,50 +1928,53 @@ diagrams['Hinh_3_20_UC01_Sequence'] = buildSequenceDiagram(
     { label: ': NotificationMongoDB', type: 'entity' },
   ],
   [
-    { from: 0, to: 1, text: '1: btnLocPhong_Click(status, maxPrice)' },
-    { from: 1, to: 3, text: '2: listPublicRooms(status, maxPrice)' },
+    { from: 0, to: 1, text: '1: btnLocPhong_Click(status, maxPrice, floor)' },
+    { from: 1, to: 3, text: '2: listPublicRooms({ status, maxPrice, floor })' },
     { from: 3, to: 3, text: '3: expireStaleBookings()' },
-    { from: 3, to: 4, text: '4: listAll({ status, maxPrice })' },
+    { from: 3, to: 4, text: '4: listAll({ status, maxPrice, floor })' },
     { from: 4, to: 3, text: '5: rooms[]', ret: true },
     { from: 3, to: 7, text: '6: getPublicUrl(publicImageKey)' },
     { from: 7, to: 3, text: '7: publicImageUrl', ret: true },
-    { from: 3, to: 1, text: '8: danhSachPhongTrong[]', ret: true },
+    { from: 3, to: 1, text: '8: danhSachPhong[]', ret: true },
     { from: 1, to: 0, text: '9: hienThiDanhSachPhong', ret: true },
     { from: 0, to: 1, text: '10: btnGuiYeuCauGiuCho_Click(payload)' },
     { from: 1, to: 3, text: '11: createBooking(payload, authUser)' },
-    { from: 3, to: 3, text: '12: expireStaleBookings()' },
-    { from: 3, to: 6, text: '13: countPendingByPhoneOrTenant({ phone, tenantId }, tx)' },
-    { from: 6, to: 3, text: '14: pendingCount', ret: true },
-    { from: 3, to: 1, text: '15: baoLoi("Đã có 1 phiếu giữ chỗ đang chờ")', ret: true },
-    { from: 1, to: 2, text: '16: CapNhatThongBao("Vượt giới hạn giữ chỗ")' },
-    { from: 3, to: 4, text: '17: findById(roomId, tx)' },
-    { from: 4, to: 3, text: '18: room', ret: true },
-    { from: 3, to: 5, text: '19: findStaffByFloor(room.floor, tx)' },
-    { from: 5, to: 3, text: '20: floorStaff', ret: true },
-    { from: 3, to: 6, text: '21: create(bookingData, tx)' },
-    { from: 6, to: 3, text: '22: booking', ret: true },
-    { from: 3, to: 4, text: '23: updateStatus(roomId, "DANG_GIU_CHO", {}, tx)' },
-    { from: 4, to: 3, text: '24: updatedRoom', ret: true },
-    { from: 3, to: 8, text: '25: insertLog(BOOKING_CREATED)' },
-    { from: 8, to: 3, text: '26: logOk', ret: true },
-    { from: 3, to: 9, text: '27: create(floorStaffOrLandlordNotif)' },
-    { from: 9, to: 3, text: '28: notifOk', ret: true },
-    { from: 3, to: 1, text: '29: bookingCreated', ret: true },
-    { from: 1, to: 2, text: '30: CapNhatThongBao("Đặt giữ chỗ thành công")' },
-    { from: 1, to: 0, text: '31: hienThiKetQuaGiuCho', ret: true },
+    { from: 3, to: 5, text: '12: findById(authUser.id)' },
+    { from: 5, to: 3, text: '13: dbUser (kiểm tra CCCD)', ret: true },
+    { from: 3, to: 6, text: '14: countPendingByPhoneOrTenant({ phone, tenantId }, tx)' },
+    { from: 6, to: 3, text: '15: pendingCount', ret: true },
+    { from: 3, to: 1, text: '16: baoLoi("Thiếu CCCD / đã có 1 phiếu chờ")', ret: true },
+    { from: 1, to: 2, text: '17: CapNhatThongBao("Không thể đặt giữ chỗ")' },
+    { from: 3, to: 4, text: '18: findById(roomId, tx)' },
+    { from: 4, to: 3, text: '19: room', ret: true },
+    { from: 3, to: 5, text: '20: findStaffByFloor(room.floor, tx)' },
+    { from: 5, to: 3, text: '21: floorStaff', ret: true },
+    { from: 3, to: 6, text: '22: create(bookingData, tx)' },
+    { from: 6, to: 3, text: '23: booking', ret: true },
+    { from: 3, to: 4, text: '24: updateStatus(roomId, "DANG_GIU_CHO", {}, tx)' },
+    { from: 4, to: 3, text: '25: updatedRoom', ret: true },
+    { from: 3, to: 8, text: '26: insertLog(BOOKING_CREATED)' },
+    { from: 8, to: 3, text: '27: logOk', ret: true },
+    { from: 3, to: 9, text: '28: create(floorStaffNotif)' },
+    { from: 9, to: 3, text: '29: notifOk', ret: true },
+    { from: 3, to: 1, text: '30: bookingCreated', ret: true },
+    { from: 1, to: 2, text: '31: CapNhatThongBao("Đặt giữ chỗ thành công")' },
+    { from: 1, to: 0, text: '32: hienThiKetQuaGiuCho', ret: true },
   ],
-  [{ colStart: 1, colEnd: 9, rowStart: 14, rowMid: 16, rowEnd: 30, guard1: 'Đã có 1 phiếu chờ duyệt (BOOKING_LIMIT_REACHED)', guard2: 'Chưa có phiếu & phòng TRONG' }],
+  [{ colStart: 1, colEnd: 9, rowStart: 15, rowMid: 17, rowEnd: 31, guard1: 'Thiếu CCCD / vượt giới hạn giữ chỗ', guard2: 'Hợp lệ & phòng trống' }],
   1700,
-  { 3: [[1, 7], [10, 28]] }
+  { 3: [[1, 7], [10, 29]] },
+  [],
+  'UC01: Tìm phòng trống và đặt lịch xem'
 );
 
-// --- UC02 (3.21 / 3.22) — Đầy đủ MHDangKy + AuthService.register + GET /api/auth/me ---
+// --- UC02 (3.21 / 3.22) ---
 diagrams['Hinh_3_21_UC02_Class3Lop'] = class3Layer(
   [
-    { name: 'MHDangKy', controls: ['regFullName : Input', 'regUsername : Input', 'regPhone : Input', 'regCccd : Input (9–12 số)', 'regEmail : Input', 'regPassword : Password', 'regConfirm : Password', 'btnSubmitRegister : Button'], methods: ['+ HienThi()  [Web 1 :8080]', '+ btnSubmitRegister_Click()'] },
+    { name: 'MHDangKy', controls: ['regFullName : Input', 'regUsername : Input', 'regPhone : Input', 'regCccd : Input', 'regEmail : Input', 'regPassword : Password', 'regConfirm : Password', 'btnSubmitRegister : Button'], methods: ['+ HienThi()', '+ btnSubmitRegister_Click()'] },
     { name: 'MHDangNhap', controls: ['txtTenDangNhap : Input', 'txtMatKhau : Password', 'hidPortal : customer | admin', 'btnDangNhap : Button', 'btnGoRegister : Button'], methods: ['+ HienThi()', '+ btnDangNhap_Click()', '+ btnGoRegister_Click()'] },
   ],
-  { name: 'AuthService', attrs: ['- userDB : UserDB', '- audit : AuditLogMongoDB', '- notify : NotificationMongoDB'], methods: ['+ <<static>> register(payload) [CCCD bắt buộc]', '+ <<static>> login(user, pass, portal)'] },
+  { name: 'AuthService', attrs: ['- userDB : UserDB', '- audit : AuditLogMongoDB', '- notify : NotificationMongoDB'], methods: ['+ <<static>> register(payload)', '+ <<static>> login(username, password, portal)'] },
   [
     { name: 'UserDB', methods: ['+ <<static>> findByUsername(username)', '+ <<static>> findByPhone(phone)', '+ <<static>> create(data)'] },
     { name: 'AuditLogMongoDB', methods: ['+ <<static>> insertLog(doc)'] },
@@ -2012,48 +1996,49 @@ diagrams['Hinh_3_22_UC02_Sequence'] = buildSequenceDiagram(
   [
     { from: 0, to: 1, text: '1: btnSubmitRegister_Click(payload)' },
     { from: 1, to: 4, text: '2: register(payload)' },
-    { from: 4, to: 5, text: '3: findByUsername(username)' },
-    { from: 5, to: 4, text: '4: null / existing', ret: true },
-    { from: 4, to: 5, text: '5: findByPhone(phone)' },
-    { from: 5, to: 4, text: '6: null / existing', ret: true },
-    { from: 4, to: 5, text: '7: create({ ...data, role: "tenant" })' },
-    { from: 5, to: 4, text: '8: newUser', ret: true },
-    { from: 4, to: 6, text: '9: insertLog(USER_REGISTERED)' },
-    { from: 6, to: 4, text: '10: logOk', ret: true },
-    { from: 4, to: 1, text: '11: { token, user }', ret: true },
-    { from: 1, to: 3, text: '12: CapNhatThongBao("Đăng ký thành công")' },
-    { from: 0, to: 2, text: '13: btnDangNhap_Click(username, password)' },
-    { from: 2, to: 4, text: '14: login(username, password)' },
-    { from: 4, to: 5, text: '15: findByUsername(username)' },
-    { from: 5, to: 4, text: '16: user / null', ret: true },
-    { from: 4, to: 4, text: '17: bcrypt.compare & checkActive' },
-    { from: 4, to: 2, text: '18: baoLoi("Sai thông tin hoặc bị khóa")', ret: true },
-    { from: 2, to: 3, text: '19: CapNhatThongBao("Đăng nhập thất bại")' },
-    { from: 4, to: 6, text: '20: insertLog(LOGIN)' },
-    { from: 6, to: 4, text: '21: logOk', ret: true },
-    { from: 4, to: 2, text: '22: { token, user }', ret: true },
-    { from: 2, to: 7, text: '23: GET /api/auth/me -> listForUser(user, 10)' },
-    { from: 7, to: 2, text: '24: notifications[] & has_active_contract', ret: true },
-    { from: 2, to: 0, text: '25: dieuHuongTheoVaiTro', ret: true },
+    { from: 4, to: 4, text: '3: validateCccd(9..12 digits) & phone' },
+    { from: 4, to: 5, text: '4: findByUsername(username)' },
+    { from: 5, to: 4, text: '5: null / existing', ret: true },
+    { from: 4, to: 5, text: '6: findByPhone(phone)' },
+    { from: 5, to: 4, text: '7: null / existing', ret: true },
+    { from: 4, to: 5, text: '8: create({ ...data, cccd, role: "tenant" })' },
+    { from: 5, to: 4, text: '9: newUser', ret: true },
+    { from: 4, to: 6, text: '10: insertLog(USER_REGISTERED)' },
+    { from: 6, to: 4, text: '11: logOk', ret: true },
+    { from: 4, to: 1, text: '12: { token, user }', ret: true },
+    { from: 1, to: 3, text: '13: CapNhatThongBao("Đăng ký thành công")' },
+    { from: 0, to: 2, text: '14: btnDangNhap_Click(username, password, portal)' },
+    { from: 2, to: 4, text: '15: login(username, password, portal)' },
+    { from: 4, to: 5, text: '16: findByUsername(username)' },
+    { from: 5, to: 4, text: '17: user / null', ret: true },
+    { from: 4, to: 4, text: '18: bcrypt.compare & checkPortal(portal, role)' },
+    { from: 4, to: 2, text: '19: baoLoi("Sai mật khẩu / sai cổng / bị khóa")', ret: true },
+    { from: 2, to: 3, text: '20: CapNhatThongBao("Đăng nhập thất bại")' },
+    { from: 4, to: 6, text: '21: insertLog(LOGIN)' },
+    { from: 6, to: 4, text: '22: logOk', ret: true },
+    { from: 4, to: 2, text: '23: { token, user }', ret: true },
+    { from: 2, to: 7, text: '24: listForUser(user, 10)' },
+    { from: 7, to: 2, text: '25: notifications[]', ret: true },
+    { from: 2, to: 0, text: '26: dieuHuongTheoVaiTro', ret: true },
   ],
-  [{ colStart: 2, colEnd: 7, rowStart: 17, rowMid: 19, rowEnd: 24, guard1: 'Sai mật khẩu / tài khoản bị khóa', guard2: 'Xác thực hợp lệ' }],
-  1680,
-  { 4: [[1, 10], [13, 21]] },
   [
-    { beforeRow: 0, label: 'Giai đoạn 1: Tự đăng ký tài khoản (khóa cứng vai trò tenant, 1 SĐT/1 TK)' },
-    { beforeRow: 12, label: 'Giai đoạn 2: Đăng nhập & nạp phiên (/api/auth/me)' },
-  ]
+    { colStart: 0, colEnd: 7, rowStart: 0, rowMid: 13, rowEnd: 26, guard1: 'Đăng ký tài khoản mới (bắt buộc CCCD)', guard2: 'Đăng nhập (kiểm tra cổng customer / admin)' },
+  ],
+  1680,
+  { 4: [[1, 11], [14, 22]] },
+  [],
+  'UC02: Đăng ký và xác thực tài khoản'
 );
 
-// --- UC03 (3.23 / 3.24) — SỬA TOÀN DIỆN theo quy trình 4 bước BookingService + checkIn của Chủ trọ ---
+// --- UC03 (3.23 / 3.24) ---
 diagrams['Hinh_3_23_UC03_Class3Lop'] = class3Layer(
   [
-    { name: 'MHXuLyYeuCauKhach', controls: ['dgvPhieuChoXem : Table', 'txtGhiChuXemPhong : Input', 'btnChotPhong : Button', 'btnTuChoiXem : Button'], methods: ['+ HienThi()', '+ btnChotPhong_Click()'] },
+    { name: 'MHXuLyYeuCauKhach', controls: ['dgvPhieuChoXem : Table', 'txtGhiChuXemPhong : Input', 'btnChotPhong : Button', 'btnChuyenHD : Button', 'btnTuChoiXem : Button'], methods: ['+ HienThi()', '+ btnChotPhong_Click()', '+ btnChuyenHD_Click()'] },
     { name: 'MHDatGiuCho', controls: ['myBookingsCard : Card', 'txtCCCD : Input', 'txtDiaChi : Input', 'dtpNgayThue : Date', 'btnGuiHoSo : Button'], methods: ['+ btnGuiHoSo_Click()'] },
-    { name: 'MHLapHopDong', controls: ['dgvChoDongDau : Table', 'data-stamp-ok / no : Button', 'data-reveal-cccd : Button', 'cbbTaiKhoanKhach : Select', 'cbbPhongCheckIn : Select', 'txtSoDienThoai : Input', 'txtChecklistNoiThat : TextArea', 'fileAnhBanGiao : FileInput', 'btnLapHopDong : Button'], methods: ['+ HienThi()', '+ btnDongDau_Click()', '+ btnLapHopDong_Click()'] },
+    { name: 'MHLapHopDong', controls: ['dgvChoDongDau : Table', 'btnDongDau : Button', 'btnXemCCCD : Button', 'cbbPhongCheckIn : Select', 'fileAnhBanGiao : FileInput', 'btnLapHopDong : Button'], methods: ['+ HienThi()', '+ btnDongDau_Click()', '+ btnLapHopDong_Click()'] },
   ],
   [
-    { name: 'BookingService', attrs: ['- bookingDB : BookingDB', '- userDB : UserDB', '- contractDB : ContractDB', '- roomDB : RoomDB', '- notify : NotificationMongoDB'], methods: ['+ <<static>> recordViewingResult({ actor, bookingId, agreed, note })', '+ <<static>> submitTenantInfo({ user, bookingId, payload })', '+ <<static>> landlordStamp({ landlord, bookingId, approved, deposit, file })'] },
+    { name: 'BookingService', attrs: ['- bookingDB : BookingDB', '- userDB : UserDB', '- contractDB : ContractDB', '- roomDB : RoomDB', '- notify : NotificationMongoDB'], methods: ['+ <<static>> recordViewingResult({ actor, bookingId, agreed, note })', '+ <<static>> transferToLandlord({ actor, bookingId, payload })', '+ <<static>> submitTenantInfo({ user, bookingId, payload })', '+ <<static>> landlordStamp({ landlord, bookingId, approved, deposit, file })'] },
     { name: 'ContractService', attrs: ['- bookingDB : BookingDB', '- contractDB : ContractDB', '- roomDB : RoomDB', '- userDB : UserDB', '- minio : MinIOStorage', '- inspect : InspectionMongoDB'], methods: ['+ <<static>> checkIn({ staff, payload, file })'] },
   ],
   [
@@ -2070,8 +2055,8 @@ diagrams['Hinh_3_23_UC03_Class3Lop'] = class3Layer(
 );
 diagrams['Hinh_3_24_UC03_Sequence'] = buildSequenceDiagram(
   [
-    { label: 'nv/nt/chu: Actors', type: 'actor' },
-    { label: ': MHXuLy/DatGiu/LapHD', type: 'boundary' },
+    { label: 'ql/nt/ct: Actors', type: 'actor' },
+    { label: ': MHXuLy / LapHD', type: 'boundary' },
     { label: ': BookingService', type: 'control' },
     { label: ': ContractService', type: 'control' },
     { label: ': BookingDB', type: 'entity' },
@@ -2079,60 +2064,56 @@ diagrams['Hinh_3_24_UC03_Sequence'] = buildSequenceDiagram(
     { label: ': RoomDB', type: 'entity' },
     { label: ': ContractDB', type: 'entity' },
     { label: ': MinIOStorage', type: 'entity' },
-    { label: ': Audit/Inspect/Notif', type: 'entity' },
+    { label: ': Audit/Notif', type: 'entity' },
   ],
   [
-    // GĐ1: Quy trình 4 bước (BookingService)
-    { from: 0, to: 1, text: '1: [NV tầng] btnChotPhong_Click(bookingId, agreed, note)' },
+    { from: 0, to: 1, text: '1: btnChotPhong_Click(bookingId, agreed, note)' },
     { from: 1, to: 2, text: '2: recordViewingResult({ actor, bookingId, agreed, note })' },
     { from: 2, to: 4, text: '3: markViewingConfirmed(id, "KHACH_CHOT_PHONG")' },
     { from: 4, to: 2, text: '4: updatedBooking', ret: true },
-    { from: 0, to: 1, text: '5: [Khách] btnGuiHoSo_Click(bookingId, cccd, dates)' },
-    { from: 1, to: 2, text: '6: submitTenantInfo({ user, bookingId, payload })' },
-    { from: 2, to: 4, text: '7: submitTenantInfo(id, "CHO_CHU_DONG_DAU")' },
-    { from: 4, to: 2, text: '8: waitingStampBooking', ret: true },
-    { from: 0, to: 1, text: '9: [Chủ trọ] btnDongDau_Click(bookingId, approved, deposit)' },
-    { from: 1, to: 2, text: '10: landlordStamp({ landlord, bookingId, approved, ... })' },
-    { from: 2, to: 5, text: '11: findById / create tenantUser' },
-    { from: 5, to: 2, text: '12: tenantUser', ret: true },
-    { from: 2, to: 7, text: '13: create(contractData, tx)' },
-    { from: 7, to: 2, text: '14: activeContract', ret: true },
-    { from: 2, to: 6, text: '15: updateStatus(roomId, "DANG_THUE", {}, tx)' },
-    { from: 6, to: 2, text: '16: updatedRoom', ret: true },
-    { from: 2, to: 9, text: '17: insertLog & NotificationMongoDB.create' },
-    { from: 9, to: 2, text: '18: ok', ret: true },
-    // GĐ2: Lập nhanh hợp đồng (ContractService.checkIn — chỉ Chủ trọ)
-    { from: 0, to: 1, text: '19: [Chủ trọ] btnLapHopDong_Click(payload, file)' },
-    { from: 1, to: 3, text: '20: checkIn({ staff: landlord, payload, file })' },
-    { from: 3, to: 4, text: '21: findById(bookingId) (kiểm tra CHO_DUYET)' },
-    { from: 4, to: 3, text: '22: booking', ret: true },
-    { from: 3, to: 6, text: '23: findById(roomId) (TRONG / DANG_GIU_CHO)' },
-    { from: 6, to: 3, text: '24: room', ret: true },
-    { from: 3, to: 5, text: '25: findById / findByPhone / create(tenant)' },
-    { from: 5, to: 3, text: '26: tenant', ret: true },
-    { from: 3, to: 8, text: '27: putUploadFile("private-evidence", "checkin", file)' },
-    { from: 8, to: 3, text: '28: uploadedKey', ret: true },
-    { from: 3, to: 7, text: '29: create(contractData, tx) & update room DANG_THUE' },
-    { from: 7, to: 3, text: '30: contract / lỗi PG', ret: true },
-    { from: 3, to: 8, text: '31: removeObject(uploadedKey) (rollback bù trừ)' },
-    { from: 8, to: 3, text: '32: removed', ret: true },
-    { from: 3, to: 9, text: '33: insertInspection(CHECK_IN) & insertLog(CONTRACT_CHECKIN)' },
+    { from: 0, to: 1, text: '5: btnChuyenHD_Click(bookingId, payload)' },
+    { from: 1, to: 2, text: '6: transferToLandlord({ actor, bookingId, payload })' },
+    { from: 2, to: 5, text: '7: findById(booking.tenant_id)' },
+    { from: 5, to: 2, text: '8: tenant (lấy CCCD đã mã hóa)', ret: true },
+    { from: 2, to: 4, text: '9: updateStatus("CHO_CHU_DONG_DAU", tenant_info_json)' },
+    { from: 4, to: 2, text: '10: waitingStampBooking', ret: true },
+    { from: 2, to: 9, text: '11: insertLog & create(landlordNotif)' },
+    { from: 9, to: 2, text: '12: ok', ret: true },
+    { from: 0, to: 1, text: '13: btnDongDau_Click(bookingId, approved, deposit)' },
+    { from: 1, to: 2, text: '14: landlordStamp({ landlord, bookingId, approved, deposit })' },
+    { from: 2, to: 5, text: '15: findById / create(tenantUser)' },
+    { from: 5, to: 2, text: '16: tenantUser', ret: true },
+    { from: 2, to: 7, text: '17: create(contractData, tx)' },
+    { from: 7, to: 2, text: '18: activeContract', ret: true },
+    { from: 2, to: 6, text: '19: updateStatus(roomId, "DANG_THUE", {}, tx)' },
+    { from: 6, to: 2, text: '20: updatedRoom', ret: true },
+    { from: 2, to: 9, text: '21: insertLog(CONTRACT_STAMPED) & notify tenant' },
+    { from: 9, to: 2, text: '22: ok', ret: true },
+    { from: 0, to: 1, text: '23: btnLapHopDong_Click(payload, file)' },
+    { from: 1, to: 3, text: '24: checkIn({ staff: landlord, payload, file })' },
+    { from: 3, to: 8, text: '25: putUploadFile("private-evidence", "checkin", file)' },
+    { from: 8, to: 3, text: '26: uploadedKey', ret: true },
+    { from: 3, to: 7, text: '27: create(contractData, tx)' },
+    { from: 7, to: 3, text: '28: contract / lỗi PG', ret: true },
+    { from: 3, to: 8, text: '29: removeObject(uploadedKey)' },
+    { from: 8, to: 3, text: '30: removed', ret: true },
+    { from: 3, to: 6, text: '31: updateStatus(roomId, "DANG_THUE", {}, tx)' },
+    { from: 6, to: 3, text: '32: updatedRoom', ret: true },
+    { from: 3, to: 9, text: '33: insertInspection(CHECK_IN) & insertLog' },
     { from: 9, to: 3, text: '34: ok', ret: true },
     { from: 3, to: 1, text: '35: ketQuaLapHopDong', ret: true },
   ],
-  [{ kind: 'opt', colStart: 3, colEnd: 8, rowStart: 30, rowEnd: 32, guard1: 'Lỗi giao dịch PG -> rollback xóa ảnh MinIO' }],
+  [{ kind: 'opt', colStart: 3, colEnd: 8, rowStart: 28, rowEnd: 30, guard1: 'Lỗi giao dịch PG -> xóa ảnh tạm MinIO' }],
   1740,
-  { 2: [[1, 3], [5, 7], [9, 17]], 3: [[19, 34]] },
-  [
-    { beforeRow: 0, label: 'Giai đoạn 1: Quy trình 4 bước (BookingService — route từ chối phiếu gọi trực tiếp BookingDB)' },
-    { beforeRow: 18, label: 'Giai đoạn 2: Nhánh lập nhanh hợp đồng (chỉ Chủ trọ — ContractService.checkIn)' },
-  ]
+  { 2: [[1, 3], [5, 11], [13, 21]], 3: [[23, 34]] },
+  [],
+  'UC03: Tiếp khách, chuyển hồ sơ và ký hợp đồng'
 );
 
-// --- UC04 (3.25 / 3.26) — Sửa getMediaUrl, bỏ ContractService.listMyContracts, thêm check ownership ---
+// --- UC04 (3.25 / 3.26) ---
 diagrams['Hinh_3_25_UC04_Class3Lop'] = class3Layer(
-  { name: 'MHHopDongCuaToi', controls: ['dgvHopDongCuaToi : Table', 'cbbHopDongYC : Select', 'cbbLoaiYeuCau : Select', 'dtpNgayMongMuon : Date', 'txtLyDoYeuCau : Input', 'btnGuiYeuCauHopDong : Button'], methods: ['+ HienThi()  [GET /api/contracts/my]', '+ btnGuiYeuCauHopDong_Click()'] },
-  { name: 'ContractService', attrs: ['- contractDB : ContractDB', '- inspect : InspectionMongoDB', '- notify : NotificationMongoDB', '- audit : AuditLogMongoDB'], methods: ['+ <<static>> tenantRequestAction(user, id, type, date, reason)', '(Ghi chú: GET /contracts/my gọi thẳng ContractDB + MinIOStorage)'] },
+  { name: 'MHHopDongCuaToi', controls: ['dgvHopDongCuaToi : Table', 'cbbHopDongYC : Select', 'cbbLoaiYeuCau : Select', 'dtpNgayMongMuon : Date', 'txtLyDoYeuCau : Input', 'btnGuiYeuCauHopDong : Button'], methods: ['+ HienThi()', '+ btnGuiYeuCauHopDong_Click()'] },
+  { name: 'ContractService', attrs: ['- contractDB : ContractDB', '- inspect : InspectionMongoDB', '- notify : NotificationMongoDB', '- audit : AuditLogMongoDB'], methods: ['+ <<static>> tenantRequestAction(user, id, type, date, reason)'] },
   [
     { name: 'ContractDB', methods: ['+ <<static>> listByTenant(uid)', '+ <<static>> findById(id)', '+ <<static>> updateRequest(id, st, date, reason)'] },
     { name: 'MinIOStorage', methods: ['+ <<static>> getMediaUrl(key, userId)'] },
@@ -2156,7 +2137,7 @@ diagrams['Hinh_3_26_UC04_Sequence'] = buildSequenceDiagram(
   ],
   [
     { from: 0, to: 1, text: '1: HienThi()' },
-    { from: 1, to: 4, text: '2: GET /api/contracts/my -> listByTenant(user.id)' },
+    { from: 1, to: 4, text: '2: listByTenant(user.id)' },
     { from: 4, to: 1, text: '3: contracts[]', ret: true },
     { from: 1, to: 5, text: '4: getMediaUrl(checkin_evidence_key, user.id)' },
     { from: 5, to: 1, text: '5: hmacMediaUrl', ret: true },
@@ -2171,25 +2152,30 @@ diagrams['Hinh_3_26_UC04_Sequence'] = buildSequenceDiagram(
     { from: 4, to: 3, text: '14: updatedContract', ret: true },
     { from: 3, to: 6, text: '15: insertInspection(TENANT_REQUEST)' },
     { from: 6, to: 3, text: '16: inspectOk', ret: true },
-    { from: 3, to: 7, text: '17: create(staffNotification)' },
+    { from: 3, to: 7, text: '17: create(landlordNotification)' },
     { from: 7, to: 3, text: '18: notifOk', ret: true },
-    { from: 3, to: 8, text: '19: insertLog(TENANT_REQUEST_EXTEND / CHECKOUT)' },
+    { from: 3, to: 8, text: '19: insertLog(TENANT_REQUEST)' },
     { from: 8, to: 3, text: '20: logOk', ret: true },
     { from: 3, to: 1, text: '21: updatedContract', ret: true },
     { from: 1, to: 2, text: '22: CapNhatThongBao("Đã gửi yêu cầu")' },
     { from: 1, to: 0, text: '23: capNhatTrangThaiHopDong', ret: true },
   ],
-  [{ colStart: 1, colEnd: 8, rowStart: 10, rowMid: 12, rowEnd: 22, guard1: 'tenant_id != user.id (403) / đã TERMINATED', guard2: 'Hợp đồng hợp lệ & thuộc sở hữu' }],
+  [{ colStart: 1, colEnd: 8, rowStart: 10, rowMid: 12, rowEnd: 22, guard1: 'Không thuộc sở hữu hoặc đã thanh lý', guard2: 'Hợp đồng hợp lệ' }],
   1680,
-  { 3: [[7, 20]] }
+  { 3: [[7, 20]] },
+  [],
+  'UC04: Xem hợp đồng và gửi yêu cầu gia hạn, trả phòng'
 );
 
-// --- UC05 (3.27 / 3.28) — Đầy đủ InvoiceDB, approveCheckout, phân tách vai trò chu / nv ---
+// --- UC05 (3.27 / 3.28) ---
 diagrams['Hinh_3_27_UC05_Class3Lop'] = class3Layer(
-  { name: 'MHThanhLyTraPhong', controls: ['dgvGiaHanChoDuyet : Table', 'data-ext-ok / data-ext-no : Button', 'data-co-ok / data-co-no : Button', 'cbbHopDongDangThue : Select', 'txtPhiHuHai : Number', 'txtPhiVeSinhNgoai : Number', 'txtGhiChuKiemKe : TextArea', 'fileAnhCheckOut : FileInput', 'btnThanhLyCheckOut : Button', 'cbbPhongDangChuanBi : Select', 'txtGhiChuVeSinh : TextArea', 'fileAnhVeSinhDatChuan : FileInput', 'btnXacNhanPhongSanSang : Button'], methods: ['+ btnDuyetGiaHan_Click(id, ok)', '+ btnDuyetKhauTru_Click(id, ok)', '+ btnThanhLyCheckOut_Click()', '+ btnXacNhanPhongSanSang_Click()'] },
+  [
+    { name: 'MHHoSoHopDong', controls: ['dgvHopDongDaKy : Table', 'txtTimKiemHD : Input', 'lblDemNguocHetHan : Label', 'btnXemCCCD : Button'], methods: ['+ HienThi()', '+ btnXemCCCD_Click(id)'] },
+    { name: 'MHThanhLyTraPhong', controls: ['dgvGiaHanChoDuyet : Table', 'cbbHopDongDangThue : Select', 'txtPhiHuHai : Number', 'txtPhiVeSinhNgoai : Number', 'fileAnhCheckOut : FileInput', 'btnThanhLyCheckOut : Button', 'btnXacNhanPhongSanSang : Button'], methods: ['+ btnDuyetGiaHan_Click(id, ok)', '+ btnThanhLyCheckOut_Click()', '+ btnXacNhanPhongSanSang_Click()'] },
+  ],
   { name: 'ContractService', attrs: ['- contractDB : ContractDB', '- invoiceDB : InvoiceDB', '- roomDB : RoomDB', '- minio : MinIOStorage', '- inspect : InspectionMongoDB', '- notify : NotificationMongoDB', '- audit : AuditLogMongoDB'], methods: ['+ <<static>> approveExtension(landlord, id, newEndDate, ok, note)', '+ <<static>> checkOut(actor, id, fees, file)', '+ <<static>> approveCheckout(landlord, id, approved, fees, note)', '+ <<static>> confirmRoomReady(actor, roomId, note, file)'] },
   [
-    { name: 'ContractDB', methods: ['+ <<static>> findById(id, client)', '+ <<static>> extendContract()', '+ <<static>> markCheckoutPendingApproval()', '+ <<static>> rejectCheckoutPending()', '+ <<static>> terminate()'] },
+    { name: 'ContractDB', methods: ['+ <<static>> listAll()', '+ <<static>> findById(id, client)', '+ <<static>> extendContract()', '+ <<static>> terminate()'] },
     { name: 'InvoiceDB', methods: ['+ <<static>> findUnsettledByContract(id, client)'] },
     { name: 'RoomDB', methods: ['+ <<static>> findById(id, client)', '+ <<static>> updateStatus()'] },
     { name: 'MinIOStorage', methods: ['+ <<static>> putUploadFile()', '+ <<static>> removeObject()'] },
@@ -2201,7 +2187,7 @@ diagrams['Hinh_3_27_UC05_Class3Lop'] = class3Layer(
 );
 diagrams['Hinh_3_28_UC05_Sequence'] = buildSequenceDiagram(
   [
-    { label: 'chu / nv: Actors', type: 'actor' },
+    { label: 'ct/ql: Actors', type: 'actor' },
     { label: ': MHThanhLyTraPhong', type: 'boundary' },
     { label: ': MHThongBao', type: 'boundary' },
     { label: ': ContractService', type: 'control' },
@@ -2213,30 +2199,28 @@ diagrams['Hinh_3_28_UC05_Sequence'] = buildSequenceDiagram(
     { label: ': Inspect/Notify', type: 'entity' },
   ],
   [
-    // GĐ1: Gia hạn (chỉ Chủ trọ)
-    { from: 0, to: 1, text: '1: [Chủ trọ] btnDuyetGiaHan_Click(id, ok)' },
-    { from: 1, to: 3, text: '2: approveExtension(chu, id, newEndDate, ok, note)' },
+    { from: 0, to: 1, text: '1: btnDuyetGiaHan_Click(id, ok)' },
+    { from: 1, to: 3, text: '2: approveExtension(ct, id, newEndDate, ok, note)' },
     { from: 3, to: 5, text: '3: findById(id, tx)' },
     { from: 5, to: 3, text: '4: contract', ret: true },
     { from: 3, to: 5, text: '5: extendContract(id, { newEndDate, ok }, tx)' },
     { from: 5, to: 3, text: '6: extendedContract', ret: true },
     { from: 3, to: 8, text: '7: insertLog(CONTRACT_EXTENDED)' },
     { from: 8, to: 3, text: '8: logOk', ret: true },
-    { from: 3, to: 9, text: '9: NotificationMongoDB.create(tenantNotif)' },
+    { from: 3, to: 9, text: '9: create(tenantNotif)' },
     { from: 9, to: 3, text: '10: notifOk', ret: true },
     { from: 3, to: 1, text: '11: ketQuaGiaHan', ret: true },
-    // GĐ2: Thanh lý Check-out (chỉ Chủ trọ qua API)
-    { from: 0, to: 1, text: '12: [Chủ trọ] btnThanhLyCheckOut_Click(id, fees, file)' },
-    { from: 1, to: 3, text: '13: checkOut(chu, id, fees, file)' },
+    { from: 0, to: 1, text: '12: btnThanhLyCheckOut_Click(id, fees, file)' },
+    { from: 1, to: 3, text: '13: checkOut(ct, id, fees, file)' },
     { from: 3, to: 5, text: '14: findById(id, tx)' },
     { from: 5, to: 3, text: '15: contract', ret: true },
     { from: 3, to: 6, text: '16: findUnsettledByContract(contract.id, tx)' },
     { from: 6, to: 3, text: '17: unsettledInvoices[]', ret: true },
-    { from: 3, to: 1, text: '18: baoLoi("Còn HĐ CHO_DOI_SOAT / thiếu ảnh")', ret: true },
+    { from: 3, to: 1, text: '18: baoLoi("Còn hóa đơn chờ đối soát")', ret: true },
     { from: 1, to: 2, text: '19: CapNhatThongBao("Chặn thanh lý")' },
     { from: 3, to: 4, text: '20: putUploadFile("private-evidence", "checkout", file)' },
     { from: 4, to: 3, text: '21: checkoutKey', ret: true },
-    { from: 3, to: 5, text: '22: terminate(id, { unpaid_debt, deposit_refund, owe }, tx)' },
+    { from: 3, to: 5, text: '22: terminate(id, settlementData, tx)' },
     { from: 5, to: 3, text: '23: terminatedContract', ret: true },
     { from: 3, to: 7, text: '24: updateStatus(roomId, "DANG_CHUAN_BI", {}, tx)' },
     { from: 7, to: 3, text: '25: updatedRoom', ret: true },
@@ -2244,33 +2228,23 @@ diagrams['Hinh_3_28_UC05_Sequence'] = buildSequenceDiagram(
     { from: 9, to: 3, text: '27: ok', ret: true },
     { from: 3, to: 8, text: '28: insertLog(CONTRACT_CHECKOUT)' },
     { from: 8, to: 3, text: '29: logOk', ret: true },
-    { from: 3, to: 4, text: '30: removeObject(checkoutKey) [nếu lỗi PG]' },
+    { from: 3, to: 4, text: '30: removeObject(checkoutKey)' },
     { from: 4, to: 3, text: '31: removed', ret: true },
-    // GĐ3: Xác nhận phòng sẵn sàng (NV tầng hoặc Chủ trọ)
-    { from: 0, to: 1, text: '32: [NV/Chủ trọ] confirmRoomReady(roomId, note, cleanFile)' },
-    { from: 1, to: 3, text: '33: confirmRoomReady(actor, roomId, note, cleanFile)' },
-    { from: 3, to: 7, text: '34: findById(roomId) & assertStaffFloor' },
-    { from: 7, to: 3, text: '35: room', ret: true },
-    { from: 3, to: 4, text: '36: putUploadFile("private-evidence", "cleaning", file)' },
-    { from: 4, to: 3, text: '37: cleaningKey', ret: true },
-    { from: 3, to: 7, text: '38: updateStatus(roomId, "TRONG", opts, tx)' },
-    { from: 7, to: 3, text: '39: readyRoom', ret: true },
-    { from: 3, to: 9, text: '40: insertInspection(CLEANING_READY)' },
-    { from: 9, to: 3, text: '41: ok', ret: true },
-    { from: 3, to: 8, text: '42: insertLog(ROOM_CONFIRMED_READY)' },
-    { from: 8, to: 3, text: '43: logOk', ret: true },
+    { from: 0, to: 1, text: '32: btnXacNhanPhongSanSang_Click(roomId, file)' },
+    { from: 1, to: 3, text: '33: confirmRoomReady(ql, roomId, note, file)' },
+    { from: 3, to: 7, text: '34: findById(roomId) & updateStatus("TRONG")' },
+    { from: 7, to: 3, text: '35: readyRoom', ret: true },
+    { from: 3, to: 8, text: '36: insertLog(ROOM_CONFIRMED_READY)' },
+    { from: 8, to: 3, text: '37: logOk', ret: true },
   ],
   [
-    { colStart: 1, colEnd: 9, rowStart: 17, rowMid: 19, rowEnd: 29, guard1: 'Còn HĐ CHO_DOI_SOAT / thiếu ảnh / phí âm', guard2: 'Hợp lệ (cấn trừ nợ & hoàn cọc)' },
-    { kind: 'opt', colStart: 3, colEnd: 4, rowStart: 29, rowEnd: 31, guard1: 'Lỗi PG -> removeObject(checkoutKey)' },
+    { colStart: 1, colEnd: 9, rowStart: 17, rowMid: 19, rowEnd: 29, guard1: 'Còn hóa đơn chờ đối soát / thiếu ảnh', guard2: 'Hợp lệ' },
+    { kind: 'opt', colStart: 3, colEnd: 4, rowStart: 29, rowEnd: 31, guard1: 'Lỗi giao dịch PG -> xóa ảnh tạm MinIO' },
   ],
   1740,
-  { 3: [[1, 10], [12, 29], [32, 42]] },
-  [
-    { beforeRow: 0, label: 'Giai đoạn 1 (Chủ trọ): Duyệt / Từ chối gia hạn hợp đồng' },
-    { beforeRow: 11, label: 'Giai đoạn 2 (Chủ trọ): Thanh lý Check-out (ngưỡng duyệt 500k nếu staff)' },
-    { beforeRow: 31, label: 'Giai đoạn 3 (NV tầng / Chủ trọ): Xác nhận vệ sinh mở lại TRONG' },
-  ]
+  { 3: [[1, 10], [12, 29], [32, 36]] },
+  [],
+  'UC05: Gia hạn, thanh lý và xác nhận phòng sẵn sàng'
 );
 
 // --- UC06 (3.29 / 3.30) — Đầy đủ RoomDB, ServicePriceDB, MaintenanceTicketDB, NotificationMongoDB ---
@@ -2330,15 +2304,17 @@ diagrams['Hinh_3_30_UC06_Sequence'] = buildSequenceDiagram(
     { from: 3, to: 1, text: '25: { reading, invoice }', ret: true },
     { from: 1, to: 2, text: '26: CapNhatThongBao("Phát hành hóa đơn thành công")' },
   ],
-  [{ colStart: 1, colEnd: 9, rowStart: 16, rowMid: 20, rowEnd: 25, guard1: 'Lỗi PG ở Reading/Invoice (xóa tệp MinIO)', guard2: 'Giao dịch PG thành công' }],
+  [{ colStart: 1, colEnd: 9, rowStart: 16, rowMid: 20, rowEnd: 25, guard1: 'Lỗi PG ở Reading/Invoice (xóa ảnh tạm MinIO)', guard2: 'Giao dịch PG thành công' }],
   1720,
-  { 3: [[1, 24]] }
+  { 3: [[1, 24]] },
+  [],
+  'UC06: Chốt chỉ số điện nước và phát hành hóa đơn'
 );
 
-// --- UC07 (3.31 / 3.32) — Sửa InvoiceDB.listAll, getMediaUrl, cbbHinhThucTT, UserDB.findStaffByFloor, opt CASH/ONLINE ---
+// --- UC07 (3.31 / 3.32) ---
 diagrams['Hinh_3_31_UC07_Class3Lop'] = class3Layer(
-  { name: 'MHHoaDonCuaToi', controls: ['dgvHoaDonCuaToi : Table', 'cbbHoaDonNop : Select', 'cbbHinhThucTT : Select (ONLINE/CASH)', 'txtMaGiaoDich : Input', 'txtSoTienChuyen : Number', 'fileAnhBienLai : FileInput', 'btnNopMinhChung : Button'], methods: ['+ HienThi()  [GET /api/billing/my-invoices]', '+ btnNopMinhChung_Click()'] },
-  { name: 'BillingService', attrs: ['- minio : MinIOStorage', '- invoiceDB : InvoiceDB', '- paymentDB : PaymentDB', '- userDB : UserDB', '- notify : NotificationMongoDB'], methods: ['+ <<static>> submitPaymentProof(user, invId, payload, file)', '(Ghi chú: GET /my-invoices gọi thẳng InvoiceDB.listAll + getMediaUrl)'] },
+  { name: 'MHHoaDonCuaToi', controls: ['dgvHoaDonCuaToi : Table', 'cbbHoaDonNop : Select', 'cbbHinhThucTT : Select', 'txtMaGiaoDich : Input', 'txtSoTienChuyen : Number', 'fileAnhBienLai : FileInput', 'btnNopMinhChung : Button'], methods: ['+ HienThi()', '+ btnNopMinhChung_Click()'] },
+  { name: 'BillingService', attrs: ['- minio : MinIOStorage', '- invoiceDB : InvoiceDB', '- paymentDB : PaymentDB', '- userDB : UserDB', '- notify : NotificationMongoDB'], methods: ['+ <<static>> submitPaymentProof(user, invId, payload, file)'] },
   [
     { name: 'MinIOStorage', methods: ['+ <<static>> putUploadFile()', '+ <<static>> removeObject()', '+ <<static>> getMediaUrl(key, userId)'] },
     { name: 'InvoiceDB', methods: ['+ <<static>> listAll({ tenantId })', '+ <<static>> findById(id, client)', '+ <<static>> updateStatus()'] },
@@ -2352,52 +2328,64 @@ diagrams['Hinh_3_32_UC07_Sequence'] = buildSequenceDiagram(
   [
     { label: 'nt: NguoiThueTro', type: 'actor' },
     { label: ': MHHoaDonCuaToi', type: 'boundary' },
+    { label: ': MHThongBao', type: 'boundary' },
     { label: ': BillingService', type: 'control' },
-    { label: 'vqr: VietQR / NganHang', type: 'actor' },
     { label: ': MinIOStorage', type: 'entity' },
     { label: ': InvoiceDB', type: 'entity' },
     { label: ': PaymentDB', type: 'entity' },
     { label: ': NotificationMongoDB', type: 'entity' },
+    { label: 'vqr: VietQR / NganHang', type: 'actor' },
   ],
   [
-    { from: 0, to: 1, text: '1: [IN] HienThiHoaDon()' },
+    { from: 0, to: 1, text: '1: HienThiHoaDon()' },
     { from: 1, to: 5, text: '2: listAll({ tenantId })' },
     { from: 5, to: 1, text: '3: invoices[]', ret: true },
-    { from: 1, to: 0, text: '4: [OUT] hienThiHoaDonVaMaVietQR', ret: true },
-    { from: 0, to: 3, text: '5: [IN] quetVietQR & chuyenKhoan()' },
-    { from: 3, to: 0, text: '6: [OUT] xacThucGD & bienLaiDienTu', ret: true },
-    { from: 0, to: 1, text: '7: [IN] btnNopMinhChung_Click(payload, file)' },
-    { from: 1, to: 2, text: '8: submitPaymentProof(user, invId, payload, file)' },
-    { from: 2, to: 4, text: '9: putUploadFile("private-evidence", "receipts", file)' },
-    { from: 4, to: 2, text: '10: uploadedKey', ret: true },
-    { from: 2, to: 5, text: '11: findById(invId, tx)' },
-    { from: 5, to: 2, text: '12: invoice', ret: true },
-    { from: 2, to: 4, text: '13: removeObject(uploadedKey)' },
-    { from: 4, to: 2, text: '14: removed', ret: true },
-    { from: 2, to: 1, text: '15: [OUT] baoLoi("Đã thanh toán / sai quyền")', ret: true },
-    { from: 2, to: 6, text: '16: create(paymentData, tx)' },
-    { from: 6, to: 2, text: '17: payment', ret: true },
-    { from: 2, to: 5, text: '18: updateStatus(invId, "CHO_DOI_SOAT", tx)' },
-    { from: 5, to: 2, text: '19: updatedInvoice', ret: true },
-    { from: 2, to: 7, text: '20: create(managerNotification)' },
-    { from: 7, to: 2, text: '21: notifOk', ret: true },
-    { from: 2, to: 1, text: '22: [OUT] paymentSubmitted', ret: true },
+    { from: 1, to: 0, text: '4: hienThiHoaDonVaMaVietQR', ret: true },
+    { from: 0, to: 8, text: '5: quetVietQR & chuyenKhoan()' },
+    { from: 8, to: 0, text: '6: xacThucGD & bienLaiDienTu', ret: true },
+    { from: 0, to: 1, text: '7: btnNopMinhChung_Click(payload, file)' },
+    { from: 1, to: 3, text: '8: submitPaymentProof(user, invId, payload, file)' },
+    { from: 3, to: 4, text: '9: putUploadFile("private-evidence", "receipts", file)' },
+    { from: 4, to: 3, text: '10: uploadedKey', ret: true },
+    { from: 3, to: 5, text: '11: findById(invId, tx)' },
+    { from: 5, to: 3, text: '12: invoice', ret: true },
+    { from: 3, to: 4, text: '13: removeObject(uploadedKey)' },
+    { from: 4, to: 3, text: '14: removed', ret: true },
+    { from: 3, to: 1, text: '15: baoLoi("Đã thanh toán / sai quyền")', ret: true },
+    { from: 1, to: 2, text: '16: CapNhatThongBao("Không thể gửi thanh toán")' },
+    { from: 3, to: 6, text: '17: create(paymentData, tx)' },
+    { from: 6, to: 3, text: '18: payment', ret: true },
+    { from: 3, to: 5, text: '19: updateStatus(invId, "CHO_DOI_SOAT", tx)' },
+    { from: 5, to: 3, text: '20: updatedInvoice', ret: true },
+    { from: 3, to: 7, text: '21: create(managerNotification)' },
+    { from: 7, to: 3, text: '22: notifOk', ret: true },
+    { from: 3, to: 1, text: '23: paymentSubmitted', ret: true },
+    { from: 1, to: 2, text: '24: CapNhatThongBao("Đã gửi chờ đối soát")' },
   ],
   [
-    { kind: 'opt', colStart: 0, colEnd: 3, rowStart: 4, rowEnd: 6, guard1: 'method == "ONLINE" (VietQR)' },
-    { colStart: 1, colEnd: 7, rowStart: 12, rowMid: 15, rowEnd: 21, guard1: 'Không hợp lệ / đã TT (xóa ảnh)', guard2: 'Hợp lệ (VietQR hoặc Tiền mặt)' },
+    { kind: 'opt', colStart: 0, colEnd: 8, rowStart: 4, rowEnd: 6, guard1: 'Thanh toán trực tuyến VietQR' },
+    { colStart: 1, colEnd: 7, rowStart: 12, rowMid: 16, rowEnd: 24, guard1: 'Không hợp lệ / đã thanh toán', guard2: 'Hợp lệ (VietQR hoặc Tiền mặt)' },
   ],
-  1680,
-  { 2: [[7, 21]] }
+  1740,
+  { 3: [[7, 22]] },
+  [],
+  'UC07: Xem hóa đơn và thanh toán'
 );
 
-// --- UC08 (3.33 / 3.34) — Bổ sung confirmDirectPayment, remindInvoice, voidInvoice; bỏ getReceiptUrls/markOverdueInvoices ---
+// --- UC08 (3.33 / 3.34) ---
 diagrams['Hinh_3_33_UC08_Class3Lop'] = class3Layer(
-  { name: 'MHDoiSoatThuNgan', controls: ['cbbTrangThaiHoaDon : Select', 'dgvHoaDonChoDoiSoat : Table', 'txtGhiChuDoiSoat : Input', 'btnXacNhanThuTien : Button', 'btnTuChoiMinhChung : Button', 'btnThuTrucTiep : Button', 'btnNhacDongTien : Button', 'btnCapNhatQuaHan : Button', 'btnHuyHoaDon : Button (Chủ trọ)'], methods: ['+ HienThi()  [GET /api/billing/invoices]', '+ btnXacNhanThuTien_Click()', '+ btnThuTrucTiep_Click()', '+ btnNhacDongTien_Click()', '+ btnHuyHoaDon_Click()'] },
-  { name: 'BillingService', attrs: ['- paymentDB : PaymentDB', '- invoiceDB : InvoiceDB', '- ticketDB : MaintenanceTicketDB', '- audit : AuditLogMongoDB', '- notify : NotificationMongoDB'], methods: ['+ <<static>> reconcilePayment(actor, payId, ok, note)', '+ <<static>> confirmDirectPayment(actor, invId, method, note)', '+ <<static>> remindInvoice(actor, invId, note)', '+ <<static>> voidInvoice(landlord, invId, reason)', '(POST /mark-overdue gọi trực tiếp InvoiceDB.markOverdue())'] },
   [
-    { name: 'MinIOStorage', methods: ['+ <<static>> getMediaUrl(key, userId)'] },
+    { name: 'MHDoiSoatThuNgan', controls: ['cbbTrangThaiHoaDon : Select', 'dgvHoaDonChoDoiSoat : Table', 'btnXacNhanThuTien : Button', 'btnTuChoiMinhChung : Button', 'btnThuTrucTiep : Button', 'btnNhacDongTien : Button', 'btnHuyHoaDon : Button'], methods: ['+ HienThi()', '+ btnXacNhanThuTien_Click()', '+ btnThuTrucTiep_Click()', '+ btnHuyHoaDon_Click()'] },
+    { name: 'MHQuanLyThuChi', controls: ['cbbLoaiPhieu : Select', 'txtDanhMuc : Input', 'txtTieuDe : Input', 'txtSoTien : Number', 'fileChungTu : FileInput', 'btnLuuThuChi : Button'], methods: ['+ HienThi()', '+ btnLuuThuChi_Click()'] },
+  ],
+  [
+    { name: 'BillingService', attrs: ['- paymentDB : PaymentDB', '- invoiceDB : InvoiceDB', '- ticketDB : MaintenanceTicketDB', '- audit : AuditLogMongoDB', '- notify : NotificationMongoDB'], methods: ['+ <<static>> reconcilePayment(actor, payId, ok, note)', '+ <<static>> confirmDirectPayment(actor, invId, method, note)', '+ <<static>> remindInvoice(actor, invId, note)', '+ <<static>> voidInvoice(landlord, invId, reason)'] },
+    { name: 'CashflowService', attrs: ['- cashflowDB : CashflowDB', '- minio : MinIOStorage', '- audit : AuditLogMongoDB'], methods: ['+ <<static>> listEntries(user, filter)', '+ <<static>> createEntry({ actor, payload, file })'] },
+  ],
+  [
+    { name: 'MinIOStorage', methods: ['+ <<static>> getMediaUrl(key, userId)', '+ <<static>> putUploadFile()'] },
     { name: 'PaymentDB', methods: ['+ <<static>> findById(id, client)', '+ <<static>> reconcile(id, data, client)'] },
+    { name: 'CashflowDB', methods: ['+ <<static>> listAll(filter)', '+ <<static>> create(data)'] },
     { name: 'InvoiceDB', methods: ['+ <<static>> listAll(filter)', '+ <<static>> updateStatus()', '+ <<static>> markReminded()', '+ <<static>> markOverdue()', '+ <<static>> voidInvoice()'] },
     { name: 'MaintenanceTicketDB', methods: ['+ <<static>> unbillByInvoice(invId)'] },
     { name: 'AuditLogMongoDB', methods: ['+ <<static>> insertLog(doc)'] },
@@ -2407,55 +2395,54 @@ diagrams['Hinh_3_33_UC08_Class3Lop'] = class3Layer(
 );
 diagrams['Hinh_3_34_UC08_Sequence'] = buildSequenceDiagram(
   [
-    { label: 'nv/chu: NV / Chủ trọ', type: 'actor' },
-    { label: ': MHDoiSoatThuNgan', type: 'boundary' },
+    { label: 'ql/ct: QuanLy / ChuTro', type: 'actor' },
+    { label: ': MHDoiSoat / ThuChi', type: 'boundary' },
     { label: ': MHThongBao', type: 'boundary' },
     { label: ': BillingService', type: 'control' },
-    { label: ': MinIOStorage', type: 'entity' },
+    { label: ': CashflowService', type: 'control' },
     { label: ': PaymentDB', type: 'entity' },
     { label: ': InvoiceDB', type: 'entity' },
-    { label: ': AuditLogMongoDB', type: 'entity' },
-    { label: ': NotificationMongoDB', type: 'entity' },
+    { label: ': CashflowDB', type: 'entity' },
+    { label: ': Audit/Notif', type: 'entity' },
   ],
   [
     { from: 0, to: 1, text: '1: HienThi()' },
-    { from: 1, to: 6, text: '2: GET /api/billing/invoices -> listAll(filter)' },
+    { from: 1, to: 6, text: '2: listAll(filter)' },
     { from: 6, to: 1, text: '3: invoices[]', ret: true },
-    { from: 1, to: 4, text: '4: getMediaUrl(receipt_image_key, user.id)' },
-    { from: 4, to: 1, text: '5: hmacMediaUrls[]', ret: true },
-    { from: 0, to: 1, text: '6: btnXacNhanThuTien_Click(payId, note)' },
-    { from: 1, to: 3, text: '7: reconcilePayment(actor, payId, true, note)' },
-    { from: 3, to: 5, text: '8: findById(payId, tx)' },
-    { from: 5, to: 3, text: '9: payment', ret: true },
-    { from: 3, to: 5, text: '10: reconcile(payId, { status: "DA_XAC_NHAN" }, tx)' },
-    { from: 5, to: 3, text: '11: reconciledPayment', ret: true },
-    { from: 3, to: 6, text: '12: updateStatus(invId, "DA_THANH_TOAN", opts, tx)' },
-    { from: 6, to: 3, text: '13: updatedInvoice', ret: true },
-    { from: 3, to: 7, text: '14: insertLog(PAYMENT_RECONCILED_APPROVED)' },
-    { from: 7, to: 3, text: '15: logOk', ret: true },
-    { from: 3, to: 8, text: '16: create(tenantConfirmNotif)' },
-    { from: 8, to: 3, text: '17: notifOk', ret: true },
-    { from: 3, to: 1, text: '18: daDongBoDoanhThu', ret: true },
-    { from: 1, to: 2, text: '19: CapNhatThongBao("Đã xác nhận thu tiền")' },
-    { from: 0, to: 1, text: '20: btnTuChoiMinhChung_Click(payId, note)' },
-    { from: 1, to: 3, text: '21: reconcilePayment(actor, payId, false, note)' },
-    { from: 3, to: 5, text: '22: reconcile(payId, { status: "TU_CHOI" }, tx)' },
-    { from: 5, to: 3, text: '23: rejectedPayment', ret: true },
-    { from: 3, to: 6, text: '24: updateStatus(invId, "CHO_THANH_TOAN", {}, tx)' },
-    { from: 6, to: 3, text: '25: updatedInvoice', ret: true },
-    { from: 3, to: 7, text: '26: insertLog(PAYMENT_RECONCILED_REJECTED)' },
-    { from: 7, to: 3, text: '27: logOk', ret: true },
-    { from: 3, to: 8, text: '28: create(tenantRejectNotif)' },
-    { from: 8, to: 3, text: '29: notifOk', ret: true },
-    { from: 0, to: 1, text: '30: btnCapNhatQuaHan_Click()' },
-    { from: 1, to: 6, text: '31: POST /invoices/mark-overdue -> markOverdue()' },
-    { from: 6, to: 1, text: '32: overdueRows[]', ret: true },
-    { from: 1, to: 2, text: '33: CapNhatThongBao("Đã cập nhật HĐ quá hạn")' },
+    { from: 0, to: 1, text: '4: btnXacNhanThuTien_Click(payId, note)' },
+    { from: 1, to: 3, text: '5: reconcilePayment(actor, payId, true, note)' },
+    { from: 3, to: 5, text: '6: findById(payId, tx)' },
+    { from: 5, to: 3, text: '7: payment', ret: true },
+    { from: 3, to: 5, text: '8: reconcile(payId, "DA_XAC_NHAN", tx)' },
+    { from: 5, to: 3, text: '9: reconciledPayment', ret: true },
+    { from: 3, to: 6, text: '10: updateStatus(invId, "DA_THANH_TOAN", tx)' },
+    { from: 6, to: 3, text: '11: updatedInvoice', ret: true },
+    { from: 3, to: 8, text: '12: insertLog & create(tenantNotif)' },
+    { from: 8, to: 3, text: '13: ok', ret: true },
+    { from: 3, to: 1, text: '14: daXacNhanThuTien', ret: true },
+    { from: 1, to: 2, text: '15: CapNhatThongBao("Đã xác nhận thu tiền")' },
+    { from: 0, to: 1, text: '16: btnTuChoiMinhChung_Click(payId, note)' },
+    { from: 1, to: 3, text: '17: reconcilePayment(actor, payId, false, note)' },
+    { from: 3, to: 5, text: '18: reconcile(payId, "TU_CHOI", tx)' },
+    { from: 5, to: 3, text: '19: rejectedPayment', ret: true },
+    { from: 3, to: 6, text: '20: updateStatus(invId, "CHO_THANH_TOAN", tx)' },
+    { from: 6, to: 3, text: '21: updatedInvoice', ret: true },
+    { from: 3, to: 8, text: '22: insertLog & create(tenantRejectNotif)' },
+    { from: 8, to: 3, text: '23: ok', ret: true },
+    { from: 0, to: 1, text: '24: btnLuuThuChi_Click(payload, file)' },
+    { from: 1, to: 4, text: '25: createEntry({ actor, payload, file })' },
+    { from: 4, to: 7, text: '26: create(cashflowData)' },
+    { from: 7, to: 4, text: '27: cashflowEntry', ret: true },
+    { from: 4, to: 8, text: '28: insertLog(CASHFLOW_CREATED)' },
+    { from: 8, to: 4, text: '29: logOk', ret: true },
+    { from: 4, to: 1, text: '30: entrySaved', ret: true },
+    { from: 1, to: 2, text: '31: CapNhatThongBao("Đã ghi sổ Thu–Chi")' },
   ],
-  [{ colStart: 0, colEnd: 8, rowStart: 5, rowMid: 19, rowEnd: 29, guard1: 'Xác nhận thu tiền (DA_XAC_NHAN)', guard2: 'Từ chối (TU_CHOI)' }],
-  1680,
-  { 3: [[6, 17], [20, 28]] },
-  [{ beforeRow: 29, label: 'Quét quá hạn (cũng hỗ trợ confirmDirectPayment, remindInvoice, voidInvoice [Chủ trọ])' }]
+  [{ colStart: 0, colEnd: 8, rowStart: 3, rowMid: 15, rowEnd: 23, guard1: 'Xác nhận đủ tiền', guard2: 'Chưa khớp / từ chối' }],
+  1700,
+  { 3: [[4, 13], [16, 22]], 4: [[24, 29]] },
+  [],
+  'UC08: Đối soát thanh toán và quản lý sổ Thu–Chi'
 );
 
 // --- UC09 (3.35 / 3.36) — Sửa prefix maintenance/issues, thêm UserDB.findStaffByFloor & removeObject ---
@@ -2513,20 +2500,18 @@ diagrams['Hinh_3_36_UC09_Sequence'] = buildSequenceDiagram(
   [],
   1680,
   { 3: [[1, 12], [15, 22]] },
-  [
-    { beforeRow: 0, label: 'Phiên 1: Tạo phiếu sự cố kèm ảnh (nếu lỗi PG gọi MinIOStorage.removeObject)' },
-    { beforeRow: 14, label: 'Phiên 2 (sau khi NV tầng duyệt): Người thuê xác nhận nghiệm thu' },
-  ]
+  [],
+  'UC09: Tạo phiếu bảo trì và nghiệm thu'
 );
 
-// --- UC10 (3.37 / 3.38) — CHỈ staff (NV tầng) + bổ sung staffApproveCompletion ---
+// --- UC10 (3.37 / 3.38) ---
 diagrams['Hinh_3_37_UC10_Class3Lop'] = class3Layer(
-  { name: 'MHDieuPhoiBaoTri', controls: ['cbbTrangThaiBaoTri : Select', 'cbbKyThuatVien : Select (drag/drop)', 'txtGhiChuDieuPhoi : Input', 'dgvPhieuBaoTri : Table', 'data-staff-app : Button'], methods: ['+ HienThi()  [GET /maintenance/tickets]', '+ btnGanKTV_Click(ticketId)', '+ btnDuyetHoanThanh_Click(ticketId, ok)'] },
-  { name: 'MaintenanceService', attrs: ['- userDB : UserDB', '- ticketDB : MaintenanceTicketDB', '- timelineDB : TicketTimelineMongoDB', '- audit : AuditLogMongoDB', '- notify : NotificationMongoDB'], methods: ['+ <<static>> assignTicket(staff, ticketId, techId, note)', '+ <<static>> staffApproveCompletion({ staff, ticketId, approved, note })'] },
+  { name: 'MHDieuPhoiBaoTri', controls: ['cbbPhong : Select', 'txtTieuDe : Input', 'cbbKyThuatVien : Select', 'dgvPhieuBaoTri : Table', 'btnTaoVaGiao : Button', 'btnDuyetHoanThanh : Button'], methods: ['+ HienThi()', '+ btnTaoVaGiao_Click()', '+ btnGanKTV_Click(ticketId)', '+ btnDuyetHoanThanh_Click(ticketId, ok)'] },
+  { name: 'MaintenanceService', attrs: ['- userDB : UserDB', '- ticketDB : MaintenanceTicketDB', '- timelineDB : TicketTimelineMongoDB', '- audit : AuditLogMongoDB', '- notify : NotificationMongoDB'], methods: ['+ <<static>> staffCreateAndAssign({ actor, payload, file })', '+ <<static>> assignTicket({ actor, ticketId, technicianId, note })', '+ <<static>> staffApproveCompletion({ staff, ticketId, approved, note })'] },
   [
     { name: 'UserDB', methods: ['+ <<static>> findById(id)', '+ <<static>> listByRole("technician")'] },
-    { name: 'MaintenanceTicketDB', methods: ['+ <<static>> listAll(filter)', '+ <<static>> findById(id)', '+ <<static>> assign(id, data)', '+ <<static>> staffApproveCompletion()'] },
-    { name: 'MinIOStorage', methods: ['+ <<static>> getMediaUrl(key, userId)'] },
+    { name: 'MaintenanceTicketDB', methods: ['+ <<static>> listAll(filter)', '+ <<static>> create(data)', '+ <<static>> findById(id)', '+ <<static>> assign(id, data)', '+ <<static>> staffApproveCompletion()'] },
+    { name: 'MinIOStorage', methods: ['+ <<static>> putUploadFile()', '+ <<static>> getMediaUrl(key, userId)'] },
     { name: 'TicketTimelineMongoDB', methods: ['+ <<static>> insertEvent(doc)'] },
     { name: 'AuditLogMongoDB', methods: ['+ <<static>> insertLog(doc)'] },
     { name: 'NotificationMongoDB', methods: ['+ <<static>> create(doc)'] },
@@ -2535,7 +2520,7 @@ diagrams['Hinh_3_37_UC10_Class3Lop'] = class3Layer(
 );
 diagrams['Hinh_3_38_UC10_Sequence'] = buildSequenceDiagram(
   [
-    { label: 'nv: NhanVienTang', type: 'actor' },
+    { label: 'ql: QuanLyTang', type: 'actor' },
     { label: ': MHDieuPhoiBaoTri', type: 'boundary' },
     { label: ': MHThongBao', type: 'boundary' },
     { label: ': MaintenanceService', type: 'control' },
@@ -2546,44 +2531,41 @@ diagrams['Hinh_3_38_UC10_Sequence'] = buildSequenceDiagram(
     { label: ': NotificationMongoDB', type: 'entity' },
   ],
   [
-    { from: 0, to: 1, text: '1: btnGanKTV_Click(ticketId, techId, note)' },
-    { from: 1, to: 3, text: '2: assignTicket(staff, ticketId, techId, note)' },
+    { from: 0, to: 1, text: '1: btnTaoVaGiao_Click(payload, techId)' },
+    { from: 1, to: 3, text: '2: staffCreateAndAssign({ actor, payload, file })' },
     { from: 3, to: 4, text: '3: findById(techId)' },
     { from: 4, to: 3, text: '4: techUser', ret: true },
-    { from: 3, to: 1, text: '5: baoLoi("Không phải tài khoản KTV")', ret: true },
-    { from: 1, to: 2, text: '6: CapNhatThongBao("Chọn lại kỹ thuật viên")' },
-    { from: 3, to: 5, text: '7: findById(ticketId) & assertStaffFloor' },
-    { from: 5, to: 3, text: '8: ticket', ret: true },
-    { from: 3, to: 5, text: '9: assign(ticketId, { staffId, techId })' },
-    { from: 5, to: 3, text: '10: updatedTicket ("DA_PHAN_CONG")', ret: true },
-    { from: 3, to: 6, text: '11: insertEvent(ASSIGNED)' },
-    { from: 6, to: 3, text: '12: eventOk', ret: true },
-    { from: 3, to: 7, text: '13: insertLog(TICKET_ASSIGNED)' },
-    { from: 7, to: 3, text: '14: logOk', ret: true },
-    { from: 3, to: 8, text: '15: create(techNotification)' },
-    { from: 8, to: 3, text: '16: notifOk', ret: true },
-    { from: 3, to: 1, text: '17: updatedTicket', ret: true },
-    { from: 1, to: 2, text: '18: CapNhatThongBao("Đã phân công KTV")' },
-    { from: 0, to: 1, text: '19: btnDuyetHoanThanh_Click(ticketId, approved, note)' },
-    { from: 1, to: 3, text: '20: staffApproveCompletion({ staff, ticketId, approved, note })' },
-    { from: 3, to: 5, text: '21: findById(ticketId) [CHO_NHAN_VIEN_DUYET]' },
-    { from: 5, to: 3, text: '22: ticket', ret: true },
-    { from: 3, to: 5, text: '23: staffApproveCompletion(id, approved -> HOAN_THANH / DANG_XU_LY)' },
+    { from: 3, to: 5, text: '5: create(ticketData, tx)' },
+    { from: 5, to: 3, text: '6: newTicket ("DA_PHAN_CONG")', ret: true },
+    { from: 3, to: 8, text: '7: create(techNotification)' },
+    { from: 8, to: 3, text: '8: notifOk', ret: true },
+    { from: 0, to: 1, text: '9: btnGanKTV_Click(ticketId, techId, note)' },
+    { from: 1, to: 3, text: '10: assignTicket({ actor, ticketId, technicianId, note })' },
+    { from: 3, to: 5, text: '11: findById(ticketId) & assign(id, data)' },
+    { from: 5, to: 3, text: '12: updatedTicket ("DA_PHAN_CONG")', ret: true },
+    { from: 3, to: 6, text: '13: insertEvent(ASSIGNED)' },
+    { from: 6, to: 3, text: '14: eventOk', ret: true },
+    { from: 3, to: 7, text: '15: insertLog(TICKET_ASSIGNED)' },
+    { from: 7, to: 3, text: '16: logOk', ret: true },
+    { from: 3, to: 8, text: '17: create(techNotification)' },
+    { from: 8, to: 3, text: '18: notifOk', ret: true },
+    { from: 3, to: 1, text: '19: updatedTicket', ret: true },
+    { from: 1, to: 2, text: '20: CapNhatThongBao("Đã phân công KTV")' },
+    { from: 0, to: 1, text: '21: btnDuyetHoanThanh_Click(ticketId, approved, note)' },
+    { from: 1, to: 3, text: '22: staffApproveCompletion({ staff, ticketId, approved, note })' },
+    { from: 3, to: 5, text: '23: staffApproveCompletion(id, approved)' },
     { from: 5, to: 3, text: '24: updatedTicket', ret: true },
-    { from: 3, to: 6, text: '25: insertEvent(STAFF_APPROVED / STAFF_REJECTED)' },
-    { from: 6, to: 3, text: '26: eventOk', ret: true },
-    { from: 3, to: 7, text: '27: insertLog(TICKET_STAFF_APPROVED / REJECTED)' },
-    { from: 7, to: 3, text: '28: logOk', ret: true },
-    { from: 3, to: 8, text: '29: create(tenantOrTechNotification)' },
-    { from: 8, to: 3, text: '30: notifOk', ret: true },
+    { from: 3, to: 7, text: '25: insertLog(TICKET_STAFF_APPROVED / REJECTED)' },
+    { from: 7, to: 3, text: '26: logOk', ret: true },
+    { from: 3, to: 8, text: '27: create(tenantOrTechNotification)' },
+    { from: 8, to: 3, text: '28: notifOk', ret: true },
+    { from: 1, to: 2, text: '29: CapNhatThongBao("Đã duyệt kết quả")' },
   ],
-  [{ colStart: 1, colEnd: 8, rowStart: 4, rowMid: 6, rowEnd: 18, guard1: 'Tài khoản không phải KTV', guard2: 'KTV hợp lệ' }],
+  [{ colStart: 0, colEnd: 8, rowStart: 0, rowMid: 8, rowEnd: 20, guard1: 'Tạo phiếu và giao KTV mới', guard2: 'Phân công phiếu khách báo' }],
   1680,
-  { 3: [[1, 16], [19, 29]] },
-  [
-    { beforeRow: 0, label: 'Giai đoạn 1 (chỉ NV tầng - requireRole(["staff"])): Phân công Kỹ thuật viên' },
-    { beforeRow: 18, label: 'Giai đoạn 2 (chỉ NV tầng): Kiểm tra ảnh & duyệt hoàn thành / yêu cầu sửa lại' },
-  ]
+  { 3: [[1, 7], [9, 18], [21, 27]] },
+  [],
+  'UC10: Tiếp nhận, điều phối KTV và duyệt sửa chữa'
 );
 
 // --- UC11 (3.39 / 3.40) — Đầy đủ findById, UserDB, NotificationMongoDB, removeObject, CHO_NHAN_VIEN_DUYET ---
@@ -2656,11 +2638,8 @@ diagrams['Hinh_3_40_UC11_Sequence'] = buildSequenceDiagram(
   [],
   1740,
   { 3: [[1, 8], [10, 19], [21, 36]] },
-  [
-    { beforeRow: 0, label: 'Tùy chọn A: Bắt đầu sửa chữa ngay (không tốn vật tư)' },
-    { beforeRow: 9, label: 'Tùy chọn B: Khảo sát & gửi báo giá vật tư cho Chủ trọ' },
-    { beforeRow: 20, label: 'Hoàn tất: Tải ảnh nghiệm thu -> CHO_NHAN_VIEN_DUYET (lỗi PG gọi removeObject)' },
-  ]
+  [],
+  'UC11: Khảo sát, báo giá và sửa chữa'
 );
 
 // --- UC12 (3.41 / 3.42) — findById + đúng tham số approveCost + 3 nút thực tế ---
@@ -2708,23 +2687,25 @@ diagrams['Hinh_3_42_UC12_Sequence'] = buildSequenceDiagram(
     { from: 3, to: 1, text: '21: daDongPhieuTuChoi', ret: true },
     { from: 1, to: 2, text: '22: CapNhatThongBao("Đã từ chối báo giá (TU_CHOI)")' },
   ],
-  [{ colStart: 0, colEnd: 6, rowStart: 0, rowMid: 12, rowEnd: 22, guard1: 'Phê duyệt chi phí & chốt bên chịu phí', guard2: 'Từ chối báo giá (chuyển TU_CHOI)' }],
+  [{ colStart: 0, colEnd: 6, rowStart: 0, rowMid: 12, rowEnd: 22, guard1: 'Phê duyệt chi phí & chốt bên chịu phí', guard2: 'Từ chối báo giá' }],
   1660,
-  { 3: [[1, 10], [13, 20]] }
+  { 3: [[1, 10], [13, 20]] },
+  [],
+  'UC12: Phê duyệt chi phí bảo trì'
 );
 
-// --- UC13 (3.43 / 3.44) — SỬA TOÀN DIỆN: AdminRoutes (api.js), bỏ updateUserRole, tách MHQuanLyTaiKhoan & MHLuongNhanVien ---
+// --- UC13 (3.43 / 3.44) ---
 diagrams['Hinh_3_43_UC13_Class3Lop'] = class3Layer(
   [
     { name: 'MHQuanTriHeThong', controls: ['dgvDanhMucPhong : Table', 'txtMaPhong : Input', 'fileAnhPhongCongKhai : FileInput', 'btnLuuPhong : Button', 'dgvBangGiaDichVu : Table'], methods: ['+ HienThi()', '+ btnLuuPhong_Click()', '+ btnLuuBangGia_Click(id, price)'] },
-    { name: 'MHQuanLyTaiKhoan', controls: ['dgvTaiKhoan : Table', 'cbbTangPhuTrach : Select', 'chkPermissions : JSONB Checkboxes', 'btnLuuQuyen : Button', 'btnKhoaMoTK : Button', 'btnXoaKhach : Button'], methods: ['+ HienThi()', '+ btnLuuTang_Click()', '+ btnLuuQuyen_Click()', '+ btnXoaKhach_Click()'] },
+    { name: 'MHQuanLyTaiKhoan', controls: ['dgvTaiKhoan : Table', 'cbbTangPhuTrach : Select', 'chkPermissions : Checkbox', 'btnLuuQuyen : Button', 'btnKhoaMoTK : Button', 'btnXoaKhach : Button'], methods: ['+ HienThi()', '+ btnLuuTang_Click()', '+ btnLuuQuyen_Click()', '+ btnXoaKhach_Click()'] },
     { name: 'MHLuongNhanVien', controls: ['inpThangLuong : Month', 'dgvBangLuong : Table', 'btnThanhToanLuong : Button'], methods: ['+ HienThi()', '+ btnThanhToanLuong_Click()'] },
   ],
-  { name: 'AdminRoutes (api.js)', attrs: ['- roomDB : RoomDB', '- priceDB : ServicePriceDB', '- userDB : UserDB', '- salaryDB : StaffSalaryDB', '- cashflowDB : CashflowDB', '- audit : AuditLogMongoDB'], methods: ['+ POST/PUT /api/admin/rooms (26 phòng)', '+ PATCH /api/admin/users/:id/permissions', '+ PATCH /api/admin/users/:id/floor', '+ POST /api/admin/salaries/pay'] },
+  { name: 'AdminRoutes (api.js)', attrs: ['- roomDB : RoomDB', '- priceDB : ServicePriceDB', '- userDB : UserDB', '- salaryDB : StaffSalaryDB', '- audit : AuditLogMongoDB'], methods: ['+ POST/PUT /api/admin/rooms', '+ PUT /api/admin/service-prices/:id', '+ PATCH /api/admin/users/:id/permissions', '+ PATCH /api/admin/users/:id/floor', '+ POST /api/admin/salaries/pay'] },
   [
     { name: 'RoomDB', methods: ['+ <<static>> listAll()', '+ <<static>> findById(id)', '+ <<static>> create(data)', '+ <<static>> update(id, data)'] },
     { name: 'ServicePriceDB', methods: ['+ <<static>> listAll()', '+ <<static>> update(id, data)'] },
-    { name: 'UserDB', methods: ['+ <<static>> create()', '+ <<static>> updateManagedFloor()', '+ <<static>> setActive()', '+ <<static>> updatePassword()', '+ <<static>> softOrHardDeleteTenant()'] },
+    { name: 'UserDB', methods: ['+ <<static>> create()', '+ <<static>> updatePermissions()', '+ <<static>> updateManagedFloor()', '+ <<static>> setActive()', '+ <<static>> softOrHardDeleteTenant()'] },
     { name: 'StaffSalaryDB', methods: ['+ <<static>> listByMonth(m)', '+ <<static>> paySalary(data)'] },
     { name: 'MinIOStorage', methods: ['+ <<static>> putUploadFile()', '+ <<static>> removeObject()'] },
     { name: 'AuditLogMongoDB', methods: ['+ <<static>> insertLog(doc)'] },
@@ -2741,6 +2722,7 @@ diagrams['Hinh_3_44_UC13_Sequence'] = buildSequenceDiagram(
     { label: ': RoomDB', type: 'entity' },
     { label: ': ServicePriceDB', type: 'entity' },
     { label: ': UserDB', type: 'entity' },
+    { label: ': StaffSalaryDB', type: 'entity' },
     { label: ': AuditLogMongoDB', type: 'entity' },
   ],
   [
@@ -2754,35 +2736,35 @@ diagrams['Hinh_3_44_UC13_Sequence'] = buildSequenceDiagram(
     { from: 4, to: 3, text: '8: removed', ret: true },
     { from: 3, to: 1, text: '9: baoLoi("Mã phòng đã tồn tại")', ret: true },
     { from: 1, to: 2, text: '10: CapNhatThongBao("Không thể thêm phòng")' },
-    { from: 3, to: 8, text: '11: insertLog(ROOM_CREATED)' },
-    { from: 8, to: 3, text: '12: logOk', ret: true },
+    { from: 3, to: 9, text: '11: insertLog(ROOM_CREATED)' },
+    { from: 9, to: 3, text: '12: logOk', ret: true },
     { from: 3, to: 1, text: '13: createdRoom', ret: true },
     { from: 1, to: 2, text: '14: CapNhatThongBao("Thêm phòng thành công")' },
     { from: 0, to: 1, text: '15: btnLuuBangGia_Click(priceId, unit_price)' },
     { from: 1, to: 3, text: '16: PUT /api/admin/service-prices/:id' },
-    { from: 3, to: 6, text: '17: listAll() [lấy before_state]' },
-    { from: 6, to: 3, text: '18: oldPrices[]', ret: true },
-    { from: 3, to: 6, text: '19: update(priceId, { unit_price, updated_by })' },
-    { from: 6, to: 3, text: '20: updatedPrice', ret: true },
-    { from: 3, to: 8, text: '21: insertLog(SERVICE_PRICE_UPDATED)' },
-    { from: 8, to: 3, text: '22: logOk', ret: true },
-    { from: 1, to: 2, text: '23: CapNhatThongBao("Đã cập nhật bảng giá")' },
-    { from: 0, to: 1, text: '24: [MHQuanLyTaiKhoan] btnLuuTang_Click(userId, floor)' },
-    { from: 1, to: 3, text: '25: PATCH /api/admin/users/:id/floor' },
-    { from: 3, to: 7, text: '26: updateManagedFloor(userId, floor)' },
-    { from: 7, to: 3, text: '27: updatedUser (role KHÓA CỨNG qua Trigger)', ret: true },
-    { from: 3, to: 8, text: '28: insertLog(STAFF_FLOOR_ASSIGNED)' },
-    { from: 8, to: 3, text: '29: logOk', ret: true },
-    { from: 1, to: 2, text: '30: CapNhatThongBao("Đã cập nhật tầng phụ trách")' },
+    { from: 3, to: 6, text: '17: update(priceId, { unit_price, updated_by })' },
+    { from: 6, to: 3, text: '18: updatedPrice', ret: true },
+    { from: 3, to: 9, text: '19: insertLog(SERVICE_PRICE_UPDATED)' },
+    { from: 9, to: 3, text: '20: logOk', ret: true },
+    { from: 0, to: 1, text: '21: btnLuuQuyen_Click(userId, permissions)' },
+    { from: 1, to: 3, text: '22: PATCH /api/admin/users/:id/permissions' },
+    { from: 3, to: 7, text: '23: updatePermissions(userId, permissions)' },
+    { from: 7, to: 3, text: '24: updatedUser', ret: true },
+    { from: 3, to: 9, text: '25: insertLog(USER_PERMISSIONS_UPDATED)' },
+    { from: 9, to: 3, text: '26: logOk', ret: true },
+    { from: 0, to: 1, text: '27: btnThanhToanLuong_Click(salaryData)' },
+    { from: 1, to: 3, text: '28: POST /api/admin/salaries/pay' },
+    { from: 3, to: 8, text: '29: paySalary(salaryData)' },
+    { from: 8, to: 3, text: '30: salaryRecord', ret: true },
+    { from: 3, to: 9, text: '31: insertLog(STAFF_SALARY_PAID)' },
+    { from: 9, to: 3, text: '32: logOk', ret: true },
+    { from: 1, to: 2, text: '33: CapNhatThongBao("Đã lưu cấu hình / trả lương")' },
   ],
-  [{ colStart: 1, colEnd: 8, rowStart: 6, rowMid: 10, rowEnd: 14, guard1: 'Trùng mã phòng (xóa ảnh MinIO)', guard2: 'Hợp lệ' }],
-  1680,
-  { 3: [[1, 12], [15, 21], [24, 28]] },
-  [
-    { beforeRow: 0, label: 'Thao tác 1: Thêm phòng trọ mới kèm ảnh công khai' },
-    { beforeRow: 14, label: 'Thao tác 2: Điều chỉnh bảng giá dịch vụ gốc' },
-    { beforeRow: 23, label: 'Thao tác 3: Phân tầng nhân viên (khóa đổi role API + Trigger SQL; trả lương qua StaffSalaryDB)' },
-  ]
+  [{ colStart: 1, colEnd: 9, rowStart: 6, rowMid: 10, rowEnd: 14, guard1: 'Trùng mã phòng', guard2: 'Hợp lệ' }],
+  1720,
+  { 3: [[1, 12], [15, 19], [21, 25], [27, 31]] },
+  [],
+  'UC13: Quản lý phòng, giá, phân quyền và lương'
 );
 
 // --- UC14 (3.45 / 3.46) — AdminRoutes (api.js), Kanban/reassign, opt upload ảnh ---
@@ -2841,26 +2823,24 @@ diagrams['Hinh_3_46_UC14_Sequence'] = buildSequenceDiagram(
     { from: 3, to: 7, text: '28: insertLog(TASK_REASSIGNED)' },
     { from: 7, to: 3, text: '29: logOk', ret: true },
   ],
-  [{ kind: 'opt', colStart: 3, colEnd: 5, rowStart: 14, rowEnd: 16, guard1: 'có tệp ảnh minh chứng (req.file)' }],
+  [{ kind: 'opt', colStart: 3, colEnd: 5, rowStart: 14, rowEnd: 16, guard1: 'có tệp ảnh minh chứng' }],
   1660,
   { 3: [[1, 8], [11, 19], [22, 28]] },
-  [
-    { beforeRow: 0, label: 'Giai đoạn 1: Chủ trọ giao công việc vận hành mới' },
-    { beforeRow: 10, label: 'Giai đoạn 2: Cập nhật tiến độ (kéo-thả Kanban / drawer)' },
-    { beforeRow: 21, label: 'Giai đoạn 3: Chủ trọ giao lại việc cho nhân viên khác' },
-  ]
+  [],
+  'UC14: Giao việc vận hành và cập nhật tiến độ'
 );
 
-// --- UC15 (3.47 / 3.48) — Đầy đủ InspectionMongoDB, TicketDB, ContractDB, getMediaUrl, getTodoSummary ---
+// --- UC15 (3.47 / 3.48) ---
 diagrams['Hinh_3_47_UC15_Class3Lop'] = class3Layer(
-  { name: 'MHDashboardVaTraCuu', controls: ['dgvCanhBao48h : Card/Table', 'txtTuKhoaTimKiemMongo : Input', 'cbbLoaiDoiTuong : Select', 'btnTimKiemHopNhat : Button', 'dgvKetQuaTraCuuBody : List', 'cardAuditLog : Timeline'], methods: ['+ HienThi()', '+ btnTimKiemHopNhat_Click()', '+ App.openInspector(type, id)'] },
-  { name: 'DashboardService', attrs: ['- roomDB : RoomDB', '- invoiceDB : InvoiceDB', '- contractDB : ContractDB', '- ticketDB : MaintenanceTicketDB', '- inspectDB : InspectionMongoDB', '- timelineDB : TicketTimelineMongoDB', '- auditDB : AuditLogMongoDB', '- minio : MinIOStorage'], methods: ['+ <<static>> getTodoSummary(user)', '+ <<static>> getSummary(user)', '+ <<static>> searchUnified(q, type)', '+ <<static>> inspectEntity(type, id)'] },
+  { name: 'MHDashboardVaTraCuu', controls: ['dgvCanhBao48h : Table', 'txtTuKhoaTimKiemMongo : Input', 'cbbLoaiDoiTuong : Select', 'btnTimKiemHopNhat : Button', 'dgvKetQuaTraCuuBody : List', 'cardAuditLog : Timeline'], methods: ['+ HienThi()', '+ btnTimKiemHopNhat_Click()', '+ openInspector(type, id)'] },
+  { name: 'DashboardService', attrs: ['- roomDB : RoomDB', '- invoiceDB : InvoiceDB', '- cashflowDB : CashflowDB', '- salaryDB : StaffSalaryDB', '- contractDB : ContractDB', '- ticketDB : MaintenanceTicketDB', '- inspectDB : InspectionMongoDB', '- timelineDB : TicketTimelineMongoDB', '- auditDB : AuditLogMongoDB', '- minio : MinIOStorage'], methods: ['+ <<static>> getTodoSummary(user)', '+ <<static>> getSummary(user)', '+ <<static>> searchUnified(q, type)', '+ <<static>> inspectEntity(type, id)'] },
   [
     { name: 'RoomDB', methods: ['+ <<static>> listAll()', '+ <<static>> findById(id)', '+ <<static>> getOverduePreparing(48)'] },
     { name: 'InvoiceDB', methods: ['+ <<static>> listAll(filter)', '+ <<static>> findById(id)'] },
+    { name: 'CashflowDB / SalaryDB', methods: ['+ <<static>> CashflowDB.listAll()', '+ <<static>> StaffSalaryDB.listAll()'] },
     { name: 'ContractDB / TicketDB', methods: ['+ <<static>> ContractDB.findById(id)', '+ <<static>> MaintenanceTicketDB.findById(id)'] },
-    { name: 'InspectionMongoDB', methods: ['+ <<static>> searchByKeyword(q, limit)', '+ <<static>> findByContractOrRoom()'] },
-    { name: 'TicketTimelineMongoDB', methods: ['+ <<static>> textSearch(q)', '+ <<static>> findByTicketId(id)'] },
+    { name: 'InspectionMongoDB', methods: ['+ <<static>> searchByKeyword(q, limit)'] },
+    { name: 'TicketTimelineMongoDB', methods: ['+ <<static>> textSearch(q)'] },
     { name: 'AuditLogMongoDB', methods: ['+ <<static>> queryLogs(filter)'] },
     { name: 'MinIOStorage', methods: ['+ <<static>> getMediaUrl(key, uid, ttl)'] },
   ]
@@ -2871,9 +2851,9 @@ diagrams['Hinh_3_48_UC15_Sequence'] = buildSequenceDiagram(
     { label: ': MHDashboardVaTraCuu', type: 'boundary' },
     { label: ': DashboardService', type: 'control' },
     { label: ': RoomDB', type: 'entity' },
-    { label: ': InvoiceDB', type: 'entity' },
-    { label: ': TicketTimelineMongoDB', type: 'entity' },
-    { label: ': InspectionMongoDB', type: 'entity' },
+    { label: ': Invoice / CashflowDB', type: 'entity' },
+    { label: ': StaffSalaryDB', type: 'entity' },
+    { label: ': Timeline / Inspect', type: 'entity' },
     { label: ': AuditLogMongoDB', type: 'entity' },
     { label: ': MinIOStorage', type: 'entity' },
   ],
@@ -2882,35 +2862,34 @@ diagrams['Hinh_3_48_UC15_Sequence'] = buildSequenceDiagram(
     { from: 1, to: 2, text: '2: getSummary(user) & getTodoSummary(user)' },
     { from: 2, to: 3, text: '3: listAll() & getOverduePreparing(48)' },
     { from: 3, to: 2, text: '4: rooms[], overdueRooms[]', ret: true },
-    { from: 2, to: 7, text: '5: queryLogs({ limit: 15 })' },
-    { from: 7, to: 2, text: '6: recentAuditLogs[]', ret: true },
-    { from: 2, to: 1, text: '7: dashboardSummary (hiển thị #dgvCanhBao48h)', ret: true },
-    { from: 0, to: 1, text: '8: btnTimKiemHopNhat_Click("R32", "ALL")' },
-    { from: 1, to: 2, text: '9: searchUnified("R32", "ALL")' },
-    { from: 2, to: 5, text: '10: textSearch("R32")' },
-    { from: 5, to: 2, text: '11: matchedTimelines[]', ret: true },
-    { from: 2, to: 6, text: '12: searchByKeyword("R32", 15)' },
-    { from: 6, to: 2, text: '13: matchedInspections[]', ret: true },
-    { from: 2, to: 1, text: '14: searchResults[]', ret: true },
-    { from: 0, to: 1, text: '15: App.openInspector("invoice", id)' },
-    { from: 1, to: 2, text: '16: inspectEntity("invoice", id)' },
-    { from: 2, to: 4, text: '17: findById(id)' },
-    { from: 4, to: 2, text: '18: invoiceRecord', ret: true },
-    { from: 2, to: 7, text: '19: queryLogs({ pg_ref_type: "invoice", pg_ref_id: id, limit: 20 })' },
-    { from: 7, to: 2, text: '20: auditLogs[]', ret: true },
-    { from: 2, to: 8, text: '21: getMediaUrl(key, userId, 600)' },
-    { from: 8, to: 2, text: '22: hmacMediaUrl', ret: true },
-    { from: 2, to: 1, text: '23: { postgresql, mongodb, minio }', ret: true },
-    { from: 1, to: 0, text: '24: hienThiHoSoHopNhat', ret: true },
+    { from: 2, to: 4, text: '5: listAll() (hóa đơn và sổ Thu–Chi)' },
+    { from: 4, to: 2, text: '6: invoices[], cashflowEntries[]', ret: true },
+    { from: 2, to: 5, text: '7: listAll() (chi phí lương)' },
+    { from: 5, to: 2, text: '8: salaries[]', ret: true },
+    { from: 2, to: 7, text: '9: queryLogs({ limit: 15 })' },
+    { from: 7, to: 2, text: '10: recentAuditLogs[]', ret: true },
+    { from: 2, to: 1, text: '11: dashboardSummary (lãi ròng, cảnh báo 48h)', ret: true },
+    { from: 0, to: 1, text: '12: btnTimKiemHopNhat_Click("R32", "ALL")' },
+    { from: 1, to: 2, text: '13: searchUnified("R32", "ALL")' },
+    { from: 2, to: 6, text: '14: textSearch("R32") & searchByKeyword("R32")' },
+    { from: 6, to: 2, text: '15: matchedTimelines[], matchedInspections[]', ret: true },
+    { from: 2, to: 1, text: '16: searchResults[]', ret: true },
+    { from: 0, to: 1, text: '17: openInspector("invoice", id)' },
+    { from: 1, to: 2, text: '18: inspectEntity("invoice", id)' },
+    { from: 2, to: 4, text: '19: findById(id)' },
+    { from: 4, to: 2, text: '20: invoiceRecord', ret: true },
+    { from: 2, to: 7, text: '21: queryLogs({ pg_ref_type: "invoice", pg_ref_id: id })' },
+    { from: 7, to: 2, text: '22: auditLogs[]', ret: true },
+    { from: 2, to: 8, text: '23: getMediaUrl(key, userId, 600)' },
+    { from: 8, to: 2, text: '24: hmacMediaUrl', ret: true },
+    { from: 2, to: 1, text: '25: { postgresql, mongodb, minio }', ret: true },
+    { from: 1, to: 0, text: '26: hienThiHoSoHopNhat', ret: true },
   ],
   [],
-  1700,
-  { 2: [[1, 6], [8, 13], [15, 22]] },
-  [
-    { beforeRow: 0, label: 'Bước 1: Tổng quan, thống kê thu chi-lương & cảnh báo quá 48 giờ' },
-    { beforeRow: 7, label: 'Bước 2: Tìm kiếm phi cấu trúc trên MongoDB (ticket_timelines + room_inspections)' },
-    { beforeRow: 14, label: 'Bước 3: Tra cứu hồ sơ hợp nhất từ cả 3 kho dữ liệu' },
-  ]
+  1740,
+  { 2: [[1, 10], [12, 15], [17, 24]] },
+  [],
+  'UC15: Dashboard tài chính và tra cứu hợp nhất'
 );
 
 async function renderAll() {

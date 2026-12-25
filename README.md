@@ -7,14 +7,14 @@
 > - `50.01.104.175` – Nguyễn Văn Tuấn (Nhóm trưởng – TV1)
 > - `50.01.104.153` – Võ Tấn Thiện (Thành viên – TV2)
 
-Ứng dụng Web quản lý cơ sở nhà trọ mô hình **4 tầng × 4 phòng (16 phòng)**, áp dụng kiến trúc đa kho dữ liệu (**Polyglot Persistence**: PostgreSQL 16 + MongoDB 7 + MinIO S3), phân quyền chặt theo vai trò và cô lập dữ liệu theo tầng phụ trách (`managed_floor`).
+Ứng dụng Web quản lý cơ sở nhà trọ mô hình **2 Website độc lập** (Khách hàng `:8080`, Nội bộ `:8081`) với quy mô **4 tầng · 26 phòng thực tế**, áp dụng kiến trúc đa kho dữ liệu (**Polyglot Persistence**: PostgreSQL 16 gồm 13 bảng + MongoDB 7 + MinIO S3), phân quyền theo vai trò kết hợp JSONB permissions và cô lập dữ liệu theo tầng phụ trách (`managed_floor`).
 
 ### Danh mục gói nộp bài (theo đúng yêu cầu của giảng viên)
 | Thư mục | Tệp bàn giao | Mô tả |
 | :--- | :--- | :--- |
-| **[`1_BaoCao/`](1_BaoCao/)** | [`BaoCao_PTTKHDT_QuanLyPhongTroX.pdf`](1_BaoCao/BaoCao_PTTKHDT_QuanLyPhongTroX.pdf)<br>[`BaoCao_PTTKHDT_QuanLyPhongTroX.docx`](1_BaoCao/BaoCao_PTTKHDT_QuanLyPhongTroX.docx) | Báo cáo tiểu luận theo biểu mẫu HCMUE (**135 trang PDF + bản Word đồng bộ**, đầy đủ **FR-01–FR-15** & **NFR-01–NFR-08**, đã cập nhật Hình 2.1 và Hình 2.14). |
+| **[`1_BaoCao/`](1_BaoCao/)** | [`BaoCao_PTTKHDT_QuanLyPhongTroX.pdf`](1_BaoCao/BaoCao_PTTKHDT_QuanLyPhongTroX.pdf)<br>[`BaoCao_PTTKHDT_QuanLyPhongTroX.docx`](1_BaoCao/BaoCao_PTTKHDT_QuanLyPhongTroX.docx) | Báo cáo tiểu luận theo biểu mẫu HCMUE (PDF + Word đồng bộ, đầy đủ **FR-01–FR-15**, **NFR-01–NFR-08**, sơ đồ UML 2.5 đơn sắc nét liền chuẩn). |
 | **[`2_PhanCong/`](2_PhanCong/)** | [`PhanCongNhiemVu_DanhGiaDongGop_QuanLyPhongTroX.pdf`](2_PhanCong/PhanCongNhiemVu_DanhGiaDongGop_QuanLyPhongTroX.pdf) | Bảng phân công nhiệm vụ 12 hạng mục & đánh giá mức độ đóng góp theo thang **A/B/C/D** (Nguyễn Văn Tuấn: **Mức A** — thực hiện toàn bộ từ A–Z; Võ Tấn Thiện: **Mức C** — chỉ tham gia thuyết trình và demo sản phẩm; không trùng mức, bỏ phần chữ ký). |
-| **[`3_SourceCode_CSDL_SoDo/`](3_SourceCode_CSDL_SoDo/)** | `backend/`, `frontend/`, `db/init.sql`, `deploy/`, `tests/`, `SoDo_PhanMem/` | Toàn bộ mã nguồn phần mềm, script CSDL PostgreSQL 12 bảng + 6 RBTV, Cloudflare Tunnel, kiểm thử tự động, file Visual Paradigm `.xmi`, 12 file `.puml` và toàn bộ sơ đồ PNG/SVG. |
+| **[`3_SourceCode_CSDL_SoDo/`](3_SourceCode_CSDL_SoDo/)** | `backend/`, `frontend-customer/`, `frontend-admin/`, `frontend-shared/`, `db/init.sql`, `deploy/`, `tests/`, `SoDo_PhanMem/` | Toàn bộ mã nguồn phần mềm, script CSDL PostgreSQL 13 bảng + 6 RBTV, Cloudflare Tunnel, kiểm thử tự động, file Visual Paradigm `.xmi`, các file `.puml` và toàn bộ sơ đồ PNG/SVG. |
 | **[`4_HuongDanChay/`](4_HuongDanChay/)** | [`HuongDan_Setup_Va_Chay_QuanLyPhongTroX.pdf`](4_HuongDanChay/HuongDan_Setup_Va_Chay_QuanLyPhongTroX.pdf)<br>[`HuongDan_Setup_Va_Chay_QuanLyPhongTroX.docx`](4_HuongDanChay/HuongDan_Setup_Va_Chay_QuanLyPhongTroX.docx) | Hướng dẫn cài đặt, cấu hình `.env`, Docker Compose, Cloudflare Tunnel & kiểm thử (**có 10 hình ảnh minh họa thực tế**, đủ cả PDF và Word). |
 | **[`5_SlideBaoVe/`](5_SlideBaoVe/)** | [`Slide_BaoVe_QuanLyPhongTroX.pptx`](5_SlideBaoVe/Slide_BaoVe_QuanLyPhongTroX.pptx) | Slide thuyết trình bảo vệ đồ án (được tách riêng để thư mục `1_BaoCao/` chỉ chứa đúng báo cáo Word và PDF theo yêu cầu). |
 
@@ -31,8 +31,10 @@ QuanLyPhongTroX_PTTKHDT_2026/
 │   └── PhanCongNhiemVu_DanhGiaDongGop_QuanLyPhongTroX.pdf
 ├── 3_SourceCode_CSDL_SoDo/                          # [Mục 3] Source code + CSDL + Sơ đồ phần mềm
 │   ├── backend/                                     # Node.js 24 + Express 4.19 (Dockerfile, src/, seed_assets/)
-│   ├── frontend/                                    # HTML5 / CSS3 / JS thuần (Public Storefront & Workspace)
-│   ├── db/init.sql                                  # Script CSDL PostgreSQL 16 (12 bảng, Partial Index, Triggers)
+│   ├── frontend-customer/                           # Website 1 (:8080) Khách hàng (xem 26 phòng, đăng ký CCCD)
+│   ├── frontend-admin/                              # Website 2 (:8081) Nội bộ (Chủ trọ, Quản lý, KTV)
+│   ├── frontend-shared/                             # CSS/JS tiện ích dùng chung
+│   ├── db/init.sql                                  # Script CSDL PostgreSQL 16 (13 bảng, Partial Index, Triggers)
 │   ├── deploy/                                      # Cloudflare Tunnel (start_cloudflare_tunnel.sh, compose override)
 │   ├── tests/                                       # test_system.mjs (11/11), test_security.mjs (12/12)
 │   ├── scripts/                                     # Script sinh báo cáo PDF/DOCX, phân công, hướng dẫn, slide, sơ đồ
@@ -59,9 +61,9 @@ QuanLyPhongTroX_PTTKHDT_2026/
 
 | Thành phần | Công nghệ / Cổng (`127.0.0.1`) | Vai trò & Cơ chế bảo vệ |
 | :--- | :---: | :--- |
-| **Backend + Web** | Node.js 24, Express 4.19 (`8080`) | Phục vụ REST API & giao diện tĩnh, `Cache-Control: no-store`, Helmet (CSP/nosniff), `express-rate-limit`, CORS giới hạn localhost + `*.trycloudflare.com`, proxy media riêng tư qua `/api/media/private`. |
-| **Frontend** | HTML5 / CSS3 / JS thuần | Tách Public Storefront (không sidebar) & Workspace theo vai trò; badge tự giảm; kéo–thả kèm nút dự phòng; chỉnh cỡ chữ `A− / A / A+` (4 mức). |
-| **PostgreSQL 16** | `127.0.0.1:5433` | 12 bảng giao dịch ACID (`users`, `rooms`, `service_prices`, `bookings`, `contracts`, `utility_readings`, `invoices`, `invoice_items`, `payments`, `maintenance_tickets`, `staff_tasks`, `staff_salaries`). Tài khoản ứng dụng ít đặc quyền `phongtrox_app`; Partial Unique Index (`1 SĐT/1 TK`, `1 HĐ hiệu lực/phòng`); Trigger khóa cứng `users.role` & chặn `DELETE` lịch sử tài chính; mã hóa CCCD bằng AES-256-GCM. |
+| **Backend + 2 Web** | Node.js 24, Express 4.19 (`8080`, `8081`) | Phục vụ REST API & 2 giao diện tĩnh độc lập (Khách hàng `:8080` và Nội bộ `:8081`), chặn chéo cổng `403 WRONG_PORTAL`, `Cache-Control: no-store`, Helmet (CSP/nosniff), `express-rate-limit`, CORS giới hạn localhost + `*.trycloudflare.com`, proxy media riêng tư qua `/api/media/private`. |
+| **Frontend** | HTML5 / CSS3 / JS thuần (`frontend-customer/`, `frontend-admin/`, `frontend-shared/`) | Tách cổng Khách hàng (26 phòng, bắt buộc CCCD khi đăng ký) & cổng Nội bộ theo vai trò; badge tự giảm; kéo–thả kèm nút dự phòng; chỉnh cỡ chữ `A− / A / A+` (4 mức). |
+| **PostgreSQL 16** | `127.0.0.1:5433` | 13 bảng giao dịch ACID (`users`, `rooms`, `service_prices`, `bookings`, `contracts`, `utility_readings`, `invoices`, `invoice_items`, `payments`, `cashflow_entries`, `maintenance_tickets`, `staff_tasks`, `staff_salaries`). Tài khoản ứng dụng ít đặc quyền `phongtrox_app`; Partial Unique Index (`1 SĐT/1 TK`, `1 HĐ hiệu lực/phòng`); Trigger khóa cứng `users.role` & chặn `DELETE` trên 4 bảng tài chính (`invoices`, `payments`, `utility_readings`, `cashflow_entries`); mã hóa CCCD bằng AES-256-GCM. |
 | **MongoDB 7** | `127.0.0.1:27018` | Bật xác thực `--auth` (`phongtrox_mongo_app`). 4 collections phi cấu trúc (`audit_logs`, `ticket_timelines` có Text Index tìm `"R32"`, `room_inspections`, `notifications`). |
 | **MinIO S3** | `127.0.0.1:9000` / `9001` | Bucket `public-rooms` (ảnh phòng sạch) và `private-evidence` (biên lai, đồng hồ, bàn giao). Ảnh riêng tư đi qua Backend proxy ký HMAC-SHA256 (`MEDIA_TOKEN_SECRET`, TTL `600s`) sau khi kiểm tra quyền sở hữu. Có **Compensating Rollback** xóa ảnh rác khi transaction PostgreSQL thất bại. |
 
@@ -88,7 +90,8 @@ cd 3_SourceCode_CSDL_SoDo
 docker compose up -d --build
 ```
 
-- **Ứng dụng Web:** http://127.0.0.1:8080
+- **Website 1 (Khách hàng):** http://127.0.0.1:8080
+- **Website 2 (Nội bộ — Chủ trọ / Quản lý / KTV):** http://127.0.0.1:8081
 - **Healthcheck 3 kho:** http://127.0.0.1:8080/api/health
 - **MinIO Console:** http://127.0.0.1:9001 *(đăng nhập theo `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD` trong `.env`)*
 
@@ -129,18 +132,18 @@ python3 scripts/generate_slides_pptx.py
 
 ---
 
-## 4. Tài khoản thực nghiệm (20 tài khoản)
+## 4. Tài khoản thực nghiệm (26 tài khoản)
 
 Dữ liệu mẫu tự nạp khi khởi chạy lần đầu trên CSDL trống. **Mật khẩu chung lấy từ `DEMO_DEFAULT_PASSWORD` trong `3_SourceCode_CSDL_SoDo/.env`** (đã băm bcrypt, `123456` bị từ chối).
 
 | Nhóm | Tài khoản | Vai trò / Phạm vi |
 | :--- | :--- | :--- |
-| **Chủ trọ (1)** | `landlord` | Toàn quyền 16 phòng, đóng dấu HĐ, gia hạn/thanh lý cọc, duyệt giá, trả lương, phân tầng, xóa TK khách |
-| **Nhân viên tầng (4)** | `staff1`, `staff2`, `staff3`, `staff4` | Cô lập cố định Tầng 1, 2, 3, 4 (`managed_floor`) |
+| **Chủ trọ (1)** | `landlord` | Toàn quyền 26 phòng, đóng dấu HĐ, theo dõi hạn HĐ, Sổ Thu–Chi, lợi nhuận ròng, gia hạn/thanh lý cọc, duyệt giá, trả lương, cấp quyền nhân viên (`users.permissions`), xóa TK khách |
+| **Quản lý tầng (4)** | `staff1`, `staff2`, `staff3`, `staff4` | Cô lập cố định Tầng 1, 2, 3, 4 (`managed_floor`), tiếp khách chuyển HĐ, Thu–Chi, điều phối KTV |
 | **Kỹ thuật viên (2)** | `tech1`, `tech2` | Khảo sát, báo giá vật tư & tải ảnh hoàn thành phiếu được giao |
-| **Khách đang thuê (8)** | `tenant101`–`tenant402` | Phòng `P*01`, `P*02` (sẵn case gia hạn `P301`, trả phòng nợ `P401`, quá hạn `P201`) |
-| **Khách quy trình 4 bước (3)** | `khach_xem1`, `khach_chot3`, `khach_dongdau4` | Bước hẹn xem (`P103`), chờ điền hồ sơ (`P303`), chờ Chủ trọ đóng dấu (`P403`) |
-| **Khách mới (2)** | `khach_moi1`, `khach_moi2` | Đặt phòng trống (`P104`–`P404`) hoặc kiểm thử xóa tài khoản khách |
+| **Khách đang thuê (14)** | `tenant101`–`tenant404` | 14 phòng đang thuê (sẵn case gia hạn `P301`, trả phòng nợ `P401`, quá hạn `P201`, sắp hết hạn `P103`/`P204`/`P305`) |
+| **Khách quy trình đặt phòng (3)** | `khach_xem1`, `khach_chot3`, `khach_dongdau4` | Hẹn xem (`P104`), đã chốt chờ chuyển (`P303`), chờ Chủ trọ đóng dấu (`P403`) |
+| **Khách mới (2)** | `khach_moi1`, `khach_moi2` | Đặt 8 phòng trống (`P105, P106, P206, P207, P306, P307, P405, P406`) |
 
 ---
 

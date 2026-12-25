@@ -1,60 +1,68 @@
 @startuml
-left to right direction
-actor NguoiThueTro as Tenant
-actor NhanVienVanHanh as Staff
-actor KyThuatVien as Tech
-actor ChuTro as Landlord
-actor HeThongNganHang_VietQR as Bank
-rectangle "He thong Phan mem Quan ly Phong tro X (15 UC)" {
-  usecase "UC01: Tim phong & Dat giu cho" as UC01
-  usecase "UC02: Dang nhap & Phan quyen" as UC02
-  usecase "UC03: Duyet giu cho & Lap HD" as UC03
-  usecase "UC04: Xem HD & YC gia han/tra" as UC04
-  usecase "UC05: Thanh ly & XN san sang" as UC05
-  usecase "UC06: Chot dien nuoc & Phat hanh HD" as UC06
-  usecase "UC07: Xem hoa don & Nop bien lai" as UC07
-  usecase "UC08: Doi soat thu ngan" as UC08
-  usecase "UC09: Tao phieu & Nghiem thu BT" as UC09
-  usecase "UC10: Dieu phoi bao tri" as UC10
-  usecase "UC11: Khao sat & Bao gia vat tu" as UC11
-  usecase "UC12: Phe duyet chi phi BT" as UC12
-  usecase "UC13: Quan tri phong, gia, quyen" as UC13
-  usecase "UC14: Giao viec van hanh" as UC14
-  usecase "UC15: Dashboard, Canh bao 48h & Tra cuu 3 kho" as UC15
+title SƠ ĐỒ USE-CASE HỆ THỐNG – QUẢN LÝ PHÒNG TRỌ X
+top to bottom direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam actorStyle stick
+
+actor "Người dùng" as ND
+actor "Người thuê trọ" as NT
+actor "Quản lý" as QL
+actor "VietQR / Ngân hàng" as NH
+actor "Chủ trọ" as CT
+actor "Kỹ thuật viên" as KTV
+
+NT --|> ND
+QL --|> ND
+CT --|> ND
+KTV --|> ND
+
+rectangle "Hệ thống Quản lý Phòng trọ X" {
+  usecase "UC02: Đăng ký và xác thực tài khoản" as UC02
+  usecase "UC01: Tìm kiếm phòng và đặt lịch xem" as UC01
+  usecase "UC04: Xem hợp đồng và gửi yêu cầu gia hạn, trả phòng" as UC04
+  usecase "UC09: Tạo phiếu bảo trì và xác nhận nghiệm thu" as UC09
+  usecase "UC07: Xem hóa đơn và thanh toán" as UC07
+  usecase "UC03: Tiếp khách, chuyển hồ sơ và ký hợp đồng" as UC03
+  usecase "UC05: Theo dõi hạn HĐ, gia hạn, thanh lý và dọn phòng" as UC05
+  usecase "UC06: Chốt chỉ số điện nước và phát hành hóa đơn" as UC06
+  usecase "UC08: Đối soát thanh toán, sổ Thu–Chi và hủy hóa đơn" as UC08
+  usecase "UC14: Giao công việc vận hành và cập nhật tiến độ" as UC14
+  usecase "UC10: Tiếp nhận, điều phối KTV và duyệt sửa chữa" as UC10
+  usecase "UC12: Phê duyệt chi phí và bên chịu phí bảo trì" as UC12
+  usecase "UC13: Quản lý phòng, giá, tài khoản, phân quyền và lương" as UC13
+  usecase "UC15: Thống kê tài chính, việc cần làm và tra cứu" as UC15
+  usecase "UC11: Khảo sát, lập báo giá vật tư và sửa chữa" as UC11
 }
-Tenant -- UC01
-Tenant -- UC02
-Tenant -- UC04
-Tenant -- UC07
-Tenant -- UC09
-Staff -- UC02
-Staff -- UC03
-Staff -- UC05
-Staff -- UC06
-Staff -- UC08
-Staff -- UC10
-Staff -- UC14
-Staff -- UC15
-Tech -- UC02
-Tech -- UC11
-Landlord -- UC02
-Landlord -- UC10
-Landlord -- UC12
-Landlord -- UC13
-Landlord -- UC14
-Landlord -- UC15
-UC07 -- Bank
-UC03 ..> UC02 : <<include>>
-UC04 ..> UC02 : <<include>>
-UC05 ..> UC02 : <<include>>
-UC06 ..> UC02 : <<include>>
-UC07 ..> UC02 : <<include>>
-UC08 ..> UC02 : <<include>>
-UC09 ..> UC02 : <<include>>
-UC10 ..> UC02 : <<include>>
-UC11 ..> UC02 : <<include>>
-UC12 ..> UC02 : <<include>>
-UC13 ..> UC02 : <<include>>
-UC14 ..> UC02 : <<include>>
-UC15 ..> UC02 : <<include>>
+
+ND -- UC02
+
+NT -- UC01
+NT -- UC04
+NT -- UC09
+NT -- UC07
+NT -- UC03
+
+QL -- UC03
+QL -- UC05
+QL -- UC06
+QL -- UC08
+QL -- UC14
+QL -- UC10
+QL -- UC15
+
+UC07 -- NH
+
+UC03 -- CT
+UC05 -- CT
+UC06 -- CT
+UC08 -- CT
+UC14 -- CT
+UC12 -- CT
+UC13 -- CT
+UC15 -- CT
+
+UC15 -- KTV
+UC11 -- KTV
 @enduml

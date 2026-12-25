@@ -381,9 +381,9 @@ def build_deck():
     add_image_fit(s, os.path.join(DIAGS, "Slide_ERD_Overview.png"), 0.42, 1.16, 12.50, 5.18, border_color=C_RULE)
 
     erd_notes = [
-        ("★ MỚI: cashflow_entries", C_CRIMSON),
-        ("★ users.permissions (JSONB)", C_NAVY),
-        ("★ rooms.image_source_url", C_EMERALD),
+        ("Bảng cashflow_entries", C_CRIMSON),
+        ("users.permissions (JSONB)", C_NAVY),
+        ("rooms.image_source_url", C_EMERALD),
         ("6 RBTV · 4 Trigger bất biến", RGBColor(0xB4, 0x53, 0x09)),
     ]
     for i, (txt, col) in enumerate(erd_notes):
@@ -409,10 +409,10 @@ def build_deck():
         add_text(s, cx + 0.08, 6.57, 2.79, 0.42, d, 8.6, color=C_TEXT, line_spacing=1.12)
 
     # =========================================================================
-    # SLIDE 8 — SƠ ĐỒ USE-CASE NGHIỆP VỤ (CÓ TÁC NHÂN VIETQR)
+    # SLIDE 8 — SƠ ĐỒ USE-CASE NGHIỆP VỤ
     # =========================================================================
     s = prs.slides.add_slide(blank)
-    add_header(s, "PHÂN TÍCH NGHIỆP VỤ", "Sơ đồ Use-Case Nghiệp vụ (bổ sung tác nhân VietQR / Ngân hàng)", 8, TOTAL)
+    add_header(s, "PHÂN TÍCH NGHIỆP VỤ", "Sơ đồ Use-Case Nghiệp vụ (Nhà trọ X)", 8, TOTAL)
     add_image_fit(s, os.path.join(DIAGS, "Hinh_2_1_UC_Nghiep_Vu.png"), 0.48, 1.18, 12.37, 5.75, border_color=C_RULE)
 
     # =========================================================================
@@ -423,17 +423,17 @@ def build_deck():
     add_image_fit(s, os.path.join(DIAGS, "Hinh_2_14_UC_He_Thong.png"), 0.48, 1.16, 12.37, 5.80, border_color=C_RULE)
 
     # =========================================================================
-    # SLIDE 10 — SƠ ĐỒ HOẠT ĐỘNG THỐNG NHẤT (THANH TOÁN CÓ VIETQR!)
+    # SLIDE 10 — SƠ ĐỒ HOẠT ĐỘNG — THANH TOÁN & ĐỐI SOÁT
     # =========================================================================
     s = prs.slides.add_slide(blank)
-    add_header(s, "PHÂN TÍCH QUY TRÌNH", "Sơ đồ Hoạt động — Thanh toán & Đối soát (có làn VietQR / Ngân hàng)", 10, TOTAL)
+    add_header(s, "PHÂN TÍCH QUY TRÌNH", "Sơ đồ Hoạt động — Thanh toán & Đối soát (VietQR / Ngân hàng)", 10, TOTAL)
     add_image_fit(s, os.path.join(DIAGS, "Hinh_2_4_Activity_ThanhToan.png"), 0.45, 1.16, 12.43, 5.78, border_color=C_RULE)
 
     # =========================================================================
-    # SLIDE 11 — SƠ ĐỒ TUẦN TỰ (PHONG CÁCH VISUAL PARADIGM BCE MỚI!)
+    # SLIDE 11 — SƠ ĐỒ TUẦN TỰ (UC07 — THANH TOÁN VIETQR)
     # =========================================================================
     s = prs.slides.add_slide(blank)
-    add_header(s, "THIẾT KẾ CHI TIẾT", "Sơ đồ Tuần tự (UC07 — Thanh toán VietQR, phong cách BCE mới)", 11, TOTAL)
+    add_header(s, "THIẾT KẾ CHI TIẾT", "Sơ đồ Tuần tự (UC07 — Xem hóa đơn và thanh toán VietQR)", 11, TOTAL)
     add_image_fit(s, os.path.join(DIAGS, "Hinh_3_32_UC07_Sequence.png"), 0.42, 1.18, 12.50, 5.72)
 
     # =========================================================================
@@ -497,7 +497,7 @@ def build_deck():
         ("2", "Website độc lập\nWeb 1 :8080 · Web 2 :8081", RGBColor(0x78, 0xD0, 0xF5)),
         ("26", "Phòng thực tế (4 tầng)\nNguồn ảnh phongtro123.com", RGBColor(0x6E, 0xE7, 0xB7)),
         ("13", "Bảng PostgreSQL 16 (3NF)\n+ MongoDB 7 + MinIO S3", RGBColor(0xFC, 0xD3, 0x4D)),
-        ("18/18", "Kịch bản E2E đạt 100%\n+ 12/12 hạng mục Bảo mật", RGBColor(0xFD, 0xA4, 0xAF)),
+        ("11/11", "Kịch bản nghiệp vụ đạt 100%\n+ 12/12 hạng mục Bảo mật", RGBColor(0xFD, 0xA4, 0xAF)),
     ]
     for i, (num, lbl, col) in enumerate(kpis):
         kx = 0.72 + i * 3.02
@@ -512,7 +512,7 @@ def build_deck():
     add_text(s, 0.98, 4.00, 5.30, 0.34, "✓  KẾT QUẢ NỔI BẬT", 14, True, color=RGBColor(0x6E, 0xE7, 0xB7))
     add_text(s, 0.98, 4.40, 5.30, 1.62,
              "• Tách bạch hoàn toàn cổng Khách hàng (bắt buộc CCCD) & cổng Nội bộ.\n"
-             "• Đồng bộ 100% UML (Swimlane có VietQR, BCE Sequence, ERD 13 bảng).\n"
+             "• Đồng bộ chuẩn UML 2.5 (Use-Case, Activity, 15 cặp Lớp & Tuần tự, ERD 13 bảng).\n"
              "• Chủ trọ kiểm soát tiền bạc (lãi ròng), hạn hợp đồng & cấp quyền NV.\n"
              "• Quản lý tiếp khách chuyển HĐ, Sổ Thu–Chi bất biến & điều phối KTV.",
              12.0, color=C_WHITE, line_spacing=1.42)

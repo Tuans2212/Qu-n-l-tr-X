@@ -159,6 +159,12 @@ def build_html():
   .fig-land img { max-width: 100%; max-height: 158mm; object-fit: contain; margin: 0 auto; }
   pre.code { background: #F8FAFC; border: 0.7pt solid #94A3B8; padding: 7pt 9pt; font-family: 'Courier New', monospace; font-size: 8.2pt; line-height: 1.32; white-space: pre-wrap; word-break: break-word; margin: 6pt 0 9pt; page-break-inside: avoid; }
   code { font-family: 'Courier New', monospace; font-size: 92%; background: #F1F5F9; padding: 0 2pt; border-radius: 2pt; }
+  .front-list { margin: 4pt 0 10pt; font-size: 11pt; line-height: 1.55; }
+  .front-list .fl-item { display: flex; justify-content: space-between; border-bottom: 0.5pt dotted #CBD5E1; padding: 1.5pt 0; }
+  .front-list .fl-ch { font-weight: bold; margin-top: 5pt; color: #0B436E; }
+  .front-list .fl-sec { padding-left: 6mm; }
+  .front-list .fl-sub { padding-left: 12mm; font-size: 10.2pt; color: #334155; }
+  .page-break { page-break-before: always; }
 </style>
 </head>
 <body>
@@ -181,7 +187,6 @@ def build_html():
     <div style="font-size:13pt;font-weight:bold;margin-top:14mm;">ĐỀ TÀI:</div>
     <h1 style="font-size:16pt;">PHÂN TÍCH, THIẾT KẾ VÀ XÂY DỰNG</h1>
     <h1 style="font-size:19pt;">HỆ THỐNG QUẢN LÝ PHÒNG TRỌ X</h1>
-    <div style="font-size:10.5pt;color:#475569;margin-top:5pt;">(2 Website độc lập · 4 tầng / 26 phòng thực tế · 13 bảng PostgreSQL 16 + MongoDB 7 + MinIO S3)</div>
   </div>
   <div style="font-size:12.5pt;text-align:left;width:130mm;margin:0 auto;line-height:1.8;">
     <div><strong>Giảng viên hướng dẫn:</strong> &nbsp;ThS. Nguyễn Văn Thịnh</div>
@@ -211,6 +216,13 @@ def build_html():
     content = re.sub(r"\\(?:begingroup|endgroup|par|noindent)\b", "", content)
     content = re.sub(r"\\vspace\*?\{[^}]*\}", "", content)
     content = re.sub(r"\\(?:begin|end)\{minipage\}(?:\[[^\]]*\])*(?:\{[^{}]*\})*", "", content)
+    content = re.sub(r"\\setlength\s*\{[^{}]*\}\s*\{[^{}]*\}", "", content)
+    content = re.sub(r"\\renewcommand\s*\{[^{}]*\}\s*\{(?:[^{}]|\{[^{}]*\})*\}", "", content)
+    content = re.sub(r"\\setcounter\s*\{[^{}]*\}\s*\{[^{}]*\}", "", content)
+    content = re.sub(r"\\pagenumbering\s*\{[^{}]*\}", "", content)
+    content = re.sub(r"\\needspace\s*\{[^{}]*\}", "", content)
+    content = re.sub(r"\\addcontentsline\s*\{[^{}]*\}\s*\{[^{}]*\}\s*\{[^{}]*\}", "", content)
+    content = re.sub(r"\\phantomsection\b", "", content)
 
     # Tokenize block elements
     ch_idx = 0
@@ -219,10 +231,14 @@ def build_html():
     fig_idx = 0
     tbl_idx = 0
     is_land = False
+    toc_entries = []
+    lof_entries = []
+    lot_entries = []
+    toc_inserted = False
 
     # Parse sequentially using regex for major blocks
     pattern = re.compile(
-        r"(\\begin\{landscape\}|\\end\{landscape\}|\\begin\{figure\}.*?\\end\{figure\}|\\begin\{longtable\}.*?\\end\{longtable\}|\\begin\{lstlisting\}.*?\\end\{lstlisting\}|\\begin\{itemize\}.*?\\end\{itemize\}|\\begin\{enumerate\}.*?\\end\{enumerate\}|\\chapter\*?\{[^}]+\}|\\section\*?\{[^}]+\}|\\subsection\*?\{[^}]+\}|\\subsubsection\*?\{[^}]+\})",
+        r"(\\begin\{landscape\}|\\end\{landscape\}|\\begin\{flushright\}.*?\\end\{flushright\}|\\begin\{figure\}.*?\\end\{figure\}|\\begin\{longtable\}.*?\\end\{longtable\}|\\begin\{lstlisting\}.*?\\end\{lstlisting\}|\\begin\{itemize\}.*?\\end\{itemize\}|\\begin\{enumerate\}.*?\\end\{enumerate\}|\\chapter\*?\{[^}]+\}|\\section\*?\{[^}]+\}|\\subsection\*?\{[^}]+\}|\\subsubsection\*?\{[^}]+\})",
         re.S
     )
     pos = 0
@@ -230,10 +246,15 @@ def build_html():
         plain = content[pos:m.start()].strip()
         if plain:
             for line in re.split(r"\n\s*\n", plain):
+                if not toc_inserted and r"\tableofcontents" in line:
+                    out.append("<!--FRONT_TOC_PLACEHOLDER-->\n")
+                    toc_inserted = True
                 t = line.strip()
-                if not t or t.startswith((r"\tableofcontents", r"\listoffigures", r"\listoftables", r"\clearpage", r"\pagenumbering", r"\setcounter", r"\renewcommand", r"\phantomsection", r"\addcontentsline", r"\needspace")):
+                if not t:
                     continue
-                t = re.sub(r"\\(?:clearpage|phantomsection|needspace\{[^}]*\}|addcontentsline\{[^}]*\}\{[^}]*\}\{[^}]*\}|vspace\{[^}]*\})", "", t).strip()
+                t = re.sub(r"\\(?:tableofcontents|listoffigures|listoftables|clearpage|phantomsection)", "", t)
+                t = re.sub(r"\\(?:pagenumbering|setcounter|renewcommand|needspace|addcontentsline|vspace)\s*(?:\{[^{}]*\})*(?:\{[^{}]*\})?", "", t)
+                t = t.strip()
                 if not t:
                     continue
                 cls = "noindent" if r"\noindent" in t or t.startswith(r"\textbf{") else ""
@@ -248,28 +269,39 @@ def build_html():
             is_land = True
         elif tok == r"\end{landscape}":
             is_land = False
+        elif tok.startswith(r"\begin{flushright}"):
+            inner_fr = re.sub(r"^\\begin\{flushright\}|\\end\{flushright\}$", "", tok).strip()
+            fr_lines = [tex_to_html_inline(ln) for ln in re.split(r"\\\\", inner_fr) if ln.strip()]
+            out.append('<div style="text-align:right;margin-top:18pt;line-height:1.55;">' + "<br>".join(fr_lines) + "</div>\n")
         elif tok.startswith(r"\chapter"):
             star = "*" in tok[:10]
             title = re.search(r"\{([^}]+)\}", tok).group(1)
+            title_h = tex_to_html_inline(title)
             if not star:
                 ch_idx += 1
                 sec_idx = sub_idx = fig_idx = tbl_idx = 0
-                out.append(f'<div class="chapter-title"><div class="chnum">CHƯƠNG {ch_idx}.</div><div class="chname">{tex_to_html_inline(title)}</div></div>\n')
+                toc_entries.append(("ch", f"CHƯƠNG {ch_idx}. {title_h}"))
+                out.append(f'<div class="chapter-title"><div class="chnum">CHƯƠNG {ch_idx}.</div><div class="chname">{title_h}</div></div>\n')
             else:
-                out.append(f'<div class="chapter-title"><div class="chname">{tex_to_html_inline(title)}</div></div>\n')
+                toc_entries.append(("ch", title_h))
+                out.append(f'<div class="chapter-title"><div class="chname">{title_h}</div></div>\n')
         elif tok.startswith(r"\section"):
             star = "*" in tok[:10]
             title = re.search(r"\{([^}]+)\}", tok).group(1)
+            title_h = tex_to_html_inline(title)
             if not star:
                 sec_idx += 1
                 sub_idx = 0
-                out.append(f'<h2 class="sec">{ch_idx}.{sec_idx}. {tex_to_html_inline(title)}</h2>\n')
+                toc_entries.append(("sec", f"{ch_idx}.{sec_idx}. {title_h}"))
+                out.append(f'<h2 class="sec">{ch_idx}.{sec_idx}. {title_h}</h2>\n')
             else:
-                out.append(f'<h2 class="sec">{tex_to_html_inline(title)}</h2>\n')
+                out.append(f'<h2 class="sec">{title_h}</h2>\n')
         elif tok.startswith(r"\subsection"):
             title = re.search(r"\{([^}]+)\}", tok).group(1)
+            title_h = tex_to_html_inline(title)
             sub_idx += 1
-            out.append(f'<h3 class="sub">{ch_idx}.{sec_idx}.{sub_idx}. {tex_to_html_inline(title)}</h3>\n')
+            toc_entries.append(("sub", f"{ch_idx}.{sec_idx}.{sub_idx}. {title_h}"))
+            out.append(f'<h3 class="sub">{ch_idx}.{sec_idx}.{sub_idx}. {title_h}</h3>\n')
         elif tok.startswith(r"\subsubsection"):
             title = re.search(r"\{([^}]+)\}", tok).group(1)
             out.append(f'<h4 class="ssub">{tex_to_html_inline(title)}</h4>\n')
@@ -280,12 +312,14 @@ def build_html():
             if im:
                 uri = resolve_img(im.group(1))
                 cap = tex_to_html_inline(cm.group(1)) if cm else ""
+                lof_entries.append(f"Hình {ch_idx}.{fig_idx}: {cap}")
                 cls = "fig-land" if is_land else "fig-box"
                 out.append(f'<div class="{cls}"><img src="{uri}" alt="{html.escape(cap)}"><div class="fig-cap">Hình {ch_idx}.{fig_idx}: {cap}</div></div>\n')
         elif tok.startswith(r"\begin{longtable}"):
             tbl_idx += 1
             cm = re.search(r"\\caption\{((?:[^{}]|\{[^{}]*\})*)\}", tok)
             cap = tex_to_html_inline(cm.group(1)) if cm else ""
+            lot_entries.append(f"Bảng {ch_idx}.{tbl_idx}: {cap}")
             # Strip \begin{longtable}{...nested braces...} cleanly
             inner = re.sub(r"^\\begin\{longtable\}\s*", "", tok)
             if inner.startswith("{"):
@@ -300,8 +334,13 @@ def build_html():
                             break
             inner = inner.replace(r"\end{longtable}", "")
             inner = re.sub(r"\\caption\{.*?\}\\label\{[^}]*\}\s*\\\\", "", inner, flags=re.S)
-            inner = re.sub(r"\\endhead.*?\\endlastfoot", "", inner, flags=re.S)
-            inner = inner.replace(r"\endfirsthead", "")
+            if r"\endfirsthead" in inner and r"\endlastfoot" in inner:
+                head_part = inner.split(r"\endfirsthead", 1)[0]
+                body_part = inner.split(r"\endlastfoot", 1)[1]
+                inner = head_part + "\\\\\n" + body_part
+            else:
+                inner = re.sub(r"\\endhead.*?\\endlastfoot", "", inner, flags=re.S)
+                inner = inner.replace(r"\endfirsthead", "")
             # Ignore stray column-spec remnant lines if any
             if not inner or inner.startswith("|p{"):
                 pass
@@ -343,8 +382,27 @@ def build_html():
             out.append(f"<{tag}>" + "".join(li_html) + f"</{tag}>\n")
 
     out.append("</body></html>")
+    toc_html = ['<div class="chapter-title"><div class="chname">MỤC LỤC</div></div><div class="front-list">']
+    for kind, label in toc_entries:
+        if label in ("LỜI CẢM ƠN",):
+            continue
+        cls = "fl-ch" if kind == "ch" else ("fl-sec" if kind == "sec" else "fl-sub")
+        toc_html.append(f'<div class="{cls}">{label}</div>')
+    toc_html.append("</div>")
+
+    toc_html.append('<div class="chapter-title"><div class="chname">DANH MỤC CÁC HÌNH VẼ VÀ SƠ ĐỒ</div></div><div class="front-list">')
+    for lbl in lof_entries:
+        toc_html.append(f'<div class="fl-item"><span>{lbl}</span></div>')
+    toc_html.append("</div>")
+
+    toc_html.append('<div class="chapter-title"><div class="chname">DANH MỤC CÁC BẢNG BIỂU</div></div><div class="front-list">')
+    for lbl in lot_entries:
+        toc_html.append(f'<div class="fl-item"><span>{lbl}</span></div>')
+    toc_html.append("</div>")
+
+    final_html = "".join(out).replace("<!--FRONT_TOC_PLACEHOLDER-->", "".join(toc_html))
     with open(OUT_HTML, "w", encoding="utf-8") as f:
-        f.write("".join(out))
+        f.write(final_html)
     print(f"Wrote {OUT_HTML} ({os.path.getsize(OUT_HTML):,} bytes)")
 
     # Render PDF with Playwright Chromium

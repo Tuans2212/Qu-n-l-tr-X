@@ -156,6 +156,14 @@ def clean_tex(s: str) -> str:
     """Chuyen ma LaTeX inline thanh chuoi plain-text sach co dau tieng Viet."""
     if not s:
         return ""
+    s = re.sub(r"\\(?:pdfpagewidth|pdfpageheight|paperwidth|paperheight)\s*=\s*[\d.]+\s*(?:mm|cm|pt|in)", "", s)
+    s = re.sub(r"\\setlength\s*\{[^{}]*\}\s*\{[^{}]*\}", "", s)
+    s = re.sub(r"\\renewcommand\s*\{[^{}]*\}\s*\{(?:[^{}]|\{[^{}]*\})*\}", "", s)
+    s = re.sub(r"\\setcounter\s*\{[^{}]*\}\s*\{[^{}]*\}", "", s)
+    s = re.sub(r"\\(?:newgeometry|restoregeometry|needspace|vspace\*?|pagenumbering|thispagestyle|pagestyle)\s*(?:\{[^{}]*\})?", "", s)
+    s = re.sub(r"\\addcontentsline\s*\{[^{}]*\}\s*\{[^{}]*\}\s*\{[^{}]*\}", "", s)
+    s = re.sub(r"\\(?:phantomsection|clearpage|begingroup|endgroup|noindent|par)\b", "", s)
+    s = re.sub(r"\\(?:begin|end)\{(?:minipage|flushright)\}(?:\[[^\]]*\])*(?:\{[^{}]*\})*", "", s)
     # Unwrap common formatting macros iteratively
     for _ in range(4):
         s = re.sub(r"\\(?:textbf|textit|texttt|emph|underline|textsc)\{([^{}]*)\}", r"\1", s)
