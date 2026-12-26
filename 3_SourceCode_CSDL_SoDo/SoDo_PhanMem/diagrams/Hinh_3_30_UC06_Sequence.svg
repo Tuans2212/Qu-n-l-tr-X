@@ -1,64 +1,233 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1896" height="1404" viewBox="0 0 1896 1404" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1000" viewBox="0 0 1760 1000" font-family="'Times New Roman', Arial, sans-serif">
+  <rect x="0" y="0" width="1760" height="1000" fill="#FFFFFF"/>
+  
 <defs>
-  <marker id="umSolidArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
-    <path d="M 0 0.8 L 11.2 5 L 0 9.2 Z" fill="#1E293B"/>
+  <marker id="arrMaroon" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#8B1E24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="umOpenArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
-    <path d="M 1 1 L 10.5 5 L 1 9" fill="none" stroke="#1E293B" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <marker id="arrGreen" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#2E7D32" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="umInherit" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="14" markerHeight="12" orient="auto">
-    <path d="M 1 1 L 15 7 L 1 13 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+  <marker id="arrNavy" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#1F4E79" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="umCrowMany" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="12" markerHeight="11" orient="auto">
-    <path d="M 1 7 L 15 1.8 M 1 7 L 15 7 M 1 7 L 15 12.2" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/>
+  <marker id="arrRed" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#B91C1C" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="umCrowOne" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="9" markerHeight="11" orient="auto">
-    <line x1="6" y1="1.8" x2="6" y2="12.2" stroke="#1E293B" stroke-width="1.7"/>
+  <marker id="arrTeal" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrSlate" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
 </defs>
-<rect width="1896" height="1404" fill="#FFFFFF"/>
-<rect x="14" y="14" width="1868" height="1376" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/><polygon points="14,14 418.40000000000003,14 418.40000000000003,34 406.40000000000003,44 14,44" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6"/><text x="26" y="30" dominant-baseline="middle" font-size="12.2" font-weight="700" fill="#1E293B">sd  UC06: Chốt chỉ số điện nước và phát hành hóa đơn</text><line x1="138" y1="128" x2="138" y2="1368" stroke="#1E293B" stroke-width="0.9"/><g>
-    <circle cx="138" cy="62" r="8.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-    <line x1="138" y1="70.5" x2="138" y2="88" stroke="#1E293B" stroke-width="1.5"/>
-    <line x1="126" y1="78" x2="150" y2="78" stroke="#1E293B" stroke-width="1.5"/>
-    <line x1="138" y1="88" x2="128" y2="102" stroke="#1E293B" stroke-width="1.5"/>
-    <line x1="138" y1="88" x2="148" y2="102" stroke="#1E293B" stroke-width="1.5"/>
+  
+    <!-- Outer frame -->
+    <rect x="20" y="18" width="1720" height="964" rx="6" fill="#FFFFFF" stroke="#8B1E24" stroke-width="2.0"/>
+
+    <!-- 3-Tier Header Bands -->
+    <rect x="20" y="18" width="275" height="44" fill="#F8FAFC" stroke="#8B1E24" stroke-width="1.4"/>
+    <text x="157" y="40" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#8B1E24">TÁC NHÂN</text>
+
+    <rect x="295" y="18" width="300" height="44" fill="#EFF6FF" stroke="#8B1E24" stroke-width="1.4"/>
+    <text x="445" y="40" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1F4E79">TẦNG GIAO DIỆN (UI)</text>
+
+    <rect x="595" y="18" width="330" height="44" fill="#FEF9C3" stroke="#8B1E24" stroke-width="1.4"/>
+    <text x="760" y="40" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#854D0E">TẦNG NGHIỆP VỤ (API)</text>
+
+    <rect x="925" y="18" width="815" height="44" fill="#ECFDF5" stroke="#8B1E24" stroke-width="1.4"/>
+    <text x="1332" y="40" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#065F46">TẦNG DỮ LIỆU (POLYGLOT: MINIO + POSTGRESQL + MONGODB)</text>
+
+    <!-- Lifelines vertical background -->
+    <line x1="160" y1="156" x2="160" y2="900" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="7,6"/><line x1="440" y1="156" x2="440" y2="900" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="7,6"/><line x1="760" y1="156" x2="760" y2="900" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="7,6"/><line x1="1080" y1="156" x2="1080" y2="900" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="7,6"/><line x1="1370" y1="156" x2="1370" y2="900" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="7,6"/><line x1="1620" y1="156" x2="1620" y2="900" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="7,6"/>
+
+    <!-- Lifeline Headers (Icons + Crisp Titles) -->
+    <g transform="translate(160,102)">
+      <circle cx="0" cy="-22" r="12" fill="#FFFFFF" stroke="#8B1E24" stroke-width="2.2"/>
+      <line x1="0" y1="-10" x2="0" y2="12" stroke="#8B1E24" stroke-width="2.2"/>
+      <line x1="-16" y1="-2" x2="16" y2="-2" stroke="#8B1E24" stroke-width="2.2"/>
+      <line x1="0" y1="12" x2="-13" y2="28" stroke="#8B1E24" stroke-width="2.2"/>
+      <line x1="0" y1="12" x2="13" y2="28" stroke="#8B1E24" stroke-width="2.2"/>
+    </g>
+    <text x="160" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111827">ql : Quản lý tầng</text>
+
+    <g transform="translate(440,104)">
+      <line x1="-22" y1="-14" x2="-22" y2="14" stroke="#8B1E24" stroke-width="2.2"/>
+      <line x1="-22" y1="0" x2="-11" y2="0" stroke="#8B1E24" stroke-width="2.2"/>
+      <circle cx="7" cy="0" r="17" fill="#FFFDF5" stroke="#8B1E24" stroke-width="2.2"/>
+    </g>
+    <text x="440" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111827">: MHChotDienNuoc</text>
+
+    <g transform="translate(760,104)">
+      <circle cx="0" cy="2" r="17" fill="#FFFDF5" stroke="#8B1E24" stroke-width="2.2"/>
+      <path d="M -6 -16 L 2 -24 L 4 -13" fill="none" stroke="#8B1E24" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="760" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111827">: BillingService</text>
+
+    <g transform="translate(1080,104)">
+      <circle cx="0" cy="-2" r="17" fill="#FFFDF5" stroke="#8B1E24" stroke-width="2.2"/>
+      <line x1="-18" y1="18" x2="18" y2="18" stroke="#8B1E24" stroke-width="2.2"/>
+    </g>
+    <text x="1080" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111827">: MinIOStorage</text>
+
+    <g transform="translate(1370,104)">
+      <circle cx="0" cy="-2" r="17" fill="#FFFDF5" stroke="#8B1E24" stroke-width="2.2"/>
+      <line x1="-18" y1="18" x2="18" y2="18" stroke="#8B1E24" stroke-width="2.2"/>
+    </g>
+    <text x="1370" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111827">: PostgreSQL (ACID)</text>
+
+    <g transform="translate(1620,104)">
+      <circle cx="0" cy="-2" r="17" fill="#FFFDF5" stroke="#8B1E24" stroke-width="2.2"/>
+      <line x1="-18" y1="18" x2="18" y2="18" stroke="#8B1E24" stroke-width="2.2"/>
+    </g>
+    <text x="1620" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111827">: MongoDB (AuditLog)</text>
+
+    <!-- Alt Frame Backgrounds (drawn BEFORE bars & messages!) -->
+    <rect x="64" y="514" width="1644" height="190" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+    <rect x="64" y="514" width="90" height="28" fill="#DC2626"/>
+    <text x="109" y="528" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF">alt</text>
+
+    <rect x="64" y="704" width="1644" height="184" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.8"/>
+    <line x1="64" y1="704" x2="1708" y2="704" stroke="#16A34A" stroke-width="2.0" stroke-dasharray="8,5"/>
+
+    <!-- Phase subtle tags on left margin -->
+    <rect x="34" y="182" width="14" height="192" rx="3" fill="#1F4E79" opacity="0.18"/>
+    <rect x="34" y="388" width="14" height="106" rx="3" fill="#D97706" opacity="0.28"/>
+
+    <!-- Activation bars -->
+    <rect x="153" y="198" width="14" height="26" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.6"/>
+    <rect x="433" y="204" width="14" height="664" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.6"/>
+    <rect x="753" y="256" width="14" height="560" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.6"/>
+    <rect x="1073" y="312" width="14" height="56" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.6"/>
+    <rect x="1073" y="568" width="14" height="58" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+    <rect x="1363" y="418" width="14" height="62" fill="#FFFDE0" stroke="#8B1E24" stroke-width="1.6"/>
+    <rect x="1613" y="760" width="14" height="54" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+
+    <!-- Alt branch headers ON TOP of activation bars for 100% readability -->
+    <rect x="164" y="517" width="518" height="24" rx="3" fill="#FEF2F2"/>
+    <text x="172" y="529" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#991B1B">[Nhánh LỖI: Vi phạm ràng buộc chỉ số hoặc trùng kỳ → Tự động hoàn tác]</text>
+    <rect x="76" y="712" width="452" height="24" rx="3" fill="#F0FDF4"/>
+    <text x="84" y="724" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#166534">[Nhánh THÀNH CÔNG: Giao dịch PostgreSQL commit hoàn tất]</text>
+
+    <!-- Messages (large, clear, Vietnamese!) -->
+    <g>
+      <line x1="166" y1="212" x2="432" y2="212" stroke="#1F4E79" stroke-width="2.2"  marker-end="url(#arrNavy)"/>
+      <rect x="128" y="181" width="344" height="24" rx="4" fill="#FFFFFF" opacity="0.96"/>
+      <text x="300" y="193" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#1F4E79">Nhập chỉ số điện/nước &amp; chọn ảnh đồng hồ</text>
+      <g>
+    <circle cx="180" cy="212" r="13" fill="#1F4E79"/>
+    <text x="180" y="212.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="12.4" font-weight="bold" fill="#FFFFFF">1</text>
   </g>
-      <text x="138" y="118" text-anchor="middle" dominant-baseline="middle" font-size="11.8" font-weight="700" fill="#1E293B" text-decoration="underline">nv/chu: NV / Chủ trọ</text><line x1="318" y1="128" x2="318" y2="1368" stroke="#1E293B" stroke-width="0.9"/><g>
-    <rect x="240" y="70" width="156" height="48" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-    <text x="318" y="85" text-anchor="middle" dominant-baseline="middle" font-size="10.2" font-style="italic" fill="#1E293B">«boundary»</text>
-    <text x="318" y="104" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-weight="700" fill="#1E293B" text-decoration="underline">: MHChotDienNuoc</text>
-  </g><line x1="498" y1="128" x2="498" y2="1368" stroke="#1E293B" stroke-width="0.9"/><g>
-    <rect x="420" y="70" width="156" height="48" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-    <text x="498" y="85" text-anchor="middle" dominant-baseline="middle" font-size="10.2" font-style="italic" fill="#1E293B">«boundary»</text>
-    <text x="498" y="104" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-weight="700" fill="#1E293B" text-decoration="underline">: MHThongBao</text>
-  </g><line x1="678" y1="128" x2="678" y2="1368" stroke="#1E293B" stroke-width="0.9"/><g>
-    <rect x="600" y="70" width="156" height="48" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-    <text x="678" y="85" text-anchor="middle" dominant-baseline="middle" font-size="10.2" font-style="italic" fill="#1E293B">«control»</text>
-    <text x="678" y="104" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-weight="700" fill="#1E293B" text-decoration="underline">: BillingService</text>
-  </g><line x1="858" y1="128" x2="858" y2="1368" stroke="#1E293B" stroke-width="0.9"/><g>
-    <rect x="780" y="70" width="156" height="48" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-    <text x="858" y="85" text-anchor="middle" dominant-baseline="middle" font-size="10.2" font-style="italic" fill="#1E293B">«entity»</text>
-    <text x="858" y="104" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-weight="700" fill="#1E293B" text-decoration="underline">: MinIOStorage</text>
-  </g><line x1="1038" y1="128" x2="1038" y2="1368" stroke="#1E293B" stroke-width="0.9"/><g>
-    <rect x="960" y="70" width="156" height="48" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-    <text x="1038" y="85" text-anchor="middle" dominant-baseline="middle" font-size="10.2" font-style="italic" fill="#1E293B">«entity»</text>
-    <text x="1038" y="104" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-weight="700" fill="#1E293B" text-decoration="underline">: Room/PriceDB</text>
-  </g><line x1="1218" y1="128" x2="1218" y2="1368" stroke="#1E293B" stroke-width="0.9"/><g>
-    <rect x="1140" y="70" width="156" height="48" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-    <text x="1218" y="85" text-anchor="middle" dominant-baseline="middle" font-size="10.2" font-style="italic" fill="#1E293B">«entity»</text>
-    <text x="1218" y="104" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-weight="700" fill="#1E293B" text-decoration="underline">: UtilityReadingDB</text>
-  </g><line x1="1398" y1="128" x2="1398" y2="1368" stroke="#1E293B" stroke-width="0.9"/><g>
-    <rect x="1320" y="70" width="156" height="48" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-    <text x="1398" y="85" text-anchor="middle" dominant-baseline="middle" font-size="10.2" font-style="italic" fill="#1E293B">«entity»</text>
-    <text x="1398" y="104" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-weight="700" fill="#1E293B" text-decoration="underline">: InvoiceDB</text>
-  </g><line x1="1578" y1="128" x2="1578" y2="1368" stroke="#1E293B" stroke-width="0.9"/><g>
-    <rect x="1500" y="70" width="156" height="48" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-    <text x="1578" y="85" text-anchor="middle" dominant-baseline="middle" font-size="10.2" font-style="italic" fill="#1E293B">«entity»</text>
-    <text x="1578" y="104" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-weight="700" fill="#1E293B" text-decoration="underline">: TicketDB</text>
-  </g><line x1="1758" y1="128" x2="1758" y2="1368" stroke="#1E293B" stroke-width="0.9"/><g>
-    <rect x="1680" y="70" width="156" height="48" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-    <text x="1758" y="85" text-anchor="middle" dominant-baseline="middle" font-size="10.2" font-style="italic" fill="#1E293B">«entity»</text>
-    <text x="1758" y="104" text-anchor="middle" dominant-baseline="middle" font-size="11.6" font-weight="700" fill="#1E293B" text-decoration="underline">: Audit / Notif</text>
-  </g><rect x="132" y="140" width="12" height="1218" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="312" y="157" width="12" height="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="312" y="199" width="12" height="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="312" y="969" width="12" height="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="312" y="1011" width="12" height="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="312" y="1275" width="12" height="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="312" y="1317" width="12" height="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="492" y="1011" width="12" height="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="492" y="1317" width="12" height="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="672" y="198" width="12" height="1092" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="852" y="241" width="12" height="57" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="852" y="885" width="12" height="57" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="1032" y="325" width="12" height="57" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="1212" y="409" width="12" height="57" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="1392" y="577" width="12" height="57" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="1392" y="661" width="12" height="57" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="1572" y="493" width="12" height="57" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="1572" y="745" width="12" height="57" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="1752" y="1107" width="12" height="57" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="1752" y="1191" width="12" height="57" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.25"/><rect x="242.4" y="838" width="1591.1999999999998" height="460" fill="none" stroke="#1E293B" stroke-width="1.5"/><polygon points="242.4,838 288.4,838 288.4,853 278.4,860 242.4,860" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.4"/><text x="261.4" y="850" text-anchor="middle" dominant-baseline="middle" font-size="11.4" font-weight="700" fill="#1E293B">alt</text><rect x="296.4" y="841" width="317" height="18" fill="#FFFFFF"/><text x="301.4" y="850.5" dominant-baseline="middle" font-size="11.2" font-weight="700" fill="#1E293B">[Lỗi PG ở Reading/Invoice (xóa ảnh tạm MinIO)]</text><line x1="242.4" y1="1064" x2="1833.6" y2="1064" stroke="#1E293B" stroke-width="1.25"/><rect x="252.4" y="1068" width="180.5" height="18" fill="#FFFFFF"/><text x="257.4" y="1077.5" dominant-baseline="middle" font-size="11.2" font-weight="700" fill="#1E293B">[Giao dịch PG thành công]</text><line x1="144" y1="162" x2="311" y2="162" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="95.94999999999999" y="143" width="264.1" height="16" fill="#FFFFFF"/><text x="228" y="151.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">1: btnChotVaPhatHanh_Click(payload, file)</text><line x1="324" y1="204" x2="671" y2="204" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="317.15" y="185" width="361.7" height="16" fill="#FFFFFF"/><text x="498" y="193.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">2: recordReadingAndIssueInvoice({ staff, payload, file })</text><line x1="684" y1="246" x2="851" y2="246" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="544.45" y="227" width="447.09999999999997" height="16" fill="#FFFFFF"/><text x="768" y="235.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">3: putUploadFile("private-evidence", "readings/${billing_month}", file)</text><line x1="852" y1="288" x2="685" y2="288" stroke="#1E293B" stroke-width="1.15" marker-end="url(#umOpenArrow)"/><rect x="718.3" y="269" width="99.39999999999999" height="16" fill="#FFFFFF"/><text x="768" y="277.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="400" fill="#1E293B">4: uploadedKey</text><line x1="684" y1="330" x2="1031" y2="330" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="707.65" y="311" width="300.7" height="16" fill="#FFFFFF"/><text x="858" y="319.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">5: RoomDB.findById &amp; ServicePriceDB.listAll(tx)</text><line x1="1032" y1="372" x2="685" y2="372" stroke="#1E293B" stroke-width="1.15" marker-end="url(#umOpenArrow)"/><rect x="799.15" y="353" width="117.69999999999999" height="16" fill="#FFFFFF"/><text x="858" y="361.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="400" fill="#1E293B">6: room, prices[]</text><line x1="684" y1="414" x2="1211" y2="414" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="861.7" y="395" width="172.6" height="16" fill="#FFFFFF"/><text x="948" y="403.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">7: create(readingData, tx)</text><line x1="1212" y1="456" x2="685" y2="456" stroke="#1E293B" stroke-width="1.15" marker-end="url(#umOpenArrow)"/><rect x="840.35" y="437" width="215.29999999999998" height="16" fill="#FFFFFF"/><text x="948" y="445.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="400" fill="#1E293B">8: reading / lỗi CHECK / trùng kỳ</text><line x1="684" y1="498" x2="1571" y2="498" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="999" y="479" width="258" height="16" fill="#FFFFFF"/><text x="1128" y="487.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">9: findUnbilledTenantCharges(roomId, tx)</text><line x1="1572" y1="540" x2="685" y2="540" stroke="#1E293B" stroke-width="1.15" marker-end="url(#umOpenArrow)"/><rect x="1044.75" y="521" width="166.5" height="16" fill="#FFFFFF"/><text x="1128" y="529.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="400" fill="#1E293B">10: tenantChargeTickets[]</text><line x1="684" y1="582" x2="1391" y2="582" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="939.5" y="563" width="197" height="16" fill="#FFFFFF"/><text x="1038" y="571.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">11: create(invoicePayload, tx)</text><line x1="1392" y1="624" x2="685" y2="624" stroke="#1E293B" stroke-width="1.15" marker-end="url(#umOpenArrow)"/><rect x="948.65" y="605" width="178.7" height="16" fill="#FFFFFF"/><text x="1038" y="613.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="400" fill="#1E293B">12: invoice / lỗi giao dịch</text><line x1="684" y1="666" x2="1391" y2="666" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="930.35" y="647" width="215.29999999999998" height="16" fill="#FFFFFF"/><text x="1038" y="655.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">13: addItem(invoice.id, item, tx)</text><line x1="1392" y1="708" x2="685" y2="708" stroke="#1E293B" stroke-width="1.15" marker-end="url(#umOpenArrow)"/><rect x="991.35" y="689" width="93.3" height="16" fill="#FFFFFF"/><text x="1038" y="697.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="400" fill="#1E293B">14: itemSaved</text><line x1="684" y1="750" x2="1571" y2="750" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="995.95" y="731" width="264.1" height="16" fill="#FFFFFF"/><text x="1128" y="739.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">15: markBilled(ticketIds, invoice.id, tx)</text><line x1="1572" y1="792" x2="685" y2="792" stroke="#1E293B" stroke-width="1.15" marker-end="url(#umOpenArrow)"/><rect x="1087" y="773" width="82" height="16" fill="#FFFFFF"/><text x="1128" y="781.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="400" fill="#1E293B">16: marked</text><line x1="684" y1="890" x2="851" y2="890" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="672.55" y="871" width="190.89999999999998" height="16" fill="#FFFFFF"/><text x="768" y="879.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">17: removeObject(uploadedKey)</text><line x1="852" y1="932" x2="685" y2="932" stroke="#1E293B" stroke-width="1.15" marker-end="url(#umOpenArrow)"/><rect x="727" y="913" width="82" height="16" fill="#FFFFFF"/><text x="768" y="921.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="400" fill="#1E293B">18: removed</text><line x1="672" y1="974" x2="325" y2="974" stroke="#1E293B" stroke-width="1.15" marker-end="url(#umOpenArrow)"/><rect x="362.9" y="955" width="270.2" height="16" fill="#FFFFFF"/><text x="498" y="963.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="400" fill="#1E293B">19: baoLoi("Vi phạm ràng buộc / trùng kỳ")</text><line x1="324" y1="1016" x2="491" y2="1016" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="254.60000000000002" y="997" width="306.79999999999995" height="16" fill="#FFFFFF"/><text x="408" y="1005.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">20: CapNhatThongBao("Đã hủy thao tác &amp; xóa ảnh")</text><line x1="684" y1="1112" x2="1751" y2="1112" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="1037.15" y="1093" width="361.7" height="16" fill="#FFFFFF"/><text x="1218" y="1101.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">21: AuditLogMongoDB.insertLog(UTILITY_AND_INVOICE_ISSUED)</text><line x1="1752" y1="1154" x2="685" y2="1154" stroke="#1E293B" stroke-width="1.15" marker-end="url(#umOpenArrow)"/><rect x="1177" y="1135" width="82" height="16" fill="#FFFFFF"/><text x="1218" y="1143.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="400" fill="#1E293B">22: logOk</text><line x1="684" y1="1196" x2="1751" y2="1196" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="1079.85" y="1177" width="276.3" height="16" fill="#FFFFFF"/><text x="1218" y="1185.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">23: NotificationMongoDB.create(tenantNotif)</text><line x1="1752" y1="1238" x2="685" y2="1238" stroke="#1E293B" stroke-width="1.15" marker-end="url(#umOpenArrow)"/><rect x="1177" y="1219" width="82" height="16" fill="#FFFFFF"/><text x="1218" y="1227.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="400" fill="#1E293B">24: notifOk</text><line x1="672" y1="1280" x2="325" y2="1280" stroke="#1E293B" stroke-width="1.15" marker-end="url(#umOpenArrow)"/><rect x="417.8" y="1261" width="160.39999999999998" height="16" fill="#FFFFFF"/><text x="498" y="1269.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="400" fill="#1E293B">25: { reading, invoice }</text><line x1="324" y1="1322" x2="491" y2="1322" stroke="#1E293B" stroke-width="1.45" marker-end="url(#umSolidArrow)"/><rect x="245.45000000000002" y="1303" width="325.09999999999997" height="16" fill="#FFFFFF"/><text x="408" y="1311.5" text-anchor="middle" dominant-baseline="middle" font-size="11.2" font-weight="600" fill="#1E293B">26: CapNhatThongBao("Phát hành hóa đơn thành công")</text>
+    </g>
+    <g>
+      <line x1="446" y1="262" x2="752" y2="262" stroke="#1F4E79" stroke-width="2.2"  marker-end="url(#arrNavy)"/>
+      <rect x="445.20000000000005" y="231" width="309.59999999999997" height="24" rx="4" fill="#FFFFFF" opacity="0.96"/>
+      <text x="600" y="243" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#1F4E79">Gửi yêu cầu chốt &amp; lập hóa đơn tháng</text>
+      <g>
+    <circle cx="460" cy="262" r="13" fill="#1F4E79"/>
+    <text x="460" y="262.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="12.4" font-weight="bold" fill="#FFFFFF">2</text>
+  </g>
+    </g>
+    <g>
+      <line x1="766" y1="316" x2="1072" y2="316" stroke="#1F4E79" stroke-width="2.2"  marker-end="url(#arrNavy)"/>
+      <rect x="730.8" y="285" width="378.4" height="24" rx="4" fill="#FFFFFF" opacity="0.96"/>
+      <text x="920" y="297" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#1F4E79">Tải ảnh công tơ lên MinIO (private-evidence)</text>
+      <g>
+    <circle cx="780" cy="316" r="13" fill="#1F4E79"/>
+    <text x="780" y="316.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="12.4" font-weight="bold" fill="#FFFFFF">3</text>
+  </g>
+    </g>
+    <g>
+      <line x1="1074" y1="368" x2="768" y2="368" stroke="#475569" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrSlate)"/>
+      <rect x="799.6" y="337" width="240.79999999999998" height="24" rx="4" fill="#FFFFFF" opacity="0.96"/>
+      <text x="920" y="349" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#475569">Trả về object_key ảnh đã lưu</text>
+      <g>
+    <circle cx="1060" cy="368" r="13" fill="#475569"/>
+    <text x="1060" y="368.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="12.4" font-weight="bold" fill="#FFFFFF">4</text>
+  </g>
+    </g>
+
+    <g>
+      <line x1="766" y1="422" x2="1362" y2="422" stroke="#B45309" stroke-width="2.2"  marker-end="url(#arrMaroon)"/>
+      <rect x="824.2" y="391" width="481.59999999999997" height="24" rx="4" fill="#FFFFFF" opacity="0.96"/>
+      <text x="1065" y="403" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#B45309">Lưu chỉ số (mới ≥ cũ) + Hóa đơn &amp; Chi tiết (Transaction)</text>
+      <g>
+    <circle cx="780" cy="422" r="13" fill="#B45309"/>
+    <text x="780" y="422.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="12.4" font-weight="bold" fill="#FFFFFF">5</text>
+  </g>
+    </g>
+    <g>
+      <line x1="1364" y1="476" x2="768" y2="476" stroke="#475569" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrSlate)"/>
+      <rect x="858.6" y="445" width="412.79999999999995" height="24" rx="4" fill="#FFFFFF" opacity="0.96"/>
+      <text x="1065" y="457" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#475569">Kết quả Transaction (Thành công / Lỗi ràng buộc)</text>
+      <g>
+    <circle cx="1350" cy="476" r="13" fill="#475569"/>
+    <text x="1350" y="476.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="12.4" font-weight="bold" fill="#FFFFFF">6</text>
+  </g>
+    </g>
+
+    <!-- Branch ERROR (steps 7-9) -->
+    <g>
+      <line x1="766" y1="574" x2="1072" y2="574" stroke="#B91C1C" stroke-width="2.2"  marker-end="url(#arrRed)"/>
+      <rect x="735.1" y="543" width="369.8" height="24" rx="4" fill="#FFFFFF" opacity="0.96"/>
+      <text x="920" y="555" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#B91C1C">Xóa ảnh rác vừa tải (Compensating Rollback)</text>
+      <g>
+    <circle cx="780" cy="574" r="13" fill="#B91C1C"/>
+    <text x="780" y="574.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="12.4" font-weight="bold" fill="#FFFFFF">7</text>
+  </g>
+    </g>
+    <g>
+      <line x1="1074" y1="626" x2="768" y2="626" stroke="#475569" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrSlate)"/>
+      <rect x="821.1" y="595" width="197.79999999999998" height="24" rx="4" fill="#FFFFFF" opacity="0.96"/>
+      <text x="920" y="607" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#475569">Xác nhận đã xóa tệp ảnh</text>
+      <g>
+    <circle cx="1060" cy="626" r="13" fill="#475569"/>
+    <text x="1060" y="626.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="12.4" font-weight="bold" fill="#FFFFFF">8</text>
+  </g>
+    </g>
+    <g>
+      <line x1="754" y1="676" x2="448" y2="676" stroke="#B91C1C" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrRed)"/>
+      <rect x="372.1" y="645" width="455.79999999999995" height="24" rx="4" fill="#FFFFFF" opacity="0.96"/>
+      <text x="600" y="657" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#B91C1C">Báo lỗi: Chỉ số không hợp lệ / Trùng kỳ (đã hoàn tác)</text>
+      <g>
+    <circle cx="740" cy="676" r="13" fill="#B91C1C"/>
+    <text x="740" y="676.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="12.4" font-weight="bold" fill="#FFFFFF">9</text>
+  </g>
+    </g>
+
+    <!-- Branch SUCCESS (steps 10-12) -->
+    <g>
+      <line x1="766" y1="764" x2="1612" y2="764" stroke="#0F766E" stroke-width="2.2"  marker-end="url(#arrTeal)"/>
+      <rect x="1026.6" y="733" width="326.8" height="24" rx="4" fill="#FFFFFF" opacity="0.96"/>
+      <text x="1190" y="745" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#0F766E">Ghi nhật ký UTILITY_AND_INVOICE_ISSUED</text>
+      <g>
+    <circle cx="780" cy="764" r="13" fill="#0F766E"/>
+    <text x="780" y="764.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="12.4" font-weight="bold" fill="#FFFFFF">10</text>
+  </g>
+    </g>
+    <g>
+      <line x1="1614" y1="812" x2="768" y2="812" stroke="#475569" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrSlate)"/>
+      <rect x="1056.7" y="781" width="266.59999999999997" height="24" rx="4" fill="#FFFFFF" opacity="0.96"/>
+      <text x="1190" y="793" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#475569">Xác nhận đã lưu nhật ký MongoDB</text>
+      <g>
+    <circle cx="1600" cy="812" r="13" fill="#475569"/>
+    <text x="1600" y="812.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="12.4" font-weight="bold" fill="#FFFFFF">11</text>
+  </g>
+    </g>
+    <g>
+      <line x1="754" y1="860" x2="448" y2="860" stroke="#166534" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+      <rect x="372.1" y="829" width="455.79999999999995" height="24" rx="4" fill="#FFFFFF" opacity="0.96"/>
+      <text x="600" y="841" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.8" font-weight="bold" fill="#166534">Hiển thị hóa đơn mới &amp; thông báo phát hành thành công</text>
+      <g>
+    <circle cx="740" cy="860" r="13" fill="#16A34A"/>
+    <text x="740" y="860.5" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="12.4" font-weight="bold" fill="#FFFFFF">12</text>
+  </g>
+    </g>
+
+    <!-- Summary Footer -->
+    <rect x="64" y="916" width="1644" height="48" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <text x="886" y="940" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-size="13.5" fill="#111827">
+      <tspan font-weight="bold" fill="#1F4E79">Đọc nhanh 3 bước:</tspan>  ① Tải ảnh đồng hồ lên MinIO (Bước 1–4)   →   ② Lưu Transaction ACID trên PostgreSQL (Bước 5–6)   →   ③ Lỗi: Tự xóa ảnh rác · Đúng: Ghi log MongoDB &amp; báo thành công (Bước 7–12)
+    </text>
+  
 </svg>

@@ -1,0 +1,17 @@
+@startuml
+title UC24 - Quản lý bảng giá dịch vụ
+skinparam sequenceMessageAlign center
+actor "ct : Chủ trọ" as P0
+boundary ": MHBangGiaDichVu" as P1
+control ": XLDashboardService" as P2
+entity ": ServicePriceDB" as P3
+entity ": AuditLogMongoDB" as P4
+
+P0 -> P1 : 1: CapNhatGia(id, donGiaMoi)
+P1 -> P2 : 2: CapNhatBangGia(id, donGiaMoi, ctId)
+P2 -> P3 : 3: updatePrice(id, donGiaMoi, ctId)
+P3 --> P2 : 4: updatedService
+P2 -> P4 : 5: record(UPDATE_PRICE, id)
+P2 --> P1 : 6: daCapNhatBangGia
+P1 --> P0 : 7: ThongBaoThanhCong()
+@enduml

@@ -1,0 +1,19 @@
+@startuml
+title UC15 - Xác nhận dọn phòng & mở lại phòng trống
+skinparam sequenceMessageAlign center
+actor "ql : Quản lý tầng" as P0
+boundary ": MHDonPhongSanSang" as P1
+control ": XLContractService" as P2
+entity ": MinIOStorage" as P3
+entity ": RoomDB" as P4
+entity ": AuditLogMongoDB" as P5
+
+P0 -> P1 : 1: XacNhanSanSang(roomId, anhSach)
+P1 -> P2 : 2: HoanTatDonPhong(roomId, anhSach)
+P2 -> P3 : 3: putUploadFile(cleaning, anhSach)
+P3 --> P2 : 4: cleaningKey
+P2 -> P4 : 5: markReady(roomId, TRONG, cleaningKey)
+P4 --> P2 : 6: updatedRoom
+P2 -> P5 : 7: record(ROOM_READY, roomId)
+P2 --> P1 : 8: phongDaMoLaiTrong
+@enduml

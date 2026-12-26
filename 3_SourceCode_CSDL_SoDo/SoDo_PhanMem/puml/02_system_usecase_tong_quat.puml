@@ -1,0 +1,90 @@
+@startuml
+left to right direction
+title SƠ ĐỒ USE-CASE HỆ THỐNG TỔNG QUÁT — 29 USE CASE
+actor "Khách vãng lai" as KVL
+actor "Người thuê trọ" as KH
+actor "Người dùng nội bộ" as NDNB
+actor "Chủ trọ" as CT
+actor "Quản lý tầng" as QL
+actor "Kỹ thuật viên" as KTV
+actor "Ngân hàng / VietQR" as NH <<system>>
+
+CT --|> NDNB
+QL --|> NDNB
+KTV --|> NDNB
+
+rectangle "Hệ thống Quản lý Phòng trọ X" {
+  package "Website 1: Cổng Khách hàng (:8080)" {
+    usecase "UC01: Xem và lọc danh sách 26 phòng công khai" as UC01
+    usecase "UC02: Đăng ký tài khoản khách hàng kèm CCCD" as UC02
+    usecase "UC03: Đăng nhập cổng Khách hàng" as UC03
+    usecase "UC04: Đặt lịch xem phòng, giữ chỗ 48h và hủy giữ chỗ" as UC04
+    usecase "UC05: Nộp bổ sung thông tin hồ sơ thuê phòng" as UC05
+    usecase "UC06: Xem hợp đồng của tôi và gửi yêu cầu gia hạn / trả phòng" as UC06
+    usecase "UC07: Xem hóa đơn, ảnh công tơ và thanh toán VietQR / Tiền mặt" as UC07
+    usecase "UC08: Báo hỏng thiết bị kèm ảnh hiện trường" as UC08
+    usecase "UC09: Theo dõi tiến độ và xác nhận nghiệm thu bảo trì" as UC09
+  }
+  package "Website 2: Cổng Quản trị Nội bộ (:8081)" {
+    usecase "UC10: Đăng nhập cổng Quản trị Nội bộ" as UC10
+    usecase "UC11: Tiếp khách, chốt phòng và chuyển hồ sơ sang Chủ trọ" as UC11
+    usecase "UC12: Kiểm tra CCCD, ký và đóng dấu hợp đồng thuê" as UC12
+    usecase "UC13: Xem hồ sơ hợp đồng đã ký và theo dõi hạn" as UC13
+    usecase "UC14: Duyệt gia hạn và thanh lý Check-out trừ nợ / hoàn cọc" as UC14
+    usecase "UC15: Xác nhận dọn phòng và mở lại phòng trống" as UC15
+    usecase "UC16: Chốt chỉ số điện nước và phát hành hóa đơn tháng" as UC16
+    usecase "UC17: Đối soát thu tiền, nhắc nợ và quét hóa đơn quá hạn" as UC17
+    usecase "UC18: Hủy hóa đơn lập sai (giữ vết kiểm toán DA_HUY)" as UC18
+    usecase "UC19: Quản lý Sổ Thu–Chi vận hành bất biến" as UC19
+    usecase "UC20: Tiếp nhận, điều phối KTV và duyệt hoàn thành sửa chữa" as UC20
+    usecase "UC21: Khảo sát, báo giá vật tư và hoàn thành sửa chữa" as UC21
+    usecase "UC22: Phê duyệt / từ chối báo giá và chọn bên chịu chi phí" as UC22
+    usecase "UC23: Quản lý danh mục 26 phòng (Thêm / Sửa thông tin)" as UC23
+    usecase "UC24: Quản lý bảng giá dịch vụ" as UC24
+    usecase "UC25: Quản lý tài khoản, phân tầng và cấp quyền JSONB" as UC25
+    usecase "UC26: Tính và trả lương nhân viên hàng tháng" as UC26
+    usecase "UC27: Giao việc vận hành Kanban và cập nhật tiến độ" as UC27
+    usecase "UC28: Xem việc Cần làm hôm nay" as UC28
+    usecase "UC29: Dashboard tài chính, lãi ròng, cảnh báo 48h và tra cứu 3 kho" as UC29
+  }
+}
+
+KVL -- UC01
+KVL -- UC02
+KH -- UC01
+KH -- UC03
+KH -- UC04
+KH -- UC05
+KH -- UC06
+KH -- UC07
+KH -- UC08
+KH -- UC09
+UC07 -- NH
+NDNB -- UC10
+QL -- UC11
+QL -- UC15
+QL -- UC16
+QL -- UC17
+QL -- UC19
+QL -- UC20
+QL -- UC27
+QL -- UC28
+KTV -- UC21
+KTV -- UC28
+CT -- UC12
+CT -- UC13
+CT -- UC14
+CT -- UC15
+CT -- UC16
+CT -- UC17
+CT -- UC18
+CT -- UC19
+CT -- UC22
+CT -- UC23
+CT -- UC24
+CT -- UC25
+CT -- UC26
+CT -- UC27
+CT -- UC28
+CT -- UC29
+@enduml

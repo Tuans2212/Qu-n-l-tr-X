@@ -1,0 +1,22 @@
+@startuml
+title UC01 - Xem và lọc danh sách 26 phòng công khai
+skinparam sequenceMessageAlign center
+actor "kh : Khách vãng lai" as P0
+boundary ": MHDanhSachPhong" as P1
+control ": XLPhongCongKhai" as P2
+entity ": RoomDB" as P3
+entity ": MinIOStorage" as P4
+
+P0 -> P1 : 1: MoTrangDanhSach(boLoc)
+P1 -> P2 : 2: LayDanhSachPhong(boLoc)
+P2 -> P3 : 3: findPublic(boLoc)
+P3 --> P2 : 4: dsPhong
+alt dsPhong.length > 0
+P2 -> P4 : 5: getPublicUrl(publicImageKey)
+P4 --> P2 : 6: dsAnhCongKhai
+P2 --> P1 : 7: danhSachDayDu
+P1 --> P0 : 8: HienThiDanhSach(dsPhong)
+else dsPhong.length == 0
+P1 --> P0 : 9: ThongBaoKhongCoPhong()
+end
+@enduml

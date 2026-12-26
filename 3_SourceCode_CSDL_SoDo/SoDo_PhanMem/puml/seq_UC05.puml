@@ -1,0 +1,23 @@
+@startuml
+title UC05 - Nộp bổ sung thông tin hồ sơ thuê phòng
+skinparam sequenceMessageAlign center
+actor "kh : Người thuê trọ" as P0
+boundary ": MHNopHoSoThue" as P1
+control ": XLBookingService" as P2
+entity ": BookingDB" as P3
+entity ": AuditLogMongoDB" as P4
+entity ": NotificationMongoDB" as P5
+
+P0 -> P1 : 1: GuiHoSoThue(bookingId, diaChi, thoiHan)
+P1 -> P2 : 2: NopThongTinThue(id, info)
+P2 -> P3 : 3: findById(id)
+P3 --> P2 : 4: booking(KHACH_CHOT_PHONG)
+opt status == KHACH_CHOT_PHONG && chủ sở hữu khớp
+P2 -> P3 : 5: updateTenantInfo(id, json)
+P3 --> P2 : 6: updatedBooking
+P2 -> P4 : 7: record(SUBMIT_TENANT_INFO, id)
+P2 -> P5 : 8: push(staffId, "Khách đã nộp hồ sơ")
+P2 --> P1 : 9: thanhCong
+P1 --> P0 : 10: HienThiTrangThai()
+end
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+title UC06 - Xem hợp đồng & Gửi yêu cầu gia hạn / trả phòng
+skinparam sequenceMessageAlign center
+actor "kh : Người thuê trọ" as P0
+boundary ": MHHopDongCuaToi" as P1
+control ": XLContractService" as P2
+entity ": ContractDB" as P3
+entity ": MinIOStorage" as P4
+entity ": NotificationMongoDB" as P5
+
+P0 -> P1 : 1: MoHopDongCuaToi()
+P1 -> P2 : 2: LayHopDongCuaToi(userId)
+P2 -> P3 : 3: findByTenant(userId)
+P3 --> P2 : 4: contract
+P2 -> P4 : 5: presignedGet(checkinKey)
+P4 --> P2 : 6: signedUrl
+P2 --> P1 : 7: chiTietHopDong
+opt Người thuê gửi yêu cầu gia hạn hoặc trả phòng
+P0 -> P1 : 8: GuiYeuCau(loai, ngay, lyDo)
+P1 -> P2 : 9: GuiYeuCau(id, loai, dto)
+P2 -> P3 : 10: saveRequest(id, EXTEND/CHECKOUT)
+P2 -> P5 : 11: push(landlordId, "Yêu cầu mới")
+P2 --> P1 : 12: daGuiYeuCau
+end
+@enduml

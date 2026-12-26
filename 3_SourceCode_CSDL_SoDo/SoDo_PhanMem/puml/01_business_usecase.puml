@@ -1,43 +1,38 @@
 @startuml
-title SƠ ĐỒ USE-CASE NGHIỆP VỤ – NHÀ TRỌ X
 left to right direction
-skinparam monochrome true
-skinparam shadowing false
-skinparam linetype ortho
-skinparam defaultFontName "Segoe UI"
-skinparam actorStyle stick
-
-actor "Người thuê trọ" as NT
-actor "VietQR / Ngân hàng" as NH
+title SƠ ĐỒ USE-CASE NGHIỆP VỤ — NHÀ TRỌ X (RUP)
+actor "Khách hàng / Người thuê trọ" as KH <<business actor>>
+actor "Ngân hàng / VietQR" as NH <<business actor>>
 
 rectangle "Tổ chức: Nhà trọ X" {
-  usecase "Yêu cầu bảo trì, báo giá và nghiệm thu" as BUC1
-  usecase "Đăng ký xem và thuê phòng" as BUC2
-  usecase "Gia hạn, trả phòng và thanh lý hợp đồng" as BUC3
-  usecase "Thanh toán và đối soát công nợ" as BUC4
-  usecase "Chốt điện nước và lập hóa đơn" as BUC5
-  usecase "Quản trị vận hành, phân quyền và thống kê" as BUC6
+  usecase "BUC01: Đăng ký xem và thuê phòng" as BUC01 <<business use case>>
+  usecase "BUC02: Chốt điện nước và lập hóa đơn" as BUC02 <<business use case>>
+  usecase "BUC03: Thanh toán và đối soát công nợ" as BUC03 <<business use case>>
+  usecase "BUC04: Yêu cầu bảo trì, báo giá và nghiệm thu" as BUC04 <<business use case>>
+  usecase "BUC05: Gia hạn, trả phòng và thanh lý HĐ" as BUC05 <<business use case>>
+  usecase "BUC06: Quản trị vận hành, nhân sự và tài chính" as BUC06 <<business use case>>
+  actor "Quản lý tầng" as QL <<business worker>>
+  actor "Kỹ thuật viên" as KTV <<business worker>>
+  actor "Chủ trọ" as CT <<business worker>>
 }
 
-actor "Kỹ thuật viên" as KTV
-actor "Ban quản lý" as BQL
-actor "Quản lý" as QL
-actor "Chủ trọ" as CT
-
-QL -|> BQL
-CT -|> BQL
-
-NT -- BUC1
-NT -- BUC2
-NT -- BUC3
-NT -- BUC4
-NH -- BUC4
-
-BUC1 -- KTV
-BUC1 -- BQL
-BUC2 -- BQL
-BUC3 -- BQL
-BUC4 -- BQL
-BUC5 -- BQL
-BUC6 -- BQL
+KH -- BUC01
+KH -- BUC03
+KH -- BUC04
+KH -- BUC05
+NH -- BUC03
+BUC01 -- QL
+BUC02 -- QL
+BUC03 -- QL
+BUC04 -- QL
+BUC05 -- QL
+BUC04 -- KTV
+BUC01 -- CT
+BUC02 -- CT
+BUC03 -- CT
+BUC04 -- CT
+BUC05 -- CT
+BUC06 -- CT
+BUC03 ..> BUC02 : <<include>>
+BUC05 ..> BUC01 : <<extend>>
 @enduml

@@ -1,0 +1,24 @@
+@startuml
+title UC29 - Dashboard lãi ròng, cảnh báo 48h & tra cứu 3 kho
+skinparam sequenceMessageAlign center
+actor "ct : Chủ trọ" as P0
+boundary ": MHDashboardTraCuu" as P1
+control ": XLDashboardService" as P2
+entity ": CashflowDB" as P3
+entity ": RoomDB" as P4
+entity ": TicketTimelineMongoDB" as P5
+entity ": AuditLogMongoDB" as P6
+entity ": MinIOStorage" as P7
+
+P0 -> P1 : 1: MoDashboard()
+P1 -> P2 : 2: TongHopTaiChinh()
+P2 -> P3 : 3: monthlySeries(6)
+P2 -> P4 : 4: findOver48h()
+P2 --> P1 : 5: kpiVaCanhBao48h
+P0 -> P1 : 6: TraCuu3Kho(type, refId, kw)
+P1 -> P2 : 7: TraCuuLienKho(type, refId)
+P2 -> P5 : 8: searchText(kw)
+P2 -> P6 : 9: findByRef(type, refId)
+P2 -> P7 : 10: inspectKeys(objectKeys)
+P2 --> P1 : 11: duLieuLienKet3Kho
+@enduml

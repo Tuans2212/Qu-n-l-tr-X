@@ -1,0 +1,41 @@
+@startuml
+title SƠ ĐỒ LỚP MỨC PHÂN TÍCH (ĐỘC LẬP CÔNG NGHỆ)
+class NguoiDung
+class NguoiThueTro
+class QuanLyTang
+class KyThuatVien
+class ChuTro
+class LuongNhanVien
+class PhongTro
+class PhieuGiuCho
+class HopDongThue
+class BienBanKiemKe
+class CongViecVanHanh
+class SoThuChi
+class ChiSoDienNuoc
+class HoaDon
+class ChiTietHoaDon
+class BangGiaDichVu
+class ThanhToan
+class PhieuBaoTri
+
+NguoiThueTro --|> NguoiDung
+QuanLyTang --|> NguoiDung
+KyThuatVien --|> NguoiDung
+ChuTro --|> NguoiDung
+ChuTro "1" -- "0..*" LuongNhanVien
+NguoiThueTro "1" -- "0..*" PhieuGiuCho
+PhongTro "1" -- "0..*" PhieuGiuCho
+PhieuGiuCho "0..1" -- "1" HopDongThue
+HopDongThue "1" -- "0..*" BienBanKiemKe
+PhongTro "1" -- "0..*" ChiSoDienNuoc
+HopDongThue "1" -- "0..*" HoaDon
+ChiSoDienNuoc "0..1" -- "1" HoaDon
+HoaDon "1" *-- "1..*" ChiTietHoaDon
+ChiTietHoaDon ..> BangGiaDichVu
+HoaDon "1" -- "0..*" ThanhToan
+PhongTro "1" -- "0..*" PhieuBaoTri
+ChuTro "1" -- "0..*" CongViecVanHanh
+QuanLyTang "1" -- "0..*" CongViecVanHanh
+ChuTro "1" -- "0..*" SoThuChi
+@enduml

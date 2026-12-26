@@ -1,0 +1,33 @@
+@startuml
+title UC07 - Xem hóa đơn, ảnh công tơ & Thanh toán VietQR
+skinparam sequenceMessageAlign center
+actor "kh : Người thuê trọ" as P0
+boundary ": MHHoaDonCuaToi" as P1
+control ": XLBillingService" as P2
+entity ": InvoiceDB" as P3
+entity ": PaymentDB" as P4
+entity ": MinIOStorage" as P5
+actor "nh : Ngân hàng/VietQR" as P6
+
+P0 -> P1 : 1: XemHoaDon()
+P1 -> P2 : 2: LayHoaDonCuaToi(userId)
+P2 -> P3 : 3: findByTenant(userId)
+P3 --> P2 : 4: dsHoaDon
+P2 -> P5 : 5: presignedGet(meterPhotoKey)
+P5 --> P2 : 6: meterUrl
+P2 --> P1 : 7: chiTietVaMaVietQR
+alt method == ONLINE (VietQR tĩnh)
+P0 -> P6 : 8: QuetQRChuyenKhoan()
+P6 --> P0 : 9: bienLaiChuyenKhoan
+P0 -> P1 : 10: NopMinhChung(anhBienLai)
+P1 -> P2 : 11: NopThanhToan(invId, ONLINE, file)
+P2 -> P5 : 12: putUploadFile(receipts, file)
+P5 --> P2 : 13: receiptKey
+else method == CASH (tiền mặt trực tiếp)
+P0 -> P1 : 14: ChonNopTienMat(invId)
+P1 -> P2 : 15: NopThanhToan(invId, CASH, null)
+end
+P2 -> P4 : 16: createPending(invId, method, key)
+P2 -> P3 : 17: setStatus(invId, CHO_DOI_SOAT)
+P2 --> P1 : 18: xacNhanChoDoiSoat
+@enduml

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="880" viewBox="0 0 1740 880" font-family="'Times New Roman', Arial, sans-serif">
+  <rect x="0" y="0" width="1740" height="880" fill="#FFFFFF"/>
+  
+<defs>
+  <marker id="arrMaroon" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#8B1E24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrGreen" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#2E7D32" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrNavy" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#1F4E79" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#B91C1C" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrTeal" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrSlate" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+  
+    <rect x="20" y="20" width="1700" height="840" fill="#FFFFFF" stroke="#8B1E24" stroke-width="2.1"/><rect x="20" y="20" width="390" height="74" fill="#EBD999" stroke="#8B1E24" stroke-width="1.6"/><text x="215" y="49.6" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#111827">Người thuê trọ</text><text x="215" y="73.28" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-style="italic" fill="#334155">(Business Actor — Web 1 :8080)</text><rect x="410" y="20" width="470" height="74" fill="#EBD999" stroke="#8B1E24" stroke-width="1.6"/><line x1="410" y1="94" x2="410" y2="860" stroke="#8B1E24" stroke-width="1.5"/><text x="645" y="49.6" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#111827">ql : Quản lý tầng (1–4)</text><text x="645" y="73.28" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-style="italic" fill="#334155">(Business Worker — Ghi chỉ số &amp; Lập HĐơn)</text><rect x="880" y="20" width="450" height="74" fill="#F6DFA0" stroke="#8B1E24" stroke-width="1.6"/><line x1="880" y1="94" x2="880" y2="860" stroke="#8B1E24" stroke-width="1.5"/><text x="1105" y="49.6" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#111827">ct : Chủ trọ</text><text x="1105" y="73.28" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-style="italic" fill="#334155">(Business Worker — Giám sát &amp; Hủy mềm)</text><rect x="1330" y="20" width="390" height="74" fill="#EBD999" stroke="#8B1E24" stroke-width="1.6"/><line x1="1330" y1="94" x2="1330" y2="860" stroke="#8B1E24" stroke-width="1.5"/><text x="1525" y="49.6" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#111827">Thực thể nghiệp vụ</text><text x="1525" y="73.28" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-style="italic" fill="#334155">(Business Entities — PG / MinIO)</text>
+    <!-- Entities -->
+    <g>
+    <rect x="1382" y="169" width="286" height="58" rx="4" fill="#E8F6E8" stroke="#2E7D32" stroke-width="2.0"/>
+    <text x="1525" y="190" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">:Sổ chỉ số điện nước</text><text x="1525" y="207" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">(kèm ảnh đồng hồ MinIO)</text>
+  </g>
+    <g>
+    <rect x="1382" y="463" width="286" height="58" rx="4" fill="#E8F6E8" stroke="#2E7D32" stroke-width="2.0"/>
+    <text x="1525" y="492.5" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">:Hợp đồng thuê phòng</text>
+  </g>
+    <g>
+    <rect x="1382" y="639" width="286" height="58" rx="4" fill="#E8F6E8" stroke="#2E7D32" stroke-width="2.0"/>
+    <text x="1525" y="660" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">:Hóa đơn tháng</text><text x="1525" y="677" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">(chặn DELETE — hủy mềm)</text>
+  </g>
+
+    <!-- Start -> QL chụp ảnh & ghi chỉ số -->
+    <circle cx="645" cy="126" r="13" fill="#111827"/>
+    <path d="M 645 139 L 645 162" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="468" y="162" width="354" height="72" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="645" y="189.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Chụp ảnh đồng hồ &amp; nhập</text><text x="645" y="207.344" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">chỉ số điện nước mới (UC06)</text>
+  </g>
+    <path d="M 822 198 L 1308 198 L 1308 198 L 1382 198" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+
+    <!-- QL -> Decision 1: Chỉ số hợp lệ? -->
+    <path d="M 645 234 L 645 296" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <polygon points="645,298 681,326 645,354 609,326" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="691" y="326" text-anchor="start" dominant-baseline="middle" font-size="12.6" font-weight="bold" fill="#8B1E24">Chỉ số hợp lệ (mới ≥ cũ)?</text>
+  </g>
+
+    <!-- [Sai lệch] -> Người thuê phối hợp kiểm tra lại -->
+    <path d="M 609 326 L 373 326" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="357" y="295" width="86" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6" opacity="0.98"/>
+    <text x="400" y="306.5" text-anchor="middle" dominant-baseline="middle" font-size="12.1" font-weight="bold" fill="#8B1E24">[Sai lệch]</text>
+  </g>
+    <g>
+    <rect x="57" y="290" width="316" height="72" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="215" y="317.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Phối hợp Quản lý kiểm tra</text><text x="215" y="335.344" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">lại đồng hồ điện nước</text>
+  </g>
+    <path d="M 215 290 L 215 198 L 468 198" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="252" y="171" width="86" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6" opacity="0.98"/>
+    <text x="295" y="182.5" text-anchor="middle" dominant-baseline="middle" font-size="12.1" font-weight="bold" fill="#8B1E24">[Chốt lại]</text>
+  </g>
+
+    <!-- [Hợp lệ] -> QL tính tiền & phát hành hóa đơn -->
+    <path d="M 645 354 L 645 454" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="659.2" y="393" width="71.6" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6" opacity="0.98"/>
+    <text x="695" y="404.5" text-anchor="middle" dominant-baseline="middle" font-size="12.1" font-weight="bold" fill="#8B1E24">[Hợp lệ]</text>
+  </g>
+    <g>
+    <rect x="468" y="454" width="354" height="76" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="645" y="483.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Tính tiền phòng, điện nước,</text><text x="645" y="501.344" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">dịch vụ &amp; phát hành hóa đơn tháng</text>
+  </g>
+    <path d="M 1382 492 L 1304 492 L 1304 492 L 822 492" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+
+    <!-- QL -> Chủ trọ giám sát bảng kê -->
+    <path d="M 822 510 L 939 510" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="939" y="474" width="332" height="72" rx="24" fill="#FEF3C7" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="1105" y="501.788" text-anchor="middle" dominant-baseline="middle" font-size="13.2" font-weight="bold" fill="#111827">Giám sát bảng kê hóa đơn</text><text x="1105" y="519.212" text-anchor="middle" dominant-baseline="middle" font-size="13.2" font-weight="bold" fill="#111827">toàn khu trọ (40 phòng)</text>
+  </g>
+    <path d="M 1105 546 L 1105 612" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <polygon points="1105,612 1141,640 1105,668 1069,640" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="1151" y="640" text-anchor="start" dominant-baseline="middle" font-size="12.6" font-weight="bold" fill="#8B1E24">Hóa đơn chính xác?</text>
+  </g>
+
+    <!-- [Lập sai] -> Hủy mềm DA_HUY & lập lại -->
+    <path d="M 1105 668 L 1105 732" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="1133.6" y="687" width="78.8" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6" opacity="0.98"/>
+    <text x="1173" y="698.5" text-anchor="middle" dominant-baseline="middle" font-size="12.1" font-weight="bold" fill="#8B1E24">[Lập sai]</text>
+  </g>
+    <g>
+    <rect x="938" y="732" width="334" height="68" rx="24" fill="#FFF7ED" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="1105" y="757.92" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="#111827">Hủy mềm hóa đơn (DA_HUY)</text><text x="1105" y="775.0799999999999" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="#111827">kèm lý do &amp; người hủy</text>
+  </g>
+    <path d="M 1272 766 L 1525 766 L 1525 697" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+    <path d="M 938 766 L 645 766 L 645 530" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="772.4" y="737" width="165.20000000000002" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6" opacity="0.98"/>
+    <text x="855" y="748.5" text-anchor="middle" dominant-baseline="middle" font-size="12.1" font-weight="bold" fill="#8B1E24">[Lập lại hóa đơn mới]</text>
+  </g>
+
+    <!-- [Chính xác] -> Gửi khách hàng & End -->
+    <path d="M 1069 640 L 373 640" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="560.8" y="611" width="208.4" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6" opacity="0.98"/>
+    <text x="665" y="622.5" text-anchor="middle" dominant-baseline="middle" font-size="12.1" font-weight="bold" fill="#8B1E24">[Chính xác — Gửi thông báo]</text>
+  </g>
+    <path d="M 1141 640 L 1382 640" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+    <g>
+    <rect x="57" y="604" width="316" height="72" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="215" y="631.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Nhận thông báo &amp; xem hóa đơn</text><text x="215" y="649.3439999999999" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">chi tiết kèm ảnh đồng hồ (HMAC)</text>
+  </g>
+    <path d="M 215 676 L 215 748" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g><circle cx="215" cy="766" r="16" fill="#FFFFFF" stroke="#111827" stroke-width="2.4"/><circle cx="215" cy="766" r="8.96" fill="#111827"/></g>
+  
+</svg>

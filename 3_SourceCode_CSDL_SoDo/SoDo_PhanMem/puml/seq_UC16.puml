@@ -1,0 +1,27 @@
+@startuml
+title UC16 - Chốt chỉ số điện nước & phát hành hóa đơn tháng
+skinparam sequenceMessageAlign center
+actor "ql : Quản lý tầng" as P0
+boundary ": MHChotDienNuoc" as P1
+control ": XLBillingService" as P2
+entity ": MinIOStorage" as P3
+entity ": UtilityReadingDB" as P4
+entity ": ServicePriceDB" as P5
+entity ": InvoiceDB" as P6
+
+P0 -> P1 : 1: GuiChotDienNuoc(room, ky, dien, nuoc, anh)
+P1 -> P2 : 2: ChotVaPhatHanh(dto, anh)
+P2 -> P3 : 3: putUploadFile(readings, anh)
+P3 --> P2 : 4: meterPhotoKey
+alt new ≥ old && chưa trùng kỳ
+P2 -> P4 : 5: create(room, ky, old/new, key)
+P2 -> P5 : 6: listActive()
+P5 --> P2 : 7: bangGiaHienHanh
+P2 -> P6 : 8: createWithItems(inv, items)
+P6 --> P2 : 9: invoiceId, totalAmount
+P2 --> P1 : 10: hoaDonDaPhatHanh
+else Lỗi ràng buộc DB (rollback + xóa ảnh tạm)
+P2 -> P3 : 11: removeObject(meterPhotoKey)
+P2 --> P1 : 12: loiChiSoNhoHonCuHoacTrungKy
+end
+@enduml

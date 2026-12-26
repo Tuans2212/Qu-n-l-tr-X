@@ -1,0 +1,21 @@
+@startuml
+title UC19 - Quản lý Sổ Thu–Chi vận hành bất biến
+skinparam sequenceMessageAlign center
+actor "ql : Quản lý / Chủ trọ" as P0
+boundary ": MHSoThuChi" as P1
+control ": XLCashflowService" as P2
+entity ": MinIOStorage" as P3
+entity ": CashflowDB" as P4
+entity ": AuditLogMongoDB" as P5
+
+P0 -> P1 : 1: ThemPhieuThuChi(dto, anhChungTu)
+P1 -> P2 : 2: GhiNhanPhieu(userId, dto, file)
+opt Có đính kèm ảnh chứng từ
+P2 -> P3 : 3: putUploadFile(cashflow, file)
+P3 --> P2 : 4: evidenceKey
+end
+P2 -> P4 : 5: create(entryCode, THU/CHI, amount)
+P4 --> P2 : 6: savedEntry
+P2 -> P5 : 7: record(CREATE_CASHFLOW, entryId)
+P2 --> P1 : 8: daGhiSoThuChi
+@enduml

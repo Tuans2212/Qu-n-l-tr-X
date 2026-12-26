@@ -1,4 +1,4 @@
-// Website 2: Thống kê tiền bạc (Chủ trọ), Tài khoản & Cấp quyền nhân viên, Sơ đồ 26 phòng & Bảng giá, Lương, Giao việc
+// Website 2: Thống kê tiền bạc (Chủ trọ), Tài khoản & Cấp quyền nhân viên, Sơ đồ 40 phòng & Bảng giá, Lương, Giao việc
 
 window.Views = window.Views || {};
 
@@ -430,7 +430,7 @@ Views.MHQuanLyTaiKhoan = async function (container) {
   });
 };
 
-// Chủ trọ: Sơ đồ phòng trọ (26 phòng: 6-7 phòng mỗi tầng) & Bảng giá dịch vụ
+// Chủ trọ: Sơ đồ phòng trọ (40 phòng: 10 phòng mỗi tầng) & Bảng giá dịch vụ
 Views.MHQuanTriHeThong = async function (container) {
   const [rooms, prices] = await Promise.all([API.get('/api/admin/rooms'), API.get('/api/admin/service-prices')]);
   const floors = [...new Set(rooms.map((r) => Number(r.floor) || 1))].sort((a, b) => a - b);
@@ -464,7 +464,7 @@ Views.MHQuanTriHeThong = async function (container) {
                       ${badge(r.status)}
                     </div>
                     <div class="room-tile-price">${fmtMoney(r.base_rent)} <span class="muted-sm">/ tháng</span></div>
-                    <div class="muted-sm">${r.area_m2} m² ${r.image_source_url ? '· phongtro123.com' : ''}</div>
+                    <div class="muted-sm">${r.area_m2} m² ${r.image_source_url ? (r.image_source_url.includes('nhatot.com') ? '· nhatot.com' : '· phongtro123.com') : ''}</div>
                   </div>
                 </div>
               `).join('')}
@@ -476,8 +476,8 @@ Views.MHQuanTriHeThong = async function (container) {
       <div id="addRoomWrap" class="card mt-16" style="display:none;background:var(--surface-alt);box-shadow:none;">
         <div class="card-title" style="font-size:20px;">Thêm phòng mới</div>
         <form id="frmAddRoom" class="form-grid">
-          <div class="form-row"><label>Mã phòng *</label><input id="txtMaPhong" placeholder="P107" required /></div>
-          <div class="form-row"><label>Tên phòng *</label><input id="txtTenPhong" placeholder="Phòng 107 – Tầng 1" required /></div>
+          <div class="form-row"><label>Mã phòng *</label><input id="txtMaPhong" placeholder="P111" required /></div>
+          <div class="form-row"><label>Tên phòng *</label><input id="txtTenPhong" placeholder="Phòng 111 – Tầng 1" required /></div>
           <div class="form-row"><label>Giá thuê (đồng/tháng) *</label><input id="txtGiaThue" type="number" min="100000" step="100000" required /></div>
           <div class="form-row"><label>Diện tích (m²) *</label><input id="txtDienTich" type="number" min="5" required /></div>
           <div class="form-row"><label>Tầng *</label><input id="txtTangPhong" type="number" min="1" max="4" value="1" required /></div>

@@ -1,0 +1,40 @@
+@startuml
+left to right direction
+title Phân hệ 2: Lưu trú & Hợp đồng
+actor "Người thuê trọ" as KH
+actor "Quản lý tầng" as QL
+actor "Chủ trọ" as CT
+rectangle "Website 1 (:8080)" {
+  usecase "UC03: Đăng nhập Web 1" as UC03
+  usecase "UC04: Đặt lịch xem, giữ chỗ 48h & Hủy" as UC04
+  usecase "UC05: Nộp bổ sung hồ sơ thuê phòng" as UC05
+  usecase "UC06: Xem HĐ & Gửi yêu cầu" as UC06
+}
+rectangle "Website 2 (:8081)" {
+  usecase "UC10: Đăng nhập Web 2" as UC10
+  usecase "UC11: Tiếp khách & chuyển HĐ" as UC11
+  usecase "UC12: Ký & đóng dấu HĐ" as UC12
+  usecase "UC13: Hồ sơ HĐ đã ký & Hạn" as UC13
+  usecase "UC14: Gia hạn & Thanh lý Check-out" as UC14
+  usecase "UC15: Dọn phòng sẵn sàng" as UC15
+}
+KH -- UC04
+KH -- UC05
+KH -- UC06
+QL -- UC11
+QL -- UC15
+CT -- UC12
+CT -- UC13
+CT -- UC14
+CT -- UC15
+UC04 ..> UC03 : <<include>>
+UC05 ..> UC03 : <<include>>
+UC06 ..> UC03 : <<include>>
+UC05 ..> UC04 : <<extend>>
+UC11 ..> UC10 : <<include>>
+UC12 ..> UC10 : <<include>>
+UC13 ..> UC10 : <<include>>
+UC14 ..> UC10 : <<include>>
+UC15 ..> UC10 : <<include>>
+UC14 ..> UC13 : <<extend>>
+@enduml

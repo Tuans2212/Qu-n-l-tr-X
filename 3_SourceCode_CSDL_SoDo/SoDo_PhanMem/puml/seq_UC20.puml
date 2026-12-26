@@ -1,0 +1,25 @@
+@startuml
+title UC20 - Tiếp nhận, điều phối KTV & duyệt sửa chữa
+skinparam sequenceMessageAlign center
+actor "ql : Quản lý tầng" as P0
+boundary ": MHDieuPhoiBaoTri" as P1
+control ": XLMaintenanceService" as P2
+entity ": MaintenanceTicketDB" as P3
+entity ": TicketTimelineMongoDB" as P4
+entity ": NotificationMongoDB" as P5
+
+P0 -> P1 : 1: PhanCongKTV(ticketId, ktvId)
+P1 -> P2 : 2: PhanCong(ticketId, ktvId)
+P2 -> P3 : 3: assignTech(ticketId, ktvId, DA_PHAN_CONG)
+P2 -> P4 : 4: appendEvent(ASSIGNED, ktvId)
+P2 -> P5 : 5: push(ktvId, "Có phiếu mới")
+P0 -> P1 : 6: DuyetHoanThanh(ticketId, dat, note)
+P1 -> P2 : 7: NhanVienDuyet(ticketId, dat, note)
+alt Quản lý duyệt đạt
+P2 -> P3 : 8: staffApprove(CHO_KHACH_XAC_NHAN)
+P2 -> P5 : 9: push(tenantId, "Mời nghiệm thu")
+else Chưa đạt → trả lại KTV
+P2 -> P3 : 10: staffApprove(DANG_XU_LY)
+P2 -> P5 : 11: push(ktvId, "Yêu cầu sửa lại")
+end
+@enduml

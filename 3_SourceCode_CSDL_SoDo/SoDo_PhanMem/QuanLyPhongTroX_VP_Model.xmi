@@ -2,107 +2,177 @@
 <xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1">
   <uml:Model xmi:id="MODEL_PTX" name="QuanLyPhongTroX_PTTKHDT_2026">
     <packagedElement xmi:type="uml:Package" xmi:id="PKG_BIZ" name="00_Business_Model">
-      <packagedElement xmi:type="uml:Actor" xmi:id="BACT_TENANT" name="NguoiThueTro &lt;&lt;Business Actor&gt;&gt;"/>
-      <packagedElement xmi:type="uml:Actor" xmi:id="BWK_STAFF" name="NhanVienVanHanh &lt;&lt;Business Worker&gt;&gt;"/>
-      <packagedElement xmi:type="uml:Actor" xmi:id="BWK_TECH" name="KyThuatVien &lt;&lt;Business Worker&gt;&gt;"/>
-      <packagedElement xmi:type="uml:Actor" xmi:id="BWK_LANDLORD" name="ChuTro &lt;&lt;Business Worker&gt;&gt;"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC01" name="Dang ky xem &amp; Giu cho phong"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC02" name="Thue phong &amp; Ky hop dong"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC03" name="Gia han hop dong"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC04" name="Thanh toan tien phong &amp; Nhan hoa don"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC05" name="Chot dien nuoc &amp; Lap hoa don"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC06" name="Yeu cau bao tri &amp; Nghiem thu sua chua"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC07" name="Bao gia &amp; Phe duyet chi phi vat tu"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC08" name="Tra phong &amp; Thanh ly hop dong"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC09" name="Quan ly bang gia, dieu phoi &amp; bao cao doanh thu"/>
-      <!-- Business Actor associations (ONLY 1,2,3,4,6,8) -->
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_T1"><memberEnd xmi:idref="BACT_TENANT"/><memberEnd xmi:idref="BUC01"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_T2"><memberEnd xmi:idref="BACT_TENANT"/><memberEnd xmi:idref="BUC02"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_T3"><memberEnd xmi:idref="BACT_TENANT"/><memberEnd xmi:idref="BUC03"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_T4"><memberEnd xmi:idref="BACT_TENANT"/><memberEnd xmi:idref="BUC04"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_T6"><memberEnd xmi:idref="BACT_TENANT"/><memberEnd xmi:idref="BUC06"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_T8"><memberEnd xmi:idref="BACT_TENANT"/><memberEnd xmi:idref="BUC08"/></packagedElement>
-      <!-- Business Worker: NhanVienVanHanh (1,2,3,4,5,6,8,9) -->
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_S1"><memberEnd xmi:idref="BWK_STAFF"/><memberEnd xmi:idref="BUC01"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_S2"><memberEnd xmi:idref="BWK_STAFF"/><memberEnd xmi:idref="BUC02"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_S3"><memberEnd xmi:idref="BWK_STAFF"/><memberEnd xmi:idref="BUC03"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_S4"><memberEnd xmi:idref="BWK_STAFF"/><memberEnd xmi:idref="BUC04"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_S5"><memberEnd xmi:idref="BWK_STAFF"/><memberEnd xmi:idref="BUC05"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_S6"><memberEnd xmi:idref="BWK_STAFF"/><memberEnd xmi:idref="BUC06"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_S8"><memberEnd xmi:idref="BWK_STAFF"/><memberEnd xmi:idref="BUC08"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_S9"><memberEnd xmi:idref="BWK_STAFF"/><memberEnd xmi:idref="BUC09"/></packagedElement>
-      <!-- Business Worker: KyThuatVien (6,7) -->
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_K6"><memberEnd xmi:idref="BWK_TECH"/><memberEnd xmi:idref="BUC06"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_K7"><memberEnd xmi:idref="BWK_TECH"/><memberEnd xmi:idref="BUC07"/></packagedElement>
-      <!-- Business Worker: ChuTro (7,9) -->
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_L7"><memberEnd xmi:idref="BWK_LANDLORD"/><memberEnd xmi:idref="BUC07"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="BA_L9"><memberEnd xmi:idref="BWK_LANDLORD"/><memberEnd xmi:idref="BUC09"/></packagedElement>
-      <!-- Include / Extend -->
-      <packagedElement xmi:type="uml:Extend" xmi:id="BE_3_2" extendedCase="BUC02" extension="BUC03"/>
-      <packagedElement xmi:type="uml:Include" xmi:id="BI_4_5" includingCase="BUC04" addition="BUC05"/>
-      <packagedElement xmi:type="uml:Extend" xmi:id="BE_7_6" extendedCase="BUC06" extension="BUC07"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="BACT_TENANT" name="KhachHang_NguoiThueTro &lt;&lt;business actor&gt;&gt;"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="BACT_BANK" name="NganHang_VietQR &lt;&lt;business actor&gt;&gt;"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="BWK_STAFF" name="QuanLyTang &lt;&lt;business worker&gt;&gt;"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="BWK_TECH" name="KyThuatVien &lt;&lt;business worker&gt;&gt;"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="BWK_LANDLORD" name="ChuTro &lt;&lt;business worker&gt;&gt;"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC01" name="BUC01: Dang ky xem va thue phong"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC02" name="BUC02: Chot dien nuoc va lap hoa don"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC03" name="BUC03: Thanh toan va doi soat cong no"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC04" name="BUC04: Yeu cau bao tri, bao gia va nghiem thu"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC05" name="BUC05: Gia han, tra phong va thanh ly hop dong"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="BUC06" name="BUC06: Quan tri van hanh, nhan su va tai chinh"/>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_1"><memberEnd xmi:idref="BACT_TENANT"/><memberEnd xmi:idref="BUC01"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_2"><memberEnd xmi:idref="BACT_TENANT"/><memberEnd xmi:idref="BUC03"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_3"><memberEnd xmi:idref="BACT_TENANT"/><memberEnd xmi:idref="BUC04"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_4"><memberEnd xmi:idref="BACT_TENANT"/><memberEnd xmi:idref="BUC05"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_5"><memberEnd xmi:idref="BACT_BANK"/><memberEnd xmi:idref="BUC03"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_6"><memberEnd xmi:idref="BWK_STAFF"/><memberEnd xmi:idref="BUC01"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_7"><memberEnd xmi:idref="BWK_STAFF"/><memberEnd xmi:idref="BUC02"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_8"><memberEnd xmi:idref="BWK_STAFF"/><memberEnd xmi:idref="BUC03"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_9"><memberEnd xmi:idref="BWK_STAFF"/><memberEnd xmi:idref="BUC04"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_10"><memberEnd xmi:idref="BWK_STAFF"/><memberEnd xmi:idref="BUC05"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_11"><memberEnd xmi:idref="BWK_TECH"/><memberEnd xmi:idref="BUC04"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_12"><memberEnd xmi:idref="BWK_LANDLORD"/><memberEnd xmi:idref="BUC01"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_13"><memberEnd xmi:idref="BWK_LANDLORD"/><memberEnd xmi:idref="BUC02"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_14"><memberEnd xmi:idref="BWK_LANDLORD"/><memberEnd xmi:idref="BUC03"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_15"><memberEnd xmi:idref="BWK_LANDLORD"/><memberEnd xmi:idref="BUC04"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_16"><memberEnd xmi:idref="BWK_LANDLORD"/><memberEnd xmi:idref="BUC05"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="BA_17"><memberEnd xmi:idref="BWK_LANDLORD"/><memberEnd xmi:idref="BUC06"/></packagedElement>
+      <packagedElement xmi:type="uml:Include" xmi:id="BI_1" includingCase="BUC03" addition="BUC02"/>
+      <packagedElement xmi:type="uml:Extend" xmi:id="BE_1" extendedCase="BUC01" extension="BUC05"/>
     </packagedElement>
     <packagedElement xmi:type="uml:Package" xmi:id="PKG_ACTORS" name="01_Actors">
+      <packagedElement xmi:type="uml:Actor" xmi:id="ACT_GUEST" name="KhachVangLai"/>
       <packagedElement xmi:type="uml:Actor" xmi:id="ACT_TENANT" name="NguoiThueTro"/>
-      <packagedElement xmi:type="uml:Actor" xmi:id="ACT_STAFF" name="NhanVienVanHanh"/>
-      <packagedElement xmi:type="uml:Actor" xmi:id="ACT_TECH" name="KyThuatVien"/>
-      <packagedElement xmi:type="uml:Actor" xmi:id="ACT_LANDLORD" name="ChuTro"/>
-      <packagedElement xmi:type="uml:Actor" xmi:id="ACT_BANK" name="HeThongNganHang_VietQR"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="ACT_INTERNAL" name="NguoiDungNoiBo"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="ACT_LANDLORD" name="ChuTro">
+        <generalization xmi:type="uml:Generalization" xmi:id="GEN_CT" general="ACT_INTERNAL"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Actor" xmi:id="ACT_STAFF" name="QuanLyTang">
+        <generalization xmi:type="uml:Generalization" xmi:id="GEN_QL" general="ACT_INTERNAL"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Actor" xmi:id="ACT_TECH" name="KyThuatVien">
+        <generalization xmi:type="uml:Generalization" xmi:id="GEN_KTV" general="ACT_INTERNAL"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Actor" xmi:id="ACT_BANK" name="NganHang_VietQR &lt;&lt;system&gt;&gt;"/>
     </packagedElement>
-    <packagedElement xmi:type="uml:Package" xmi:id="PKG_UC" name="02_System_UseCases_15">
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC01" name="UC01: Tim kiem phong trong &amp; Dat giu cho"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC02" name="UC02: Dang nhap &amp; Xac thuc phan quyen"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC03" name="UC03: Duyet giu cho, Lap hop dong &amp; Check-in"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC04" name="UC04: Xem hop dong &amp; Yeu cau gia han/tra phong"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC05" name="UC05: Thanh ly Check-out &amp; Xac nhan phong san sang"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC06" name="UC06: Chot chi so dien nuoc &amp; Phat hanh hoa don"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC07" name="UC07: Xem hoa don &amp; Nop minh chung thanh toan"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC08" name="UC08: Doi soat thanh toan &amp; Quan ly cong no"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC09" name="UC09: Tao phieu bao tri &amp; Nghiem thu sua chua"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC10" name="UC10: Tiep nhan &amp; Dieu phoi phieu bao tri"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC11" name="UC11: Khao sat, Bao gia vat tu &amp; Cap nhat sua chua"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC12" name="UC12: Phe duyet chi phi &amp; Phan bo ben chiu phi"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC13" name="UC13: Quan ly phong, Bang gia &amp; Phan quyen nhan su"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC14" name="UC14: Giao viec van hanh &amp; Cap nhat tien do"/>
-      <packagedElement xmi:type="uml:UseCase" xmi:id="UC15" name="UC15: Dashboard tai chinh, Canh bao 48h &amp; Tra cuu 3 kho"/>
-      <packagedElement xmi:type="uml:Association" xmi:id="A01"><memberEnd xmi:idref="ACT_TENANT"/><memberEnd xmi:idref="UC01"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A02"><memberEnd xmi:idref="ACT_TENANT"/><memberEnd xmi:idref="UC02"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A03"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC03"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A04"><memberEnd xmi:idref="ACT_TENANT"/><memberEnd xmi:idref="UC04"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A05"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC05"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A06"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC06"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A07"><memberEnd xmi:idref="ACT_TENANT"/><memberEnd xmi:idref="UC07"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A08"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC08"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A09"><memberEnd xmi:idref="ACT_TENANT"/><memberEnd xmi:idref="UC09"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A10"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC10"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A11"><memberEnd xmi:idref="ACT_TECH"/><memberEnd xmi:idref="UC11"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A12"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC12"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A13"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC13"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A14"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC14"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A15"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC15"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A16"><memberEnd xmi:idref="ACT_BANK"/><memberEnd xmi:idref="UC07"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A17"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC02"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A18"><memberEnd xmi:idref="ACT_TECH"/><memberEnd xmi:idref="UC02"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A19"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC02"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A20"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC10"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A21"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC14"/></packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="A22"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC15"/></packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_UC29" name="02_System_UseCases_29">
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC01" name="UC01: Xem và lọc danh sách 26 phòng công khai"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC02" name="UC02: Đăng ký tài khoản khách hàng kèm CCCD"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC03" name="UC03: Đăng nhập cổng Khách hàng"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC04" name="UC04: Đặt lịch xem phòng, giữ chỗ 48h và hủy giữ chỗ"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC05" name="UC05: Nộp bổ sung thông tin hồ sơ thuê phòng"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC06" name="UC06: Xem hợp đồng của tôi và gửi yêu cầu gia hạn / trả phòng"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC07" name="UC07: Xem hóa đơn, ảnh công tơ và thanh toán VietQR / Tiền mặt"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC08" name="UC08: Báo hỏng thiết bị kèm ảnh hiện trường"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC09" name="UC09: Theo dõi tiến độ và xác nhận nghiệm thu bảo trì"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC10" name="UC10: Đăng nhập cổng Quản trị Nội bộ"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC11" name="UC11: Tiếp khách, chốt phòng và chuyển hồ sơ sang Chủ trọ"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC12" name="UC12: Kiểm tra CCCD, ký và đóng dấu hợp đồng thuê"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC13" name="UC13: Xem hồ sơ hợp đồng đã ký và theo dõi hạn"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC14" name="UC14: Duyệt gia hạn và thanh lý Check-out trừ nợ / hoàn cọc"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC15" name="UC15: Xác nhận dọn phòng và mở lại phòng trống"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC16" name="UC16: Chốt chỉ số điện nước và phát hành hóa đơn tháng"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC17" name="UC17: Đối soát thu tiền, nhắc nợ và quét hóa đơn quá hạn"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC18" name="UC18: Hủy hóa đơn lập sai (giữ vết kiểm toán DA_HUY)"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC19" name="UC19: Quản lý Sổ Thu–Chi vận hành bất biến"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC20" name="UC20: Tiếp nhận, điều phối KTV và duyệt hoàn thành sửa chữa"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC21" name="UC21: Khảo sát, báo giá vật tư và hoàn thành sửa chữa"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC22" name="UC22: Phê duyệt / từ chối báo giá và chọn bên chịu chi phí"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC23" name="UC23: Quản lý danh mục 26 phòng (Thêm / Sửa thông tin)"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC24" name="UC24: Quản lý bảng giá dịch vụ"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC25" name="UC25: Quản lý tài khoản, phân tầng và cấp quyền JSONB"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC26" name="UC26: Tính và trả lương nhân viên hàng tháng"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC27" name="UC27: Giao việc vận hành Kanban và cập nhật tiến độ"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC28" name="UC28: Xem việc Cần làm hôm nay"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC29" name="UC29: Dashboard tài chính, lãi ròng, cảnh báo 48h và tra cứu 3 kho"/>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_1"><memberEnd xmi:idref="ACT_GUEST"/><memberEnd xmi:idref="UC01"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_2"><memberEnd xmi:idref="ACT_GUEST"/><memberEnd xmi:idref="UC02"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_3"><memberEnd xmi:idref="ACT_TENANT"/><memberEnd xmi:idref="UC01"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_4"><memberEnd xmi:idref="ACT_TENANT"/><memberEnd xmi:idref="UC03"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_5"><memberEnd xmi:idref="ACT_TENANT"/><memberEnd xmi:idref="UC04"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_6"><memberEnd xmi:idref="ACT_TENANT"/><memberEnd xmi:idref="UC05"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_7"><memberEnd xmi:idref="ACT_TENANT"/><memberEnd xmi:idref="UC06"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_8"><memberEnd xmi:idref="ACT_TENANT"/><memberEnd xmi:idref="UC07"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_9"><memberEnd xmi:idref="ACT_TENANT"/><memberEnd xmi:idref="UC08"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_10"><memberEnd xmi:idref="ACT_TENANT"/><memberEnd xmi:idref="UC09"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_11"><memberEnd xmi:idref="ACT_BANK"/><memberEnd xmi:idref="UC07"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_12"><memberEnd xmi:idref="ACT_INTERNAL"/><memberEnd xmi:idref="UC10"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_13"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC11"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_14"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC15"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_15"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC16"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_16"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC17"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_17"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC19"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_18"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC20"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_19"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC27"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_20"><memberEnd xmi:idref="ACT_STAFF"/><memberEnd xmi:idref="UC28"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_21"><memberEnd xmi:idref="ACT_TECH"/><memberEnd xmi:idref="UC21"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_22"><memberEnd xmi:idref="ACT_TECH"/><memberEnd xmi:idref="UC28"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_23"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC12"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_24"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC13"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_25"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC14"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_26"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC15"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_27"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC16"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_28"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC17"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_29"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC18"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_30"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC19"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_31"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC22"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_32"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC23"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_33"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC24"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_34"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC25"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_35"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC26"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_36"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC27"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_37"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC28"/></packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="A_38"><memberEnd xmi:idref="ACT_LANDLORD"/><memberEnd xmi:idref="UC29"/></packagedElement>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_1" includingCase="UC04" addition="UC03"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_2" includingCase="UC05" addition="UC03"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_3" includingCase="UC06" addition="UC03"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_4" includingCase="UC07" addition="UC03"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_5" includingCase="UC08" addition="UC03"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_6" includingCase="UC09" addition="UC03"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_7" includingCase="UC11" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_8" includingCase="UC12" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_9" includingCase="UC13" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_10" includingCase="UC14" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_11" includingCase="UC15" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_12" includingCase="UC16" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_13" includingCase="UC17" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_14" includingCase="UC18" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_15" includingCase="UC19" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_16" includingCase="UC20" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_17" includingCase="UC21" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_18" includingCase="UC22" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_19" includingCase="UC23" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_20" includingCase="UC24" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_21" includingCase="UC25" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_22" includingCase="UC26" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_23" includingCase="UC27" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_24" includingCase="UC28" addition="UC10"/>
+      <packagedElement xmi:type="uml:Include" xmi:id="INC_25" includingCase="UC29" addition="UC10"/>
+      <packagedElement xmi:type="uml:Extend" xmi:id="EXT_1" extendedCase="UC04" extension="UC05"/>
+      <packagedElement xmi:type="uml:Extend" xmi:id="EXT_2" extendedCase="UC13" extension="UC14"/>
+      <packagedElement xmi:type="uml:Extend" xmi:id="EXT_3" extendedCase="UC17" extension="UC18"/>
+      <packagedElement xmi:type="uml:Extend" xmi:id="EXT_4" extendedCase="UC08" extension="UC09"/>
+      <packagedElement xmi:type="uml:Extend" xmi:id="EXT_5" extendedCase="UC21" extension="UC22"/>
     </packagedElement>
-    <packagedElement xmi:type="uml:Package" xmi:id="PKG_CLASSES" name="03_Analysis_And_Design_Classes">
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_USER" name="NguoiDung"/>
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_ROOM" name="PhongTro"/>
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_PRICE" name="BangGiaDichVu"/>
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_BOOKING" name="PhieuGiuCho"/>
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_CONTRACT" name="HopDong"/>
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_READING" name="ChiSoDienNuoc"/>
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_INVOICE" name="HoaDon"/>
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_INVITEM" name="ChiTietHoaDon"/>
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_PAYMENT" name="ThanhToan"/>
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_TICKET" name="PhieuBaoTri"/>
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_TASK" name="CongViecVanHanh"/>
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_AUDIT" name="NhatKyKiemToan"/>
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_INSPECT" name="BienBanKiemKe"/>
-      <packagedElement xmi:type="uml:Class" xmi:id="CLS_TIMELINE" name="TienTrinhBaoTri"/>
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_CLASSES" name="03_Design_Classes_And_Services">
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_1" name="User"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_2" name="Room"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_3" name="ServicePrice"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_4" name="Booking"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_5" name="Contract"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_6" name="UtilityReading"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_7" name="Invoice"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_8" name="InvoiceItem"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_9" name="Payment"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_10" name="MaintenanceTicket"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_11" name="StaffTask"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_12" name="StaffSalary"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_13" name="CashflowEntry"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_14" name="AuditLogMongoDB"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_15" name="InspectionMongoDB"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_16" name="TicketTimelineMongoDB"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_17" name="NotificationMongoDB"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_18" name="MinIOStorage"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_19" name="AuthService"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_20" name="BookingService"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_21" name="ContractService"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_22" name="BillingService"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_23" name="MaintenanceService"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_24" name="CashflowService"/>
+      <packagedElement xmi:type="uml:Class" xmi:id="CLS_25" name="DashboardService"/>
     </packagedElement>
   </uml:Model>
 </xmi:XMI>

@@ -1,0 +1,22 @@
+@startuml
+title UC10 - Đăng nhập cổng Quản trị Nội bộ
+skinparam sequenceMessageAlign center
+actor "nv : Người dùng nội bộ" as P0
+boundary ": MHDangNhapNoiBo" as P1
+control ": XLAuthService" as P2
+entity ": UserDB" as P3
+entity ": AuditLogMongoDB" as P4
+
+P0 -> P1 : 1: DangNhap(user, pass)
+P1 -> P2 : 2: DangNhapNoiBo(user, pass)
+P2 -> P3 : 3: findByUsername(user)
+P3 --> P2 : 4: staffUser(role, perms, floor)
+P2 -> P2 : 5: verifyBcrypt & checkInternalRole()
+alt Đúng MK & role nội bộ
+P2 -> P4 : 6: record(LOGIN_WEB2, userId)
+P2 --> P1 : 7: jwtToken + role + perms
+P1 --> P0 : 8: DieuHuongTheoVaiTro(role)
+else Sai MK hoặc role == tenant
+P2 --> P1 : 9: loi403CamKhachVaoCongNoiBo
+end
+@enduml

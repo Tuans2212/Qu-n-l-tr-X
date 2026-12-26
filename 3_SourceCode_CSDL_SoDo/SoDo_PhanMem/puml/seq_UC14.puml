@@ -1,0 +1,28 @@
+@startuml
+title UC14 - Duyệt gia hạn & Thanh lý Check-out trừ nợ/hoàn cọc
+skinparam sequenceMessageAlign center
+actor "ct : Chủ trọ" as P0
+boundary ": MHThanhLyTraPhong" as P1
+control ": XLContractService" as P2
+entity ": ContractDB" as P3
+entity ": InvoiceDB" as P4
+entity ": RoomDB" as P5
+entity ": InspectionMongoDB" as P6
+
+alt Yêu cầu gia hạn hợp đồng
+P0 -> P1 : 1: DuyetGiaHan(id, ngayMoi)
+P1 -> P2 : 2: DuyetGiaHan(id, ngayMoi)
+P2 -> P3 : 3: extend(id, ngayMoi, ACTIVE)
+P2 --> P1 : 4: giaHanThanhCong
+else Yêu cầu thanh lý trả phòng
+P0 -> P1 : 5: ThanhLyCheckOut(id, phiHuHai, phiDon)
+P1 -> P2 : 6: ThanhLy(id, dto, anhCheckOut)
+P2 -> P4 : 7: sumUnpaidByContract(id)
+P4 --> P2 : 8: unpaidDebt
+P2 -> P2 : 9: TinhQuyetToanCoc(coc, debt, phi)
+P2 -> P3 : 10: terminate(id, refund, oweMore)
+P2 -> P5 : 11: setPreparing(roomId, NOW())
+P2 -> P6 : 12: create(CHECK_OUT, checklist)
+P2 --> P1 : 13: bienBanThanhLy
+end
+@enduml

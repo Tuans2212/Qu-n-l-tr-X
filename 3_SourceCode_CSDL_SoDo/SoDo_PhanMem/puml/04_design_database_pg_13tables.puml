@@ -1,0 +1,37 @@
+@startuml
+title MÔ HÌNH DỮ LIỆU QUAN HỆ POSTGRESQL 16 (13 BẢNG)
+entity users { *id : SERIAL <<PK>> }
+entity rooms { *id : SERIAL <<PK>> }
+entity service_prices { *id : SERIAL <<PK>> }
+entity bookings { *id : SERIAL <<PK>> }
+entity contracts { *id : SERIAL <<PK>> }
+entity utility_readings { *id : SERIAL <<PK>> }
+entity invoices { *id : SERIAL <<PK>> }
+entity invoice_items { *id : SERIAL <<PK>> }
+entity payments { *id : SERIAL <<PK>> }
+entity maintenance_tickets { *id : SERIAL <<PK>> }
+entity staff_tasks { *id : SERIAL <<PK>> }
+entity staff_salaries { *id : SERIAL <<PK>> }
+entity cashflow_entries { *id : SERIAL <<PK>> }
+
+users ||--o{ service_prices : updated_by
+users ||--o{ staff_tasks : assigned_to/created_by
+users ||--o{ staff_salaries : staff_id/paid_by
+users ||--o{ bookings : tenant_id/assigned_staff_id
+users ||--o{ contracts : tenant_id/staff_id/stamped_by
+users ||--o{ cashflow_entries : created_by
+rooms ||--o{ staff_tasks : room_id
+rooms ||--o{ bookings : room_id
+rooms ||--o{ contracts : room_id
+rooms ||--o{ utility_readings : room_id
+rooms ||--o{ maintenance_tickets : room_id
+rooms |o--o{ cashflow_entries : room_id
+bookings |o--o| contracts : booking_id
+contracts ||--o{ utility_readings : contract_id
+contracts ||--o{ invoices : contract_id
+contracts |o--o{ maintenance_tickets : contract_id
+utility_readings |o--|| invoices : utility_reading_id
+invoices ||--|{ invoice_items : invoice_id
+invoices ||--o{ payments : invoice_id
+invoices |o--o{ maintenance_tickets : billed_invoice_id
+@enduml

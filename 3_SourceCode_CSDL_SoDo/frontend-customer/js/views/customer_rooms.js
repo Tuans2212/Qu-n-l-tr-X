@@ -1,4 +1,4 @@
-// Website 1: Danh sách phòng trọ (ảnh nguồn phongtro123.com) & đặt lịch hẹn (bắt buộc tài khoản có CCCD)
+// Website 1: Danh sách phòng trọ (ảnh nguồn nhatot.com) & đặt lịch hẹn (bắt buộc tài khoản có CCCD)
 
 window.Views = window.Views || {};
 
@@ -102,7 +102,7 @@ Views.MHDatGiuCho = async function (container) {
           <div class="room-price">${fmtMoney(r.base_rent)} <span class="muted-sm">/ tháng</span></div>
           <div class="muted-sm">Tầng ${r.floor} · Diện tích ${r.area_m2} m² · Mã <b>${esc(r.room_code)}</b></div>
           <div class="muted-sm room-card-desc">${esc(r.description || '')}</div>
-          ${r.image_source_url ? `<a class="room-source-tag" href="${esc(r.image_source_url)}" target="_blank" rel="noopener noreferrer">Nguồn ảnh: phongtro123.com</a>` : ''}
+          ${r.image_source_url ? `<a class="room-source-tag" href="${esc(r.image_source_url)}" target="_blank" rel="noopener noreferrer">${r.image_source_url.includes('nhatot.com') ? 'Nguồn ảnh: nhatot.com' : 'Nguồn ảnh: phongtro123.com'}</a>` : ''}
           ${r.status === 'TRONG'
             ? `<button class="btn btn-primary btn-block" data-pick="${r.id}">${isTenant ? `Đặt lịch xem phòng ${esc(r.room_code)}` : `Đăng ký &amp; Đặt phòng ${esc(r.room_code)}`}</button>`
             : `<button class="btn btn-outline btn-block" disabled>Hiện không thể đặt</button>`}
@@ -166,9 +166,9 @@ Views.MHDatGiuCho = async function (container) {
   container.innerHTML = `
     <div class="hero-banner">
       <div>
-        <div class="hero-badge">TP. Hồ Chí Minh · ${rooms.length} phòng · 4 tầng (6–7 phòng/tầng)</div>
+        <div class="hero-badge">TP. Hồ Chí Minh · ${rooms.length} phòng · 4 tầng (10 phòng/tầng)</div>
         <h2>Tìm phòng trọ ưng ý – Đặt lịch xem trực tuyến</h2>
-        <p>Hình ảnh phòng thực tế tham khảo từ <b>phongtro123.com</b>. Hiện có <b>${countEmpty} phòng trống</b> sẵn sàng đón khách. Bắt buộc đăng ký tài khoản có sẵn CCCD trước khi đặt lịch giữ chỗ.</p>
+        <p>Hình ảnh phòng thực tế tham khảo từ <b>Nhà Tốt (nhatot.com)</b>. Hiện có <b>${countEmpty} phòng trống</b> sẵn sàng đón khách. Bắt buộc đăng ký tài khoản có sẵn CCCD trước khi đặt lịch giữ chỗ.</p>
       </div>
       <div class="hero-cta">
         ${isTenant

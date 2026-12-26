@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="860" viewBox="0 0 1740 860" font-family="'Times New Roman', Arial, sans-serif">
+  <rect x="0" y="0" width="1740" height="860" fill="#FFFFFF"/>
+  
+<defs>
+  <marker id="arrMaroon" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#8B1E24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrGreen" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#2E7D32" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrNavy" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#1F4E79" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#B91C1C" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrTeal" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrSlate" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+  
+    <rect x="20" y="20" width="1700" height="820" fill="#FFFFFF" stroke="#8B1E24" stroke-width="2.1"/><rect x="20" y="20" width="400" height="74" fill="#EBD999" stroke="#8B1E24" stroke-width="1.6"/><text x="220" y="49.6" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#111827">Người thuê trọ</text><text x="220" y="73.28" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-style="italic" fill="#334155">(Business Actor — Web 1 :8080)</text><rect x="420" y="20" width="460" height="74" fill="#EBD999" stroke="#8B1E24" stroke-width="1.6"/><line x1="420" y1="94" x2="420" y2="840" stroke="#8B1E24" stroke-width="1.5"/><text x="650" y="49.6" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#111827">ql : Quản lý tầng (1–4)</text><text x="650" y="73.28" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-style="italic" fill="#334155">(Business Worker — Đối soát thu tiền)</text><rect x="880" y="20" width="450" height="74" fill="#F6DFA0" stroke="#8B1E24" stroke-width="1.6"/><line x1="880" y1="94" x2="880" y2="840" stroke="#8B1E24" stroke-width="1.5"/><text x="1105" y="49.6" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#111827">ct : Chủ trọ</text><text x="1105" y="73.28" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-style="italic" fill="#334155">(Business Worker — Giám sát Thu–Chi)</text><rect x="1330" y="20" width="390" height="74" fill="#EBD999" stroke="#8B1E24" stroke-width="1.6"/><line x1="1330" y1="94" x2="1330" y2="840" stroke="#8B1E24" stroke-width="1.5"/><text x="1525" y="49.6" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#111827">Thực thể nghiệp vụ</text><text x="1525" y="73.28" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-style="italic" fill="#334155">(Business Entities — PG / MinIO)</text>
+    <!-- Entities -->
+    <g>
+    <rect x="1382" y="183" width="286" height="58" rx="4" fill="#E8F6E8" stroke="#2E7D32" stroke-width="2.0"/>
+    <text x="1525" y="204" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">:Hóa đơn tháng</text><text x="1525" y="221" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">(CHO_THANH_TOAN / QUA_HAN)</text>
+  </g>
+    <g>
+    <rect x="1382" y="327" width="286" height="58" rx="4" fill="#E8F6E8" stroke="#2E7D32" stroke-width="2.0"/>
+    <text x="1525" y="348" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">:Sao kê ngân hàng /</text><text x="1525" y="365" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">Ảnh biên lai VietQR</text>
+  </g>
+    <g>
+    <rect x="1382" y="511" width="286" height="58" rx="4" fill="#E8F6E8" stroke="#2E7D32" stroke-width="2.0"/>
+    <text x="1525" y="532" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">:Biên lai thanh toán</text><text x="1525" y="549" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">(DA_XAC_NHAN — bất biến)</text>
+  </g>
+    <g>
+    <rect x="1382" y="661" width="286" height="58" rx="4" fill="#E8F6E8" stroke="#2E7D32" stroke-width="2.0"/>
+    <text x="1525" y="682" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">:Sổ Thu–Chi (cashflow_entries)</text><text x="1525" y="699" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">&amp; Báo cáo lãi ròng</text>
+  </g>
+
+    <!-- Start -> Khách chuyển khoản -->
+    <circle cx="220" cy="128" r="13" fill="#111827"/>
+    <path d="M 220 141 L 220 174" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="55" y="174" width="330" height="76" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="220" y="203.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Xem hóa đơn, quét mã VietQR</text><text x="220" y="221.344" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">(hoặc nộp tiền mặt) &amp; gửi biên lai</text>
+  </g>
+    <path d="M 1382 212 L 1308 212 L 1308 226 L 818 226" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+
+    <!-- Khách -> QL đối chiếu -->
+    <path d="M 385 212 L 482 212" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="482" y="174" width="336" height="76" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="650" y="203.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Đối chiếu giao dịch sao kê</text><text x="650" y="221.344" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">ngân hàng / kiểm đếm tiền mặt</text>
+  </g>
+    <path d="M 1382 356 L 818 356" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+
+    <!-- QL -> Decision: Khớp số tiền? -->
+    <path d="M 650 250 L 650 328" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <polygon points="650,328 686,356 650,384 614,356" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="650" y="399" text-anchor="middle" dominant-baseline="middle" font-size="12.8" font-weight="bold" fill="#8B1E24">Khớp số tiền?</text>
+  </g>
+
+    <!-- [Chưa khớp] -> Khách bổ sung -->
+    <path d="M 614 356 L 385 356" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="388.4" y="327" width="93.2" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6" opacity="0.98"/>
+    <text x="435" y="338.5" text-anchor="middle" dominant-baseline="middle" font-size="12.1" font-weight="bold" fill="#8B1E24">[Chưa khớp]</text>
+  </g>
+    <g>
+    <rect x="55" y="321" width="330" height="70" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="220" y="347.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Gửi lại ảnh biên lai đúng</text><text x="220" y="365.344" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">hoặc đóng bổ sung phần thiếu</text>
+  </g>
+    <path d="M 220 321 L 220 250" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+
+    <!-- [Đã khớp] -> QL xác nhận gạch nợ -->
+    <path d="M 650 384 L 650 502" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="660.6" y="433" width="78.8" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6" opacity="0.98"/>
+    <text x="700" y="444.5" text-anchor="middle" dominant-baseline="middle" font-size="12.1" font-weight="bold" fill="#8B1E24">[Đã khớp]</text>
+  </g>
+    <g>
+    <rect x="478" y="502" width="344" height="76" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="650" y="531.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Xác nhận thu tiền, gạch nợ</text><text x="650" y="549.3439999999999" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">(DA_THANH_TOAN) &amp; lưu biên lai</text>
+  </g>
+    <path d="M 822 540 L 1302 540 L 1302 540 L 1382 540" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+
+    <!-- QL -> Chủ trọ kiểm tra Sổ Thu–Chi & Dòng tiền -->
+    <path d="M 650 578 L 650 690 L 937 690" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="937" y="652" width="336" height="76" rx="24" fill="#FEF3C7" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="1105" y="681.788" text-anchor="middle" dominant-baseline="middle" font-size="13.2" font-weight="bold" fill="#111827">Kiểm tra Sổ Thu–Chi bất biến</text><text x="1105" y="699.212" text-anchor="middle" dominant-baseline="middle" font-size="13.2" font-weight="bold" fill="#111827">&amp; cập nhật doanh thu / lãi ròng</text>
+  </g>
+    <path d="M 1273 690 L 1382 690" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+
+    <!-- Chủ trọ / QL -> Khách nhận xác nhận -> End -->
+    <path d="M 478 540 L 385 540" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="55" y="504" width="330" height="72" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="220" y="531.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Nhận thông báo &amp; biên lai</text><text x="220" y="549.3439999999999" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">hoàn tất thanh toán tháng</text>
+  </g>
+    <path d="M 220 576 L 220 668" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g><circle cx="220" cy="686" r="16" fill="#FFFFFF" stroke="#111827" stroke-width="2.4"/><circle cx="220" cy="686" r="8.96" fill="#111827"/></g>
+  
+</svg>

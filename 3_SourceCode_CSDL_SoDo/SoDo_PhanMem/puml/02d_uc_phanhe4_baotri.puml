@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+title Phân hệ 4: Bảo trì & Quyết toán Sửa chữa
+actor "Người thuê trọ" as KH
+actor "Quản lý tầng" as QL
+actor "Kỹ thuật viên" as KTV
+actor "Chủ trọ" as CT
+rectangle "Website 1 (:8080)" {
+  usecase "UC03: Đăng nhập Web 1" as UC03
+  usecase "UC08: Báo hỏng kèm ảnh hiện trường" as UC08
+  usecase "UC09: Theo dõi & nghiệm thu bảo trì" as UC09
+}
+rectangle "Website 2 (:8081)" {
+  usecase "UC10: Đăng nhập Web 2" as UC10
+  usecase "UC20: Điều phối KTV & duyệt sửa chữa" as UC20
+  usecase "UC21: Khảo sát, báo giá & hoàn thành" as UC21
+  usecase "UC22: Duyệt chi phí & bên chịu phí" as UC22
+}
+KH -- UC08
+KH -- UC09
+QL -- UC20
+KTV -- UC21
+CT -- UC22
+UC08 ..> UC03 : <<include>>
+UC09 ..> UC03 : <<include>>
+UC09 ..> UC08 : <<extend>>
+UC20 ..> UC10 : <<include>>
+UC21 ..> UC10 : <<include>>
+UC22 ..> UC10 : <<include>>
+UC22 ..> UC21 : <<extend>>
+@enduml

@@ -1,95 +1,103 @@
 {
-  "timestamp": "2026-12-23T00:01:10.668Z",
-  "total": 11,
-  "passed": 11,
+  "timestamp": "2026-12-25T14:32:32.243Z",
+  "total": 12,
+  "passed": 12,
   "failed": 0,
   "results": [
     {
       "id": "T01",
-      "category": "Ha tang & Cache",
-      "name": "Healthcheck 3 kho + Cache-Control no-store",
+      "category": "Ha tang 2 cong",
+      "name": "Healthcheck Web1 (:8080), Web2 (:8081), 3 kho & no-store",
       "expected": "ok + no-store",
-      "actual": "pg=true mongo=true minio=true noStore=true",
+      "actual": "w1=200 w2=200 pg=true mongo=true minio=true noStore=true",
       "passed": true
     },
     {
       "id": "T02",
-      "category": "Cau truc 4 tang",
-      "name": "4 tang x 4 phong, moi tang dung 1 phong trong",
-      "expected": "4x4 & P104..P404",
-      "actual": "rooms=[1:4,2:4,3:4,4:4] empty=[P104,P204,P304,P404] staff=4 tech=2 tasks=4 bk=3 tk=6",
+      "category": "Quy mo 4x10 phong",
+      "name": "4 tang x 10 phong (40 phong P101-P410) & anh nhatot.com",
+      "expected": "40 rooms, 40 nhatot, 22 TRONG",
+      "actual": "total=40 [1:10,2:10,3:10,4:10] empty=22 nhatot=40 p410Img=true",
       "passed": true
     },
     {
       "id": "T03",
-      "category": "Test cases san sang",
-      "name": "Moi vai tro deu co viec can lam theo dung tang",
-      "expected": "all > 0",
-      "actual": "ll=4 s1=5 s2=5 tc1=1 tc2=1",
+      "category": "Tach 2 Website",
+      "name": "Chan cheo cong WRONG_PORTAL (403) giua :8080 va :8081",
+      "expected": "403/403 & 200/200",
+      "actual": "ll@8080=403 tenant@8081=403 ll@8081=200 tenant@8080=200",
       "passed": true
     },
     {
       "id": "T04",
-      "category": "Phan quyen moi",
-      "name": "Staff cam hop dong/luong; Chu cam dieu phoi tho",
+      "category": "Test case san sang",
+      "name": "Moi vai tro co viec can lam theo dung tang phu trach",
+      "expected": "all > 0",
+      "actual": "ll=6 s1=5 s2=5 tc1=1 tc2=1",
+      "passed": true
+    },
+    {
+      "id": "T05",
+      "category": "Phan quyen RBAC",
+      "name": "Staff cam hop dong/luong; Chu cam dieu phoi KTV",
       "expected": "403x5",
       "actual": "403/403/403/403/403",
       "passed": true
     },
     {
-      "id": "T05",
-      "category": "Triggers DB",
-      "name": "Chan DELETE hoa don & chan UPDATE users.role",
-      "expected": "true/true",
-      "actual": "del=true role=true",
-      "passed": true
-    },
-    {
       "id": "T06",
-      "category": "1 SDT = 1 TK",
-      "name": "Dang ky trung SĐT bi chan 409",
-      "expected": "201 & 409",
-      "actual": "201 & 409",
+      "category": "Triggers DB (4+1)",
+      "name": "Chan DELETE 4 bang tai chinh & chan UPDATE users.role",
+      "expected": "5x true",
+      "actual": "inv=true pay=true ur=true cf=true role=true",
       "passed": true
     },
     {
       "id": "T07",
-      "category": "Quy trinh 4 buoc",
-      "name": "Hen xem -> staff2 dan -> khach dien -> chu dong dau",
-      "expected": "403/200/200/403/200",
-      "actual": "s1=403 s2=200 fill=200 s2Stamp=403 llStamp=200 nv=Nguyễn Hữu Tài",
+      "category": "Dang ky CCCD & SDT",
+      "name": "Bat buoc CCCD (400), dang ky thanh cong (201), trung SDT (409)",
+      "expected": "400/201/409",
+      "actual": "noCCCD=400 ok=201 dup=409",
       "passed": true
     },
     {
       "id": "T08",
-      "category": "Thu tien & Nhac",
-      "name": "Nhac dong tien & xac nhan thu tien mat truc tiep",
-      "expected": "200/200 DA_THANH_TOAN",
-      "actual": "remind=200 cash=200 status=DA_THANH_TOAN",
+      "category": "Dat phong P208",
+      "name": "Hen xem -> staff1 bi chan -> staff2 chot -> chu dong dau HD",
+      "expected": "403/200/200/403/200",
+      "actual": "s1=403 s2=200 fill=200 s2Stamp=403 llStamp=200",
       "passed": true
     },
     {
       "id": "T09",
-      "category": "Sua chua & Duyet",
-      "name": "Staff tang dieu phoi tho & duyet sua chua xong",
+      "category": "Hoa don & Thu tien",
+      "name": "Phat hanh -> nhac no -> thu tien mat -> chan DELETE API",
+      "expected": "200/200/DA_THANH_TOAN/403",
+      "actual": "read=201 rem=200 cash=200 st=DA_THANH_TOAN delApi=403",
+      "passed": true
+    },
+    {
+      "id": "T10",
+      "category": "Bao tri & Duyet",
+      "name": "Dieu phoi dung tang -> KTV sua -> Quan ly duyet xong",
       "expected": "403/200/200/CHO_NHAN_VIEN_DUYET/HOAN_THANH",
       "actual": "s1=403 s2=200 done=CHO_NHAN_VIEN_DUYET app=HOAN_THANH",
       "passed": true
     },
     {
-      "id": "T10",
-      "category": "Luong nhan vien",
-      "name": "Chu tro tra luong & nhan vien xem duoc lich su",
-      "expected": "200 & 8000000",
-      "actual": "pay=200 net=8000000",
+      "id": "T11",
+      "category": "Luong & Thu-Chi",
+      "name": "Tra luong (8tr), ghi so Thu-Chi & chan DELETE Thu-Chi",
+      "expected": "200/8000000/201/403",
+      "actual": "pay=200 net=8000000 cf=201 delCf=403",
       "passed": true
     },
     {
-      "id": "T11",
-      "category": "Phan tang & Xoa",
-      "name": "Chu phan tang nhan vien & xoa tai khoan khach",
-      "expected": "200/403/200",
-      "actual": "fl=200 delStaff=403 delTenant=200",
+      "id": "T12",
+      "category": "Phan quyen & Xoa",
+      "name": "Phan tang, cap quyen JSONB & xoa TK khach (chan xoa NV)",
+      "expected": "200/200/403/200",
+      "actual": "fl=200 perm=200 delStaff=403 delTenant=200",
       "passed": true
     }
   ]

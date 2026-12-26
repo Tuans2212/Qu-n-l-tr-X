@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="980" viewBox="0 0 1780 980" font-family="'Times New Roman', Arial, sans-serif">
+  <rect x="0" y="0" width="1780" height="980" fill="#FFFFFF"/>
+  
+<defs>
+  <marker id="arrMaroon" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#8B1E24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrGreen" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#2E7D32" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrNavy" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#1F4E79" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#B91C1C" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrTeal" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrSlate" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 1.5 1.5 L 10.2 6 L 1.5 10.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+  
+    <rect x="20" y="20" width="1740" height="940" fill="#FFFFFF" stroke="#8B1E24" stroke-width="2.1"/><rect x="20" y="20" width="400" height="74" fill="#EBD999" stroke="#8B1E24" stroke-width="1.6"/><text x="220" y="49.6" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#111827">Khách hàng / Người thuê trọ</text><text x="220" y="73.28" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-style="italic" fill="#334155">(Business Actor — Web 1 :8080)</text><rect x="420" y="20" width="460" height="74" fill="#EBD999" stroke="#8B1E24" stroke-width="1.6"/><line x1="420" y1="94" x2="420" y2="960" stroke="#8B1E24" stroke-width="1.5"/><text x="650" y="49.6" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#111827">ql : Quản lý tầng (1–4)</text><text x="650" y="73.28" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-style="italic" fill="#334155">(Business Worker — Dẫn xem &amp; Chuyển HS)</text><rect x="880" y="20" width="480" height="74" fill="#F6DFA0" stroke="#8B1E24" stroke-width="1.6"/><line x1="880" y1="94" x2="880" y2="960" stroke="#8B1E24" stroke-width="1.5"/><text x="1120" y="49.6" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#111827">ct : Chủ trọ</text><text x="1120" y="73.28" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-style="italic" fill="#334155">(Business Worker — Ký &amp; Đóng dấu HĐ)</text><rect x="1360" y="20" width="400" height="74" fill="#EBD999" stroke="#8B1E24" stroke-width="1.6"/><line x1="1360" y1="94" x2="1360" y2="960" stroke="#8B1E24" stroke-width="1.5"/><text x="1560" y="49.6" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="bold" fill="#111827">Thực thể nghiệp vụ</text><text x="1560" y="73.28" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-style="italic" fill="#334155">(Business Entities — PG / MinIO)</text>
+    <!-- Entities -->
+    <g>
+    <rect x="1412" y="148" width="296" height="56" rx="4" fill="#E8F6E8" stroke="#2E7D32" stroke-width="2.0"/>
+    <text x="1560" y="176.5" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">:Danh sách phòng (40 phòng)</text>
+  </g>
+    <g>
+    <rect x="1412" y="244" width="296" height="56" rx="4" fill="#E8F6E8" stroke="#2E7D32" stroke-width="2.0"/>
+    <text x="1560" y="272.5" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">:Phiếu giữ chỗ (48 giờ)</text>
+  </g>
+    <g>
+    <rect x="1412" y="512" width="296" height="56" rx="4" fill="#E8F6E8" stroke="#2E7D32" stroke-width="2.0"/>
+    <text x="1560" y="540.5" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">:Hồ sơ CCCD (AES-256-GCM)</text>
+  </g>
+    <g>
+    <rect x="1412" y="668" width="296" height="56" rx="4" fill="#E8F6E8" stroke="#2E7D32" stroke-width="2.0"/>
+    <text x="1560" y="696.5" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">:Hợp đồng thuê phòng</text>
+  </g>
+    <g>
+    <rect x="1412" y="820" width="296" height="56" rx="4" fill="#E8F6E8" stroke="#2E7D32" stroke-width="2.0"/>
+    <text x="1560" y="848.5" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" font-style="italic" fill="#14532D">:Biên bản bàn giao</text>
+  </g>
+
+    <!-- Start -> Khách -->
+    <circle cx="220" cy="126" r="13" fill="#111827"/>
+    <path d="M 220 139 L 220 162" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="57" y="163" width="326" height="70" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="220" y="189.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Đăng ký CCCD, xem 40 phòng</text><text x="220" y="207.344" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">&amp; gửi yêu cầu giữ chỗ 48h</text>
+  </g>
+
+    <!-- Khách -> QL -->
+    <path d="M 383 198 L 478 198" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="478" y="163" width="344" height="70" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="650" y="189.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Kiểm tra phòng trống đúng tầng</text><text x="650" y="207.344" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">&amp; dẫn khách xem phòng</text>
+  </g>
+    <path d="M 1412 176 L 1338 176 L 1338 186 L 822 186" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+    <path d="M 822 212 L 1324 212 L 1324 272 L 1412 272" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+
+    <!-- QL -> Decision 1: Khách chốt phòng? -->
+    <path d="M 650 233 L 650 288" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <polygon points="650,288 686,316 650,344 614,316" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="650" y="359" text-anchor="middle" dominant-baseline="middle" font-size="12.8" font-weight="bold" fill="#8B1E24">Khách chốt phòng?</text>
+  </g>
+
+    <!-- [Không chốt / Hết 48h] -> Cancel in QL/CT border? Put cleanly inside CT lane top! -->
+    <path d="M 686 316 L 972 316" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="693.8" y="287" width="172.4" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6" opacity="0.98"/>
+    <text x="780" y="298.5" text-anchor="middle" dominant-baseline="middle" font-size="12.1" font-weight="bold" fill="#8B1E24">[Không chốt / Hết 48h]</text>
+  </g>
+    <g>
+    <rect x="972" y="285" width="296" height="62" rx="24" fill="#FFF7ED" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="1120" y="307.92" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="#111827">Hủy phiếu giữ chỗ</text><text x="1120" y="325.08000000000004" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="bold" fill="#111827">&amp; mở lại phòng trống</text>
+  </g>
+    <g><circle cx="1310" cy="316" r="15" fill="#FFFFFF" stroke="#111827" stroke-width="2.4"/><circle cx="1310" cy="316" r="8.4" fill="#111827"/></g>
+    <path d="M 1268 316 L 1294 316" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+
+    <!-- [Chốt phòng] -> Khách nộp hồ sơ & cọc -->
+    <path d="M 614 316 L 220 316 L 220 458" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="384.8" y="287" width="100.4" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6" opacity="0.98"/>
+    <text x="435" y="298.5" text-anchor="middle" dominant-baseline="middle" font-size="12.1" font-weight="bold" fill="#8B1E24">[Chốt phòng]</text>
+  </g>
+    <g>
+    <rect x="57" y="458" width="326" height="72" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="220" y="485.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Nộp bổ sung hồ sơ CCCD</text><text x="220" y="503.344" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">&amp; đóng tiền đặt cọc giữ phòng</text>
+  </g>
+
+    <!-- Khách -> QL xác nhận cọc & chuyển hồ sơ -->
+    <path d="M 383 494 L 478 494" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="478" y="458" width="344" height="72" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="650" y="485.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Xác nhận cọc, kiểm tra hồ sơ</text><text x="650" y="503.344" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">&amp; chuyển Chủ trọ ký đóng dấu</text>
+  </g>
+    <path d="M 650 530 L 650 562 L 1412 562" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+
+    <!-- QL -> CHỦ TRỌ đối chiếu CCCD -->
+    <path d="M 822 494 L 948 494" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="948" y="458" width="344" height="72" rx="24" fill="#FEF3C7" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="1120" y="485.788" text-anchor="middle" dominant-baseline="middle" font-size="13.2" font-weight="bold" fill="#111827">Đối chiếu CCCD khách thuê</text><text x="1120" y="503.212" text-anchor="middle" dominant-baseline="middle" font-size="13.2" font-weight="bold" fill="#111827">(tự động ghi log CCCD_VIEWED)</text>
+  </g>
+    <path d="M 1292 524 L 1412 524" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+
+    <!-- Chủ trọ -> Decision 2: Hồ sơ hợp lệ? -->
+    <path d="M 1120 530 L 1120 588" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <polygon points="1120,588 1156,616 1120,644 1084,616" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="1166" y="616" text-anchor="start" dominant-baseline="middle" font-size="12.6" font-weight="bold" fill="#8B1E24">Hồ sơ hợp lệ?</text>
+  </g>
+
+    <!-- [Bổ sung / Từ chối] -> quay lại Khách hàng -->
+    <path d="M 1084 616 L 38 616 L 38 494 L 57 494" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="538.6" y="589" width="222.8" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6" opacity="0.98"/>
+    <text x="650" y="600.5" text-anchor="middle" dominant-baseline="middle" font-size="12.1" font-weight="bold" fill="#8B1E24">[Chưa hợp lệ / Bổ sung hồ sơ]</text>
+  </g>
+
+    <!-- [Hợp lệ] -> Chủ trọ ký & đóng dấu kích hoạt HĐ -->
+    <path d="M 1120 644 L 1120 676" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="1134.2" y="649" width="71.6" height="22" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6" opacity="0.98"/>
+    <text x="1170" y="660.5" text-anchor="middle" dominant-baseline="middle" font-size="12.1" font-weight="bold" fill="#8B1E24">[Hợp lệ]</text>
+  </g>
+    <g>
+    <rect x="946" y="676" width="348" height="72" rx="24" fill="#FEF3C7" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="1120" y="703.722" text-anchor="middle" dominant-baseline="middle" font-size="13.3" font-weight="bold" fill="#111827">Ký &amp; đóng dấu kích hoạt HĐ</text><text x="1120" y="721.278" text-anchor="middle" dominant-baseline="middle" font-size="13.3" font-weight="bold" fill="#111827">(phòng chuyển DANG_THUE)</text>
+  </g>
+    <path d="M 1294 704 L 1412 704" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+
+    <!-- Chủ trọ -> QL lập biên bản bàn giao & giao chìa khóa -->
+    <path d="M 1120 748 L 1120 848 L 822 848" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="478" y="812" width="344" height="72" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="650" y="839.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Lập biên bản bàn giao (kèm ảnh)</text><text x="650" y="857.3439999999999" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">&amp; bàn giao chìa khóa phòng</text>
+  </g>
+    <path d="M 822 870 L 1330 870 L 1330 848 L 1412 848" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="7,5" marker-end="url(#arrGreen)"/>
+
+    <!-- QL -> Khách nhận HĐ & phòng -> End -->
+    <path d="M 478 848 L 383 848" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g>
+    <rect x="57" y="812" width="326" height="72" rx="24" fill="#FFFFCC" stroke="#8B1E24" stroke-width="2.1"/>
+    <text x="220" y="839.656" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">Nhận hợp đồng đã đóng dấu</text><text x="220" y="857.3439999999999" text-anchor="middle" dominant-baseline="middle" font-size="13.4" font-weight="bold" fill="#111827">&amp; nhận bàn giao phòng</text>
+  </g>
+    <path d="M 220 884 L 220 910" fill="none" stroke="#8B1E24" stroke-width="2.0"  marker-end="url(#arrMaroon)"/>
+    <g><circle cx="220" cy="927" r="15" fill="#FFFFFF" stroke="#111827" stroke-width="2.4"/><circle cx="220" cy="927" r="8.4" fill="#111827"/></g>
+  
+</svg>

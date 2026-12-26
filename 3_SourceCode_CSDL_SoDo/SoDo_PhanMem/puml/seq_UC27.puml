@@ -1,0 +1,21 @@
+@startuml
+title UC27 - Giao việc vận hành Kanban & cập nhật tiến độ
+skinparam sequenceMessageAlign center
+actor "ct : Chủ trọ" as P0
+actor "ql : Quản lý tầng" as P1
+boundary ": MHGiaoViecKanban" as P2
+control ": XLDashboardService" as P3
+entity ": StaffTaskDB" as P4
+entity ": NotificationMongoDB" as P5
+
+P0 -> P2 : 1: TaoCongViec(tieuDe, qlId, han)
+P2 -> P3 : 2: GiaoViec(dto)
+P3 -> P4 : 3: create(CHUA_LAM, qlId)
+P3 -> P5 : 4: push(qlId, "Bạn có việc mới")
+P3 --> P2 : 5: taskDaTao
+P1 -> P2 : 6: DoiTrangThai(taskId, HOAN_THANH)
+P2 -> P3 : 7: CapNhatTienDo(taskId, HOAN_THANH)
+P3 -> P4 : 8: setStatus(taskId, HOAN_THANH)
+P3 -> P5 : 9: push(ctId, "Việc đã hoàn thành")
+P3 --> P2 : 10: daCapNhatKanban
+@enduml

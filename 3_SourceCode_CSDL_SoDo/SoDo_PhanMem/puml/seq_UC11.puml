@@ -1,0 +1,22 @@
+@startuml
+title UC11 - Tiếp khách, chốt phòng & chuyển hồ sơ sang Chủ trọ
+skinparam sequenceMessageAlign center
+actor "ql : Quản lý tầng" as P0
+boundary ": MHTiepKhachChuyenHD" as P1
+control ": XLBookingService" as P2
+entity ": BookingDB" as P3
+entity ": MinIOStorage" as P4
+entity ": NotificationMongoDB" as P5
+
+P0 -> P1 : 1: GhiNhanChotPhong(id, ghiChu)
+P1 -> P2 : 2: DanhDauChotPhong(id, ghiChu)
+P2 -> P3 : 3: markSelected(id, KHACH_CHOT_PHONG)
+P2 -> P5 : 4: push(tenantId, "Mời bổ sung hồ sơ")
+P0 -> P1 : 5: ChuyenChuDongDau(id, anhBanGiao)
+P1 -> P2 : 6: ChuyenSangChuTro(id, anhBanGiao)
+P2 -> P4 : 7: putUploadFile(checkin, anhBanGiao)
+P4 --> P2 : 8: checkinKey
+P2 -> P3 : 9: forwardLandlord(id, CHO_CHU_DONG_DAU)
+P2 -> P5 : 10: push(landlordId, "Chờ đóng dấu HĐ")
+P2 --> P1 : 11: daChuyenChuTro
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+title UC22 - Phê duyệt / từ chối báo giá & bên chịu phí
+skinparam sequenceMessageAlign center
+actor "ct : Chủ trọ" as P0
+boundary ": MHDuyetChiPhi" as P1
+control ": XLMaintenanceService" as P2
+entity ": MaintenanceTicketDB" as P3
+entity ": TicketTimelineMongoDB" as P4
+entity ": NotificationMongoDB" as P5
+
+P0 -> P1 : 1: PheDuyet(ticketId, tien, landlord/tenant)
+P1 -> P2 : 2: QuyetDinhChiPhi(id, true, dto)
+alt Phê duyệt báo giá
+P2 -> P3 : 3: approveCost(id, DANG_XU_LY, cost, bearer)
+P2 -> P4 : 4: appendEvent(COST_APPROVED)
+P2 -> P5 : 5: push(ktvId, "Đã duyệt chi phí")
+P2 --> P1 : 6: daDuyetChiPhi
+else Từ chối báo giá
+P2 -> P3 : 7: rejectCost(id, TU_CHOI)
+P2 -> P4 : 8: appendEvent(COST_REJECTED)
+P2 -> P5 : 9: push(ktvId, "Báo giá bị từ chối")
+end
+@enduml

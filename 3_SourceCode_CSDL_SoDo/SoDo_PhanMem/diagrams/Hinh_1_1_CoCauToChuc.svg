@@ -1,51 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="460" viewBox="0 0 1120 460" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="560" viewBox="0 0 1260 560" font-family="'Times New Roman', Arial, sans-serif">
+  <rect x="0" y="0" width="1260" height="560" fill="#FFFFFF"/>
+  
 <defs>
-  <marker id="umSolidArrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
-    <path d="M 0 0.8 L 11.2 5 L 0 9.2 Z" fill="#1E293B"/>
+  <marker id="arrOpen" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#8B1E24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="umOpenArrow" viewBox="0 0 12 10" refX="10.5" refY="5" markerWidth="10" markerHeight="8.5" orient="auto">
-    <path d="M 1 1 L 10.5 5 L 1 9" fill="none" stroke="#1E293B" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <marker id="arrOpenDash" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#3B2324" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
-  <marker id="umInherit" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="14" markerHeight="12" orient="auto">
-    <path d="M 1 1 L 15 7 L 1 13 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+  <marker id="arrSolidBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#1E40AF"/>
   </marker>
-  <marker id="umCrowMany" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="12" markerHeight="11" orient="auto">
-    <path d="M 1 7 L 15 1.8 M 1 7 L 15 7 M 1 7 L 15 12.2" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/>
+  <marker id="arrSolidGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#0F766E"/>
   </marker>
-  <marker id="umCrowOne" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="9" markerHeight="11" orient="auto">
-    <line x1="6" y1="1.8" x2="6" y2="12.2" stroke="#1E293B" stroke-width="1.7"/>
+  <marker id="arrSolidRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 Z" fill="#8B1E24"/>
+  </marker>
+  <marker id="crowMany" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="13" markerHeight="12" orient="auto">
+    <path d="M 1 7 L 15 1.5 M 1 7 L 15 7 M 1 7 L 15 12.5" fill="none" stroke="#334155" stroke-width="1.75" stroke-linecap="round"/>
+  </marker>
+  <marker id="crowOne" viewBox="0 0 12 14" refX="2" refY="7" markerWidth="10" markerHeight="12" orient="auto">
+    <line x1="6" y1="1.5" x2="6" y2="12.5" stroke="#334155" stroke-width="1.8"/>
   </marker>
 </defs>
-<rect width="1120" height="460" fill="#FFFFFF"/>
-
-    <rect x="20" y="20" width="1080" height="420" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
-    <text x="560" y="54" text-anchor="middle" font-size="18.5" font-weight="700" fill="#1E293B">CƠ CẤU TỔ CHỨC VẬN HÀNH NHÀ TRỌ X</text>
-    <text x="560" y="76" text-anchor="middle" font-size="12.6" fill="#1E293B">4 tầng · 26 phòng (Tầng 1: P101–P106 · Tầng 2: P201–P207 · Tầng 3: P301–P307 · Tầng 4: P401–P406)</text>
-
-    <line x1="560" y1="226" x2="560" y2="262" stroke="#1E293B" stroke-width="1.9"/>
-    <line x1="295" y1="262" x2="825" y2="262" stroke="#1E293B" stroke-width="1.9"/>
-    <line x1="295" y1="262" x2="295" y2="292" stroke="#1E293B" stroke-width="1.9" marker-end="url(#umSolidArrow)"/>
-    <line x1="825" y1="262" x2="825" y2="292" stroke="#1E293B" stroke-width="1.9" marker-end="url(#umSolidArrow)"/>
-
-    <rect x="220" y="96" width="680" height="130" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
-    <rect x="220" y="96" width="680" height="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.8"/>
-    <text x="560" y="114" text-anchor="middle" dominant-baseline="middle" font-size="15.0" font-weight="700" fill="#1E293B">CHỦ TRỌ</text>
-    <text x="560" y="150" text-anchor="middle" font-size="13.0" fill="#1E293B">• Ký, đóng dấu, gia hạn và thanh lý hợp đồng; theo dõi hạn hợp đồng đã ký</text>
-    <text x="560" y="174" text-anchor="middle" font-size="13.0" fill="#1E293B">• Quản lý danh mục 26 phòng, bảng giá dịch vụ, tài khoản và phân quyền nhân sự</text>
-    <text x="560" y="198" text-anchor="middle" font-size="13.0" fill="#1E293B">• Duyệt chi phí bảo trì, trả lương nhân viên và theo dõi báo cáo lợi nhuận ròng</text>
-
-    <rect x="52" y="294" width="486" height="122" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
-    <rect x="52" y="294" width="486" height="32" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.8"/>
-    <text x="295" y="311" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="700" fill="#1E293B">QUẢN LÝ (4 NHÂN SỰ PHỤ TRÁCH TẦNG 1–4)</text>
-    <text x="295" y="346" text-anchor="middle" font-size="12.6" fill="#1E293B">• Tiếp khách xem phòng, chuyển hồ sơ hợp đồng sang Chủ trọ ký</text>
-    <text x="295" y="370" text-anchor="middle" font-size="12.6" fill="#1E293B">• Chốt điện nước, đối soát thu tiền, nhắc nợ và ghi sổ Thu–Chi</text>
-    <text x="295" y="394" text-anchor="middle" font-size="12.6" fill="#1E293B">• Tiếp nhận sự cố, điều phối Kỹ thuật viên và dọn phòng sau trả</text>
-
-    <rect x="582" y="294" width="486" height="122" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
-    <rect x="582" y="294" width="486" height="32" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.8"/>
-    <text x="825" y="311" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="700" fill="#1E293B">KỸ THUẬT VIÊN (2 NHÂN SỰ BẢO TRÌ)</text>
-    <text x="825" y="346" text-anchor="middle" font-size="12.6" fill="#1E293B">• Nhận phiếu bảo trì được Quản lý phân công</text>
-    <text x="825" y="370" text-anchor="middle" font-size="12.6" fill="#1E293B">• Khảo sát thực tế tại phòng và lập báo giá vật tư khi cần</text>
-    <text x="825" y="394" text-anchor="middle" font-size="12.6" fill="#1E293B">• Sửa chữa và gửi ảnh hoàn thành để Quản lý duyệt nghiệm thu</text>
   
+  <rect x="24" y="20" width="1212" height="520" rx="16" fill="#FCFDFF" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="630" y="64" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">CƠ CẤU TỔ CHỨC VẬN HÀNH NHÀ TRỌ X</text>
+  <text x="630" y="92" text-anchor="middle" font-size="14" font-style="italic" fill="#334155">Quy mô: 4 tầng × 10 phòng = 40 phòng (P101–P410)  •  Mô hình vận hành 2 Website độc lập (:8080 / :8081)</text>
+
+  <!-- Landlord -->
+  <rect x="330" y="122" width="600" height="140" rx="14" fill="#FFF7C8" stroke="#8B1E24" stroke-width="2.4"/>
+  <text x="630" y="158" text-anchor="middle" font-size="20" font-weight="bold" fill="#111827">CHỦ TRỌ (toàn quyền 40 phòng)</text>
+  <text x="630" y="192" text-anchor="middle" font-size="14.5" fill="#111827">Ký &amp; đóng dấu hợp đồng, theo dõi hạn HĐ, duyệt gia hạn &amp; thanh lý cọc,</text>
+  <text x="630" y="216" text-anchor="middle" font-size="14.5" fill="#111827">quản lý Sổ Thu–Chi, lợi nhuận ròng, bảng giá, trả lương &amp; cấp quyền JSONB,</text>
+  <text x="630" y="240" text-anchor="middle" font-size="14.5" fill="#111827">duyệt báo giá chi phí bảo trì &amp; giao việc Kanban cho quản lý từng tầng</text>
+
+  <!-- Arrows -->
+  <path d="M 630 262 L 630 302 M 310 302 L 950 302" fill="none" stroke="#8B1E24" stroke-width="2.4"/>
+  <line x1="310" y1="302" x2="310" y2="338" stroke="#8B1E24" stroke-width="2.4" marker-end="url(#arrOpen)"/>
+  <line x1="950" y1="302" x2="950" y2="338" stroke="#8B1E24" stroke-width="2.4" marker-end="url(#arrOpen)"/>
+
+  <!-- 4 Floor Managers -->
+  <rect x="66" y="344" width="488" height="162" rx="14" fill="#FFFDE0" stroke="#8B1E24" stroke-width="2.4"/>
+  <text x="310" y="380" text-anchor="middle" font-size="18.5" font-weight="bold" fill="#111827">QUẢN LÝ TẦNG 1 – 4 (staff1 .. staff4)</text>
+  <text x="310" y="408" text-anchor="middle" font-size="13.5" font-style="italic" fill="#8B1E24">Cô lập cố định 10 phòng / tầng (managed_floor)</text>
+  <text x="310" y="438" text-anchor="middle" font-size="14.2" fill="#111827">Dẫn khách xem phòng &amp; chuyển hồ sơ HĐ lên Chủ trọ,</text>
+  <text x="310" y="462" text-anchor="middle" font-size="14.2" fill="#111827">ghi điện nước, thu tiền phòng, ghi Sổ Thu–Chi, dọn phòng,</text>
+  <text x="310" y="486" text-anchor="middle" font-size="14.2" fill="#111827">điều phối KTV &amp; duyệt nghiệm thu sửa chữa tầng phụ trách</text>
+
+  <!-- Technicians -->
+  <rect x="706" y="344" width="488" height="162" rx="14" fill="#FFFDE0" stroke="#8B1E24" stroke-width="2.4"/>
+  <text x="950" y="380" text-anchor="middle" font-size="18.5" font-weight="bold" fill="#111827">KỸ THUẬT VIÊN BẢO TRÌ (tech1, tech2)</text>
+  <text x="950" y="408" text-anchor="middle" font-size="13.5" font-style="italic" fill="#8B1E24">Thực thi phiếu sự cố toàn bộ 40 phòng</text>
+  <text x="950" y="438" text-anchor="middle" font-size="14.2" fill="#111827">Nhận phân công phiếu sự cố từ Quản lý tầng,</text>
+  <text x="950" y="462" text-anchor="middle" font-size="14.2" fill="#111827">khảo sát thực tế, lập báo giá vật tư đề xuất bên chịu phí,</text>
+  <text x="950" y="486" text-anchor="middle" font-size="14.2" fill="#111827">tiến hành sửa chữa &amp; tải ảnh minh chứng hoàn thành</text>
+
 </svg>

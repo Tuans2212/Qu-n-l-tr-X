@@ -1,7 +1,7 @@
 // Website 1: Cổng Khách hàng đặt phòng trọ (chỉ guest & tenant)
 
 const VIEW_META = {
-  MHDatGiuCho: { label: 'Tìm phòng & Giữ chỗ', icon: 'home', title: 'Tìm phòng & Đặt lịch xem', desc: 'Xem 26 phòng thực tế — Đăng ký tài khoản có CCCD để đặt lịch hẹn', roles: ['guest', 'tenant'] },
+  MHDatGiuCho: { label: 'Tìm phòng & Giữ chỗ', icon: 'home', title: 'Tìm phòng & Đặt lịch xem', desc: 'Xem 40 phòng thực tế (4 tầng × 10 phòng) — Đăng ký tài khoản có CCCD để đặt lịch hẹn', roles: ['guest', 'tenant'] },
   MHDangNhap: { label: 'Đăng nhập', icon: 'lock', title: 'Đăng nhập Khách hàng', desc: 'Đăng nhập để đặt lịch xem phòng, xem hợp đồng và hóa đơn', roles: ['guest'] },
   MHDangKy: { label: 'Đăng ký tài khoản', icon: 'users', title: 'Đăng ký tài khoản (kèm CCCD)', desc: 'Bắt buộc tạo tài khoản có sẵn CCCD trước khi đặt lịch xem phòng', roles: ['guest'] },
   MHHoaDonCuaToi: { label: 'Hóa đơn của tôi', icon: 'money', title: 'Hóa đơn của tôi', desc: 'Thanh toán tiền phòng Online (VietQR) hoặc Tiền mặt', roles: ['tenant'] },

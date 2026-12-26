@@ -3,5 +3,4 @@ node_modules/
 *.log
 .env
 3_SourceCode_CSDL_SoDo/.env
-3_SourceCode_CSDL_SoDo/report_assets/pdf_preview*/
-3_SourceCode_CSDL_SoDo/scripts/extracted_pdf*.txt
+*.mov

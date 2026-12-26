@@ -1,0 +1,23 @@
+@startuml
+title UC18 - Hủy hóa đơn lập sai (giữ vết kiểm toán DA_HUY)
+skinparam sequenceMessageAlign center
+actor "ct : Chủ trọ" as P0
+boundary ": MHHuyHoaDon" as P1
+control ": XLBillingService" as P2
+entity ": InvoiceDB" as P3
+entity ": AuditLogMongoDB" as P4
+entity ": NotificationMongoDB" as P5
+
+P0 -> P1 : 1: MoHopThoaiHuy(invoiceId)
+P0 -> P1 : 2: XacNhanHuy(reason)
+P1 -> P2 : 3: HuyHoaDonLapSai(id, ctId, reason)
+P2 -> P3 : 4: findById(id)
+P3 --> P2 : 5: invoice(chưa thanh toán)
+opt role == landlord && status ∉ {DA_THANH_TOAN, DA_HUY}
+P2 -> P3 : 6: voidInvoice(id, DA_HUY, reason)
+P2 -> P4 : 7: record(VOID_INVOICE, id, reason)
+P2 -> P5 : 8: push(tenantId, "Hóa đơn đã hủy")
+P2 --> P1 : 9: hoaDonDaHuyGiuVet
+P1 --> P0 : 10: CapNhatTheHoaDon(DA_HUY)
+end
+@enduml

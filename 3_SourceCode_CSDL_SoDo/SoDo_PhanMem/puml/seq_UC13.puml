@@ -1,0 +1,21 @@
+@startuml
+title UC13 - Xem hồ sơ hợp đồng đã ký & theo dõi hạn
+skinparam sequenceMessageAlign center
+actor "ct : Chủ trọ" as P0
+boundary ": MHHoSoHopDongDaKy" as P1
+control ": XLContractService" as P2
+entity ": ContractDB" as P3
+entity ": InspectionMongoDB" as P4
+
+P0 -> P1 : 1: LocHopDong(trangThai, tuKhoa)
+P1 -> P2 : 2: LayDanhSachHopDong(boLoc)
+P2 -> P3 : 3: findAll(boLoc)
+P3 --> P2 : 4: dsHopDong
+P2 -> P2 : 5: TinhNgayConLai(endDate)
+opt Chủ trọ mở chi tiết một hợp đồng
+P2 -> P4 : 6: findByContract(contractId)
+P4 --> P2 : 7: bienBanKiemKe
+end
+P2 --> P1 : 8: hoSoHopDongDayDu
+P1 --> P0 : 9: HienThiChiTiet(dsHopDong)
+@enduml

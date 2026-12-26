@@ -1,0 +1,24 @@
+@startuml
+title UC03 - Đăng nhập cổng Khách hàng
+skinparam sequenceMessageAlign center
+actor "kh : Người thuê trọ" as P0
+boundary ": MHDangNhapKhach" as P1
+control ": XLAuthService" as P2
+entity ": UserDB" as P3
+entity ": AuditLogMongoDB" as P4
+
+P0 -> P1 : 1: DangNhap(user, pass)
+P1 -> P2 : 2: DangNhapKhach(user, pass)
+P2 -> P3 : 3: findByUsername(user)
+P3 --> P2 : 4: userRecord
+P2 -> P2 : 5: bcryptVerify & checkRole(tenant)
+alt Đúng MK & role == tenant
+P2 -> P2 : 6: KyTokenJWT(userId, role, 8h)
+P2 -> P4 : 7: record(LOGIN_WEB1, userId)
+P4 --> P2 : 8: ok
+P2 --> P1 : 9: jwtToken + profile
+P1 --> P0 : 10: ChuyenTrangKhach()
+else Sai MK / khóa / tài khoản nội bộ
+P2 --> P1 : 11: loi401Hoac403SaiCong
+end
+@enduml

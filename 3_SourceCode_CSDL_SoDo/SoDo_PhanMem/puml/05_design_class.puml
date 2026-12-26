@@ -1,0 +1,32 @@
+@startuml
+title SƠ ĐỒ LỚP MỨC THIẾT KẾ (POLYGLOT PERSISTENCE)
+class User
+class Room
+class Booking
+class Contract
+class StaffSalary
+class UtilityReading
+class Invoice
+class InvoiceItem
+class Payment
+class MaintenanceTicket
+class CashflowEntry
+class StaffTask
+class AuditLogMongoDB <<mongodb>>
+class InspectionMongoDB <<mongodb>>
+class TicketTimelineMongoDB <<mongodb>>
+class NotificationMongoDB <<mongodb>>
+class MinIOStorage <<object storage>>
+
+User "1" -- "0..*" StaffSalary
+Room "1" -- "0..*" Booking
+Booking "0..1" -- "1" Contract
+Contract "1" -- "0..*" Invoice
+Invoice "1" *-- "1..*" InvoiceItem
+Invoice "1" -- "0..*" Payment
+Contract ..> InspectionMongoDB : <<use>>
+Invoice ..> AuditLogMongoDB : <<use>>
+MaintenanceTicket ..> TicketTimelineMongoDB : <<use>>
+MaintenanceTicket ..> MinIOStorage : <<use>>
+User ..> NotificationMongoDB : <<use>>
+@enduml

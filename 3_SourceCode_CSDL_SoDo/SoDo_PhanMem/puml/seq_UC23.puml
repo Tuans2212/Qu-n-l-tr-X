@@ -1,0 +1,17 @@
+@startuml
+title UC23 - Quản lý danh mục 26 phòng
+skinparam sequenceMessageAlign center
+actor "ct : Chủ trọ" as P0
+boundary ": MHQuanLyPhong" as P1
+control ": XLDashboardService" as P2
+entity ": RoomDB" as P3
+entity ": AuditLogMongoDB" as P4
+
+P0 -> P1 : 1: SuaPhong(id, ten, dt, gia, moTa)
+P1 -> P2 : 2: CapNhatPhong(id, dto)
+P2 -> P3 : 3: update(id, dto)
+P3 --> P2 : 4: updatedRoom
+P2 -> P4 : 5: record(UPDATE_ROOM, id)
+P2 --> P1 : 6: luuThanhCong
+P1 --> P0 : 7: CapNhatDanhSach26Phong()
+@enduml

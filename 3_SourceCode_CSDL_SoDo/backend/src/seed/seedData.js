@@ -200,21 +200,21 @@ async function seedIfNeeded() {
     return;
   }
 
-  console.log('[Seed] Seeding 4-floor x 6-7 rooms (26 rooms total) dataset with real phongtro123.com photos...');
+  console.log('[Seed] Seeding 4-floor x 10 rooms (40 rooms total) dataset with real nhatot.com photos...');
 
-  // 1. Load phongtro123.com room manifest and upload 26 room images + evidence assets to MinIO
+  // 1. Load nhatot.com room manifest and upload 40 room images + evidence assets to MinIO
   let roomSources = {};
   if (fs.existsSync(ROOM_SOURCES_PATH)) {
     roomSources = JSON.parse(fs.readFileSync(ROOM_SOURCES_PATH, 'utf8'));
   }
 
-  const floorRoomCounts = { 1: 6, 2: 7, 3: 7, 4: 6 };
+  const floorRoomCounts = { 1: 10, 2: 10, 3: 10, 4: 10 };
   const pubRoomKeys = {};
   const pubRoomSourceUrls = {};
 
   for (let f = 1; f <= 4; f++) {
     for (let r = 1; r <= floorRoomCounts[f]; r++) {
-      const code = `P${f}0${r}`;
+      const code = `P${f}${String(r).padStart(2, '0')}`;
       const src = roomSources[code];
       if (src && fs.existsSync(path.join(ROOM_ASSETS_DIR, src.file))) {
         const ext = path.extname(src.file) || '.jpg';
@@ -225,7 +225,7 @@ async function seedIfNeeded() {
           src.content_type || 'image/jpeg',
           ROOM_ASSETS_DIR
         );
-        pubRoomSourceUrls[code] = src.source_url || 'https://phongtro123.com/tinh-thanh/ho-chi-minh';
+        pubRoomSourceUrls[code] = src.source_url || 'https://www.nhatot.com/thue-phong-tro-tp-ho-chi-minh';
       } else {
         // Fallback to legacy seed asset if real image missing
         const legacyFile = fs.existsSync(path.join(ASSETS_DIR, `room_${code}.png`)) ? `room_${code}.png` : 'room_P101.png';
@@ -317,7 +317,7 @@ async function seedIfNeeded() {
     );
   }
 
-  // 4. 26 Rooms (Floor 1: 6, Floor 2: 7, Floor 3: 7, Floor 4: 6)
+  // 4. 40 Rooms (4 floors x 10 rooms each: P101-P110 .. P401-P410)
   const rooms = {};
   const floorBaseRent = { 1: 3500000, 2: 3800000, 3: 4100000, 4: 4500000 };
   const roomDescs = [
@@ -328,28 +328,39 @@ async function seedIfNeeded() {
     'Phòng mới sơn sửa sạch sẽ, toilet khép kín, máy nước nóng.',
     'Phòng yên tĩnh thoáng gió, Wi-Fi tốc độ cao, bãi xe rộng.',
     'Căn góc hai mặt thoáng, view đẹp, sẵn sàng dọn vào ở ngay.',
+    'Có kệ bếp nấu ăn riêng, tủ quần áo âm tường, chỗ phơi đồ rộng.',
+    'Gần tuyến xe buýt & siêu thị, camera an ninh hành lang 24/7.',
+    'Không gian rộng rãi phù hợp ở 2 người, tách biệt khu bếp và ngủ.',
   ];
   const roomStatusMap = {
-    // Tầng 1 (6 phòng)
-    P101: 'DANG_THUE', P102: 'DANG_THUE', P103: 'DANG_THUE', P104: 'DANG_GIU_CHO', P105: 'TRONG', P106: 'TRONG',
-    // Tầng 2 (7 phòng)
-    P201: 'DANG_THUE', P202: 'DANG_THUE', P203: 'DANG_CHUAN_BI', P204: 'DANG_THUE', P205: 'DANG_THUE', P206: 'TRONG', P207: 'TRONG',
-    // Tầng 3 (7 phòng)
-    P301: 'DANG_THUE', P302: 'DANG_THUE', P303: 'DANG_GIU_CHO', P304: 'DANG_THUE', P305: 'DANG_THUE', P306: 'TRONG', P307: 'TRONG',
-    // Tầng 4 (6 phòng)
-    P401: 'DANG_THUE', P402: 'DANG_THUE', P403: 'DANG_GIU_CHO', P404: 'DANG_THUE', P405: 'TRONG', P406: 'TRONG',
+    // Tầng 1 (10 phòng)
+    P101: 'DANG_THUE', P102: 'DANG_THUE', P103: 'DANG_THUE', P104: 'DANG_GIU_CHO', P105: 'TRONG',
+    P106: 'TRONG', P107: 'TRONG', P108: 'TRONG', P109: 'TRONG', P110: 'TRONG',
+    // Tầng 2 (10 phòng)
+    P201: 'DANG_THUE', P202: 'DANG_THUE', P203: 'DANG_CHUAN_BI', P204: 'DANG_THUE', P205: 'DANG_THUE',
+    P206: 'TRONG', P207: 'TRONG', P208: 'TRONG', P209: 'TRONG', P210: 'TRONG',
+    // Tầng 3 (10 phòng)
+    P301: 'DANG_THUE', P302: 'DANG_THUE', P303: 'DANG_GIU_CHO', P304: 'DANG_THUE', P305: 'DANG_THUE',
+    P306: 'TRONG', P307: 'TRONG', P308: 'TRONG', P309: 'TRONG', P310: 'TRONG',
+    // Tầng 4 (10 phòng)
+    P401: 'DANG_THUE', P402: 'DANG_THUE', P403: 'DANG_GIU_CHO', P404: 'DANG_THUE', P405: 'TRONG',
+    P406: 'TRONG', P407: 'TRONG', P408: 'TRONG', P409: 'TRONG', P410: 'TRONG',
   };
   for (let f = 1; f <= 4; f++) {
     for (let r = 1; r <= floorRoomCounts[f]; r++) {
-      const code = `P${f}0${r}`;
+      const rr = String(r).padStart(2, '0');
+      const code = `P${f}${rr}`;
       const status = roomStatusMap[code];
       const rent = floorBaseRent[f] + (r - 1) * 150000;
-      const area = 22 + ((r * 2) % 10) + (f - 1);
+      const adSize = Number(roomSources[code]?.ad_size);
+      const area = Number.isFinite(adSize) && adSize >= 20 && adSize <= 55
+        ? Math.round(adSize)
+        : 20 + ((r * 3 + f * 2) % 24);
       const res = await pgPool.query(
         `INSERT INTO rooms (room_code, room_name, floor, area_m2, base_rent, status, preparing_since, public_image_key, image_source_url, description)
          VALUES ($1,$2,$3,$4,$5,$6::VARCHAR, CASE WHEN $6::VARCHAR = 'DANG_CHUAN_BI' THEN NOW() - INTERVAL '12 hours' ELSE NULL END, $7,$8,$9)
          RETURNING *`,
-        [code, `Phòng ${f}0${r} – Tầng ${f}`, f, area, rent, status, pubRoomKeys[code], pubRoomSourceUrls[code], roomDescs[r - 1]]
+        [code, `Phòng ${f}${rr} – Tầng ${f}`, f, area, rent, status, pubRoomKeys[code], pubRoomSourceUrls[code], roomDescs[r - 1]]
       );
       rooms[code] = res.rows[0];
     }
@@ -668,7 +679,7 @@ async function seedIfNeeded() {
   await NotificationMongoDB.create({ user_id: staff2.id, title: 'Chờ duyệt sửa xong BT-P201-003', message: 'KTV Lê Hoàng Nam đã hoàn thành sửa ống xả P201.', pg_ref_type: 'maintenance_ticket', pg_ref_id: tk3.id });
   await NotificationMongoDB.create({ user_id: staff4.id, title: 'Phiếu bảo trì mới BT-P402-006', message: 'Phòng P402 báo bình nước nóng không lên nguồn.', pg_ref_type: 'maintenance_ticket', pg_ref_id: tk6.id });
 
-  console.log('[Seed] Done! 26 rooms seeded (Floor 1: 6, Floor 2: 7, Floor 3: 7, Floor 4: 6).');
+  console.log('[Seed] Done! 40 rooms seeded (4 floors x 10 rooms each: P101-P410) with nhatot.com photos.');
 }
 
 module.exports = { seedIfNeeded, ensureSchemaUpgrades };

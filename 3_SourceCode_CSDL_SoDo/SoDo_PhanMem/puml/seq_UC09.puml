@@ -1,0 +1,25 @@
+@startuml
+title UC09 - Theo dõi tiến độ & Xác nhận nghiệm thu bảo trì
+skinparam sequenceMessageAlign center
+actor "kh : Người thuê trọ" as P0
+boundary ": MHNghiemThuBaoTri" as P1
+control ": XLMaintenanceService" as P2
+entity ": MaintenanceTicketDB" as P3
+entity ": TicketTimelineMongoDB" as P4
+entity ": MinIOStorage" as P5
+
+P0 -> P1 : 1: XemTienDo(ticketId)
+P1 -> P2 : 2: LayPhieuCuaToi(userId)
+P2 -> P3 : 3: findByTenant(userId)
+P3 --> P2 : 4: dsPhieu
+P2 -> P4 : 5: findByTicket(ticketId)
+P2 -> P5 : 6: presignedGet(donePhotoKey)
+P2 --> P1 : 7: chiTietVaTimeline
+opt ticket.status == CHO_KHACH_XAC_NHAN
+P0 -> P1 : 8: XacNhanNghiemThu(ticketId)
+P1 -> P2 : 9: KhachXacNhan(ticketId, userId)
+P2 -> P3 : 10: confirmDone(ticketId, HOAN_THANH)
+P2 -> P4 : 11: appendEvent(TENANT_CONFIRMED)
+P2 --> P1 : 12: daDongPhieu
+end
+@enduml

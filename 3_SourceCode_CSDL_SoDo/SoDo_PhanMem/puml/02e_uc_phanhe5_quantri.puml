@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+title Phân hệ 5: Quản trị Danh mục, Nhân sự & Giám sát
+actor "Chủ trọ" as CT
+actor "Quản lý tầng" as QL
+actor "Kỹ thuật viên" as KTV
+rectangle "Website 2 (:8081)" {
+  usecase "UC10: Đăng nhập Web 2" as UC10
+  usecase "UC23: Quản lý danh mục 26 phòng" as UC23
+  usecase "UC24: Quản lý bảng giá dịch vụ" as UC24
+  usecase "UC25: Tài khoản, phân tầng & JSONB" as UC25
+  usecase "UC26: Tính & trả lương nhân viên" as UC26
+  usecase "UC27: Giao việc Kanban & tiến độ" as UC27
+  usecase "UC28: Xem việc Cần làm hôm nay" as UC28
+  usecase "UC29: Lãi ròng, cảnh báo 48h & 3 kho" as UC29
+}
+CT -- UC23
+CT -- UC24
+CT -- UC25
+CT -- UC26
+CT -- UC27
+CT -- UC29
+QL -- UC27
+QL -- UC28
+KTV -- UC28
+UC23 ..> UC10 : <<include>>
+UC24 ..> UC10 : <<include>>
+UC25 ..> UC10 : <<include>>
+UC26 ..> UC10 : <<include>>
+UC27 ..> UC10 : <<include>>
+UC28 ..> UC10 : <<include>>
+UC29 ..> UC10 : <<include>>
+@enduml

@@ -353,6 +353,10 @@ Views.MHDoiSoatThuNgan = async function (container) {
               <button type="button" class="btn btn-danger" data-no-pay="${pendingPay.id}">Chưa đủ / Từ chối</button>
             </div>
           ` : ''}
+          ${inv.status === 'DA_HUY' && inv.void_reason ? `<div class="muted-sm" style="color:var(--danger);margin-top:4px;">Lý do hủy: <b>${esc(inv.void_reason)}</b></div>` : ''}
+          ${App.user?.role === 'landlord' && ['CHO_THANH_TOAN', 'QUA_HAN', 'CHO_DOI_SOAT'].includes(inv.status) ? `
+            <button type="button" class="btn btn-danger btn-block" data-void-inv="${inv.id}" data-void-code="${esc(inv.invoice_code)}" data-void-room="${esc(inv.room_code)}">Hủy hóa đơn lập sai</button>
+          ` : ''}
         </div>
       `;
     };
@@ -382,8 +386,22 @@ Views.MHDoiSoatThuNgan = async function (container) {
           ${colReview.map(renderCard).join('') || `<div class="muted-sm" style="padding:18px;text-align:center;">Không có biên lai chờ kiểm tra</div>`}
         </div>
         <div class="kanban-col">
-          <div class="kanban-col-header"><span>Đã thu tiền</span><span class="kanban-count">${colPaid.length}</span></div>
+          <div class="kanban-col-header"><span>Đã thu / Đã hủy</span><span class="kanban-count">${colPaid.length}</span></div>
           ${colPaid.map(renderCard).join('') || `<div class="muted-sm" style="padding:18px;text-align:center;">Chưa có hóa đơn đã thu</div>`}
+        </div>
+      </div>
+      <div id="modalVoidInvoice" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.52);z-index:1200;align-items:center;justify-content:center;padding:16px;">
+        <div class="card modal-panel" style="width:100%;max-width:480px;margin:0;box-shadow:0 20px 50px rgba(15,23,42,0.28);">
+          <div class="card-title" style="color:var(--danger);">Hủy hóa đơn lập sai</div>
+          <p class="muted-sm" id="voidInvoiceMeta" style="margin:6px 0 12px;"></p>
+          <div class="form-row full">
+            <label for="txtLyDoHuyHoaDon">Lý do hủy hóa đơn (lưu nhật ký kiểm toán) *</label>
+            <textarea id="txtLyDoHuyHoaDon" rows="3" placeholder="Ví dụ: Ghi nhầm chỉ số điện tháng 12, cần hủy để lập lại hóa đơn mới."></textarea>
+          </div>
+          <div class="flex-row" style="justify-content:flex-end;gap:8px;margin-top:14px;">
+            <button type="button" class="btn btn-outline" id="btnCloseVoidModal">Đóng</button>
+            <button type="button" class="btn btn-danger" id="btnConfirmVoidInvoice">Xác nhận hủy hóa đơn</button>
+          </div>
         </div>
       </div>
     `;
@@ -436,6 +454,40 @@ Views.MHDoiSoatThuNgan = async function (container) {
           await load();
         } catch (err) { UI.toast(UI.errorText(err), 'err'); }
       });
+    });
+
+    const voidModal = container.querySelector('#modalVoidInvoice');
+    const voidMeta = container.querySelector('#voidInvoiceMeta');
+    const voidReasonInp = container.querySelector('#txtLyDoHuyHoaDon');
+    let voidTargetId = null;
+    const closeVoidModal = () => {
+      voidTargetId = null;
+      if (voidModal) voidModal.style.display = 'none';
+      if (voidReasonInp) voidReasonInp.value = '';
+    };
+    container.querySelectorAll('[data-void-inv]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        voidTargetId = btn.dataset.voidInv;
+        if (voidMeta) {
+          voidMeta.innerHTML = `Hóa đơn <b>${esc(btn.dataset.voidCode)}</b> (Phòng <b>${esc(btn.dataset.voidRoom)}</b>) sẽ chuyển sang trạng thái <b>Đã hủy</b> và giữ nguyên trong cơ sở dữ liệu phục vụ kiểm toán.`;
+        }
+        if (voidReasonInp) voidReasonInp.value = '';
+        if (voidModal) voidModal.style.display = 'flex';
+      });
+    });
+    container.querySelector('#btnCloseVoidModal')?.addEventListener('click', closeVoidModal);
+    container.querySelector('#btnConfirmVoidInvoice')?.addEventListener('click', async () => {
+      if (!voidTargetId) return;
+      const reason = (voidReasonInp?.value || '').trim();
+      if (reason.length < 5) {
+        return UI.toast('Vui lòng nhập lý do hủy tối thiểu 5 ký tự.', 'err');
+      }
+      try {
+        const res = await API.post(`/api/billing/invoices/${voidTargetId}/void`, { reason });
+        UI.toast(res.message, 'ok');
+        closeVoidModal();
+        await load();
+      } catch (err) { UI.toast(UI.errorText(err), 'err'); }
     });
   };
   await load();

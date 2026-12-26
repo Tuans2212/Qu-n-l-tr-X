@@ -10,13 +10,13 @@ const VIEW_META = {
   MHThanhLyTraPhong: { label: 'Gia hạn & Thanh lý', icon: 'repeat', title: 'Gia hạn & Thanh lý trả phòng', desc: 'Duyệt gia hạn hợp đồng và thanh lý hoàn cọc', roles: ['landlord'] },
   MHQuanLyThuChi: { label: 'Sổ Thu – Chi', icon: 'money', title: 'Quản lý Thu – Chi vận hành', desc: 'Ghi nhận các khoản thu/chi thực tế kèm chứng từ', roles: ['landlord', 'staff'] },
   MHChotDienNuoc: { label: 'Ghi điện nước', icon: 'bolt', title: 'Ghi chỉ số điện nước', desc: 'Chụp ảnh đồng hồ và phát hành hóa đơn hàng tháng', roles: ['staff'] },
-  MHDoiSoatThuNgan: { label: 'Thu tiền phòng', icon: 'money', title: 'Thu tiền phòng & Nhắc nợ', desc: 'Xác nhận đã thu đủ (Online / Tiền mặt) hoặc gửi nhắc', roles: ['staff'] },
+  MHDoiSoatThuNgan: { label: 'Thu tiền phòng', icon: 'money', title: 'Thu tiền phòng & Nhắc nợ', desc: 'Xác nhận đã thu đủ (Online / Tiền mặt), gửi nhắc hoặc hủy hóa đơn lập sai', roles: ['staff', 'landlord'] },
   MHDieuPhoiBaoTri: { label: 'Sắp xếp Kỹ thuật viên', icon: 'wrench', title: 'Sắp xếp & Điều phối Kỹ thuật viên', desc: 'Giao việc sửa chữa cho KTV thay Chủ trọ và duyệt kết quả', roles: ['staff'] },
   MHXuLyKyThuat: { label: 'Việc sửa chữa', icon: 'wrench', title: 'Việc sửa chữa được giao', desc: 'Khảo sát, báo giá vật tư và tải ảnh hoàn thành', roles: ['technician'] },
   MHDuyetChiPhiBaoTri: { label: 'Duyệt chi phí sửa', icon: 'wrench', title: 'Duyệt chi phí sửa chữa', desc: 'Xem báo giá vật tư của KTV và chọn bên chịu phí', roles: ['landlord'] },
   MHLuongNhanVien: { label: 'Lương nhân viên', icon: 'money', title: 'Thanh toán lương nhân viên', desc: 'Tính thưởng, khấu trừ và trả lương cho Quản lý', roles: ['landlord'] },
   MHQuanLyTaiKhoan: { label: 'Tài khoản & Cấp quyền', icon: 'users', title: 'Quản lý tài khoản & Cấp quyền nhân viên', desc: 'Bật/tắt quyền chi tiết, phân tầng Quản lý, khóa/đặt lại MK và quản lý khách', roles: ['landlord'] },
-  MHQuanTriHeThong: { label: 'Sơ đồ phòng & Bảng giá', icon: 'rooms', title: 'Sơ đồ phòng trọ & Bảng giá dịch vụ', desc: 'Quản lý 4 tầng (6–7 phòng/tầng) và đơn giá điện, nước, dịch vụ', roles: ['landlord'] },
+  MHQuanTriHeThong: { label: 'Sơ đồ phòng & Bảng giá', icon: 'rooms', title: 'Sơ đồ phòng trọ & Bảng giá dịch vụ', desc: 'Quản lý 4 tầng (10 phòng/tầng – 40 phòng) và đơn giá điện, nước, dịch vụ', roles: ['landlord'] },
   MHCongViecVanHanh: { label: 'Giao việc Quản lý', icon: 'grid', title: 'Sắp xếp công việc Quản lý', desc: 'Giao việc theo tầng và theo dõi tiến độ', roles: ['landlord', 'staff'] },
 };
 
@@ -24,7 +24,7 @@ const LANDLORD_NAV = [
   { key: 'MHDashboardVaTraCuu', label: 'Thống kê & Tiền bạc', icon: 'money', views: ['MHDashboardVaTraCuu'] },
   { key: 'MHLapHopDong', label: 'Ký hợp đồng', icon: 'contract', views: ['MHLapHopDong', 'MHThanhLyTraPhong'] },
   { key: 'MHHoSoHopDong', label: 'Hồ sơ đã ký & Hạn HĐ', icon: 'calendar', views: ['MHHoSoHopDong'] },
-  { key: 'MHDuyetChiPhiBaoTri', label: 'Chi phí, Thu–Chi & Lương', icon: 'wrench', views: ['MHDuyetChiPhiBaoTri', 'MHQuanLyThuChi', 'MHLuongNhanVien'] },
+  { key: 'MHDuyetChiPhiBaoTri', label: 'Chi phí, Thu–Chi & Lương', icon: 'wrench', views: ['MHDuyetChiPhiBaoTri', 'MHQuanLyThuChi', 'MHLuongNhanVien', 'MHDoiSoatThuNgan'] },
   { key: 'MHQuanLyTaiKhoan', label: 'Tài khoản & Cấp quyền', icon: 'users', views: ['MHQuanLyTaiKhoan'] },
   { key: 'MHQuanTriHeThong', label: 'Sơ đồ phòng & Bảng giá', icon: 'rooms', views: ['MHQuanTriHeThong'] },
   { key: 'MHCongViecVanHanh', label: 'Giao việc Quản lý', icon: 'grid', views: ['MHCongViecVanHanh'] },
@@ -55,10 +55,11 @@ const SUBNAV_GROUPS = [
     { view: 'MHLapHopDong', label: 'Ký hợp đồng chờ duyệt', icon: 'contract' },
     { view: 'MHThanhLyTraPhong', label: 'Gia hạn & Thanh lý', icon: 'repeat' },
   ]},
-  { views: ['MHDuyetChiPhiBaoTri', 'MHQuanLyThuChi', 'MHLuongNhanVien'], roles: ['landlord'], items: [
+  { views: ['MHDuyetChiPhiBaoTri', 'MHQuanLyThuChi', 'MHLuongNhanVien', 'MHDoiSoatThuNgan'], roles: ['landlord'], items: [
     { view: 'MHDuyetChiPhiBaoTri', label: 'Duyệt báo giá sửa', icon: 'wrench' },
     { view: 'MHQuanLyThuChi', label: 'Sổ Thu – Chi vận hành', icon: 'money' },
     { view: 'MHLuongNhanVien', label: 'Lương nhân viên', icon: 'users' },
+    { view: 'MHDoiSoatThuNgan', label: 'Hóa đơn & Hủy HĐ sai', icon: 'check' },
   ]},
   { views: ['MHQuanLyThuChi', 'MHChotDienNuoc', 'MHDoiSoatThuNgan'], roles: ['staff'], items: [
     { view: 'MHQuanLyThuChi', label: 'Sổ Thu – Chi', icon: 'money' },

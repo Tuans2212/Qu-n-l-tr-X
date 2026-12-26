@@ -1,0 +1,25 @@
+@startuml
+title UC02 - Đăng ký tài khoản khách hàng kèm CCCD
+skinparam sequenceMessageAlign center
+actor "kh : Khách vãng lai" as P0
+boundary ": MHDangKy" as P1
+control ": XLAuthService" as P2
+entity ": UserDB" as P3
+entity ": AuditLogMongoDB" as P4
+
+P0 -> P1 : 1: GuiDangKy(hoTen, user, sdt, cccd, mk)
+P1 -> P2 : 2: DangKyKhachHang(dto)
+P2 -> P2 : 3: KiemTraCCCDVaSDT(dto)
+P2 -> P3 : 4: existsPhoneOrUser(user, sdt)
+P3 --> P2 : 5: ketQuaKiemTra
+alt Hợp lệ & không trùng
+P2 -> P3 : 6: createTenant(dto, bcryptHash)
+P3 --> P2 : 7: newUserId
+P2 -> P4 : 8: record(REGISTER_TENANT, newUserId)
+P4 --> P2 : 9: ok
+P2 --> P1 : 10: dangKyThanhCong(user)
+P1 --> P0 : 11: ThongBaoThanhCong()
+else CCCD sai / SĐT hoặc user đã tồn tại
+P2 --> P1 : 12: loiTrungHoacSaiDinhDang
+end
+@enduml

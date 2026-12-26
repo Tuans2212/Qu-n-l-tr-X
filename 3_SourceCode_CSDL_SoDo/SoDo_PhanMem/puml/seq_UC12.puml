@@ -1,0 +1,27 @@
+@startuml
+title UC12 - Kiểm tra CCCD, ký và đóng dấu hợp đồng thuê
+skinparam sequenceMessageAlign center
+actor "ct : Chủ trọ" as P0
+boundary ": MHKyDongDauHD" as P1
+control ": XLContractService" as P2
+entity ": BookingDB" as P3
+entity ": ContractDB" as P4
+entity ": RoomDB" as P5
+entity ": InspectionMongoDB" as P6
+
+P0 -> P1 : 1: KyDongDau(bookingId, gia, coc, ngay)
+P1 -> P2 : 2: KyVaDongDau(bookingId, dto)
+P2 -> P3 : 3: lockBooking(CHO_CHU_DONG_DAU)
+P3 --> P2 : 4: hoSoHopLe
+alt Chủ trọ duyệt ký & đóng dấu
+P2 -> P4 : 5: createActive(contractCode, ACTIVE)
+P4 --> P2 : 6: contractId
+P2 -> P3 : 7: setStatus(bookingId, DA_DUYET)
+P2 -> P5 : 8: setStatus(roomId, DANG_THUE)
+P2 -> P6 : 9: create(CHECK_IN, checklist)
+P2 --> P1 : 10: hopDongDaKichHoat
+else Chủ trọ từ chối hồ sơ
+P2 -> P3 : 11: setStatus(bookingId, TU_CHOI)
+P2 -> P5 : 12: setStatus(roomId, TRONG)
+end
+@enduml

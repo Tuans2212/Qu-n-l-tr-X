@@ -1,0 +1,22 @@
+@startuml
+title UC08 - Báo hỏng thiết bị kèm ảnh hiện trường
+skinparam sequenceMessageAlign center
+actor "kh : Người thuê trọ" as P0
+boundary ": MHBaoHong" as P1
+control ": XLMaintenanceService" as P2
+entity ": MinIOStorage" as P3
+entity ": MaintenanceTicketDB" as P4
+entity ": TicketTimelineMongoDB" as P5
+
+P0 -> P1 : 1: GuiBaoHong(tieuDe, moTa, uuTien, anh)
+P1 -> P2 : 2: TaoPhieuBaoTri(userId, dto, anh)
+opt Có đính kèm ảnh hiện trường
+P2 -> P3 : 3: putUploadFile(maintenance/issues, anh)
+P3 --> P2 : 4: issuePhotoKey
+end
+P2 -> P4 : 5: create(MOI_TAO, issuePhotoKey)
+P4 --> P2 : 6: ticketId, ticketCode
+P2 -> P5 : 7: appendEvent(TICKET_CREATED, ticketId)
+P2 --> P1 : 8: phieuMoiTao(ticketCode)
+P1 --> P0 : 9: HienThiMaPhieu(ticketCode)
+@enduml

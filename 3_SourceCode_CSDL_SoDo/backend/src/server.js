@@ -30,7 +30,7 @@ function createPortalApp({ portalName, frontendDir, sharedDir }) {
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'"],
         styleSrc: ["'self'", "'unsafe-inline'"],
-        imgSrc: ["'self'", 'data:', 'blob:', 'https://img.vietqr.io', 'https://pt123.cdn.static123.com'],
+        imgSrc: ["'self'", 'data:', 'blob:', 'https://img.vietqr.io', 'https://cdn.chotot.com', 'https://pt123.cdn.static123.com'],
         connectSrc: ["'self'"],
         fontSrc: ["'self'", 'data:'],
         objectSrc: ["'none'"],

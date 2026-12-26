@@ -1,0 +1,22 @@
+@startuml
+title UC28 - Xem việc Cần làm hôm nay
+skinparam sequenceMessageAlign center
+actor "nv : Nhân sự nội bộ" as P0
+boundary ": MHCanLamHomNay" as P1
+control ": XLDashboardService" as P2
+entity ": BookingDB" as P3
+entity ": InvoiceDB" as P4
+entity ": MaintenanceTicketDB" as P5
+entity ": StaffTaskDB" as P6
+
+P0 -> P1 : 1: MoCanLamHomNay()
+P1 -> P2 : 2: LayViecHomNay(userId, role, floor)
+opt role ∈ {landlord, staff} (ẩn với KTV)
+P2 -> P3 : 3: countPending(floor)
+P2 -> P4 : 4: countPendingReconcile()
+end
+P2 -> P5 : 5: countByRole(user)
+P2 -> P6 : 6: listDueByUser(userId)
+P2 --> P1 : 7: danhSachTodo + badges
+P1 --> P0 : 8: HienThiTodo(ds)
+@enduml

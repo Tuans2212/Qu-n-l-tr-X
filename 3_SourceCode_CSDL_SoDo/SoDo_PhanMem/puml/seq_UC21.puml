@@ -1,0 +1,24 @@
+@startuml
+title UC21 - Khảo sát, báo giá vật tư & hoàn thành sửa chữa
+skinparam sequenceMessageAlign center
+actor "ktv : Kỹ thuật viên" as P0
+boundary ": MHXuLyKyThuat" as P1
+control ": XLMaintenanceService" as P2
+entity ": MaintenanceTicketDB" as P3
+entity ": MinIOStorage" as P4
+entity ": TicketTimelineMongoDB" as P5
+
+opt Cần thay vật tư / phát sinh chi phí
+P0 -> P1 : 1: GuiBaoGia(ticketId, chiPhi, moTa)
+P1 -> P2 : 2: LapBaoGia(ticketId, chiPhi, moTa)
+P2 -> P3 : 3: submitQuote(ticketId, CHO_DUYET_CHI_PHI)
+P2 -> P5 : 4: appendEvent(QUOTE_SUBMITTED)
+end
+P0 -> P1 : 5: GuiHoanThanh(ticketId, anhSauSua)
+P1 -> P2 : 6: HoanThanhSua(ticketId, anhSauSua)
+P2 -> P4 : 7: putUploadFile(maintenance/done, anh)
+P4 --> P2 : 8: donePhotoKey
+P2 -> P3 : 9: submitDone(CHO_NHAN_VIEN_DUYET, key)
+P2 -> P5 : 10: appendEvent(TECH_COMPLETED)
+P2 --> P1 : 11: choQuanLyDuyet
+@enduml

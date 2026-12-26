@@ -1,6 +1,6 @@
 -- ============================================================================
 -- HỆ THỐNG QUẢN LÝ PHÒNG TRỌ X (PTTKHDT - HCMUE 2026)
--- PostgreSQL 16 Schema & Business Integrity Constraints (11 Tables)
+-- PostgreSQL 16 Schema & Business Integrity Constraints (13 Tables)
 -- ============================================================================
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";

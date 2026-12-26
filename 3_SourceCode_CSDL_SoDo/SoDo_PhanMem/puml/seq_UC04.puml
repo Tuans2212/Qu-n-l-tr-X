@@ -1,0 +1,28 @@
+@startuml
+title UC04 - Đặt lịch xem, giữ chỗ 48h & Hủy giữ chỗ
+skinparam sequenceMessageAlign center
+actor "kh : Người thuê trọ" as P0
+boundary ": MHDatGiuCho" as P1
+control ": XLBookingService" as P2
+entity ": RoomDB" as P3
+entity ": BookingDB" as P4
+entity ": NotificationMongoDB" as P5
+
+P0 -> P1 : 1: GuiDatLich(roomId, ngayHen)
+P1 -> P2 : 2: TaoPhieuGiuCho(userId, dto)
+P2 -> P3 : 3: lockRow(roomId)
+P3 --> P2 : 4: room(status=TRONG)
+alt Đặt lịch mới (phòng TRONG)
+P2 -> P4 : 5: create(CHO_DUYET, +48h)
+P4 --> P2 : 6: bookingId
+P2 -> P3 : 7: setStatus(roomId, DANG_GIU_CHO)
+P2 -> P5 : 8: push(staffId, "Có lịch xem mới")
+P2 --> P1 : 9: phieuGiuCho48h
+else Khách chọn Hủy giữ chỗ
+P0 -> P1 : 10: HuyGiuCho(bookingId, lyDo)
+P1 -> P2 : 11: HuyPhieu(bookingId, lyDo)
+P2 -> P4 : 12: cancel(bookingId, HUY)
+P2 -> P3 : 13: setStatus(roomId, TRONG)
+P2 --> P1 : 14: daHuyMoLaiPhong
+end
+@enduml

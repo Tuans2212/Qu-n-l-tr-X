@@ -1,0 +1,22 @@
+@startuml
+title UC25 - Quản lý tài khoản, phân tầng & cấp quyền JSONB
+skinparam sequenceMessageAlign center
+actor "ct : Chủ trọ" as P0
+boundary ": MHTaiKhoanQuyen" as P1
+control ": XLAuthService" as P2
+entity ": UserDB" as P3
+entity ": AuditLogMongoDB" as P4
+
+alt Phân tầng & cấp quyền JSONB
+P0 -> P1 : 1: CapQuyen(userId, tang, jsonbPerms)
+P1 -> P2 : 2: QuanLyNhanSu(UPDATE_PERMS, id, dto)
+P2 -> P3 : 3: updatePerms(userId, tang, jsonbPerms)
+P2 -> P4 : 4: record(UPDATE_PERMS, userId)
+else Khóa / Đặt lại MK / Xóa mềm
+P0 -> P1 : 5: KhoaMo / DatLaiMK / XoaMem(id)
+P1 -> P2 : 6: QuanLyNhanSu(LOCK/RESET/DELETE, id)
+P2 -> P3 : 7: toggleActive / resetPw / softDelete
+P2 -> P4 : 8: record(ACCOUNT_ACTION, userId)
+P2 --> P1 : 9: capNhatThanhCong
+end
+@enduml

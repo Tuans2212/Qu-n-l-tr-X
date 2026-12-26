@@ -9,11 +9,14 @@ services:
       POSTGRES_DB: ${PG_DATABASE:-phongtrox}
       POSTGRES_USER: ${PG_ADMIN_USER:?PG_ADMIN_USER is required in .env}
       POSTGRES_PASSWORD: ${PG_ADMIN_PASSWORD:?PG_ADMIN_PASSWORD is required in .env}
+      PG_APP_USER: ${PG_APP_USER:?PG_APP_USER is required in .env}
+      PG_APP_PASSWORD: ${PG_APP_PASSWORD:?PG_APP_PASSWORD is required in .env}
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
       - ./db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+      - ./db/02_init_app_role.sh:/docker-entrypoint-initdb.d/02_init_app_role.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
@@ -28,10 +31,14 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?MONGO_ROOT_USER is required in .env}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?MONGO_ROOT_PASSWORD is required in .env}
+      MONGO_DATABASE: ${MONGO_DATABASE:-phongtrox_logs}
+      MONGO_APP_USER: ${MONGO_APP_USER:?MONGO_APP_USER is required in .env}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?MONGO_APP_PASSWORD is required in .env}
     ports:
       - "127.0.0.1:27018:27017"
     volumes:
       - mongo_data:/data/db
+      - ./db/mongo-init.js:/docker-entrypoint-initdb.d/01_init_mongo.js:ro
     healthcheck:
       test: ["CMD-SHELL", "mongosh --quiet -u \"$$MONGO_INITDB_ROOT_USERNAME\" -p \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval \"db.adminCommand('ping').ok\""]
       interval: 5s

@@ -1,0 +1,28 @@
+@startuml
+title UC17 - Đối soát thu tiền, nhắc nợ & quét quá hạn
+skinparam sequenceMessageAlign center
+actor "ql : Quản lý tầng" as P0
+boundary ": MHDoiSoatThuNgan" as P1
+control ": XLBillingService" as P2
+entity ": PaymentDB" as P3
+entity ": InvoiceDB" as P4
+entity ": CashflowDB" as P5
+entity ": NotificationMongoDB" as P6
+
+P0 -> P1 : 1: XacNhanThu(paymentId, note)
+P1 -> P2 : 2: DoiSoat(paymentId, true, note)
+alt Đủ tiền & khớp biên lai
+P2 -> P3 : 3: reconcile(paymentId, DA_XAC_NHAN)
+P2 -> P4 : 4: markPaid(invoiceId, DA_THANH_TOAN)
+P2 -> P5 : 5: createIncome(THU, amount)
+P2 -> P6 : 6: push(tenantId, "Đã thu đủ hóa đơn")
+P2 --> P1 : 7: doiSoatThanhCong
+else Chưa khớp / từ chối minh chứng
+P2 -> P3 : 8: reconcile(paymentId, TU_CHOI, note)
+P2 -> P4 : 9: setStatus(invoiceId, CHO_THANH_TOAN)
+P2 -> P6 : 10: push(tenantId, "Vui lòng nộp lại")
+end
+P0 -> P1 : 11: NhacNo / QuetQuaHan()
+P1 -> P2 : 12: GuiNhacNo / QuetHoaDonQuaHan()
+P2 -> P4 : 13: bumpRemind() / markOverdue()
+@enduml

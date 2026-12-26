@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+title Phân hệ 1: Truy cập & Xác thực 2 Website
+actor "Khách vãng lai" as KVL
+actor "Người thuê trọ" as KH
+actor "Người dùng nội bộ" as NDNB
+rectangle "Website 1 (:8080)" {
+  usecase "UC01: Xem & lọc 26 phòng công khai" as UC01
+  usecase "UC02: Đăng ký tài khoản kèm CCCD" as UC02
+  usecase "UC03: Đăng nhập cổng Khách hàng" as UC03
+}
+rectangle "Website 2 (:8081)" {
+  usecase "UC10: Đăng nhập cổng Nội bộ" as UC10
+}
+KVL -- UC01
+KVL -- UC02
+KH -- UC01
+KH -- UC03
+NDNB -- UC10
+@enduml

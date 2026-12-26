@@ -1,0 +1,21 @@
+@startuml
+title UC26 - Tính & trả lương nhân viên hàng tháng
+skinparam sequenceMessageAlign center
+actor "ct : Chủ trọ" as P0
+boundary ": MHLuongNhanVien" as P1
+control ": XLDashboardService" as P2
+entity ": StaffSalaryDB" as P3
+entity ": CashflowDB" as P4
+entity ": AuditLogMongoDB" as P5
+
+P0 -> P1 : 1: XacNhanTraLuong(staffId, thang, thuong, tru)
+P1 -> P2 : 2: TraLuongNhanVien(dto, ctId)
+P2 -> P2 : 3: net = base + bonus - deduction
+opt unique(staff_id, salary_month) hợp lệ
+P2 -> P3 : 4: createPaid(staffId, thang, net)
+P3 --> P2 : 5: salaryId
+P2 -> P4 : 6: createExpense(CHI, LUONG, net)
+P2 -> P5 : 7: record(PAY_SALARY, salaryId)
+P2 --> P1 : 8: daChiLuongVaGhiSo
+end
+@enduml

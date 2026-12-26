@@ -1,0 +1,34 @@
+@startuml
+left to right direction
+title Phân hệ 3: Điện nước, Hóa đơn & Sổ Thu–Chi
+actor "Người thuê trọ" as KH
+actor "Ngân hàng / VietQR" as NH <<system>>
+actor "Quản lý tầng" as QL
+actor "Chủ trọ" as CT
+rectangle "Website 1 (:8080)" {
+  usecase "UC03: Đăng nhập Web 1" as UC03
+  usecase "UC07: Xem hóa đơn & Thanh toán VietQR" as UC07
+}
+rectangle "Website 2 (:8081)" {
+  usecase "UC10: Đăng nhập Web 2" as UC10
+  usecase "UC16: Chốt điện nước & phát hành HĐ" as UC16
+  usecase "UC17: Đối soát thu, nhắc nợ & quá hạn" as UC17
+  usecase "UC18: Hủy hóa đơn lập sai (DA_HUY)" as UC18
+  usecase "UC19: Sổ Thu–Chi bất biến" as UC19
+}
+KH -- UC07
+UC07 -- NH
+UC07 ..> UC03 : <<include>>
+QL -- UC16
+QL -- UC17
+QL -- UC19
+CT -- UC16
+CT -- UC17
+CT -- UC18
+CT -- UC19
+UC16 ..> UC10 : <<include>>
+UC17 ..> UC10 : <<include>>
+UC18 ..> UC10 : <<include>>
+UC19 ..> UC10 : <<include>>
+UC18 ..> UC17 : <<extend>>
+@enduml
